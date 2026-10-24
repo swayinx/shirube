@@ -19,6 +19,8 @@ export type TeachingStep = {
   id: string;
   /** IDs of steps stored in older sessions; cursors migrate to this step. */
   legacyStepIds?: string[];
+  /** Historical revisions and their objective coverage; unlike aliases these need new presentation. */
+  previousRevisions?: Array<{ id: string; introducedObjectiveIds: string[] }>;
   kind: 'explanation'|'model'|'application'|'contrast';
   title: string;
   paragraphs: string[];
@@ -35,7 +37,7 @@ export type TeachingSourceRef = {
   claims: string[];
 };
 export type TeachingReview = { status: 'draft'; note: string } | { status: 'approved'; reviewer: string; reviewedAt: string; scope: Array<'teaching'|'sources'>; note?: string };
-export type TeachingPlan = { lessonId: string; steps: TeachingStep[]; sourceRefs: TeachingSourceRef[]; review: TeachingReview };
+export type TeachingPlan = { lessonId: string; steps: TeachingStep[]; previousIntroducedObjectiveIds?: string[]; sourceRefs: TeachingSourceRef[]; review: TeachingReview };
 export type TeachingValidation = { valid: boolean; errors: string[]; checks: Array<{id:string;passed:boolean;detail:string}>; counts: {plans:number;steps:number;examples:number;objectives:number} };
 
 const accessedAt = '2026-10-15';
@@ -192,6 +194,7 @@ function validatePlan(value: unknown): PlanValidation {
     return { lessonId, errors, shapeValid, referencesValid, coverageValid, steps: 0, examples: 0, objectives: 0 };
   }
   if (!validReview(value.review)) failShape('la revisión didáctica no tiene un contrato válido.');
+  if (value.previousIntroducedObjectiveIds !== undefined && (!Array.isArray(value.previousIntroducedObjectiveIds) || new Set(value.previousIntroducedObjectiveIds).size !== value.previousIntroducedObjectiveIds.length || value.previousIntroducedObjectiveIds.some(id => typeof id !== 'string' || !objectives.some(objective => objective.id === id)))) failShape('la cobertura histórica de introducción es inválida.');
   const refs = Array.isArray(value.sourceRefs) ? value.sourceRefs : [];
   const rawSteps = Array.isArray(value.steps) ? value.steps : [];
   if (!refs.length || !rawSteps.length) failShape('faltan pasos o referencias.');
@@ -211,22 +214,25 @@ function validatePlan(value: unknown): PlanValidation {
     if (!valid) failReferences(`referencia inválida: ${id || '(sin ID)'}.`);
     else sourceUrls.add(url);
   }
-  const stepIds = new Set<string>(), legacyStepIds = new Set<string>(), exampleIds = new Set<string>(), taughtPairs = new Set<string>();
+  const stepIds = new Set<string>(), legacyStepIds = new Set<string>(), revisionStepIds = new Set<string>(), exampleIds = new Set<string>(), taughtPairs = new Set<string>();
   for (const rawStep of rawSteps) {
     stepCount++;
     if (!isRecord(rawStep)) { failShape('hay un paso sin registro válido.'); continue; }
     const stepId = typeof rawStep.id === 'string' ? rawStep.id : '';
     const rawLegacyStepIds = rawStep.legacyStepIds === undefined ? [] : Array.isArray(rawStep.legacyStepIds) ? rawStep.legacyStepIds : null;
+    const rawPreviousRevisions = rawStep.previousRevisions === undefined ? [] : Array.isArray(rawStep.previousRevisions) ? rawStep.previousRevisions : null;
     const legacyIdsValid = rawLegacyStepIds !== null && rawLegacyStepIds.every(id => typeof id === 'string' && !!id.trim()) &&
       new Set(rawLegacyStepIds).size === rawLegacyStepIds.length && rawLegacyStepIds.every(id => typeof id === 'string' && !stepIds.has(id) && !legacyStepIds.has(id) && id !== stepId);
     const itemIds = Array.isArray(rawStep.itemIds) ? rawStep.itemIds.filter((id): id is string => typeof id === 'string') : [];
     const objectiveIds = Array.isArray(rawStep.introducedObjectiveIds) ? rawStep.introducedObjectiveIds.filter((id): id is string => typeof id === 'string') : [];
     const paragraphs = Array.isArray(rawStep.paragraphs) ? rawStep.paragraphs : [];
-    if (!stepId || stepIds.has(stepId) || legacyStepIds.has(stepId) || !legacyIdsValid || !['explanation','model','application','contrast'].includes(String(rawStep.kind)) ||
+    const revisionIdsValid = rawPreviousRevisions !== null && rawPreviousRevisions.every(value => isRecord(value) && typeof value.id === 'string' && !!value.id.trim() && !stepIds.has(value.id) && !legacyStepIds.has(value.id) && !revisionStepIds.has(value.id) && value.id !== stepId && Array.isArray(value.introducedObjectiveIds) && value.introducedObjectiveIds.every(id => typeof id === 'string' && !!id.trim() && objectives.some(objective => objective.id === id))) && new Set(rawPreviousRevisions.map(value => isRecord(value) ? value.id : '')).size === rawPreviousRevisions.length;
+    if (!stepId || stepIds.has(stepId) || legacyStepIds.has(stepId) || !legacyIdsValid || !revisionIdsValid || !['explanation','model','application','contrast'].includes(String(rawStep.kind)) ||
         typeof rawStep.title !== 'string' || !rawStep.title.trim() || !paragraphs.length || !paragraphs.every(paragraph => typeof paragraph === 'string' && !!paragraph.trim()) ||
         !Array.isArray(rawStep.itemIds) || !Array.isArray(rawStep.introducedObjectiveIds)) failShape(`paso inválido o duplicado: ${stepId || '(sin ID)'}.`);
     if (stepId) stepIds.add(stepId);
     if (rawLegacyStepIds) for (const id of rawLegacyStepIds) if (typeof id === 'string') legacyStepIds.add(id);
+    if (rawPreviousRevisions) for (const revision of rawPreviousRevisions) if (isRecord(revision) && typeof revision.id === 'string') revisionStepIds.add(revision.id);
     if (!itemIds.length || itemIds.some(id => !items.some(item => item.id === id) || !lesson.items.some(item => item.id === id))) failReferences(`paso con ítems ausentes o ajenos: ${stepId || '(sin ID)'}.`);
     for (const objectiveId of objectiveIds) {
       objectiveCount++;
@@ -247,6 +253,7 @@ function validatePlan(value: unknown): PlanValidation {
       if (exampleId) exampleIds.add(exampleId);
     }
   }
+  if ([...stepIds].some(id => revisionStepIds.has(id)) || [...legacyStepIds].some(id => revisionStepIds.has(id))) failShape('hay IDs históricos ambiguos entre pasos, alias y revisiones.');
   for (const objectiveId of lesson.introducedObjectiveIds) if (!taughtPairs.has(objectiveId)) failCoverage(`objetivo declarado sin cobertura didáctica: ${objectiveId}.`);
   const meaningItemIds = new Set(lesson.introducedObjectiveIds.flatMap(id => objectives.find(objective => objective.id === id)?.dimension === 'lexical-meaning-retrieval' ? [objectives.find(objective => objective.id === id)!.itemId] : []));
   for (const itemId of meaningItemIds) {

@@ -1,4 +1,4 @@
-import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
+import { teachingIndexForLesson, teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
 import { didacticUnits, learningPathLessonIds, lessonById, lessons, objectiveById, objectiveIndexById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, type Modality, type Objective, type Task } from './catalog-runtime';
 import selectionPolicy from './selection-policy.json';
 import { activeLesson, evaluatedAttempts, evidenceRevisionMatches, independent, type EvaluatedSessionAttempt, type Session } from './session';
@@ -55,7 +55,7 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
     const lesson = lessonById.get(lessonId);
     if (!lesson || lesson.review) continue;
     if (explicitLessons.has(lesson.id)) continue;
-    for (const objectiveId of lesson.introducedObjectiveIds) introduced.push({ objectiveId, lessonId, source: 'legacy-sin-fecha' });
+    for (const objectiveId of teachingIndexForLesson(lessonId)?.previousIntroducedObjectiveIds ?? lesson.introducedObjectiveIds) introduced.push({ objectiveId, lessonId, source: 'legacy-sin-fecha' });
   }
 
   const independentRecall: IndependentRecallFact[] = [];

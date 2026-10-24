@@ -10,7 +10,7 @@ export type Attempt = {id:string;at:string;lessonId:string;taskId:string;itemId:
 export const evidenceRevisionOf = (source: { evidenceRevision?: number }) => source.evidenceRevision ?? 1;
 export const evidenceRevisionMatches = (attempt: Pick<Attempt, 'evidenceRevision'>, task: Pick<Task, 'evidenceRevision'>) =>
   evidenceRevisionOf(attempt) === evidenceRevisionOf(task);
-type TeachingCursor = {introStepId?:string;viewedTeachingStepIds?:string[]};
+type TeachingCursor = {introStepId?:string;viewedTeachingStepIds?:string[];teachingRevisionPending?:true;phase?:'intro'|'practice'|'complete'};
 type ReviewCursor = {reviewTaskIds?:string[]};
 export type Presentation = { id:string;at:string;lessonId:string;objectiveIds:string[];source:'lesson-introduction';teachingStepIds?:string[] };
 export type ActivityCheckpoint = TeachingCursor & ReviewCursor & {lessonId:string;phase:'intro'|'practice';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;round:number};
@@ -106,18 +106,25 @@ export function activeAttempt(s:Session):Attempt|undefined {
   return attempt?.taskId===lesson.tasks[s.taskIndex].id?attempt:undefined;
 }
 function canonicalTeachingStepId(plan:TeachingCursorPlan|undefined,id:string) {
-  return plan?.steps.find(step=>step.id===id||('legacyStepIds' in step&&step.legacyStepIds?.includes(id)))?.id??id;
+  return plan?.steps.find(step=>step.id===id||('legacyStepIds' in step&&step.legacyStepIds?.includes(id))||('previousRevisions' in step&&step.previousRevisions?.some(revision=>revision.id===id)))?.id??id;
 }
-function migrateTeachingCursor<T extends TeachingCursor>(lessonId:string,cursor:T):T {
-  const plan=teachingForLesson(lessonId);
+export function migrateTeachingCursor<T extends TeachingCursor>(lessonId:string,cursor:T,verifiedPlan?:TeachingCursorPlan):T {
+  const plan=verifiedPlan??teachingForLesson(lessonId);
   if(!plan)return cursor;
-  const introStepId=cursor.introStepId===undefined?undefined:canonicalTeachingStepId(plan,cursor.introStepId);
+  const revisedFor = (id:string) => plan.steps.find(step=>'previousRevisions' in step&&step.previousRevisions?.some(revision=>revision.id===id));
+  const revised = plan.steps.find(step => [cursor.introStepId, ...(cursor.viewedTeachingStepIds ?? [])].some(id => !!id && revisedFor(id) === step));
+  const introStepId=revised?.id ?? (cursor.introStepId===undefined?undefined:canonicalTeachingStepId(plan,cursor.introStepId));
   const originalViewed=cursor.viewedTeachingStepIds;
-  const viewed=originalViewed?.map(id=>canonicalTeachingStepId(plan,id));
+  const viewed=originalViewed?.filter(id=>!revisedFor(id)).map(id=>canonicalTeachingStepId(plan,id));
   const viewedTeachingStepIds=originalViewed===undefined?undefined:new Set(originalViewed).size===originalViewed.length?[...new Set(viewed??[])]:viewed;
   const sameIntro=introStepId===cursor.introStepId;
   const sameViewed=viewedTeachingStepIds===undefined||viewedTeachingStepIds.length===cursor.viewedTeachingStepIds?.length&&viewedTeachingStepIds.every((id,index)=>id===cursor.viewedTeachingStepIds?.[index]);
-  return sameIntro&&sameViewed?cursor:{...cursor,introStepId,viewedTeachingStepIds};
+  const hasTeachingCursor=cursor.introStepId!==undefined||cursor.viewedTeachingStepIds!==undefined;
+  const firstPending=hasTeachingCursor?plan.steps.find(step=>!viewedTeachingStepIds?.includes(step.id)):undefined;
+  const phase = revised && cursor.phase === 'practice' ? 'intro' : cursor.phase;
+  const nextIntro = revised?.id ?? (phase==='intro' && firstPending ? firstPending.id : introStepId);
+  const teachingRevisionPending = revised ? true : cursor.teachingRevisionPending;
+  return sameIntro&&sameViewed&&phase===cursor.phase&&nextIntro===introStepId&&teachingRevisionPending===cursor.teachingRevisionPending?cursor:{...cursor,introStepId:nextIntro,viewedTeachingStepIds,teachingRevisionPending,...(phase?{phase}: {}),...(revised?{feedback:null,helpUsed:false,correctionUsed:false}: {})} as T;
 }
 /** Cambia de actividad sin borrar su borrador. Los intentos/eventos siguen siendo globales e inmutables. */
 export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;reviewTaskIds?:string[]}={}):Session {
@@ -132,13 +139,13 @@ export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;
   const target=savedTarget&&migrateTeachingCursor(lessonId,savedTarget);
   let pausedActivities=saved.filter(checkpoint=>checkpoint.lessonId!==lessonId&&checkpoint.lessonId!==lessons[s.lessonIndex].id);
   if(s.started&&s.phase!=='complete') {
-    const {phase,taskIndex,answer,pendingLatin,helpUsed,correctionUsed,feedback,round,introStepId,viewedTeachingStepIds,reviewTaskIds}=s;
-    pausedActivities=[...pausedActivities,{lessonId:lessons[s.lessonIndex].id,phase,taskIndex,answer,...(pendingLatin?{pendingLatin}:{}),helpUsed,correctionUsed,feedback,round,...(introStepId?{introStepId}:{}),...(viewedTeachingStepIds?{viewedTeachingStepIds}:{} ),...(reviewTaskIds?{reviewTaskIds:[...reviewTaskIds]}:{})}];
+    const {phase,taskIndex,answer,pendingLatin,helpUsed,correctionUsed,feedback,round,introStepId,viewedTeachingStepIds,teachingRevisionPending,reviewTaskIds}=s;
+    pausedActivities=[...pausedActivities,{lessonId:lessons[s.lessonIndex].id,phase,taskIndex,answer,...(pendingLatin?{pendingLatin}:{}),helpUsed,correctionUsed,feedback,round,...(introStepId?{introStepId}:{}),...(viewedTeachingStepIds?{viewedTeachingStepIds}:{}),...(teachingRevisionPending?{teachingRevisionPending}:{}),...(reviewTaskIds?{reviewTaskIds:[...reviewTaskIds]}:{})}];
   }
   const round=Math.max(s.round,...s.attempts.map(attempt=>attempt.round),...saved.map(checkpoint=>checkpoint.round))+1;
   const opened:Session=target
-    ? {...s,started:true,lessonIndex,phase:target.phase,taskIndex:target.taskIndex,answer:target.answer,pendingLatin:target.pendingLatin,helpUsed:target.helpUsed,correctionUsed:target.correctionUsed,feedback:target.feedback,round:target.round,introStepId:target.introStepId,viewedTeachingStepIds:target.viewedTeachingStepIds,reviewTaskIds:target.reviewTaskIds,pausedActivities}
-    : {...s,started:true,lessonIndex,phase:'intro',taskIndex,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:options.reviewTaskIds?[...options.reviewTaskIds]:undefined,pausedActivities};
+    ? {...s,started:true,lessonIndex,phase:target.phase,taskIndex:target.taskIndex,answer:target.answer,pendingLatin:target.pendingLatin,helpUsed:target.helpUsed,correctionUsed:target.correctionUsed,feedback:target.feedback,round:target.round,introStepId:target.introStepId,viewedTeachingStepIds:target.viewedTeachingStepIds,teachingRevisionPending:target.teachingRevisionPending,reviewTaskIds:target.reviewTaskIds,pausedActivities}
+    : {...s,started:true,lessonIndex,phase:'intro',taskIndex,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,teachingRevisionPending:undefined,round,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:options.reviewTaskIds?[...options.reviewTaskIds]:undefined,pausedActivities};
   return projectOpenResponseFeedback(opened);
 }
 /** Confirma el paso mostrado; navegar una explicación no es responder una tarea. */
@@ -162,8 +169,10 @@ export function beginLessonPractice(s:Session,verifiedPlan?:TeachingCursorPlan):
   if(teachingCursor&&plan&&plan.steps.some(step=>!teachingStepIds.includes(step.id)))return s;
   // Sin cursor se conserva el contrato anterior de introducción completa en una pantalla.
   const objectiveIds=teachingCursor&&plan?[...new Set(plan.steps.filter(step=>teachingStepIds.includes(step.id)).flatMap(step=>step.introducedObjectiveIds))]:lesson.introducedObjectiveIds;
-  const presentations=lesson.review?s.presentations??[]:[...(s.presentations??[]),{id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,objectiveIds,source:'lesson-introduction' as const,...(teachingCursor?{teachingStepIds}: {})}];
-  return {...s,started:true,phase:'practice',presentations};
+  const previouslyPresented=new Set((s.presentations??[]).filter(event=>event.lessonId===lesson.id).flatMap(event=>event.objectiveIds));
+  const newlyIntroduced=s.teachingRevisionPending?objectiveIds.filter(id=>!previouslyPresented.has(id)):objectiveIds;
+  const presentations=lesson.review?s.presentations??[]:[...(s.presentations??[]),...(s.teachingRevisionPending&&!newlyIntroduced.length?[]:[{id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,objectiveIds:newlyIntroduced,source:'lesson-introduction' as const,...(teachingCursor?{teachingStepIds}: {})}])];
+  return {...s,started:true,phase:'practice',presentations,teachingRevisionPending:undefined};
 }
 export const normalise = (answer:string,kind:Task['kind']) => kind==='writing'?answer.normalize('NFKC').trim():answer.normalize('NFKC').trim().toLocaleLowerCase('es').replace(/\s+/gu,' ');
 export const expectedAnswer = (item:Item,kind:Task['kind'],task?:Task) => kind==='reading'?item.reading:kind==='meaning'?item.meaning??'':kind==='short-answer'?task?.acceptedAnswers?.[0]??'':item.form;
@@ -224,7 +233,7 @@ export function nextLesson(s:Session):Session {
   const pathIndex=activeId?learningPathLessonIds.indexOf(activeId):-1;
   const nextId=pathIndex>=0?learningPathLessonIds[pathIndex+1]:learningPathLessonIds.find(id=>!s.completed.includes(id));
   const nextIndex=nextId?lessonIndexById.get(nextId)??-1:s.lessonIndex;
-  return {...s,lessonIndex:nextIndex>=0?nextIndex:s.lessonIndex,phase:'intro',taskIndex:0,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round:nextId?s.round:s.round+1,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:undefined};
+  return {...s,lessonIndex:nextIndex>=0?nextIndex:s.lessonIndex,phase:'intro',taskIndex:0,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,teachingRevisionPending:undefined,round:nextId?s.round:s.round+1,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:undefined};
 }
 export const independent = (attempt:Attempt) => attempt.kind!=='open-response'&&attempt.mode!=='guided'&&!attempt.assisted&&!attempt.correction;
 
@@ -265,7 +274,7 @@ export function decodeSession(value: unknown): Session {
       typeof s.helpUsed !== 'boolean' || typeof s.correctionUsed !== 'boolean' ||
       !(s.feedback === null || outcomes.includes(s.feedback as Attempt['outcome'])) ||
       !Number.isInteger(s.round) || (s.round as number) < 0 ||
-      !Array.isArray(s.completed) || !s.completed.every(id => typeof id === 'string' && lessonById.has(id)) ||
+      !Array.isArray(s.completed) || !s.completed.every(id => typeof id === 'string' && lessonById.has(id)) || (s.teachingRevisionPending!==undefined&&s.teachingRevisionPending!==true) ||
       new Set(s.completed).size !== s.completed.length || !Array.isArray(s.attempts)) {
     throw new TypeError('Invalid demo state');
   }
@@ -318,14 +327,19 @@ export function decodeSession(value: unknown): Session {
           !presentation.objectiveIds.every(id => typeof id === 'string' && objectiveById.has(id)) ||
           new Set(presentation.objectiveIds).size !== presentation.objectiveIds.length) throw new TypeError('Invalid demo state');
       const presentedLesson = lessonById.get(presentation.lessonId)!;
-      if (!presentation.objectiveIds.every(id => presentedLesson.introducedObjectiveIds.includes(id))) throw new TypeError('Invalid demo state');
+      if (presentation.teachingStepIds === undefined && !presentation.objectiveIds.every(id => presentedLesson.introducedObjectiveIds.includes(id))) throw new TypeError('Invalid demo state');
       if(presentation.teachingStepIds!==undefined) {
         const plan=teachingForLesson(presentedLesson.id);
         if(!plan||!Array.isArray(presentation.teachingStepIds)||presentation.teachingStepIds.length===0||new Set(presentation.teachingStepIds).size!==presentation.teachingStepIds.length||
-          !presentation.teachingStepIds.every(id=>typeof id==='string'&&plan.steps.some(step=>step.id===id||step.legacyStepIds?.includes(id))))throw new TypeError('Invalid teaching presentation');
-        const confirmedStepIds=presentation.teachingStepIds.map(id=>canonicalTeachingStepId(plan,id));
-        const covered=new Set(plan.steps.filter(step=>confirmedStepIds.includes(step.id)).flatMap(step=>step.introducedObjectiveIds));
-        if(presentation.objectiveIds.length!==covered.size||!presentation.objectiveIds.every(id=>covered.has(id)))throw new TypeError('Invalid teaching coverage');
+          !presentation.teachingStepIds.every(id=>typeof id==='string'&&plan.steps.some(step=>step.id===id||step.legacyStepIds?.includes(id)||step.previousRevisions?.some(revision=>revision.id===id))))throw new TypeError('Invalid teaching presentation');
+        const historicalCoverage=new Map<string,string[]>();
+        for(const step of plan.steps) for(const revision of step.previousRevisions??[]) historicalCoverage.set(revision.id,revision.introducedObjectiveIds);
+        const covered=new Set(presentation.teachingStepIds.flatMap(id=>historicalCoverage.get(id)??plan.steps.find(step=>step.id===canonicalTeachingStepId(plan,id))?.introducedObjectiveIds??[]));
+        const priorLessonEvents=(s.presentations??[]).filter(event=>event.id!==presentation.id&&event.lessonId===presentation.lessonId);
+        const revisedReplay=priorLessonEvents.length>0&&presentation.teachingStepIds.some(id=>plan.steps.find(step=>step.id===canonicalTeachingStepId(plan,id))?.previousRevisions?.length);
+        const alreadyPresented=new Set(priorLessonEvents.flatMap(event=>event.objectiveIds));
+        const expected=revisedReplay?[...covered].filter(id=>!alreadyPresented.has(id)):[...covered];
+        if(presentation.objectiveIds.length!==expected.length||!presentation.objectiveIds.every(id=>expected.includes(id)))throw new TypeError('Invalid teaching coverage');
       }
       presentationIds.add(presentation.id);
     }
@@ -334,7 +348,7 @@ export function decodeSession(value: unknown): Session {
     // Otra actividad puede haber registrado intentos después de este resultado pausado.
     const latest = activeAttempt(value as Session);
     const projectedOutcome=record(latest)?evaluateAttempt(latest as Attempt).outcome:undefined;
-    if (s.phase !== 'practice' || !record(latest) || latest.lessonId !== lesson.id ||
+    if ((s.phase !== 'practice' && !(s.phase === 'intro' && s.teachingRevisionPending === true)) || !record(latest) || latest.lessonId !== lesson.id ||
         latest.taskId !== activeTask.id || latest.itemId !== activeTask.itemId ||
         latest.kind !== activeTask.kind || latest.mode !== activeTask.mode || (latest.outcome !== s.feedback && projectedOutcome !== s.feedback)) {
       throw new TypeError('Invalid demo state');
@@ -349,7 +363,7 @@ export function decodeSession(value: unknown): Session {
       const lessonIndex=lessonIndexById.get(checkpoint.lessonId);
       if(lessonIndex===undefined)throw new TypeError('Invalid paused activity');
       decodeSession({...s,lessonIndex,phase:checkpoint.phase,taskIndex:checkpoint.taskIndex,answer:checkpoint.answer,pendingLatin:checkpoint.pendingLatin,
-        helpUsed:checkpoint.helpUsed,correctionUsed:checkpoint.correctionUsed,feedback:checkpoint.feedback,round:checkpoint.round,introStepId:checkpoint.introStepId,viewedTeachingStepIds:checkpoint.viewedTeachingStepIds,reviewTaskIds:checkpoint.reviewTaskIds,pausedActivities:undefined});
+        helpUsed:checkpoint.helpUsed,correctionUsed:checkpoint.correctionUsed,feedback:checkpoint.feedback,round:checkpoint.round,introStepId:checkpoint.introStepId,viewedTeachingStepIds:checkpoint.viewedTeachingStepIds,teachingRevisionPending:checkpoint.teachingRevisionPending,reviewTaskIds:checkpoint.reviewTaskIds,pausedActivities:undefined});
       pausedIds.add(checkpoint.lessonId);
     }
   }
