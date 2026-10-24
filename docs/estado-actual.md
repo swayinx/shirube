@@ -1,26 +1,28 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-24. **Situación:** coordinador vigente; última lectura nativa del goal: `usageLimited`; C00/C01 cerradas, aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-24. **Situación:** relevo solicitado tras `usageLimited`; C00–C04 cerradas localmente, C05/C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
 ## Siguiente acción
 
-Coordinador T3 `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`, Sol 6.1 high/default. `get_goal` confirmó inicialmente `active`; la última lectura del 2026-10-24 devuelve exactamente `usageLimited` e identificador nativo `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` (campo `threadId`; la herramienta no devuelve `goalId` separado). Relevo y límite nativo registrados en la cola; el goal anterior se conserva pausado como antecedente.
+El usuario pidió un **nuevo coordinador Sol 6.1** después del límite de uso del anterior `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`. Su goal nativo `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` terminó en estado `usageLimited`, sin completar el curso. El nuevo hilo debe crear/comprobar su propio goal y registrar IDs/estado reales en la cola; las cuotas del proveedor siguen aplicándose.
 
-**C04 de implementación/preparación cerrada localmente**: AUTH/API D1 y Static Assets, 26 pruebas, revisión estática y dry-run; continúa **C02**: abiertas históricas sin nota, compuerta auditiva y rondas D14 integradas/verificadas. C02 tiene integrados resolución/aliases, proveedores de textos, densidad, cobertura estructural y migración docente; C02 queda cerrada en contratos y muestras con 91 pruebas, build UI y compatibilidad histórica; no certifica semántica/medios completos. C03 queda cerrada localmente: FSRS/selección, 109 pruebas, backup de 20k y partes compiladas dentro de A13. Sigue C05 (sync/offline) y C07 (reparación curricular F/N5), conservando C04 local cerrada. La migración/despliegue y los dos contextos reales siguen en C15; la URL publicada conserva el 503. C00/C01 cerradas; no repetir preparación Cloudflare/GitHub ni los audios integrados. [Encargo](plan-maestro/encargo-sol-6-1.md).
+**Continuar C05/C07. C00–C04 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
 
-**Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada; no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones al agotar cuota Free. La alerta de US$0,01 no impide cargos. [Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
+C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Falta resolver **tres tests de reintentos con timeout** del candidato `63e78a6`. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` están recuperados en el árbol, con fuente focal verificada y derivados/integración pendientes. F08 se detuvo por límite antes de escribir producto; su mapa F08–F10 ya existe.
 
-Cuenta, Access/OTP y D1 preparados; únicamente está publicado un Worker temporal 503. Repositorio privado en origin/main, con SSH y sin despliegue automático. No repetir preparación ni pedir credenciales/correos ya disponibles. AUTH/API y sync/offline tienen implementación y pruebas locales; resta completar revisión y aceptación integrada/remota; [relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
+**Preservar siete archivos de producto sin commit:** cuatro modificados y tres nuevos, además de los ocho informes ajenos. El [encargo actualizado](plan-maestro/encargo-sol-6-1.md) enumera paths, commits, worktrees, fallos y orden de continuación. Respaldo/hash: `output/verification/usage-limited-20261024/state.json`; el diff contra HEAD y los archivos nuevos coinciden con ese corte. No descartar ni confirmar como correctas las piezas pendientes. No hay hijos/coordinadores anteriores activos al preparar el relevo.
 
-**Corte conservado:** `f73e0c5` integra UI/caché privada y QA local de C05; reintentos pendientes por tres tests con timeout. C07 compactas (`d543ee6`) y motivos auditivos (`4152870`) recuperados en el árbol, con checks focales y derivados pendientes. El hijo F08 falló por límite de uso del proveedor. Respaldo/hash del diff y candidatos: `output/verification/usage-limited-20261024/state.json`. No se declara goal active ni completa.
+**Gasto cero:** Workers/D1 y Zero Trust Free, R2 retirado y renovación cancelada. Static Assets autenticados; conservar privacidad al agotar cuota. Alerta US$0,01 no es tope duro. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
+
+Cloudflare, Access/OTP, D1 y GitHub privado/SSH están preparados. API/sync/offline tienen implementación y pruebas locales; resta su cierre e integración/remoto. No repetir preparación ni pedir correos/credenciales ya disponibles. [Relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
 
 ## Base comprobada y límites
 
 - Sobre `86c353d`: 411 lecciones curriculares +85 repasos (F75/N5142/N4134/N360), 1.678 lemas y 294 patrones; N2/N1 sin producción. Inventario ≠ cobertura pedagógica ni producto terminado.
 - Ya existen tablas/generador, grafo/elegibilidad, UI elegida, Session v1, cinco perfiles locales y copias. Entrada canónica `src/main.tsx`; núcleo `src/course/`; perfiles `src/learning/profile-*`; UI `prototipo-ui/`. Los orígenes 5173/5174 guardan datos separados.
-- Pendientes: fallos compartidos de contenido/evaluación, completar curso y medios, repaso espaciado, cuentas remotas, sincronización/offline, QA integral y despliegue privado. Las nuevas capacidades de conexión siguen **propuestas**, no implementadas por este cambio documental.
+- Avance posterior: C00–C04 cerradas localmente con contratos, motor de repaso, AUTH/API y evidencia registrada. Pendientes: cierre C05, contenido/medios C07–C13, UI/movilidad C06, aceptación C14 y despliegue privado C15. No confundir implementación local con producto remoto terminado.
 - [RITMO-01](plan-recursos-y-trabajo/README.md#diagnóstico-de-ritmo--ritmo-01-2026-10-23): Vitest duplicaba copias bajo output; validación por dominio recorría todo; pipeline repite cargas. Benchmark 20k: 166,9/150 ms en el diagnóstico, sin atribuirlo a regresión no demostrada.
 - [Matriz histórica AU/AG](plan-maestro/auditoria-global-g0-g8.md): localizar hallazgos, sin reejecutar todo. AU-03a/b → C02; AU-03c → C00/C06; AU-04a/b → C07; AU-05a/b → C08; A1 N3 → C09. Ruta y paridad históricas pasan en su ámbito; no cierran el producto entero.
 
@@ -47,10 +49,9 @@ El 2026-10-23, por petición del usuario, se retiraron
 Worker/configuración en `/home/chris/Backups/cloudflare/nihongo-20261023`.
 El inventario posterior al retiro fue cero Workers/cero D1; ahora existe el D1
 nuevo de Shirube. Solo está desplegado un Worker de preparación (503 vacío),
-protegido por Access; previews deshabilitados. Producto/API/sync aún pendientes.
+protegido por Access; previews deshabilitados. API/sync tienen implementación local; publicación y aceptación remota pendientes.
 
 C01 cerrada: API focal con índice global de referencias y ciclos relacionados integrada
 (`c4f286d`, `fdcc2d5`), incluido ciclo externo aguas arriba. El baseline con hashes (`ff7c082`) retira la reconstrucción del CLI;
 focal exit 0, obsolescencia rechazada. Véase ficha/evidencia para el ámbito;
-no se declara mejora de rendimiento de producto. C02 corrige familias y C04
-conserva el acceso/API pendiente; la preparación Cloudflare ya terminó y el cierre general continúa en el nuevo coordinador autorizado.
+no se declara mejora de rendimiento de producto. C02/C03/C04 ya cerraron su alcance local; la preparación Cloudflare terminó. El nuevo coordinador continúa C05/C07 y las dependencias restantes.

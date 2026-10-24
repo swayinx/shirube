@@ -1,10 +1,10 @@
 # Relevo — preparación de Cloudflare
 
-## Relevo vigente a nuevo coordinador — 2026-10-23
+## Autoridad vigente del relevo — 2026-10-24
 
-El usuario interrumpió el coordinador original `mcp:babf5cf2-8b67-4a78-8791-c531d1496f45` y pidió crear otro chat para continuar, porque su goal nativa seguía pausada sin operación de reanudación disponible. Manda el [encargo actualizado de Sol](encargo-sol-6-1.md): nuevo chat/goal, C00/C01 conservadas, continuación C02/C04, gasto cero. La petición posterior sustituye la orden anterior de conservar el mismo hilo/goal.
+El usuario pidió un nuevo coordinador tras el límite `usageLimited` del último Sol. Manda el [encargo actualizado](encargo-sol-6-1.md): continuar C05/C07, conservar C00–C04 cerradas en su alcance local, preservar los cambios sin commit y mantener gasto cero. La infraestructura descrita aquí ya está preparada; API/sync tienen implementación local y C15 conserva despliegue/migración/prueba remota.
 
-Las menciones a pausa, espera, activación o vuelta al chat original en el resto del documento describen los encargos anteriores; **no ordenan detener al nuevo coordinador ni reabrir configuración terminada**. El chat de preparación terminó y no edita en paralelo. El historial del goal antiguo queda preservado, sin declararlo completado.
+Las referencias siguientes a pausa, activación, vuelta al chat original o inicio por C02/C04 son históricas. No ordenan detener al nuevo coordinador ni reabrir preparación terminada. Ningún goal anterior se declara completado por este relevo.
 
 ## Vigente: gasto cero — 2026-10-23
 
