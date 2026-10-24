@@ -1175,3 +1175,9 @@ es generar → validar, sin aceptar un índice previo como enseñanza del curso 
 `prepare:course` no sustituye `check:texts`; build/build:ui lo conservan. Pasan
 check:texts (70 pasajes/148 tareas/56 turnos) y la regresión de variante no mostrada;
 estados editoriales humanos siguen draft. Evidencia en el directorio C02 de arriba.
+
+## C02 — coherencia editorial F–N1/T (2026-10-24)
+
+`curriculum-disposition-links.mjs` contrasta en todas las bandas la relación recíproca entre fila editorial, unidad, parte y lección. Una parte `implemented` requiere al menos dos oportunidades independientes; esto no aprueba su contenido. `reconcile-curriculum-links.mjs` propone por defecto, escribe solo con `--write`, conserva estados y rechaza deferidos contradictorios. Los enlaces demostrados N3/T pasan de `planned` a `partial-in-demo`, sin promoverlos a completos.
+
+Para modificar, editar las tablas/disposición dueñas, generar y contrastar con `check:global-course`; no añadir excepciones al verificador. Las sesiones no cambian. Tres pruebas focales pasan; el chequeo integral conserva 1.444 IDs F–N1 y 160 T, 53.689 relaciones y cero violaciones en el catálogo actual. Evidencia: `output/verification/c02-pool-20261023/check-global-integrated.log` y `disposition-links.json`. No cierra C02: densidad y migración docente siguen en integración; N2/N1 no tienen producción.

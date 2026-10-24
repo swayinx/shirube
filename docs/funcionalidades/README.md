@@ -9,6 +9,8 @@ No crear un registro por chat ni copiar esta tabla a otros documentos.
 [Plantilla obligatoria de mantenimiento](PLANTILLA.md) ·
 [Plan y orden de cierre C00–C16](../plan-maestro/plan-final-curso-completo.md).
 
+Coherencia C02 (2026-10-24): relaciones editoriales recíprocas verificadas en todas las bandas/T, sin promover cobertura. [Contrato, archivos y límites](contenido-grafo-y-repasos.md#c02--coherencia-editorial-fn1t-2026-10-24).
+
 ## Catálogo
 
 Los conteos/resultados fechados conservan su alcance histórico. Las menciones G0–G8 y “siguiente paquete” en fichas no ordenan la ejecución actual: manda C00–C16.
