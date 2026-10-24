@@ -10,14 +10,15 @@
       "id": "word.n5.d05.gohan",
       "form": "ご飯",
       "reading": "ごはん",
-      "meaning": "arroz cocido; comida",
+      "meaning": "arroz cocido",
       "meanings": [
-        "arroz cocido; comida"
+        "arroz cocido",
+        "comida"
       ],
       "forms": [
         "ごはん"
       ],
-      "context": "Arroz ya cocido o comida; no equivale al grano 米.",
+      "context": "Arroz ya cocido o comida; no equivale al grano 米. ご飯 sin contexto admite las dos traducciones.",
       "source": "JMdict:1270590 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -156,7 +157,8 @@
       },
       "prompt": "Observa ご飯 y escribe su significado.",
       "stimulus": "ご飯",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d05.gohan.meaning.isolated",
@@ -171,7 +173,8 @@
       },
       "prompt": "Escribe el significado de ご飯.",
       "stimulus": "ご飯",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d05.gohan.meaning.context",
@@ -186,7 +189,7 @@
       },
       "prompt": "Escribe en español qué significa «ご飯» en esta oración.",
       "stimulus": "ご飯",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -201,8 +204,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "arroz cocido; comida",
-      "payloadLoading": "deferred"
+      "stimulus": "arroz cocido",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d05.gohan.form.context",
@@ -215,9 +219,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «arroz cocido; comida» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «arroz cocido» según este contexto.",
       "stimulus": "＿＿",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -236,7 +240,8 @@
       "acceptedAnswers": [
         "ごはん"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d05.gohan.reading.isolated",
@@ -254,7 +259,8 @@
       "acceptedAnswers": [
         "ごはん"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d05.gohan.reading.context",
@@ -269,7 +275,7 @@
       },
       "prompt": "Escribe en hiragana la lectura de diccionario de «ご飯» en el contexto.",
       "stimulus": "ご飯",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "acceptedAnswers": [
         "ごはん"
       ],
@@ -289,9 +295,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "arroz cocido; comida"
+        "arroz cocido",
+        "comida"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d05.gohan.listening.example.ex.word.n5.d05.gohan.1",
@@ -309,7 +317,8 @@
       "acceptedAnswers": [
         "arroz cocido; comida"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d05.shokuji.meaning.guided",
@@ -1676,11 +1685,11 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d05.l01.lexicon.1",
+        "id": "teach.batch.n5.d05.l01.lexicon.1.rev-e79bae3c31a92885",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
-          "Arroz ya cocido o comida; no equivale al grano 米.",
+          "Arroz ya cocido o comida; no equivale al grano 米. ご飯 sin contexto admite las dos traducciones.",
           "Comida entendida como ocasión o acto de comer.",
           "Nombre cotidiano del desayuno; literalmente, comida de la mañana.",
           "Comida del mediodía; en español peruano, almuerzo."
@@ -1746,6 +1755,29 @@
               "昼ご飯"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d05.l01.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+              "obj.word.n5.d05.gohan.written-form-production",
+              "obj.word.n5.d05.gohan.kana-structure-retrieval",
+              "obj.word.n5.d05.gohan.listening-comprehension",
+              "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+              "obj.word.n5.d05.shokuji.written-form-production",
+              "obj.word.n5.d05.shokuji.kana-structure-retrieval",
+              "obj.word.n5.d05.shokuji.listening-comprehension",
+              "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+              "obj.word.n5.d05.asagohan.written-form-production",
+              "obj.word.n5.d05.asagohan.kana-structure-retrieval",
+              "obj.word.n5.d05.asagohan.listening-comprehension",
+              "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+              "obj.word.n5.d05.hirugohan.written-form-production",
+              "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+              "obj.word.n5.d05.hirugohan.listening-comprehension"
+            ]
+          }
         ]
       },
       {
@@ -1803,6 +1835,31 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+      "obj.word.n5.d05.gohan.written-form-production",
+      "obj.word.n5.d05.gohan.kana-structure-retrieval",
+      "obj.word.n5.d05.gohan.listening-comprehension",
+      "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+      "obj.word.n5.d05.shokuji.written-form-production",
+      "obj.word.n5.d05.shokuji.kana-structure-retrieval",
+      "obj.word.n5.d05.shokuji.listening-comprehension",
+      "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+      "obj.word.n5.d05.asagohan.written-form-production",
+      "obj.word.n5.d05.asagohan.kana-structure-retrieval",
+      "obj.word.n5.d05.asagohan.listening-comprehension",
+      "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+      "obj.word.n5.d05.hirugohan.written-form-production",
+      "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+      "obj.word.n5.d05.hirugohan.listening-comprehension",
+      "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+      "obj.word.n5.d05.bangohan.written-form-production",
+      "obj.word.n5.d05.bangohan.listening-comprehension",
+      "obj.word.n5.d05.g2.01.gyuunyuu.lexical-meaning-retrieval",
+      "obj.word.n5.d05.g2.01.gyuunyuu.written-form-production",
+      "obj.word.n5.d05.g2.04.tamagoyaki.lexical-meaning-retrieval",
+      "obj.word.n5.d05.g2.04.tamagoyaki.written-form-production"
     ]
   }
 }

@@ -22,6 +22,7 @@ export type LexiconEntry = {
   romaji: string;
   meaningEs: string;
   acceptedMeaningsEs: string[];
+  contextAcceptedMeaningsEs?: string[];
   pos: string;
   level: ContentLevel;
   listeningMode?: 'practice' | 'resource-only';
@@ -336,6 +337,11 @@ function checkLexiconBatch(value: unknown, file: string, issues: ContentIssue[])
     requiredText(entry.romaji, file, `${path}.romaji`, issues);
     requiredText(entry.meaningEs, file, `${path}.meaningEs`, issues);
     textList(entry.acceptedMeaningsEs, file, `${path}.acceptedMeaningsEs`, issues);
+    if (entry.contextAcceptedMeaningsEs !== undefined) {
+      textList(entry.contextAcceptedMeaningsEs, file, `${path}.contextAcceptedMeaningsEs`, issues);
+      if (Array.isArray(entry.contextAcceptedMeaningsEs) && entry.contextAcceptedMeaningsEs.some(value => !Array.isArray(entry.acceptedMeaningsEs) || !entry.acceptedMeaningsEs.includes(value)))
+        issue(issues, file, `${path}.contextAcceptedMeaningsEs`, 'debe ser un subconjunto de los sentidos aceptados de la entrada');
+    }
     requiredText(entry.pos, file, `${path}.pos`, issues);
     if (entry.level !== value.level) issue(issues, file, `${path}.level`, 'debe coincidir con el nivel del lote');
     if (entry.listeningMode !== undefined && !['practice', 'resource-only'].includes(entry.listeningMode as string)) issue(issues, file, `${path}.listeningMode`, 'debe ser practice o resource-only');

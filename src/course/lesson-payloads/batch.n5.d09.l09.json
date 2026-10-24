@@ -10,14 +10,15 @@
       "id": "word.n5.d09.renshuu",
       "form": "練習",
       "reading": "れんしゅう",
-      "meaning": "práctica; practicar",
+      "meaning": "práctica",
       "meanings": [
-        "práctica; practicar"
+        "práctica",
+        "practicar"
       ],
       "forms": [
         "れんしゅう"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "練習 es práctica/entrenamiento como nombre y puede usarse con する; 毎日、練習します confirma practicar.",
       "source": "JMdict:1559160 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -48,14 +49,16 @@
       "id": "word.n5.d09.yomikata",
       "form": "読み方",
       "reading": "よみかた",
-      "meaning": "lectura; manera de leer",
+      "meaning": "lectura",
       "meanings": [
-        "lectura; manera de leer"
+        "lectura",
+        "pronunciación",
+        "manera de leer"
       ],
       "forms": [
         "よみかた"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "読み方 nombra la lectura o pronunciación; この漢字の読み方は何ですか pregunta cómo se lee un kanji (JMdict s1–2).",
       "source": "JMdict:1456330 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -86,14 +89,15 @@
       "id": "word.n5.d09.hajimaru",
       "form": "始まる",
       "reading": "はじまる",
-      "meaning": "empezar; comenzar (algo)",
+      "meaning": "empezar",
       "meanings": [
-        "empezar; comenzar (algo)"
+        "empezar",
+        "comenzar"
       ],
       "forms": [
         "はじまる"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "授業が始まります muestra el sentido intransitivo de empezar/comenzar (JMdict s1); no lleva objeto directo.",
       "source": "JMdict:1307500 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -129,7 +133,8 @@
       },
       "prompt": "Observa 練習 y escribe su significado.",
       "stimulus": "練習",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.renshuu.meaning.isolated",
@@ -144,7 +149,8 @@
       },
       "prompt": "Escribe el significado de 練習.",
       "stimulus": "練習",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.renshuu.meaning.context",
@@ -159,7 +165,7 @@
       },
       "prompt": "Escribe en español qué significa «練習» en esta oración.",
       "stimulus": "毎日、練習します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -174,8 +180,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "práctica; practicar",
-      "payloadLoading": "deferred"
+      "stimulus": "práctica",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.renshuu.form.context",
@@ -188,9 +195,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «práctica; practicar» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «práctica» según este contexto.",
       "stimulus": "毎日、＿＿します。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -207,9 +214,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "práctica; practicar"
+        "práctica",
+        "practicar"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.renshuu.listening.example.ex.word.n5.d09.renshuu.1",
@@ -227,7 +236,8 @@
       "acceptedAnswers": [
         "Practico todos los días."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.eiga.meaning.guided",
@@ -355,7 +365,8 @@
       },
       "prompt": "Observa 読み方 y escribe su significado.",
       "stimulus": "読み方",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.yomikata.meaning.isolated",
@@ -370,7 +381,8 @@
       },
       "prompt": "Escribe el significado de 読み方.",
       "stimulus": "読み方",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.yomikata.meaning.context",
@@ -385,7 +397,7 @@
       },
       "prompt": "Escribe en español qué significa «読み方» en esta oración.",
       "stimulus": "この漢字の読み方は何ですか。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -400,8 +412,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "lectura; manera de leer",
-      "payloadLoading": "deferred"
+      "stimulus": "lectura",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.yomikata.form.context",
@@ -414,9 +427,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «lectura; manera de leer» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «lectura» según este contexto.",
       "stimulus": "この漢字の＿＿は何ですか。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -435,7 +448,8 @@
       "acceptedAnswers": [
         "よみかた"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.yomikata.reading.isolated",
@@ -453,7 +467,8 @@
       "acceptedAnswers": [
         "よみかた"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.yomikata.reading.context",
@@ -468,7 +483,7 @@
       },
       "prompt": "Escribe en hiragana la lectura de diccionario de «読み方» en el contexto.",
       "stimulus": "この漢字の読み方は何ですか。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "acceptedAnswers": [
         "よみかた"
       ],
@@ -488,9 +503,12 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "lectura; manera de leer"
+        "lectura",
+        "pronunciación",
+        "manera de leer"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.yomikata.listening.example.ex.word.n5.d09.yomikata.1",
@@ -508,7 +526,8 @@
       "acceptedAnswers": [
         "¿Cómo se lee este kanji?"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kakikata.meaning.guided",
@@ -691,7 +710,8 @@
       },
       "prompt": "Observa 始まる y escribe su significado.",
       "stimulus": "始まる",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.hajimaru.meaning.isolated",
@@ -706,7 +726,8 @@
       },
       "prompt": "Escribe el significado de 始まる.",
       "stimulus": "始まる",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.hajimaru.meaning.context",
@@ -721,7 +742,7 @@
       },
       "prompt": "Escribe en español qué significa «始まる» en esta oración.",
       "stimulus": "授業が始まります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -736,8 +757,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "empezar; comenzar (algo)",
-      "payloadLoading": "deferred"
+      "stimulus": "empezar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.hajimaru.form.context",
@@ -750,9 +772,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «empezar; comenzar (algo)» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «empezar» según este contexto.",
       "stimulus": "授業が始まります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -769,9 +791,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "empezar; comenzar (algo)"
+        "empezar",
+        "comenzar"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.hajimaru.listening.example.ex.word.n5.d09.hajimaru.1",
@@ -789,7 +813,8 @@
       "acceptedAnswers": [
         "La clase empieza."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "drill.pat.n5.d09.ongoing-question.guided",
@@ -1896,13 +1921,13 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d09.l09.lexicon.1",
+        "id": "teach.batch.n5.d09.l09.lexicon.1.rev-e648f9eb06f13c4a",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
+          "練習 es práctica/entrenamiento como nombre y puede usarse con する; 毎日、練習します confirma practicar.",
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+          "読み方 nombra la lectura o pronunciación; この漢字の読み方は何ですか pregunta cómo se lee un kanji (JMdict s1–2)."
         ],
         "itemIds": [
           "word.n5.d09.renshuu",
@@ -1958,15 +1983,32 @@
               "ですか。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l09.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.renshuu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.renshuu.written-form-production",
+              "obj.word.n5.d09.renshuu.listening-comprehension",
+              "obj.word.n5.d09.eiga.lexical-meaning-retrieval",
+              "obj.word.n5.d09.eiga.written-form-production",
+              "obj.word.n5.d09.eiga.listening-comprehension",
+              "obj.word.n5.d09.yomikata.lexical-meaning-retrieval",
+              "obj.word.n5.d09.yomikata.written-form-production",
+              "obj.word.n5.d09.yomikata.kana-structure-retrieval",
+              "obj.word.n5.d09.yomikata.listening-comprehension"
+            ]
+          }
         ]
       },
       {
-        "id": "teach.batch.n5.d09.l09.lexicon.2",
+        "id": "teach.batch.n5.d09.l09.lexicon.2.rev-afc6eb86a08fa2b2",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+          "授業が始まります muestra el sentido intransitivo de empezar/comenzar (JMdict s1); no lleva objeto directo."
         ],
         "itemIds": [
           "word.n5.d09.kakikata",
@@ -2007,6 +2049,20 @@
               "始まります。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l09.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.kakikata.lexical-meaning-retrieval",
+              "obj.word.n5.d09.kakikata.written-form-production",
+              "obj.word.n5.d09.kakikata.kana-structure-retrieval",
+              "obj.word.n5.d09.kakikata.listening-comprehension",
+              "obj.word.n5.d09.hajimaru.lexical-meaning-retrieval",
+              "obj.word.n5.d09.hajimaru.written-form-production",
+              "obj.word.n5.d09.hajimaru.listening-comprehension"
+            ]
+          }
         ]
       },
       {
@@ -2045,6 +2101,26 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d09.renshuu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.renshuu.written-form-production",
+      "obj.word.n5.d09.renshuu.listening-comprehension",
+      "obj.word.n5.d09.eiga.lexical-meaning-retrieval",
+      "obj.word.n5.d09.eiga.written-form-production",
+      "obj.word.n5.d09.eiga.listening-comprehension",
+      "obj.word.n5.d09.yomikata.lexical-meaning-retrieval",
+      "obj.word.n5.d09.yomikata.written-form-production",
+      "obj.word.n5.d09.yomikata.kana-structure-retrieval",
+      "obj.word.n5.d09.yomikata.listening-comprehension",
+      "obj.word.n5.d09.kakikata.lexical-meaning-retrieval",
+      "obj.word.n5.d09.kakikata.written-form-production",
+      "obj.word.n5.d09.kakikata.kana-structure-retrieval",
+      "obj.word.n5.d09.kakikata.listening-comprehension",
+      "obj.word.n5.d09.hajimaru.lexical-meaning-retrieval",
+      "obj.word.n5.d09.hajimaru.written-form-production",
+      "obj.word.n5.d09.hajimaru.listening-comprehension",
+      "obj.pat.n5.d09.ongoing-question.written-structure-retrieval"
     ]
   }
 }

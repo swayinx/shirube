@@ -44,9 +44,12 @@
       "id": "word.n5.d12.g2.03.hantai",
       "form": "反対",
       "reading": "はんたい",
-      "meaning": "opuesto/a; contrario/a",
+      "meaning": "opuesto",
       "meanings": [
-        "opuesto/a; contrario/a"
+        "opuesto",
+        "opuesta",
+        "contrario",
+        "contraria"
       ],
       "forms": [
         "はんたい"
@@ -63,9 +66,11 @@
       "id": "word.n5.d12.g2.04.betsu",
       "form": "別",
       "reading": "べつ",
-      "meaning": "otro/a; diferente",
+      "meaning": "diferente",
       "meanings": [
-        "otro/a; diferente"
+        "diferente",
+        "otro",
+        "otra"
       ],
       "forms": [
         "べつ"
@@ -185,7 +190,8 @@
       },
       "prompt": "Escribe el significado de 反対.",
       "stimulus": "反対",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d12.g2.03.hantai.form.gloss",
@@ -199,8 +205,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "opuesto/a; contrario/a",
-      "payloadLoading": "deferred"
+      "stimulus": "opuesto",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d12.g2.04.betsu.meaning.isolated",
@@ -215,7 +222,8 @@
       },
       "prompt": "Escribe el significado de 別.",
       "stimulus": "別",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d12.g2.04.betsu.form.gloss",
@@ -229,8 +237,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "otro/a; diferente",
-      "payloadLoading": "deferred"
+      "stimulus": "diferente",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d12.g2.05.betsubetsu.meaning.isolated",
@@ -1294,7 +1303,7 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d12.l10.lexicon.1",
+        "id": "teach.batch.n5.d12.l10.lexicon.1.rev-3add7f363ddf17b5",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
@@ -1340,16 +1349,29 @@
             "id": "ex.word.n5.d12.g2.03.hantai.1",
             "itemId": "word.n5.d12.g2.03.hantai",
             "context": "反対です。",
-            "note": "Es opuesto/a; contrario/a.",
+            "note": "Es lo contrario.",
             "segments": [
               "反対",
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d12.l10.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d12.g2.01.dotchi.lexical-meaning-retrieval",
+              "obj.word.n5.d12.g2.01.dotchi.written-form-production",
+              "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+              "obj.word.n5.d12.g2.02.zutto.written-form-production",
+              "obj.word.n5.d12.g2.03.hantai.lexical-meaning-retrieval",
+              "obj.word.n5.d12.g2.03.hantai.written-form-production"
+            ]
+          }
         ]
       },
       {
-        "id": "teach.batch.n5.d12.l10.lexicon.2",
+        "id": "teach.batch.n5.d12.l10.lexicon.2.rev-2b221cd52ee45eed",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -1371,7 +1393,7 @@
             "id": "ex.word.n5.d12.g2.04.betsu.1",
             "itemId": "word.n5.d12.g2.04.betsu",
             "context": "別です。",
-            "note": "Es otro/a; diferente.",
+            "note": "Es diferente.",
             "segments": [
               "別",
               "です。"
@@ -1385,6 +1407,17 @@
             "segments": [
               "別々",
               "です。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d12.l10.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d12.g2.04.betsu.lexical-meaning-retrieval",
+              "obj.word.n5.d12.g2.04.betsu.written-form-production",
+              "obj.word.n5.d12.g2.05.betsubetsu.lexical-meaning-retrieval",
+              "obj.word.n5.d12.g2.05.betsubetsu.written-form-production"
             ]
           }
         ]
@@ -1460,6 +1493,20 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d12.g2.01.dotchi.lexical-meaning-retrieval",
+      "obj.word.n5.d12.g2.01.dotchi.written-form-production",
+      "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+      "obj.word.n5.d12.g2.02.zutto.written-form-production",
+      "obj.word.n5.d12.g2.03.hantai.lexical-meaning-retrieval",
+      "obj.word.n5.d12.g2.03.hantai.written-form-production",
+      "obj.word.n5.d12.g2.04.betsu.lexical-meaning-retrieval",
+      "obj.word.n5.d12.g2.04.betsu.written-form-production",
+      "obj.word.n5.d12.g2.05.betsubetsu.lexical-meaning-retrieval",
+      "obj.word.n5.d12.g2.05.betsubetsu.written-form-production",
+      "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval",
+      "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension"
     ]
   }
 }

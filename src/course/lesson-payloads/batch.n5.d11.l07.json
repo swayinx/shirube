@@ -10,9 +10,10 @@
       "id": "word.n5.d11.muri",
       "form": "無理",
       "reading": "むり",
-      "meaning": "imposible; excesivo",
+      "meaning": "imposible",
       "meanings": [
-        "imposible; excesivo"
+        "imposible",
+        "excesivo"
       ],
       "forms": [
         "むり"
@@ -29,9 +30,10 @@
       "id": "word.n5.d11.hitsuyou",
       "form": "必要",
       "reading": "ひつよう",
-      "meaning": "necesario; necesidad",
+      "meaning": "necesario",
       "meanings": [
-        "necesario; necesidad"
+        "necesario",
+        "necesidad"
       ],
       "forms": [
         "ひつよう"
@@ -50,7 +52,8 @@
       "reading": "しんぱい",
       "meaning": "preocupación; preocuparse",
       "meanings": [
-        "preocupación; preocuparse"
+        "preocupación",
+        "preocuparse"
       ],
       "forms": [
         "しんぱい"
@@ -86,9 +89,11 @@
       "id": "word.n5.d11.guai",
       "form": "具合",
       "reading": "ぐあい",
-      "meaning": "estado; condición física",
+      "meaning": "estado de salud",
       "meanings": [
-        "estado; condición física"
+        "estado de salud",
+        "estado",
+        "condición física"
       ],
       "forms": [
         "ぐあい"
@@ -129,7 +134,8 @@
       },
       "prompt": "Observa 無理 y escribe su significado.",
       "stimulus": "無理",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.muri.meaning.isolated",
@@ -144,7 +150,8 @@
       },
       "prompt": "Escribe el significado de 無理.",
       "stimulus": "無理",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.muri.meaning.context",
@@ -159,7 +166,10 @@
       },
       "prompt": "Escribe en español qué significa «無理» en esta oración.",
       "stimulus": "今日は無理です。",
-      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "imposible"
+      ],
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -174,8 +184,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "imposible; excesivo",
-      "payloadLoading": "deferred"
+      "stimulus": "imposible",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.muri.form.context",
@@ -188,9 +199,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «imposible; excesivo» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «imposible» según este contexto.",
       "stimulus": "今日は＿＿です。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -209,7 +220,8 @@
       "acceptedAnswers": [
         "むり"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.muri.reading.isolated",
@@ -227,7 +239,8 @@
       "acceptedAnswers": [
         "むり"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.muri.reading.context",
@@ -242,7 +255,7 @@
       },
       "prompt": "Escribe en hiragana la lectura de diccionario de «無理» en el contexto.",
       "stimulus": "今日は無理です。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "acceptedAnswers": [
         "むり"
       ],
@@ -262,9 +275,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "imposible; excesivo"
+        "imposible",
+        "excesivo"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.muri.listening.example.ex.word.n5.d11.muri.1",
@@ -282,7 +297,8 @@
       "acceptedAnswers": [
         "Hoy no puedo."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.hitsuyou.meaning.guided",
@@ -297,7 +313,8 @@
       },
       "prompt": "Observa 必要 y escribe su significado.",
       "stimulus": "必要",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.hitsuyou.meaning.isolated",
@@ -312,7 +329,8 @@
       },
       "prompt": "Escribe el significado de 必要.",
       "stimulus": "必要",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.hitsuyou.meaning.context",
@@ -327,7 +345,10 @@
       },
       "prompt": "Escribe en español qué significa «必要» en esta oración.",
       "stimulus": "旅行に必要な物です。",
-      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "necesario"
+      ],
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -342,8 +363,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "necesario; necesidad",
-      "payloadLoading": "deferred"
+      "stimulus": "necesario",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.hitsuyou.form.context",
@@ -356,9 +378,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «necesario; necesidad» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «necesario» según este contexto.",
       "stimulus": "旅行に＿＿な物です。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -375,9 +397,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "necesario; necesidad"
+        "necesario",
+        "necesidad"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.hitsuyou.listening.example.ex.word.n5.d11.hitsuyou.1",
@@ -395,7 +419,8 @@
       "acceptedAnswers": [
         "Es un objeto necesario para el viaje."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.shinpai.meaning.guided",
@@ -410,7 +435,8 @@
       },
       "prompt": "Observa 心配 y escribe su significado.",
       "stimulus": "心配",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.shinpai.meaning.isolated",
@@ -425,7 +451,8 @@
       },
       "prompt": "Escribe el significado de 心配.",
       "stimulus": "心配",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.shinpai.meaning.context",
@@ -440,7 +467,7 @@
       },
       "prompt": "Escribe en español qué significa «心配» en esta oración.",
       "stimulus": "母を心配します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -456,7 +483,8 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "preocupación; preocuparse",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.shinpai.form.context",
@@ -471,7 +499,7 @@
       },
       "prompt": "Escribe en japonés la forma de diccionario que corresponde a «preocupación; preocuparse» según este contexto.",
       "stimulus": "母を＿＿します。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -488,9 +516,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "preocupación; preocuparse"
+        "preocupación",
+        "preocuparse"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.shinpai.listening.example.ex.word.n5.d11.shinpai.1",
@@ -508,7 +538,8 @@
       "acceptedAnswers": [
         "Me preocupo por mi madre."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.nemui.meaning.guided",
@@ -636,7 +667,8 @@
       },
       "prompt": "Observa 具合 y escribe su significado.",
       "stimulus": "具合",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.guai.meaning.isolated",
@@ -651,7 +683,8 @@
       },
       "prompt": "Escribe el significado de 具合.",
       "stimulus": "具合",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.guai.meaning.context",
@@ -666,7 +699,11 @@
       },
       "prompt": "Escribe en español qué significa «具合» en esta oración.",
       "stimulus": "具合が悪いです。",
-      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "estado de salud",
+        "condición física"
+      ],
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -681,8 +718,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "estado; condición física",
-      "payloadLoading": "deferred"
+      "stimulus": "estado de salud",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.guai.form.context",
@@ -695,9 +733,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «estado; condición física» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «estado de salud» según este contexto.",
       "stimulus": "＿＿が悪いです。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -714,9 +752,12 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "estado; condición física"
+        "estado de salud",
+        "estado",
+        "condición física"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d11.guai.listening.example.ex.word.n5.d11.guai.1",
@@ -734,7 +775,8 @@
       "acceptedAnswers": [
         "No me siento bien."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "drill.pat.n5.d11.reason-kara-dakara.guided",
@@ -1755,7 +1797,7 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d11.l07.lexicon.1",
+        "id": "teach.batch.n5.d11.l07.lexicon.1.rev-9edbe90a1800904a",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
@@ -1818,10 +1860,27 @@
               "心配します。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d11.l07.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d11.muri.lexical-meaning-retrieval",
+              "obj.word.n5.d11.muri.written-form-production",
+              "obj.word.n5.d11.muri.kana-structure-retrieval",
+              "obj.word.n5.d11.muri.listening-comprehension",
+              "obj.word.n5.d11.hitsuyou.lexical-meaning-retrieval",
+              "obj.word.n5.d11.hitsuyou.written-form-production",
+              "obj.word.n5.d11.hitsuyou.listening-comprehension",
+              "obj.word.n5.d11.shinpai.lexical-meaning-retrieval",
+              "obj.word.n5.d11.shinpai.written-form-production",
+              "obj.word.n5.d11.shinpai.listening-comprehension"
+            ]
+          }
         ]
       },
       {
-        "id": "teach.batch.n5.d11.l07.lexicon.2",
+        "id": "teach.batch.n5.d11.l07.lexicon.2.rev-1d20d36d96c762d4",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -1863,6 +1922,19 @@
               "が",
               "悪い",
               "です。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d11.l07.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d11.nemui.lexical-meaning-retrieval",
+              "obj.word.n5.d11.nemui.written-form-production",
+              "obj.word.n5.d11.nemui.listening-comprehension",
+              "obj.word.n5.d11.guai.lexical-meaning-retrieval",
+              "obj.word.n5.d11.guai.written-form-production",
+              "obj.word.n5.d11.guai.listening-comprehension"
             ]
           }
         ]
@@ -1927,6 +1999,25 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d11.muri.lexical-meaning-retrieval",
+      "obj.word.n5.d11.muri.written-form-production",
+      "obj.word.n5.d11.muri.kana-structure-retrieval",
+      "obj.word.n5.d11.muri.listening-comprehension",
+      "obj.word.n5.d11.hitsuyou.lexical-meaning-retrieval",
+      "obj.word.n5.d11.hitsuyou.written-form-production",
+      "obj.word.n5.d11.hitsuyou.listening-comprehension",
+      "obj.word.n5.d11.shinpai.lexical-meaning-retrieval",
+      "obj.word.n5.d11.shinpai.written-form-production",
+      "obj.word.n5.d11.shinpai.listening-comprehension",
+      "obj.word.n5.d11.nemui.lexical-meaning-retrieval",
+      "obj.word.n5.d11.nemui.written-form-production",
+      "obj.word.n5.d11.nemui.listening-comprehension",
+      "obj.word.n5.d11.guai.lexical-meaning-retrieval",
+      "obj.word.n5.d11.guai.written-form-production",
+      "obj.word.n5.d11.guai.listening-comprehension",
+      "obj.pat.n5.d11.reason-kara-dakara.written-structure-retrieval"
     ]
   }
 }

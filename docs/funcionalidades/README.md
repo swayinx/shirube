@@ -15,6 +15,8 @@ C02 (2026-10-24): [densidad y revisiones históricas](contenido-grafo-y-repasos.
 
 C03 implementada y comprobada localmente: [memoria/mezcla/carga](repasos-por-objetivo.md#c03--contrato-de-memoria-en-implementación-2026-10-24) y [selección por utilidad/frecuencia](inicio-y-siguiente-paso.md#c03--utilidad-y-frecuencia-2026-10-24). [Cierre, carga y límites](repasos-por-objetivo.md#c03--cierre-de-implementación-2026-10-24). C07 repara [modelos de lectura](contenido-grafo-y-repasos.md#c07--modelos-de-lectura-d02d06-2026-10-24).
 
+C07 H01: [sentidos aislados y contextuales](contenido-grafo-y-repasos.md#c07--sentidos-aislados-y-contextuales-2026-10-24), con historial conservado y medios focales; C07 continúa abierta.
+
 ## Catálogo
 
 Los conteos/resultados fechados conservan su alcance histórico. Las menciones G0–G8 y “siguiente paquete” en fichas no ordenan la ejecución actual: manda C00–C16.

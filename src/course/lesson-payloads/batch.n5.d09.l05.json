@@ -29,14 +29,15 @@
       "id": "word.n5.d09.dasu",
       "form": "出す",
       "reading": "だす",
-      "meaning": "sacar; entregar",
+      "meaning": "sacar",
       "meanings": [
-        "sacar; entregar"
+        "sacar",
+        "retirar"
       ],
       "forms": [
         "だす"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "これを出します presenta sacar algo (JMdict s1); «entregar» requiere un destinatario o material que aquí no aparece.",
       "source": "JMdict:1338180 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -48,14 +49,15 @@
       "id": "word.n5.d09.kesu",
       "form": "消す",
       "reading": "けす",
-      "meaning": "apagar; borrar",
+      "meaning": "borrar",
       "meanings": [
-        "apagar; borrar"
+        "borrar",
+        "eliminar"
       ],
       "forms": [
         "けす"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "名前を消します selecciona borrar un nombre (JMdict s1); apagar corresponde al s2 y requiere luz/aparato, no este objeto.",
       "source": "JMdict:1350110 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -67,9 +69,10 @@
       "id": "word.n5.d09.haru",
       "form": "貼る",
       "reading": "はる",
-      "meaning": "pegar; fijar (algo)",
+      "meaning": "pegar",
       "meanings": [
-        "pegar; fijar (algo)"
+        "pegar",
+        "fijar"
       ],
       "forms": [
         "はる"
@@ -86,9 +89,10 @@
       "id": "word.n5.d09.kiru",
       "form": "着る",
       "reading": "きる",
-      "meaning": "vestirse; ponerse (ropa del torso)",
+      "meaning": "vestirse",
       "meanings": [
-        "vestirse; ponerse (ropa del torso)"
+        "vestirse",
+        "ponerse ropa"
       ],
       "forms": [
         "きる"
@@ -280,7 +284,8 @@
       },
       "prompt": "Observa 出す y escribe su significado.",
       "stimulus": "出す",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.dasu.meaning.isolated",
@@ -295,7 +300,8 @@
       },
       "prompt": "Escribe el significado de 出す.",
       "stimulus": "出す",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.dasu.meaning.context",
@@ -310,7 +316,7 @@
       },
       "prompt": "Escribe en español qué significa «出す» en esta oración.",
       "stimulus": "これを出します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -325,8 +331,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "sacar; entregar",
-      "payloadLoading": "deferred"
+      "stimulus": "sacar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.dasu.form.context",
@@ -339,9 +346,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «sacar; entregar» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «sacar» según este contexto.",
       "stimulus": "これを出します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -358,9 +365,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "sacar; entregar"
+        "sacar",
+        "retirar"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.dasu.listening.example.ex.word.n5.d09.dasu.1",
@@ -378,7 +387,8 @@
       "acceptedAnswers": [
         "Saco esto."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kesu.meaning.guided",
@@ -393,7 +403,8 @@
       },
       "prompt": "Observa 消す y escribe su significado.",
       "stimulus": "消す",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kesu.meaning.isolated",
@@ -408,7 +419,8 @@
       },
       "prompt": "Escribe el significado de 消す.",
       "stimulus": "消す",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kesu.meaning.context",
@@ -423,7 +435,7 @@
       },
       "prompt": "Escribe en español qué significa «消す» en esta oración.",
       "stimulus": "名前を消します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -438,8 +450,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "apagar; borrar",
-      "payloadLoading": "deferred"
+      "stimulus": "borrar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kesu.form.context",
@@ -452,9 +465,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «apagar; borrar» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «borrar» según este contexto.",
       "stimulus": "名前を消します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -471,9 +484,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "apagar; borrar"
+        "borrar",
+        "eliminar"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kesu.listening.example.ex.word.n5.d09.kesu.1",
@@ -491,7 +506,8 @@
       "acceptedAnswers": [
         "Borro el nombre."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.haru.meaning.guided",
@@ -506,7 +522,8 @@
       },
       "prompt": "Observa 貼る y escribe su significado.",
       "stimulus": "貼る",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.haru.meaning.isolated",
@@ -521,7 +538,8 @@
       },
       "prompt": "Escribe el significado de 貼る.",
       "stimulus": "貼る",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.haru.meaning.context",
@@ -536,7 +554,7 @@
       },
       "prompt": "Escribe en español qué significa «貼る» en esta oración.",
       "stimulus": "ここに貼ります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -551,8 +569,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "pegar; fijar (algo)",
-      "payloadLoading": "deferred"
+      "stimulus": "pegar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.haru.form.context",
@@ -565,9 +584,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «pegar; fijar (algo)» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «pegar» según este contexto.",
       "stimulus": "ここに貼ります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -586,7 +605,8 @@
       "acceptedAnswers": [
         "はる"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.haru.reading.isolated",
@@ -604,7 +624,8 @@
       "acceptedAnswers": [
         "はる"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.haru.reading.context",
@@ -619,7 +640,7 @@
       },
       "prompt": "Escribe en hiragana la lectura de diccionario de «貼る» en el contexto.",
       "stimulus": "ここに貼ります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "acceptedAnswers": [
         "はる"
       ],
@@ -639,9 +660,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "pegar; fijar (algo)"
+        "pegar",
+        "fijar"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.haru.listening.example.ex.word.n5.d09.haru.1",
@@ -659,7 +682,8 @@
       "acceptedAnswers": [
         "Lo pego aquí."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kiru.meaning.guided",
@@ -674,7 +698,8 @@
       },
       "prompt": "Observa 着る y escribe su significado.",
       "stimulus": "着る",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kiru.meaning.isolated",
@@ -689,7 +714,8 @@
       },
       "prompt": "Escribe el significado de 着る.",
       "stimulus": "着る",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kiru.meaning.context",
@@ -704,7 +730,7 @@
       },
       "prompt": "Escribe en español qué significa «着る» en esta oración.",
       "stimulus": "毎日、着ます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -719,8 +745,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "vestirse; ponerse (ropa del torso)",
-      "payloadLoading": "deferred"
+      "stimulus": "vestirse",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kiru.form.context",
@@ -733,9 +760,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «vestirse; ponerse (ropa del torso)» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «vestirse» según este contexto.",
       "stimulus": "毎日、着ます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -752,9 +779,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "vestirse; ponerse (ropa del torso)"
+        "vestirse",
+        "ponerse ropa"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kiru.listening.example.ex.word.n5.d09.kiru.1",
@@ -772,7 +801,8 @@
       "acceptedAnswers": [
         "Me visto todos los días."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.nugu.meaning.guided",
@@ -2135,13 +2165,13 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d09.l05.lexicon.1",
+        "id": "teach.batch.n5.d09.l05.lexicon.1.rev-db16c04561219002",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "これを出します presenta sacar algo (JMdict s1); «entregar» requiere un destinatario o material que aquí no aparece.",
+          "名前を消します selecciona borrar un nombre (JMdict s1); apagar corresponde al s2 y requiere luz/aparato, no este objeto.",
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
         ],
         "itemIds": [
@@ -2210,10 +2240,30 @@
               "貼ります。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l05.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.kariru.lexical-meaning-retrieval",
+              "obj.word.n5.d09.kariru.written-form-production",
+              "obj.word.n5.d09.kariru.listening-comprehension",
+              "obj.word.n5.d09.dasu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.dasu.written-form-production",
+              "obj.word.n5.d09.dasu.listening-comprehension",
+              "obj.word.n5.d09.kesu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.kesu.written-form-production",
+              "obj.word.n5.d09.kesu.listening-comprehension",
+              "obj.word.n5.d09.haru.lexical-meaning-retrieval",
+              "obj.word.n5.d09.haru.written-form-production",
+              "obj.word.n5.d09.haru.kana-structure-retrieval",
+              "obj.word.n5.d09.haru.listening-comprehension"
+            ]
+          }
         ]
       },
       {
-        "id": "teach.batch.n5.d09.l05.lexicon.2",
+        "id": "teach.batch.n5.d09.l05.lexicon.2.rev-6c12c40cbcbe0b7b",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -2270,6 +2320,22 @@
               "開きます。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l05.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.kiru.lexical-meaning-retrieval",
+              "obj.word.n5.d09.kiru.written-form-production",
+              "obj.word.n5.d09.kiru.listening-comprehension",
+              "obj.word.n5.d09.nugu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.nugu.written-form-production",
+              "obj.word.n5.d09.nugu.listening-comprehension",
+              "obj.word.n5.d09.aku.lexical-meaning-retrieval",
+              "obj.word.n5.d09.aku.written-form-production",
+              "obj.word.n5.d09.aku.listening-comprehension"
+            ]
+          }
         ]
       },
       {
@@ -2308,6 +2374,31 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d09.kariru.lexical-meaning-retrieval",
+      "obj.word.n5.d09.kariru.written-form-production",
+      "obj.word.n5.d09.kariru.listening-comprehension",
+      "obj.word.n5.d09.dasu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.dasu.written-form-production",
+      "obj.word.n5.d09.dasu.listening-comprehension",
+      "obj.word.n5.d09.kesu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.kesu.written-form-production",
+      "obj.word.n5.d09.kesu.listening-comprehension",
+      "obj.word.n5.d09.haru.lexical-meaning-retrieval",
+      "obj.word.n5.d09.haru.written-form-production",
+      "obj.word.n5.d09.haru.kana-structure-retrieval",
+      "obj.word.n5.d09.haru.listening-comprehension",
+      "obj.word.n5.d09.kiru.lexical-meaning-retrieval",
+      "obj.word.n5.d09.kiru.written-form-production",
+      "obj.word.n5.d09.kiru.listening-comprehension",
+      "obj.word.n5.d09.nugu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.nugu.written-form-production",
+      "obj.word.n5.d09.nugu.listening-comprehension",
+      "obj.word.n5.d09.aku.lexical-meaning-retrieval",
+      "obj.word.n5.d09.aku.written-form-production",
+      "obj.word.n5.d09.aku.listening-comprehension",
+      "obj.pat.n5.d09.action-sequence.written-structure-retrieval"
     ]
   }
 }

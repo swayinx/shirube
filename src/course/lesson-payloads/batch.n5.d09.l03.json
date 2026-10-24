@@ -67,14 +67,15 @@
       "id": "word.n5.d09.osu",
       "form": "押す",
       "reading": "おす",
-      "meaning": "empujar; pulsar",
+      "meaning": "empujar",
       "meanings": [
-        "empujar; pulsar"
+        "empujar",
+        "pulsar"
       ],
       "forms": [
         "おす"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "押す cubre empujar (JMdict s1) y pulsar/presionar (s2); これを押します admite ambos usos cotidianos del tema.",
       "source": "JMdict:1180470 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -542,7 +543,8 @@
       },
       "prompt": "Observa 押す y escribe su significado.",
       "stimulus": "押す",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.osu.meaning.isolated",
@@ -557,7 +559,8 @@
       },
       "prompt": "Escribe el significado de 押す.",
       "stimulus": "押す",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.osu.meaning.context",
@@ -572,7 +575,7 @@
       },
       "prompt": "Escribe en español qué significa «押す» en esta oración.",
       "stimulus": "これを押します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -587,8 +590,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "empujar; pulsar",
-      "payloadLoading": "deferred"
+      "stimulus": "empujar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.osu.form.context",
@@ -601,9 +605,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «empujar; pulsar» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «empujar» según este contexto.",
       "stimulus": "これを押します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -620,9 +624,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "empujar; pulsar"
+        "empujar",
+        "pulsar"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.osu.listening.example.ex.word.n5.d09.osu.1",
@@ -640,7 +646,8 @@
       "acceptedAnswers": [
         "Pulso esto."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.kasu.meaning.guided",
@@ -1775,11 +1782,11 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d09.l03.lexicon.2",
+        "id": "teach.batch.n5.d09.l03.lexicon.2.rev-a003fe9e97560595",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "押す cubre empujar (JMdict s1) y pulsar/presionar (s2); これを押します admite ambos usos cotidianos del tema.",
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
           "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
         ],
@@ -1830,6 +1837,21 @@
               "はきます。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l03.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.osu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.osu.written-form-production",
+              "obj.word.n5.d09.osu.listening-comprehension",
+              "obj.word.n5.d09.kasu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.kasu.written-form-production",
+              "obj.word.n5.d09.kasu.listening-comprehension",
+              "obj.word.n5.d09.g2.08.haku.lexical-meaning-retrieval",
+              "obj.word.n5.d09.g2.08.haku.written-form-production"
+            ]
+          }
         ]
       },
       {
@@ -1877,6 +1899,27 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d09.oyogu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.oyogu.written-form-production",
+      "obj.word.n5.d09.oyogu.listening-comprehension",
+      "obj.word.n5.d09.hanasu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.hanasu.written-form-production",
+      "obj.word.n5.d09.hanasu.kana-structure-retrieval",
+      "obj.word.n5.d09.hanasu.listening-comprehension",
+      "obj.word.n5.d09.kaesu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.kaesu.written-form-production",
+      "obj.word.n5.d09.kaesu.listening-comprehension",
+      "obj.word.n5.d09.osu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.osu.written-form-production",
+      "obj.word.n5.d09.osu.listening-comprehension",
+      "obj.word.n5.d09.kasu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.kasu.written-form-production",
+      "obj.word.n5.d09.kasu.listening-comprehension",
+      "obj.word.n5.d09.g2.08.haku.lexical-meaning-retrieval",
+      "obj.word.n5.d09.g2.08.haku.written-form-production",
+      "obj.pat.n5.d09.ku-gu-su-iku.written-structure-retrieval"
     ]
   }
 }

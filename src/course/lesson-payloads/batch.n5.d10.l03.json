@@ -67,9 +67,10 @@
       "id": "word.n5.d10.undou",
       "form": "運動",
       "reading": "うんどう",
-      "meaning": "ejercicio; actividad física",
+      "meaning": "ejercicio",
       "meanings": [
-        "ejercicio; actividad física"
+        "ejercicio",
+        "actividad física"
       ],
       "forms": [
         "うんどう"
@@ -526,7 +527,8 @@
       },
       "prompt": "Observa 運動 y escribe su significado.",
       "stimulus": "運動",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.undou.meaning.isolated",
@@ -541,7 +543,8 @@
       },
       "prompt": "Escribe el significado de 運動.",
       "stimulus": "運動",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.undou.meaning.context",
@@ -556,7 +559,7 @@
       },
       "prompt": "Escribe en español qué significa «運動» en esta oración.",
       "stimulus": "毎日、運動します。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -571,8 +574,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "ejercicio; actividad física",
-      "payloadLoading": "deferred"
+      "stimulus": "ejercicio",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.undou.form.context",
@@ -585,9 +589,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «ejercicio; actividad física» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «ejercicio» según este contexto.",
       "stimulus": "毎日、＿＿します。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -604,9 +608,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "ejercicio; actividad física"
+        "ejercicio",
+        "actividad física"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.undou.listening.example.ex.word.n5.d10.undou.1",
@@ -624,7 +630,8 @@
       "acceptedAnswers": [
         "Hago ejercicio todos los días."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.suiei.meaning.guided",
@@ -1524,7 +1531,7 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d10.l03.lexicon.2",
+        "id": "teach.batch.n5.d10.l03.lexicon.2.rev-63c09a5210aaea7f",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -1581,8 +1588,43 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d10.l03.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d10.undou.lexical-meaning-retrieval",
+              "obj.word.n5.d10.undou.written-form-production",
+              "obj.word.n5.d10.undou.listening-comprehension",
+              "obj.word.n5.d10.suiei.lexical-meaning-retrieval",
+              "obj.word.n5.d10.suiei.written-form-production",
+              "obj.word.n5.d10.suiei.listening-comprehension",
+              "obj.word.n5.d10.g2.03.geemu.lexical-meaning-retrieval",
+              "obj.word.n5.d10.g2.03.geemu.written-form-production"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d10.uta.lexical-meaning-retrieval",
+      "obj.word.n5.d10.uta.written-form-production",
+      "obj.word.n5.d10.uta.kana-structure-retrieval",
+      "obj.word.n5.d10.uta.listening-comprehension",
+      "obj.word.n5.d10.hiku.lexical-meaning-retrieval",
+      "obj.word.n5.d10.hiku.written-form-production",
+      "obj.word.n5.d10.hiku.listening-comprehension",
+      "obj.word.n5.d10.odoru.lexical-meaning-retrieval",
+      "obj.word.n5.d10.odoru.written-form-production",
+      "obj.word.n5.d10.odoru.listening-comprehension",
+      "obj.word.n5.d10.undou.lexical-meaning-retrieval",
+      "obj.word.n5.d10.undou.written-form-production",
+      "obj.word.n5.d10.undou.listening-comprehension",
+      "obj.word.n5.d10.suiei.lexical-meaning-retrieval",
+      "obj.word.n5.d10.suiei.written-form-production",
+      "obj.word.n5.d10.suiei.listening-comprehension",
+      "obj.word.n5.d10.g2.03.geemu.lexical-meaning-retrieval",
+      "obj.word.n5.d10.g2.03.geemu.written-form-production"
     ]
   }
 }

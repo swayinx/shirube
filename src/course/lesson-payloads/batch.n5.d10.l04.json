@@ -10,9 +10,10 @@
       "id": "word.n5.d10.eigakan",
       "form": "映画館",
       "reading": "えいがかん",
-      "meaning": "cine; sala de cine",
+      "meaning": "cine",
       "meanings": [
-        "cine; sala de cine"
+        "cine",
+        "sala de cine"
       ],
       "forms": [
         "えいがかん"
@@ -29,9 +30,10 @@
       "id": "word.n5.d10.manga",
       "form": "漫画",
       "reading": "まんが",
-      "meaning": "manga; cómic",
+      "meaning": "manga",
       "meanings": [
-        "manga; cómic"
+        "manga",
+        "cómic"
       ],
       "forms": [
         "まんが"
@@ -135,7 +137,8 @@
       },
       "prompt": "Observa 映画館 y escribe su significado.",
       "stimulus": "映画館",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.eigakan.meaning.isolated",
@@ -150,7 +153,8 @@
       },
       "prompt": "Escribe el significado de 映画館.",
       "stimulus": "映画館",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.eigakan.meaning.context",
@@ -165,7 +169,7 @@
       },
       "prompt": "Escribe en español qué significa «映画館» en esta oración.",
       "stimulus": "映画館へ行きます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -180,8 +184,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "cine; sala de cine",
-      "payloadLoading": "deferred"
+      "stimulus": "cine",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.eigakan.form.context",
@@ -194,9 +199,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «cine; sala de cine» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «cine» según este contexto.",
       "stimulus": "＿＿へ行きます。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -213,9 +218,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "cine; sala de cine"
+        "cine",
+        "sala de cine"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.eigakan.listening.example.ex.word.n5.d10.eigakan.1",
@@ -233,7 +240,8 @@
       "acceptedAnswers": [
         "Voy al cine."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.manga.meaning.guided",
@@ -248,7 +256,8 @@
       },
       "prompt": "Observa 漫画 y escribe su significado.",
       "stimulus": "漫画",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.manga.meaning.isolated",
@@ -263,7 +272,8 @@
       },
       "prompt": "Escribe el significado de 漫画.",
       "stimulus": "漫画",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.manga.meaning.context",
@@ -278,7 +288,7 @@
       },
       "prompt": "Escribe en español qué significa «漫画» en esta oración.",
       "stimulus": "漫画を読みます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -293,8 +303,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "manga; cómic",
-      "payloadLoading": "deferred"
+      "stimulus": "manga",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.manga.form.context",
@@ -307,9 +318,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «manga; cómic» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «manga» según este contexto.",
       "stimulus": "＿＿を読みます。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -326,9 +337,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "manga; cómic"
+        "manga",
+        "cómic"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.manga.listening.example.ex.word.n5.d10.manga.1",
@@ -346,7 +359,8 @@
       "acceptedAnswers": [
         "Leo un manga."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.zasshi.meaning.guided",
@@ -1636,7 +1650,7 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d10.l04.lexicon.1",
+        "id": "teach.batch.n5.d10.l04.lexicon.1.rev-acee59f43ac2f3f5",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
@@ -1692,6 +1706,22 @@
               "雑誌",
               "を",
               "読みます。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d10.l04.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d10.eigakan.lexical-meaning-retrieval",
+              "obj.word.n5.d10.eigakan.written-form-production",
+              "obj.word.n5.d10.eigakan.listening-comprehension",
+              "obj.word.n5.d10.manga.lexical-meaning-retrieval",
+              "obj.word.n5.d10.manga.written-form-production",
+              "obj.word.n5.d10.manga.listening-comprehension",
+              "obj.word.n5.d10.zasshi.lexical-meaning-retrieval",
+              "obj.word.n5.d10.zasshi.written-form-production",
+              "obj.word.n5.d10.zasshi.listening-comprehension"
             ]
           }
         ]
@@ -1759,6 +1789,27 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d10.eigakan.lexical-meaning-retrieval",
+      "obj.word.n5.d10.eigakan.written-form-production",
+      "obj.word.n5.d10.eigakan.listening-comprehension",
+      "obj.word.n5.d10.manga.lexical-meaning-retrieval",
+      "obj.word.n5.d10.manga.written-form-production",
+      "obj.word.n5.d10.manga.listening-comprehension",
+      "obj.word.n5.d10.zasshi.lexical-meaning-retrieval",
+      "obj.word.n5.d10.zasshi.written-form-production",
+      "obj.word.n5.d10.zasshi.listening-comprehension",
+      "obj.word.n5.d10.shousetsu.lexical-meaning-retrieval",
+      "obj.word.n5.d10.shousetsu.written-form-production",
+      "obj.word.n5.d10.shousetsu.kana-structure-retrieval",
+      "obj.word.n5.d10.shousetsu.listening-comprehension",
+      "obj.word.n5.d10.hondana.lexical-meaning-retrieval",
+      "obj.word.n5.d10.hondana.written-form-production",
+      "obj.word.n5.d10.hondana.kana-structure-retrieval",
+      "obj.word.n5.d10.hondana.listening-comprehension",
+      "obj.word.n5.d10.g2.04.gakki.lexical-meaning-retrieval",
+      "obj.word.n5.d10.g2.04.gakki.written-form-production"
     ]
   }
 }

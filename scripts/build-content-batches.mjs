@@ -453,7 +453,8 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.isolated`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe el significado de ${entry.lemma}.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
       if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
-        responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe en español qué significa «${entry.lemma}» en esta oración.`, stimulus: firstExample.ja, evidenceRevision: 2, payloadLoading: 'deferred' });
+        responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe en español qué significa «${entry.lemma}» en esta oración.`, stimulus: firstExample.ja,
+        ...(entry.contextAcceptedMeaningsEs?{acceptedAnswers:[...entry.contextAcceptedMeaningsEs]}:{}), evidenceRevision: 2, payloadLoading: 'deferred' });
       addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa correspondiente al significado.', stimulus: entry.meaningEs, payloadLoading: 'deferred' });
       if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
@@ -718,6 +719,8 @@ function fixtureFiles() {
 
 async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan, catalogOrder, orderTools) {
   const fixture = fixtureFiles();
+  fixture.lexiconFiles[0].data.entries[0].acceptedMeaningsEs.push('sentido alternativo');
+  fixture.lexiconFiles[0].data.entries[0].contextAcceptedMeaningsEs = ['significado 1'];
   const emptyArtifact = { items: [], objectives: [], lessons: [], units: [] };
   const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact, fixture.textFiles);
   const generated = projection.artifact;
@@ -765,6 +768,8 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   assert.match(hiddenFormContext.prompt, /significado 1/u, 'el cloze contextual identifica el significado que debe recuperarse.');
   assert.equal(hiddenFormContext.evidenceRevision, 3, 'el estímulo y la pista nuevos separan intentos históricos de la nueva atribución.');
   const contextualMeaning = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.meaning.context');
+  assert.deepEqual(contextualMeaning.acceptedAnswers, ['significado 1'], 'el contexto conserva su selección declarada sin quitar variantes de la entrada aislada');
+  assert(generated.items.find(item=>item.id==='word.fixture.1').meanings.includes('sentido alternativo'));
   assert.match(contextualMeaning.prompt, /家/u, 'la pregunta contextual identifica el lema cuyo significado se recupera.');
   assert.equal(contextualMeaning.evidenceRevision, 2, 'el nuevo objetivo contextual queda versionado.');
   const contextualReading = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.reading.context');

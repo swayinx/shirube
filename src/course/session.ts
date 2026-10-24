@@ -160,8 +160,9 @@ export function advanceTeaching(s:Session,verifiedPlan?:TeachingCursorPlan):Sess
   const index=s.introStepId?plan.steps.findIndex(step=>step.id===s.introStepId):0;
   if(index<0)throw new RangeError('Paso de enseñanza desconocido.');
   const viewedTeachingStepIds=[...new Set([...(s.viewedTeachingStepIds??[]),plan.steps[index].id])];
-  const updated={...s,started:true,introStepId:plan.steps[Math.min(index+1,plan.steps.length-1)].id,viewedTeachingStepIds};
-  return index+1<plan.steps.length?updated:beginLessonPractice(updated,plan);
+  const nextIndex=plan.steps.findIndex(step=>!viewedTeachingStepIds.includes(step.id));
+  const updated={...s,started:true,introStepId:plan.steps[nextIndex<0?index:nextIndex].id,viewedTeachingStepIds};
+  return nextIndex<0?beginLessonPractice(updated,plan):updated;
 }
 /** Registra el instante real en que el alumno empieza la práctica tras la introducción. */
 export function beginLessonPractice(s:Session,verifiedPlan?:TeachingCursorPlan):Session {
@@ -180,7 +181,7 @@ export function beginLessonPractice(s:Session,verifiedPlan?:TeachingCursorPlan):
   return next;
 }
 export const normalise = (answer:string,kind:Task['kind']) => kind==='writing'?answer.normalize('NFKC').trim():answer.normalize('NFKC').trim().toLocaleLowerCase('es').replace(/\s+/gu,' ');
-export const expectedAnswer = (item:Item,kind:Task['kind'],task?:Task) => kind==='reading'?item.reading:kind==='meaning'?item.meaning??'':kind==='short-answer'?task?.acceptedAnswers?.[0]??'':item.form;
+export const expectedAnswer = (item:Item,kind:Task['kind'],task?:Task) => kind==='reading'?item.reading:kind==='meaning'?task?.acceptedAnswers?.[0]??item.meaning??'':kind==='short-answer'?task?.acceptedAnswers?.[0]??'':item.form;
 export function matchesWrittenForm(item:Item,answer:string) {
   return [item.form,...(item.forms??[])].some(value=>normalise(answer,'writing')===normalise(value,'writing'));
 }
@@ -190,8 +191,8 @@ export function matchedWrittenAlternative(item:Item,answer:string) {
 export function matchesReading(item:Item,answer:string) {
   return [item.reading,...(item.readings??[])].some(value=>normalise(answer,'reading')===normalise(value,'reading'));
 }
-export function matchesMeaning(item:Item,answer:string) {
-  return [item.meaning,...(item.meanings??[])].some(value=>value!==undefined&&normalise(answer,'meaning')===normalise(value,'meaning'));
+export function matchesMeaning(item:Item,answer:string,task?:Pick<Task,'acceptedAnswers'>) {
+  return (task?.acceptedAnswers??[item.meaning,...(item.meanings??[])]).some(value=>value!==undefined&&normalise(answer,'meaning')===normalise(value,'meaning'));
 }
 export function matchesDeclaredAnswer(task:Task,answer:string) {
   return task.kind==='short-answer' && (task.acceptedAnswers??[]).some(value=>normalise(answer,'meaning')===normalise(value,'meaning'));
@@ -217,7 +218,7 @@ export function recordAnswer(s:Session,omitted=false,itemOverride?:Item,taskOver
   const lesson=activeLesson(s),q=taskOverride??lesson.tasks[s.taskIndex],item=itemOverride??itemFor(q.itemId);
   if (q.kind === 'open-response' && !omitted && !s.answer.trim()) return s;
   const expected=expectedAnswer(item,q.kind,q);
-  const correct=q.kind==='open-response'?false:q.kind==='meaning'?matchesMeaning(item,s.answer):q.kind==='reading'?matchesReading(item,s.answer):q.kind==='short-answer'?matchesDeclaredAnswer(q,s.answer):matchesWrittenForm(item,s.answer);
+  const correct=q.kind==='open-response'?false:q.kind==='meaning'?matchesMeaning(item,s.answer,q):q.kind==='reading'?matchesReading(item,s.answer):q.kind==='short-answer'?matchesDeclaredAnswer(q,s.answer):matchesWrittenForm(item,s.answer);
   const mismatch=!omitted&&q.kind==='reading'&&!correct&&matchesMeaning(item,s.answer);
   const outcome=omitted?'omitted':q.kind==='open-response'?'submitted-for-review':correct?'correct':mismatch?'redirected':'wrong';
   if(!omitted&&!s.answer.trim())return s;

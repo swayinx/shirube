@@ -99,11 +99,12 @@
       "id": "word.n5.d02.g2.09.soba",
       "form": "そば",
       "reading": "そば",
-      "meaning": "cerca; junto a",
+      "meaning": "cerca",
       "meanings": [
-        "cerca; junto a"
+        "cerca",
+        "junto a"
       ],
-      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "context": "Sentido espacial: cerca de un lugar o junto a él; no incluye el uso temporal «en cuanto/después de» de JMdict.",
       "source": "JMdict:1403830 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -726,7 +727,8 @@
       },
       "prompt": "Escribe el significado de そば.",
       "stimulus": "そば",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d02.g2.09.soba.form.gloss",
@@ -740,8 +742,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "cerca; junto a",
-      "payloadLoading": "deferred"
+      "stimulus": "cerca",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "drill.pat.n5.d02.place-demonstratives.guided",
@@ -1745,13 +1748,13 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d02.l09.lexicon.2",
+        "id": "teach.batch.n5.d02.l09.lexicon.2.rev-3890b18e2def5d50",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Forma cortés para señalar una dirección distante de ambos interlocutores.",
           "Forma cortés para preguntar cuál de varias direcciones o lugares.",
-          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
+          "Sentido espacial: cerca de un lugar o junto a él; no incluye el uso temporal «en cuanto/después de» de JMdict."
         ],
         "itemIds": [
           "word.n5.d02.achira",
@@ -1795,6 +1798,21 @@
             "segments": [
               "そば",
               "です。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d02.l09.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d02.achira.lexical-meaning-retrieval",
+              "obj.word.n5.d02.achira.written-form-production",
+              "obj.word.n5.d02.achira.listening-comprehension",
+              "obj.word.n5.d02.dochira.lexical-meaning-retrieval",
+              "obj.word.n5.d02.dochira.written-form-production",
+              "obj.word.n5.d02.dochira.listening-comprehension",
+              "obj.word.n5.d02.g2.09.soba.lexical-meaning-retrieval",
+              "obj.word.n5.d02.g2.09.soba.written-form-production"
             ]
           }
         ]
@@ -1885,6 +1903,27 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d02.doko.lexical-meaning-retrieval",
+      "obj.word.n5.d02.doko.written-form-production",
+      "obj.word.n5.d02.doko.listening-comprehension",
+      "obj.word.n5.d02.kochira.lexical-meaning-retrieval",
+      "obj.word.n5.d02.kochira.written-form-production",
+      "obj.word.n5.d02.kochira.listening-comprehension",
+      "obj.word.n5.d02.sochira.lexical-meaning-retrieval",
+      "obj.word.n5.d02.sochira.written-form-production",
+      "obj.word.n5.d02.sochira.listening-comprehension",
+      "obj.word.n5.d02.achira.lexical-meaning-retrieval",
+      "obj.word.n5.d02.achira.written-form-production",
+      "obj.word.n5.d02.achira.listening-comprehension",
+      "obj.word.n5.d02.dochira.lexical-meaning-retrieval",
+      "obj.word.n5.d02.dochira.written-form-production",
+      "obj.word.n5.d02.dochira.listening-comprehension",
+      "obj.word.n5.d02.g2.09.soba.lexical-meaning-retrieval",
+      "obj.word.n5.d02.g2.09.soba.written-form-production",
+      "obj.pat.n5.d02.place-demonstratives.written-structure-retrieval",
+      "obj.pat.n5.d02.polite-direction.written-structure-retrieval"
     ]
   }
 }

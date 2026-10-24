@@ -29,14 +29,15 @@
       "id": "word.n5.d09.toru",
       "form": "取る",
       "reading": "とる",
-      "meaning": "tomar; coger",
+      "meaning": "tomar",
       "meanings": [
-        "tomar; coger"
+        "tomar",
+        "coger"
       ],
       "forms": [
         "とる"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "これを取ります selecciona tomar/recoger un objeto (JMdict s1); otros sentidos de 取る requieren objetos y situaciones diferentes.",
       "source": "JMdict:1326980 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -48,14 +49,16 @@
       "id": "word.n5.d09.motsu",
       "form": "持つ",
       "reading": "もつ",
-      "meaning": "llevar; tener en la mano",
+      "meaning": "llevar",
       "meanings": [
-        "llevar; tener en la mano"
+        "llevar",
+        "sostener",
+        "tener en la mano"
       ],
       "forms": [
         "もつ"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "本を持ちます presenta llevar/sostener un libro (JMdict s1); la posesión abstracta de s2 no es el sentido ilustrado.",
       "source": "JMdict:1315720 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -67,14 +70,15 @@
       "id": "word.n5.d09.tatsu",
       "form": "立つ",
       "reading": "たつ",
-      "meaning": "ponerse de pie; estar de pie",
+      "meaning": "ponerse de pie",
       "meanings": [
-        "ponerse de pie; estar de pie"
+        "ponerse de pie",
+        "estar de pie"
       ],
       "forms": [
         "たつ"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "context": "ここに立ちます describe ponerse o permanecer de pie en un lugar (JMdict s1–2); ambas formulaciones son respuestas válidas.",
       "source": "JMdict:1597040 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -105,14 +109,15 @@
       "id": "word.n5.d09.g2.06.watasu",
       "form": "渡す",
       "reading": "わたす",
-      "meaning": "entregar; pasar",
+      "meaning": "entregar",
       "meanings": [
-        "entregar; pasar"
+        "entregar",
+        "pasar"
       ],
       "forms": [
         "わたす"
       ],
-      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "context": "En el bloque se enseña 渡す como entregar/pasar algo a otra persona (JMdict s3); la lectura «atravesar» de s1 exige un espacio que no aparece en el ejemplo.",
       "source": "JMdict:1444610 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -261,7 +266,8 @@
       },
       "prompt": "Observa 取る y escribe su significado.",
       "stimulus": "取る",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.toru.meaning.isolated",
@@ -276,7 +282,8 @@
       },
       "prompt": "Escribe el significado de 取る.",
       "stimulus": "取る",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.toru.meaning.context",
@@ -291,7 +298,7 @@
       },
       "prompt": "Escribe en español qué significa «取る» en esta oración.",
       "stimulus": "これを取ります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -306,8 +313,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "tomar; coger",
-      "payloadLoading": "deferred"
+      "stimulus": "tomar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.toru.form.context",
@@ -320,9 +328,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «tomar; coger» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «tomar» según este contexto.",
       "stimulus": "これを取ります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -339,9 +347,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "tomar; coger"
+        "tomar",
+        "coger"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.toru.listening.example.ex.word.n5.d09.toru.1",
@@ -359,7 +369,8 @@
       "acceptedAnswers": [
         "Tomo esto."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.motsu.meaning.guided",
@@ -374,7 +385,8 @@
       },
       "prompt": "Observa 持つ y escribe su significado.",
       "stimulus": "持つ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.motsu.meaning.isolated",
@@ -389,7 +401,8 @@
       },
       "prompt": "Escribe el significado de 持つ.",
       "stimulus": "持つ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.motsu.meaning.context",
@@ -404,7 +417,7 @@
       },
       "prompt": "Escribe en español qué significa «持つ» en esta oración.",
       "stimulus": "本を持ちます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -419,8 +432,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "llevar; tener en la mano",
-      "payloadLoading": "deferred"
+      "stimulus": "llevar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.motsu.form.context",
@@ -433,9 +447,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «llevar; tener en la mano» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «llevar» según este contexto.",
       "stimulus": "本を持ちます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -452,9 +466,12 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "llevar; tener en la mano"
+        "llevar",
+        "sostener",
+        "tener en la mano"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.motsu.listening.example.ex.word.n5.d09.motsu.1",
@@ -472,7 +489,8 @@
       "acceptedAnswers": [
         "Llevo un libro."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.tatsu.meaning.guided",
@@ -487,7 +505,8 @@
       },
       "prompt": "Observa 立つ y escribe su significado.",
       "stimulus": "立つ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.tatsu.meaning.isolated",
@@ -502,7 +521,8 @@
       },
       "prompt": "Escribe el significado de 立つ.",
       "stimulus": "立つ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.tatsu.meaning.context",
@@ -517,7 +537,7 @@
       },
       "prompt": "Escribe en español qué significa «立つ» en esta oración.",
       "stimulus": "ここに立ちます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -532,8 +552,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "ponerse de pie; estar de pie",
-      "payloadLoading": "deferred"
+      "stimulus": "ponerse de pie",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.tatsu.form.context",
@@ -546,9 +567,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «ponerse de pie; estar de pie» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «ponerse de pie» según este contexto.",
       "stimulus": "ここに立ちます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -565,9 +586,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "ponerse de pie; estar de pie"
+        "ponerse de pie",
+        "estar de pie"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.tatsu.listening.example.ex.word.n5.d09.tatsu.1",
@@ -585,7 +608,8 @@
       "acceptedAnswers": [
         "Me pongo aquí de pie."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.suwaru.meaning.guided",
@@ -713,7 +737,8 @@
       },
       "prompt": "Escribe el significado de 渡す.",
       "stimulus": "渡す",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.g2.06.watasu.form.gloss",
@@ -727,8 +752,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "entregar; pasar",
-      "payloadLoading": "deferred"
+      "stimulus": "entregar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "drill.pat.n5.d09.u-tsu-ru-te.guided",
@@ -1608,13 +1634,13 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d09.l01.lexicon.1",
+        "id": "teach.batch.n5.d09.l01.lexicon.1.rev-c86ff14b726afa36",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+          "これを取ります selecciona tomar/recoger un objeto (JMdict s1); otros sentidos de 取る requieren objetos y situaciones diferentes.",
+          "本を持ちます presenta llevar/sostener un libro (JMdict s1); la posesión abstracta de s2 no es el sentido ilustrado."
         ],
         "itemIds": [
           "word.n5.d09.arau",
@@ -1665,16 +1691,32 @@
               "持ちます。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l01.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.arau.lexical-meaning-retrieval",
+              "obj.word.n5.d09.arau.written-form-production",
+              "obj.word.n5.d09.arau.listening-comprehension",
+              "obj.word.n5.d09.toru.lexical-meaning-retrieval",
+              "obj.word.n5.d09.toru.written-form-production",
+              "obj.word.n5.d09.toru.listening-comprehension",
+              "obj.word.n5.d09.motsu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.motsu.written-form-production",
+              "obj.word.n5.d09.motsu.listening-comprehension"
+            ]
+          }
         ]
       },
       {
-        "id": "teach.batch.n5.d09.l01.lexicon.2",
+        "id": "teach.batch.n5.d09.l01.lexicon.2.rev-c5cbb6e7a4fc2ebe",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
+          "ここに立ちます describe ponerse o permanecer de pie en un lugar (JMdict s1–2); ambas formulaciones son respuestas válidas.",
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
+          "En el bloque se enseña 渡す como entregar/pasar algo a otra persona (JMdict s3); la lectura «atravesar» de s1 exige un espacio que no aparece en el ejemplo."
         ],
         "itemIds": [
           "word.n5.d09.tatsu",
@@ -1723,6 +1765,21 @@
               "わたします。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l01.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.tatsu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.tatsu.written-form-production",
+              "obj.word.n5.d09.tatsu.listening-comprehension",
+              "obj.word.n5.d09.suwaru.lexical-meaning-retrieval",
+              "obj.word.n5.d09.suwaru.written-form-production",
+              "obj.word.n5.d09.suwaru.listening-comprehension",
+              "obj.word.n5.d09.g2.06.watasu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.g2.06.watasu.written-form-production"
+            ]
+          }
         ]
       },
       {
@@ -1762,6 +1819,27 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d09.arau.lexical-meaning-retrieval",
+      "obj.word.n5.d09.arau.written-form-production",
+      "obj.word.n5.d09.arau.listening-comprehension",
+      "obj.word.n5.d09.toru.lexical-meaning-retrieval",
+      "obj.word.n5.d09.toru.written-form-production",
+      "obj.word.n5.d09.toru.listening-comprehension",
+      "obj.word.n5.d09.motsu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.motsu.written-form-production",
+      "obj.word.n5.d09.motsu.listening-comprehension",
+      "obj.word.n5.d09.tatsu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.tatsu.written-form-production",
+      "obj.word.n5.d09.tatsu.listening-comprehension",
+      "obj.word.n5.d09.suwaru.lexical-meaning-retrieval",
+      "obj.word.n5.d09.suwaru.written-form-production",
+      "obj.word.n5.d09.suwaru.listening-comprehension",
+      "obj.word.n5.d09.g2.06.watasu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.g2.06.watasu.written-form-production",
+      "obj.pat.n5.d09.u-tsu-ru-te.written-structure-retrieval",
+      "obj.pat.n5.d09.u-tsu-ru-te.inferential-comprehension"
     ]
   }
 }

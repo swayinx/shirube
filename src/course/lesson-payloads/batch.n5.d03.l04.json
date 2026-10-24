@@ -130,11 +130,12 @@
       "id": "word.n5.d03.g2.08.ojiisan",
       "form": "おじいさん",
       "reading": "おじいさん",
-      "meaning": "abuelo; señor mayor",
+      "meaning": "abuelo",
       "meanings": [
-        "abuelo; señor mayor"
+        "abuelo",
+        "señor mayor"
       ],
-      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "context": "Puede nombrar al abuelo propio o a un hombre mayor; sin referente familiar explícito, ambas traducciones son válidas.",
       "source": "JMdict:1002320 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -923,7 +924,8 @@
       },
       "prompt": "Escribe el significado de おじいさん.",
       "stimulus": "おじいさん",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d03.g2.08.ojiisan.form.gloss",
@@ -937,8 +939,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "abuelo; señor mayor",
-      "payloadLoading": "deferred"
+      "stimulus": "abuelo",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     }
   ],
   "objectives": [
@@ -1737,13 +1740,13 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d03.l04.lexicon.2",
+        "id": "teach.batch.n5.d03.l04.lexicon.2.rev-bc25139cabd34bb2",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Expresión corriente para referirse a una mujer.",
           "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
-          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+          "Puede nombrar al abuelo propio o a un hombre mayor; sin referente familiar explícito, ambas traducciones son válidas."
         ],
         "itemIds": [
           "word.n5.d03.onnanohito",
@@ -1790,8 +1793,47 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d03.l04.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d03.onnanohito.lexical-meaning-retrieval",
+              "obj.word.n5.d03.onnanohito.written-form-production",
+              "obj.word.n5.d03.onnanohito.kana-structure-retrieval",
+              "obj.word.n5.d03.onnanohito.listening-comprehension",
+              "obj.word.n5.d03.g2.01.otousan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.01.otousan.written-form-production",
+              "obj.word.n5.d03.g2.08.ojiisan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.08.ojiisan.written-form-production"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+      "obj.word.n5.d03.tomodachi.written-form-production",
+      "obj.word.n5.d03.tomodachi.kana-structure-retrieval",
+      "obj.word.n5.d03.tomodachi.listening-comprehension",
+      "obj.word.n5.d03.minna.lexical-meaning-retrieval",
+      "obj.word.n5.d03.minna.written-form-production",
+      "obj.word.n5.d03.minna.listening-comprehension",
+      "obj.word.n5.d03.minasan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.minasan.written-form-production",
+      "obj.word.n5.d03.minasan.listening-comprehension",
+      "obj.word.n5.d03.otokonohito.lexical-meaning-retrieval",
+      "obj.word.n5.d03.otokonohito.written-form-production",
+      "obj.word.n5.d03.otokonohito.kana-structure-retrieval",
+      "obj.word.n5.d03.otokonohito.listening-comprehension",
+      "obj.word.n5.d03.onnanohito.lexical-meaning-retrieval",
+      "obj.word.n5.d03.onnanohito.written-form-production",
+      "obj.word.n5.d03.onnanohito.kana-structure-retrieval",
+      "obj.word.n5.d03.onnanohito.listening-comprehension",
+      "obj.word.n5.d03.g2.01.otousan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.01.otousan.written-form-production",
+      "obj.word.n5.d03.g2.08.ojiisan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.08.ojiisan.written-form-production"
     ]
   }
 }

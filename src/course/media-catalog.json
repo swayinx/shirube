@@ -126964,7 +126964,7 @@
     {
       "id": "audio.n5.d12.g2.06.hantaigawa.example",
       "kind": "audio",
-      "status": "planned",
+      "status": "available",
       "itemIds": [
         "word.n5.d12.g2.06.hantaigawa"
       ],
@@ -126979,30 +126979,64 @@
         "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
       },
       "source": {
-        "proposal": "src/content/lexicon/d12-comparacion-lectura-integrada.json#/entries/50/examples/0/audioRef"
+        "proposal": "src/content/lexicon/d12-comparacion-lectura-integrada.json#/entries/50/examples/0/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.n5.d12.g2.06.hantaigawa.example",
+        "title": "Audio sintetizado en kana: はんたいがわです。",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
       },
       "plannedReason": "VOICEVOX local en http://127.0.0.1:50021 no respondió en 2026-10-21T12:55:35.293Z; audio.n5.d12.g2.06.hantaigawa.example permanece sin archivo reproducible.",
-      "license": null,
-      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
       "reviews": {
         "asset": {
-          "status": "pending",
-          "note": "Archivo todavía no generado o verificado."
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
         },
         "pronunciation": {
           "status": "pending",
-          "note": "Revisión humana competente de pronunciación pendiente."
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
         },
         "didactic": {
-          "status": "pending",
-          "note": "Revisión didáctica pendiente."
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/n5/d12-comparacion-lectura-integrada/audio.n5.d12.g2.06.hantaigawa.example.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "e58858b82f4c2bfd694c2f796c7e56f421feb89666e16329498984ad61cffafd",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
         }
       }
     },
     {
       "id": "audio.n5.d12.g2.06.hantaigawa.word",
       "kind": "audio",
-      "status": "planned",
+      "status": "available",
       "itemIds": [
         "word.n5.d12.g2.06.hantaigawa"
       ],
@@ -127017,23 +127051,57 @@
         "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
       },
       "source": {
-        "proposal": "src/content/lexicon/d12-comparacion-lectura-integrada.json#/entries/50/audioRef"
+        "proposal": "src/content/lexicon/d12-comparacion-lectura-integrada.json#/entries/50/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.n5.d12.g2.06.hantaigawa.word",
+        "title": "Audio sintetizado en kana: はんたいがわ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
       },
       "plannedReason": "VOICEVOX local en http://127.0.0.1:50021 no respondió en 2026-10-21T12:55:35.293Z; audio.n5.d12.g2.06.hantaigawa.word permanece sin archivo reproducible.",
-      "license": null,
-      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
       "reviews": {
         "asset": {
-          "status": "pending",
-          "note": "Archivo todavía no generado o verificado."
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
         },
         "pronunciation": {
           "status": "pending",
-          "note": "Revisión humana competente de pronunciación pendiente."
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
         },
         "didactic": {
-          "status": "pending",
-          "note": "Revisión didáctica pendiente."
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/n5/d12-comparacion-lectura-integrada/audio.n5.d12.g2.06.hantaigawa.word.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "90eace2eac0720af0405720d64f3538b63b0200f135b45cc829140d4c527b85f",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
         }
       }
     },

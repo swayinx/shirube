@@ -130,12 +130,13 @@
       "id": "word.n5.d03.g2.11.obasan",
       "form": "おばさん",
       "reading": "おばさん",
-      "meaning": "tía; señora adulta",
+      "meaning": "tía",
       "meanings": [
-        "tía; señora adulta"
+        "tía",
+        "señora mayor"
       ],
-      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
-      "source": "JMdict:2261510 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Puede nombrar a la tía o referirse a una mujer mayor como «señora»; el ejemplo no fija parentesco.",
+      "source": "JMdict:2261500; JMdict:2261510 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -951,7 +952,8 @@
       },
       "prompt": "Escribe el significado de おばさん.",
       "stimulus": "おばさん",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d03.g2.11.obasan.form.gloss",
@@ -965,8 +967,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "tía; señora adulta",
-      "payloadLoading": "deferred"
+      "stimulus": "tía",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     }
   ],
   "objectives": [
@@ -1715,13 +1718,13 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d03.l07.lexicon.2",
+        "id": "teach.batch.n5.d03.l07.lexicon.2.rev-f6322a1a19e6e8c4",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "La entrada admite también にっぽんじん; aquí se usa にほんじん.",
           "Palabra de identidad; atiéndase al contexto y a la preferencia de cada persona.",
-          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+          "Puede nombrar a la tía o referirse a una mujer mayor como «señora»; el ejemplo no fija parentesco."
         ],
         "itemIds": [
           "word.n5.d03.nihonjin",
@@ -1769,8 +1772,49 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d03.l07.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d03.nihonjin.lexical-meaning-retrieval",
+              "obj.word.n5.d03.nihonjin.written-form-production",
+              "obj.word.n5.d03.nihonjin.kana-structure-retrieval",
+              "obj.word.n5.d03.nihonjin.listening-comprehension",
+              "obj.word.n5.d03.gaikokujin.lexical-meaning-retrieval",
+              "obj.word.n5.d03.gaikokujin.written-form-production",
+              "obj.word.n5.d03.gaikokujin.kana-structure-retrieval",
+              "obj.word.n5.d03.gaikokujin.listening-comprehension",
+              "obj.word.n5.d03.g2.11.obasan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.11.obasan.written-form-production"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
+      "obj.word.n5.d03.denwa.written-form-production",
+      "obj.word.n5.d03.denwa.listening-comprehension",
+      "obj.word.n5.d03.tanjoubi.lexical-meaning-retrieval",
+      "obj.word.n5.d03.tanjoubi.written-form-production",
+      "obj.word.n5.d03.tanjoubi.listening-comprehension",
+      "obj.word.n5.d03.nenrei.lexical-meaning-retrieval",
+      "obj.word.n5.d03.nenrei.written-form-production",
+      "obj.word.n5.d03.nenrei.listening-comprehension",
+      "obj.word.n5.d03.kokuseki.lexical-meaning-retrieval",
+      "obj.word.n5.d03.kokuseki.written-form-production",
+      "obj.word.n5.d03.kokuseki.listening-comprehension",
+      "obj.word.n5.d03.nihonjin.lexical-meaning-retrieval",
+      "obj.word.n5.d03.nihonjin.written-form-production",
+      "obj.word.n5.d03.nihonjin.kana-structure-retrieval",
+      "obj.word.n5.d03.nihonjin.listening-comprehension",
+      "obj.word.n5.d03.gaikokujin.lexical-meaning-retrieval",
+      "obj.word.n5.d03.gaikokujin.written-form-production",
+      "obj.word.n5.d03.gaikokujin.kana-structure-retrieval",
+      "obj.word.n5.d03.gaikokujin.listening-comprehension",
+      "obj.word.n5.d03.g2.11.obasan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.11.obasan.written-form-production"
     ]
   }
 }

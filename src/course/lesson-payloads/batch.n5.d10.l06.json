@@ -67,9 +67,10 @@
       "id": "word.n5.d10.bijutsu",
       "form": "美術",
       "reading": "びじゅつ",
-      "meaning": "bellas artes; arte",
+      "meaning": "arte",
       "meanings": [
-        "bellas artes; arte"
+        "arte",
+        "bellas artes"
       ],
       "forms": [
         "びじゅつ"
@@ -86,9 +87,10 @@
       "id": "word.n5.d10.kokugo",
       "form": "国語",
       "reading": "こくご",
-      "meaning": "lengua nacional; asignatura de lengua",
+      "meaning": "asignatura de lengua",
       "meanings": [
-        "lengua nacional; asignatura de lengua"
+        "asignatura de lengua",
+        "lengua nacional"
       ],
       "forms": [
         "こくご"
@@ -581,7 +583,8 @@
       },
       "prompt": "Observa 美術 y escribe su significado.",
       "stimulus": "美術",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.bijutsu.meaning.isolated",
@@ -596,7 +599,8 @@
       },
       "prompt": "Escribe el significado de 美術.",
       "stimulus": "美術",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.bijutsu.meaning.context",
@@ -611,7 +615,7 @@
       },
       "prompt": "Escribe en español qué significa «美術» en esta oración.",
       "stimulus": "美術が好きです。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -626,8 +630,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "bellas artes; arte",
-      "payloadLoading": "deferred"
+      "stimulus": "arte",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.bijutsu.form.context",
@@ -640,9 +645,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «bellas artes; arte» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «arte» según este contexto.",
       "stimulus": "＿＿が好きです。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -659,9 +664,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "bellas artes; arte"
+        "arte",
+        "bellas artes"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.bijutsu.listening.example.ex.word.n5.d10.bijutsu.1",
@@ -679,7 +686,8 @@
       "acceptedAnswers": [
         "Me gustan las artes."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.kokugo.meaning.guided",
@@ -694,7 +702,8 @@
       },
       "prompt": "Observa 国語 y escribe su significado.",
       "stimulus": "国語",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.kokugo.meaning.isolated",
@@ -709,7 +718,8 @@
       },
       "prompt": "Escribe el significado de 国語.",
       "stimulus": "国語",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.kokugo.meaning.context",
@@ -724,7 +734,10 @@
       },
       "prompt": "Escribe en español qué significa «国語» en esta oración.",
       "stimulus": "国語の宿題があります。",
-      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "asignatura de lengua"
+      ],
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -739,8 +752,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "lengua nacional; asignatura de lengua",
-      "payloadLoading": "deferred"
+      "stimulus": "asignatura de lengua",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.kokugo.form.context",
@@ -753,9 +767,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «lengua nacional; asignatura de lengua» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «asignatura de lengua» según este contexto.",
       "stimulus": "＿＿の宿題があります。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -774,7 +788,8 @@
       "acceptedAnswers": [
         "こくご"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.kokugo.reading.isolated",
@@ -792,7 +807,8 @@
       "acceptedAnswers": [
         "こくご"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.kokugo.reading.context",
@@ -807,7 +823,7 @@
       },
       "prompt": "Escribe en hiragana la lectura de diccionario de «国語» en el contexto.",
       "stimulus": "国語の宿題があります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "acceptedAnswers": [
         "こくご"
       ],
@@ -827,9 +843,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "lengua nacional; asignatura de lengua"
+        "asignatura de lengua",
+        "lengua nacional"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.kokugo.listening.example.ex.word.n5.d10.kokugo.1",
@@ -847,7 +865,8 @@
       "acceptedAnswers": [
         "Hay deberes de lengua."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d10.g2.06.gitaa.meaning.isolated",
@@ -1919,7 +1938,7 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d10.l06.lexicon.2",
+        "id": "teach.batch.n5.d10.l06.lexicon.2.rev-5c9dcd6fac20fe0e",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -1979,8 +1998,46 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d10.l06.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d10.bijutsu.lexical-meaning-retrieval",
+              "obj.word.n5.d10.bijutsu.written-form-production",
+              "obj.word.n5.d10.bijutsu.listening-comprehension",
+              "obj.word.n5.d10.kokugo.lexical-meaning-retrieval",
+              "obj.word.n5.d10.kokugo.written-form-production",
+              "obj.word.n5.d10.kokugo.kana-structure-retrieval",
+              "obj.word.n5.d10.kokugo.listening-comprehension",
+              "obj.word.n5.d10.g2.06.gitaa.lexical-meaning-retrieval",
+              "obj.word.n5.d10.g2.06.gitaa.written-form-production"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d10.kagaku.lexical-meaning-retrieval",
+      "obj.word.n5.d10.kagaku.written-form-production",
+      "obj.word.n5.d10.kagaku.kana-structure-retrieval",
+      "obj.word.n5.d10.kagaku.listening-comprehension",
+      "obj.word.n5.d10.suugaku.lexical-meaning-retrieval",
+      "obj.word.n5.d10.suugaku.written-form-production",
+      "obj.word.n5.d10.suugaku.kana-structure-retrieval",
+      "obj.word.n5.d10.suugaku.listening-comprehension",
+      "obj.word.n5.d10.rekishi.lexical-meaning-retrieval",
+      "obj.word.n5.d10.rekishi.written-form-production",
+      "obj.word.n5.d10.rekishi.listening-comprehension",
+      "obj.word.n5.d10.bijutsu.lexical-meaning-retrieval",
+      "obj.word.n5.d10.bijutsu.written-form-production",
+      "obj.word.n5.d10.bijutsu.listening-comprehension",
+      "obj.word.n5.d10.kokugo.lexical-meaning-retrieval",
+      "obj.word.n5.d10.kokugo.written-form-production",
+      "obj.word.n5.d10.kokugo.kana-structure-retrieval",
+      "obj.word.n5.d10.kokugo.listening-comprehension",
+      "obj.word.n5.d10.g2.06.gitaa.lexical-meaning-retrieval",
+      "obj.word.n5.d10.g2.06.gitaa.written-form-production"
     ]
   }
 }
