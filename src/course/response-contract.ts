@@ -1,6 +1,13 @@
 import type { ResponseSpec, Task } from './catalog';
 import instructions from './response-instructions.json';
 
+/** Outcome válidos para el contrato de cada familia; abiertas nunca se califican automáticamente. */
+export function isResponseOutcomeAllowed(kind: unknown, outcome: unknown): boolean {
+  return kind === 'open-response'
+    ? outcome === 'omitted' || outcome === 'submitted-for-review'
+    : outcome === 'correct' || outcome === 'wrong' || outcome === 'omitted' || outcome === 'redirected';
+}
+
 /** Respuestas breves en español o japonés; el contrato puede acotar kana o permitir grafía japonesa mixta. */
 export function shortAnswerResponseSupported(spec: ResponseSpec, allowJapaneseFreeText = false): boolean {
   return spec.input === 'keyboard' && (

@@ -70,6 +70,7 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
     const { attempt, outcome } = evaluated;
     const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
     if (!task || task.itemId !== attempt.itemId || task.kind !== attempt.kind || task.mode !== attempt.mode) continue;
+    if (task.kind === 'open-response') continue;
     if (routeAttemptsByObjective) addAttempt(routeAttemptsByObjective, task.objectiveId, evaluated);
     if (!evidenceRevisionMatches(attempt, task)) continue;
     const objective = objectiveById.get(attempt.objectiveId ?? task.objectiveId);

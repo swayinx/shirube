@@ -42,7 +42,7 @@ export function learningReport(session:Session,filter:LearningFilter={}){
     const evaluated=evaluateAttempt(attempt);
     const support:AttemptSupport=attempt.correction?'corrected':attempt.mode==='guided'?'guided':attempt.assisted?'helped':'none';
     return[{attempt,evaluated,index,objective,lesson:entry.lesson,unit:didacticUnits.find(unit=>unit.id===objective.unitId)!,support,firstForTaskRound,evidenceCurrent,
-      includedInRate:evidenceCurrent&&firstForTaskRound&&independent(evaluated)&&evaluated.outcome!=='redirected'&&evaluated.outcome!=='submitted-for-review'&&evaluated.diagnosis!=='target-mismatch'}];
+      includedInRate:entry.task.kind!=='open-response'&&evidenceCurrent&&firstForTaskRound&&independent(evaluated)&&evaluated.outcome!=='redirected'&&evaluated.outcome!=='submitted-for-review'&&evaluated.diagnosis!=='target-mismatch'}];
   });
   const rows=evidenceForObjectives([...selected],session);
   const facts=learningFacts(session);

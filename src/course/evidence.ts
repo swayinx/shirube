@@ -60,6 +60,7 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
   const statsByObjective = new Map<string, Counts>(unitObjectives.map(objective => [objective.id, emptyCounts()]));
   for (const attempt of first.values()) {
     const task = taskByLessonAndId.get(attempt.lessonId)!.get(attempt.taskId)!;
+    if (task.kind === 'open-response') continue;
     const stats = statsByObjective.get(objectiveIdForAttempt(attempt)!)!;
     if (!evidenceRevisionMatches(attempt, task)) {
       // Se conserva el intento histórico, pero no se atribuye como recuperación
