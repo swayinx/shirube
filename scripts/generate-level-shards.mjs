@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { assertStartupBudget, partitionLevelShard } from './lib/partition-level-shards.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'src/course/level-shards');
@@ -11,6 +12,8 @@ const check = process.argv.includes('--check');
 const levels = ['F', 'N5', 'N4', 'N3', 'N2', 'N1'];
 const rank = new Map(levels.map((level, index) => [level, index]));
 const pretty = value => `${JSON.stringify(value, null, 2)}\n`;
+const partBudget = 150 * 1024;
+const startupBudget = 1.2 * 1024 * 1024;
 const read = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const editorialLevel = value => String(value ?? '').match(/(?:^|[^A-Z0-9])(F|N[1-5])\./u)?.[1];
 const idLevel = value => String(value ?? '').match(/(?:^|\.)(n[1-5])(?:\.|-|$)/iu)?.[1]?.toUpperCase();
@@ -127,12 +130,19 @@ const manifest = {
   },
 };
 
-const outputs = new Map([['manifest.json', pretty(manifest)], ...levels.map(level => [`${level}.json`, JSON.stringify(shards[level])])]);
+manifest.shardFilesByLevel = {};
+const outputs = new Map();
+for (const level of levels) {
+  const parts = partitionLevelShard(shards[level], partBudget);
+  const names = parts.length === 1 ? [`${level}.json`] : parts.map((_, index) => `${level}.${String(index + 1).padStart(2, '0')}.json`);
+  manifest.shardFilesByLevel[level] = names;
+  names.forEach((name, index) => outputs.set(name, JSON.stringify(parts[index])));
+}
+outputs.set('manifest.json', pretty(manifest));
 const sizes = new Map([...outputs].map(([name, content]) => [name, gzipSync(content).byteLength]));
-const largestShard = Math.max(...levels.map(level => sizes.get(`${level}.json`)));
-const startupBytes = [...sizes.values()].reduce((total, bytes) => total + bytes, 0);
-assert.ok(largestShard <= 150 * 1024, `Level shard exceeds 150 KiB gzip: ${largestShard} B.`);
-assert.ok(startupBytes <= 1.2 * 1024 * 1024, `F–N1 course startup exceeds 1.2 MiB gzip: ${startupBytes} B.`);
+const largestShard = Math.max(...[...sizes].filter(([name]) => name !== 'manifest.json').map(([, size]) => size));
+const startupBytes = assertStartupBudget(sizes, startupBudget);
+assert.ok(largestShard <= partBudget, `Level shard part exceeds 150 KiB gzip: ${largestShard} B.`);
 
 const stale = [];
 if (!check) await mkdir(dir, { recursive: true });
@@ -150,4 +160,4 @@ if (check) {
 } else {
   for (const name of await readdir(dir)) if (!outputs.has(name)) await rm(path.join(dir, name), { recursive: true, force: true });
 }
-console.log(`Level shards ${check ? 'current' : 'generated'}: ${levels.map(level => `${level} ${sizes.get(`${level}.json`)} B gzip`).join(', ')}; max ${largestShard} B, startup ${startupBytes} B gzip, ${itemIds.length} items / ${objectiveIds.length} objectives / ${lessonIds.length} lessons.`);
+console.log(`Level shards ${check ? 'current' : 'generated'}: ${levels.map(level => `${level} ${manifest.shardFilesByLevel[level].length} part(s)`).join(', ')}; max ${largestShard} B, startup ${startupBytes} B gzip, ${itemIds.length} items / ${objectiveIds.length} objectives / ${lessonIds.length} lessons.`);

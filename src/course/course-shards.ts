@@ -1,12 +1,7 @@
 import manifestSource from './level-shards/manifest.json';
-import f from './level-shards/F.json';
-import n5 from './level-shards/N5.json';
-import n4 from './level-shards/N4.json';
-import n3 from './level-shards/N3.json';
-import n2 from './level-shards/N2.json';
-import n1 from './level-shards/N1.json';
+const shardModules = import.meta.glob('./level-shards/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+import { resolveShardFiles, restoreIndexedRows, type IndexedRow } from './course-shard-hydration';
 
-type IndexedRow = { index: number; row: unknown[] };
 type LevelShard = {
   schema: 1;
   level: string;
@@ -18,6 +13,7 @@ type LevelShard = {
 type ShardManifest = {
   schema: 1;
   levels: string[];
+  shardFilesByLevel?: Record<string, string[]>;
   catalog: Record<string, unknown> & { itemIds: string[]; objectiveIds: string[]; lessonIds: string[]; unitIds: string[] };
   teaching: {
     sourceSha256: string;
@@ -30,29 +26,27 @@ type ShardManifest = {
 };
 
 const manifest = manifestSource as ShardManifest;
-const shards = [f, n5, n4, n3, n2, n1] as unknown as LevelShard[];
-if (manifest.schema !== 1 || manifest.levels.length !== shards.length || shards.some((shard, index) =>
-  shard.schema !== 1 || shard.level !== manifest.levels[index])) {
+const legacyFiles = ['F.json', 'N5.json', 'N4.json', 'N3.json', 'N2.json', 'N1.json'];
+if (manifest.schema !== 1 || manifest.levels.length !== legacyFiles.length) {
+  throw new TypeError('Incomplete or invalid course shard manifest.');
+}
+const files = resolveShardFiles(manifest.levels, manifest.shardFilesByLevel, shardModules, legacyFiles);
+const shards = files.map(file => shardModules[`./level-shards/${file}`] as LevelShard | undefined);
+const expectedLevels = manifest.shardFilesByLevel
+  ? manifest.levels.flatMap(level => (manifest.shardFilesByLevel?.[level] ?? []).map(() => level))
+  : manifest.levels;
+if (shards.some((shard, index) => !shard || shard.schema !== 1 || shard.level !== expectedLevels[index])) {
   throw new TypeError('Incomplete or out-of-order course level shards.');
 }
+const loadedShards = shards as LevelShard[];
 
 function rowsFor(key: keyof LevelShard['catalog'], count: number): unknown[][] {
-  const rows = new Array<unknown[]>(count);
-  const seen = new Uint8Array(count);
-  for (const shard of shards) for (const entry of shard.catalog[key]) {
-    if (!Number.isInteger(entry.index) || entry.index < 0 || entry.index >= count || seen[entry.index]) {
-      throw new RangeError(`Invalid or duplicate ${key} index in ${shard.level} shard.`);
-    }
-    rows[entry.index] = entry.row;
-    seen[entry.index] = 1;
-  }
-  if (seen.some(value => value === 0)) throw new TypeError(`Course ${key} shards are incomplete.`);
-  return rows;
+  return restoreIndexedRows(loadedShards.map(shard => ({ level: shard.level, rows: shard.catalog[key] })), count, key);
 }
 
 function mergeRecord<K extends 'units'|'lessons'>(key: K, expectedIds: string[]): Record<string, unknown> {
   const result: Record<string, unknown> = {};
-  for (const shard of shards) for (const [id, value] of Object.entries(shard.unitRequirements[key])) {
+  for (const shard of loadedShards) for (const [id, value] of Object.entries(shard.unitRequirements[key])) {
     if (Object.hasOwn(result, id)) throw new TypeError(`Duplicate ${key} record in course shards: ${id}`);
     result[id] = value;
   }
@@ -62,11 +56,11 @@ function mergeRecord<K extends 'units'|'lessons'>(key: K, expectedIds: string[])
   return result;
 }
 
-const teachingPlans = shards.flatMap(shard => shard.teaching.plans).sort((a, b) => a[0] - b[0]);
+const teachingPlans = loadedShards.flatMap(shard => shard.teaching.plans).sort((a, b) => a[0] - b[0]);
 if (teachingPlans.length !== manifest.counts.teachingPlans || new Set(teachingPlans.map(plan => plan[0])).size !== teachingPlans.length) {
   throw new TypeError('Course teaching shards are incomplete or contain duplicate lesson plans.');
 }
-const mediaEntries = shards.flatMap(shard => shard.media).sort((a, b) => a.index - b.index);
+const mediaEntries = loadedShards.flatMap(shard => shard.media).sort((a, b) => a.index - b.index);
 if (mediaEntries.length !== manifest.counts.mediaResources || mediaEntries.some((entry, index) => entry.index !== index)) {
   throw new TypeError('Course media shards are incomplete or out of order.');
 }
