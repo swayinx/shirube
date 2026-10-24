@@ -364,3 +364,10 @@ Pruebas locales de cliente/store/Worker: 28 pasan, incluidos dos IDB independien
 que convergen, antes/después de POST, ack incompleto y cambio de cuenta a mitad
 de ejecución (`client-tests.log`). Sigue pendiente integración del hook/UI y
 service worker, navegación real de red y C15 remoto.
+
+Fuente vigente de sesión Access consultada 2026-10-24: [session management](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/).
+El cliente añade `X-Requested-With: XMLHttpRequest` para obtener 401 de sesión
+caducada en subpeticiones; `/cdn-cgi/access/logout` es el endpoint oficial del
+dominio de aplicación. Salir revoca la sesión de Access entre aplicaciones,
+no equivale a borrar perfiles ni pendientes locales. La UI debe bloquear el
+perfil anterior y limpiar su caché antes de navegar al cierre de Access.
