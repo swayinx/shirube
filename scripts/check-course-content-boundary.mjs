@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const entry = resolve(root, 'prototipo-ui/start.tsx');
-const eagerContent = /(?:^|\/)src\/course\/(?:f12-particles-batch(?:\.json|\.ts|\.runtime\.json|\.teaching\.json)|f12-particles-teaching\.ts|lesson-payloads\/(?!catalog-index\.json$)[^/]+\.json)$/u;
+const eagerContent = /(?:^|\/)src\/course\/(?:f12-particles-batch(?:\.json|\.ts|\.runtime\.json|\.teaching\.json)|f12-particles-teaching\.ts|lesson-payloads\/(?!catalog-index\.json$|index\.json$)[^/]+\.json)$/u;
 const importPattern = /(?:^|\n)\s*(?:import\s+(?!type\b)(?:[^'";]*?\s+from\s+)?|export\s+[^'";]*?\s+from\s+)['"]([^'"]+)['"]/gu;
 const dynamicPattern = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)|\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)/gu;
 const visited = new Set();
@@ -33,7 +33,7 @@ while (queue.length) {
     violations.push([...chain.get(file), `${file} [runtime import of source catalog; use generated catalog-runtime]`]);
   }
   if (/import\.meta\.glob/u.test(source) && /lesson-payloads\//u.test(source)
-    && !(relative === 'src/course/lesson-payload-contract.ts' && /import\.meta\.glob<\{ default: LessonPayload \}>\('\.\/lesson-payloads\/\*\.json'\)/u.test(source))) {
+    && !(relative === 'src/course/lesson-payload-contract.ts' && /import\.meta\.glob<\{ default: LessonPayload \}>\(\['\.\/lesson-payloads\/\*\.json'/u.test(source) && !/eager:\s*true/u.test(source) && ['index.json','catalog-index.json','unit-requirements.json','review.all-introduced.json'].every(name=>source.includes(`!./lesson-payloads/${name}`)))) {
     violations.push([...chain.get(file), `${file} [unapproved payload glob]`]);
   }
   for (const match of source.matchAll(dynamicPattern)) {
@@ -41,6 +41,11 @@ while (queue.length) {
     if (/f12-particles-(?:batch|teaching)|lesson-payloads\//u.test(specifier)) {
       if (relative === 'src/course/lesson-payload-contract.ts' && specifier === './lesson-payloads/*.json') continue;
       violations.push([...chain.get(file), `${file} [dynamic/require: ${specifier}]`]);
+    }
+    const dependency = resolveImport(file, specifier);
+    if (dependency && !visited.has(dependency)) {
+      chain.set(dependency, [...chain.get(file), dependency]);
+      queue.push(dependency);
     }
   }
   for (const match of source.matchAll(importPattern)) {

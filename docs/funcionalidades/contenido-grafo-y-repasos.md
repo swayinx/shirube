@@ -1203,3 +1203,20 @@ La proyección conserva también el orden de objetivos de cada unidad conforme a
 Se corrigieron cuatro tareas abiertas de `texts/n5-d02.json` y `n5-d06.json`, sin mover IDs, orden ni cuerpos. D02 distingue los dos objetos que no están encima del escritorio (bolso debajo y silla delante), responde silla junto a la ventana y libro en la estantería. D06 conserva mañana con です y la semana pasada con でした. Cada prompt/modelo/criterio modificado tiene revisión 2; la tarea sobre hoy ya era coherente y se conserva. Las respuestas siguen enviadas para revisión humana, sin scoring automático.
 
 `check-n5-text-h03.mjs` verifica fuente/contrato y las relaciones/tiempos concretos; exit 0. Los cuatro cambios nuevos se añadieron al registro exacto de transiciones históricas, conservando las 34 transiciones previas y el baseline original. Derivados actualizados por Root; el control de payloads conserva 4.777 revisiones fuente/runtime/payload/hidratación. Commit candidato `eae4e1d`, integrado `d71683e`. No cierra toda C07 ni aprueba revisión humana del curso. La continuidad se registra en su cola.
+
+## C07 — estímulos independientes D09–D12 (2026-10-24)
+
+Revisadas las 58 tareas independientes de los cuatro dominios y conservados los
+29 modelos guiados. Las doce independientes de D12 mostraban la oración japonesa
+resuelta: ahora reciben contexto en español y aumentan `evidenceRevision`.
+Consignas, respuestas aceptadas, IDs, orden y movimientos docentes C02 se conservan.
+La fuente es `src/content/grammar/d12-comparacion-lectura-integrada.json`;
+`check-n5-hidden-models-d09d12.mjs` detecta copia normalizada de respuesta/ejemplo,
+pero no certifica toda la semántica ni la graduación de los textos.
+
+La integración regenera contenido, enseñanza, payloads e índices. El registro
+`session-v1-content-revisions.json` conserva 49 transiciones exactas desde el
+baseline congelado, incluidas las propagaciones históricas; no se sustituyó la
+fixture original. Evidencia: `output/verification/c03-20261024/` (historial,
+`integrated-hidden-models.log`, `integrated-review-session.log`). C07 sigue abierta
+por las demás familias y la producción/aceptación F–N5.
