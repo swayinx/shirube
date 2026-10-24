@@ -164,7 +164,7 @@ El [plan C00–C16](../plan-maestro/plan-final-curso-completo.md) y [su cola](..
 
 | ID | Contrato / propietario previsto | Evidencia y siguiente acción |
 |---|---|---|
-| ACCESO-01 | Hasta cinco identidades permitidas; JWT y propietario desde identidad verificada. Worker/API, D1 y Access. | [Preparación de infraestructura verificada](acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima): D1 vacío, R2 privado, Access con dos correos/OTP y Worker temporal 503. Usuario confirmó PIN y captura 503; código/API/sync del producto pendientes. |
+| ACCESO-01 | Hasta cinco identidades permitidas; JWT y propietario desde identidad verificada. Worker/API, D1 y Access. | [Preparación y restricción de gasto cero](acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23): Workers/D1 y Zero Trust Free, Access con dos correos/OTP y Worker temporal 503; R2 retirado y renovación cancelada. Medios estáticos/API/sync del producto pendientes. |
 | SYNC-01 | Eventos idempotentes, outbox durable, deltas/conflictos y progreso convergente sin mezclar cuentas. Store local + Worker API. | Pendiente C05, A07/A09; no equivale al backup actual. |
 | OFFLINE-01 | Reabrir app/lección descargada y guardar durante un corte; sincronizar al volver. Caché/service worker y estado de guardado. | Pendiente C05/C06, A10; IndexedDB local por sí solo no lo acredita. |
 | MEMORIA-02 | Vencimientos por objetivo/modalidad, eventos reales y reconstrucción determinista; sin calificación ficticia de ayuda/abiertas. Adaptador compartido con repasos. | Pendiente C03, A06; la cola observada actual no es espaciado. |

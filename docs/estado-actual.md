@@ -9,9 +9,14 @@
 **Cierre general pausado, 2026-10-23.** C00/C01 están cerradas; C02/C04 siguen
 incompletas y los hijos están detenidos. No continuar el cierre general hasta
 nueva orden. El usuario activó exclusivamente la preparación Cloudflare con
-«preparar cloudfare»: D1/R2, Access/OTP y hosting de preparación comprobados.
+«preparar cloudfare»: D1, Access/OTP y hosting de preparación comprobados.
 El usuario confirmó PIN y mostró el 503 previsto; ninguna app curricular publicada.
 [Encargo y avance](plan-maestro/relevo-preparacion-cloudflare.md).
+
+**Gasto cero, ampliación expresa:** R2 retirado (bucket vacío eliminado y binding
+quitado); renovación cancelada para 2026-11-23. Mantener Workers/D1 y Zero Trust
+Free, medios previstos en Static Assets autenticados. La alerta de US$0,01 no
+es un tope de cargos. [Comprobaciones y límites](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
 Código subido al repositorio privado [swayinx/shirube](https://github.com/swayinx/shirube),
 con README, licencia de uso privado y avisos de terceros. SSH disponible y
@@ -42,11 +47,13 @@ C04: Cloudflare OAuth disponible; permitidos inicialmente
 `capazape@unsa.edu.pe` y `krisrk10@gmail.com`, lista ampliable hasta cinco. Zero Trust Free ya está activado (equipo `wispy-disk-3d8d`); OAuth local consulta
 Access pero crear OTP devolvió `auth.forbidden` (1010); el panel autenticado con
 GitHub sí permitió comprobar OTP y crear app/política exacta con los dos correos.
-D1 `shirube-db` vacío y
-R2 `shirube-audio` Standard creados/verificados; r2.dev deshabilitado y sin dominios
-públicos. [Configuración no secreta](../wrangler.jsonc) y
+D1 `shirube-db` vacío; R2 `shirube-audio` se creó y posteriormente se retiró
+por la restricción de gasto cero, sin datos. [Configuración no secreta](../wrangler.jsonc) y
 [evidencia/límites](funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima).
-Se mantiene el alcance gratuito y no se contrató ningún plan de pago. El 2026-10-23, por petición del usuario, se retiraron
+Workers y Zero Trust permanecen en Free. La afirmación anterior de ausencia de
+planes de pago era imprecisa para R2: era pago por uso con franquicia gratuita;
+su renovación ya está cancelada y no quedan buckets ni bindings R2.
+El 2026-10-23, por petición del usuario, se retiraron
 `nihongo-app` y `nihongo-db` tras exportar/validar restauración SQLite y guardar
 Worker/configuración en `/home/chris/Backups/cloudflare/nihongo-20261023`.
 El inventario posterior al retiro fue cero Workers/cero D1; ahora existe el D1

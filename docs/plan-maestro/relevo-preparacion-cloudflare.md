@@ -1,5 +1,25 @@
 # Relevo — preparación de Cloudflare
 
+## Vigente: gasto cero — 2026-10-23
+
+El usuario exige no pagar y pidió un límite de un céntimo. Se comprobó que la
+alerta existente de US$0,01 solo notifica y que R2 era pago por uso (`r2_paid`),
+con cuota base cero y excesos facturables. Se retiró el binding AUDIO de Wrangler
+y del Worker remoto, se eliminó el bucket de Shirube comprobado vacío y se
+canceló la renovación R2 (`cancel_at_period_end=true`; fin 2026-11-23 00:00 UTC).
+No hay un tope duro de US$0,01 configurado; no afirmar lo contrario.
+
+Mantener **Workers/D1 Free + Zero Trust Free**, sin activar R2 ni servicios con
+excesos facturables. Los medios se implementarán como Static Assets autenticados,
+con rechazo de peticiones al agotar cuota Free y sin fallback público. El audio
+actual cuenta 1.402 archivos/5,72 MiB; el artefacto final se verificará en C14/C15.
+Nueva versión remota de preparación: `bdc6252b-2613-413e-8293-bc52605a8d74`.
+El panel muestra US$0,00 observado/proyectado; no es una factura final.
+[Contrato, evidencias y fuentes](../funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
+La goal general permanece pausada. La creación R2 descrita más abajo es histórica
+y no autoriza recrearlo. Se corrigió la afirmación imprecisa de «ningún plan de
+pago contratado» de la preparación inicial: R2 sí permitía facturación por uso.
+
 ## Preparación terminada — 2026-10-23 (America/Lima)
 
 El usuario activó el encargo con «preparar cloudfare» y resolvió el login del
@@ -11,8 +31,8 @@ se despertó al coordinador ni a hijos. C04/C15 continúan incompletas como prod
   `57e820139ad231f48aa2f9fb7cc95074`, Worker `shirube`,
   `https://shirube.swayinx.workers.dev`, previews deshabilitados.
 - D1 nuevo `shirube-db`: `6136f394-2a45-481d-b81a-e4309e17e16a`, binding `DB`,
-  sin tablas ni migraciones. R2 `shirube-audio` Standard, binding `AUDIO`,
-  r2.dev deshabilitado y sin dominios públicos; no se subieron medios.
+  sin tablas ni migraciones. El bucket R2 vacío y AUDIO creados inicialmente
+  se retiraron posteriormente por gasto cero; no se subieron medios.
 - Access app `961eb4ae-4b21-4630-82b2-ddfa5d3083f0`; policy
   `ae556b54-06e0-4fdc-8bac-335fb39c533f`: único Allow para los dos correos de
   [`worker/access-policy.json`](../../worker/access-policy.json), sin bypass.
@@ -28,7 +48,8 @@ se despertó al coordinador ni a hijos. C04/C15 continúan incompletas como prod
   no se atribuye un evento no observado.
 
 [Contrato, reproducción, evidencias y límites](../funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima).
-No se contrataron planes de pago ni se tocaron otros recursos. AUTH candidato y
+Workers/Zero Trust conservan Free; la facturación por uso R2 se retiró como se
+indica arriba. No se tocaron recursos de otros proyectos. AUTH candidato y
 C02 parcial permanecen preservados, sin integrar. No hay credenciales en Git.
 
 **Siguiente acción, solo cuando el usuario reanude el chat original:** revisar

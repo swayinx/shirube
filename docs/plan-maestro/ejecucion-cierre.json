@@ -49,9 +49,9 @@
     {
       "id": "EXT-02",
       "neededBy": "C15",
-      "description": "R2 shirube-audio Standard creado y verificado privado: r2.dev deshabilitado y sin dominios públicos. Binding AUDIO configurado. Sin medios subidos; C15 conserva integración/QA del producto pendientes.",
+      "description": "Restricción de gasto cero resuelta para preparación: R2 descartado por excesos facturables, bucket vacío eliminado y renovación cancelada al 2026-11-23. Medios previstos como Workers Static Assets autenticados; no se requiere activar otro servicio. Implementación y QA C04/C15 pendientes.",
       "status": "done",
-      "evidence": "output/verification/cloudflare-preparation-20261023.json; wrangler.jsonc"
+      "evidence": "docs/funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23; output/verification/cloudflare-zero-spend-account-20261023.json"
     },
     {
       "id": "EXT-03",
@@ -180,7 +180,7 @@
       ],
       "status": "in_progress",
       "owner": "Sol 6.1",
-      "ownership": "Worker, D1, R2, identidad y despliegue preparado",
+      "ownership": "Worker, D1, Static Assets autenticados, identidad y despliegue Free preparado",
       "acceptanceIds": [
         "A08",
         "A14"
@@ -196,7 +196,9 @@
         "output/verification/cloudflare-access-preparation-20261023.json",
         "output/verification/cloudflare-login-preparation-20261023.json",
         "docs/funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima",
-        "output/verification/cloudflare-worker-preparation-20261023.json"
+        "output/verification/cloudflare-worker-preparation-20261023.json",
+        "output/verification/cloudflare-zero-spend-account-20261023.json",
+        "output/verification/cloudflare-zero-spend-20261023.json"
       ],
       "blocker": null
     },
@@ -727,6 +729,6 @@
     "handoff": "docs/plan-maestro/relevo-preparacion-cloudflare.md",
     "setupThreadId": "mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4",
     "setupStatus": "done",
-    "setupScope": "Solo infraestructura: D1/R2, Access/OTP y Worker temporal 503; no producto ni sync."
+    "setupScope": "Workers/D1 Free, Access/OTP Free y Worker temporal 503; R2 retirado, renovación cancelada y medios estáticos pendientes de implementar. Gasto cero; alerta de US$0,01 no es tope duro."
   }
 }
