@@ -38,6 +38,32 @@ bindings, issuer/AUD y previews deshabilitados; ejecutar C15 sobre el producto
 final. Esta preparación no acredita sincronización, aislamiento de datos ni
 cierre curricular. Este chat detiene el encargo al entregar el relevo.
 
+## GitHub preparado y código subido — 2026-10-23 (America/Lima)
+
+Por ampliación expresa del usuario se publicó el código en el repositorio
+**privado** [swayinx/shirube](https://github.com/swayinx/shirube).
+`origin` usa `git@github.com:swayinx/shirube.git`; el acceso SSH ya funciona,
+aunque `gh` no tiene sesión. No hace falta autorizar GitHub CLI para `git push`.
+`main` sigue a `origin/main`; no se configuró despliegue automático.
+
+La subida inicial `0c9201d` conserva tanto el historial local como el commit
+remoto original `c8b4ca8`, sin force push. Incluye [README](../../README.md),
+[LICENSE de uso privado, todos los derechos reservados](../../LICENSE) y
+[avisos de terceros](../../THIRD_PARTY_NOTICES.md). La licencia fue elegida
+expresamente por el usuario; no cambia los derechos de los recursos de terceros.
+No se añadieron los ocho informes no seguidos, los medios ignorados, respaldos
+ni credenciales locales. El historial conserva los archivos que ya se habían
+versionado antes de las exclusiones. El README explica la restauración del audio
+de un clon.
+
+Comprobación: push SSH exit 0 y lectura remota de `main` coincidente con
+`0c9201d`; revisión del repositorio privado en el navegador. Evidencia local:
+`output/verification/github-publication-20261023.json`. Antes del envío se
+revisaron los blobs del historial alcanzable por `main` buscando las credenciales
+actuales de Wrangler y cuatro patrones de claves/tokens, sin detecciones;
+alcance limitado, no una auditoría universal. No se cambiaron código, curso,
+motor ni hosting por esta publicación documental. La goal sigue pausada.
+
 ## Contexto previo a la activación (histórico)
 
 Lo siguiente conserva el relevo original; sus referencias a recursos/login

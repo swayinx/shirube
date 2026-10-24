@@ -77,6 +77,8 @@ sus migraciones, activos autenticados y pruebas se completarán en C04/C15.
 Las credenciales de Wrangler, `.env*`, `.dev.vars*`, `.wrangler/`, dependencias,
 builds, audios generados y `output/` quedan fuera de Git. No guardar tokens,
 contraseñas, códigos PIN ni copias del progreso en este repositorio.
+Las exclusiones se aplican a archivos nuevos; el historial conserva los archivos
+versionados anteriormente.
 Los IDs de infraestructura y la lista privada de acceso son configuración;
 no son credenciales de autenticación.
 

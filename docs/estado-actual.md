@@ -13,6 +13,11 @@ nueva orden. El usuario activó exclusivamente la preparación Cloudflare con
 El usuario confirmó PIN y mostró el 503 previsto; ninguna app curricular publicada.
 [Encargo y avance](plan-maestro/relevo-preparacion-cloudflare.md).
 
+Código subido al repositorio privado [swayinx/shirube](https://github.com/swayinx/shirube),
+con README, licencia de uso privado y avisos de terceros. SSH disponible y
+`main` enlazada a `origin/main`; no hay despliegue automático. Esto no reanuda
+el cierre ni sustituye el Worker 503 por la aplicación.
+
 La goal nativa única permanece `paused`. No crear otra goal ni llamar
 terminado al producto. El relevo distingue la configuración de cuenta del
 cierre curricular/general, que seguirá en el chat original cuando se reanude.
