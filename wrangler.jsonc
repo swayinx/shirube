@@ -1,0 +1,27 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shirube",
+  "account_id": "57e820139ad231f48aa2f9fb7cc95074",
+  "main": "worker/preparation.ts",
+  "compatibility_date": "2026-10-23",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "ACCESS_ISSUER": "https://wispy-disk-3d8d.cloudflareaccess.com",
+    "ACCESS_AUD": "e9b4be8aa0fac4d1a83a923e4ce62691600596409f902d6e9ab532c0daeb691f"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shirube-db",
+      "database_id": "6136f394-2a45-481d-b81a-e4309e17e16a",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "AUDIO",
+      "bucket_name": "shirube-audio"
+    }
+  ]
+}

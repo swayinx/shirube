@@ -1,4 +1,47 @@
-# Relevo en espera — preparación de Cloudflare
+# Relevo — preparación de Cloudflare
+
+## Preparación terminada — 2026-10-23 (America/Lima)
+
+El usuario activó el encargo con «preparar cloudfare» y resolvió el login del
+panel usando **GitHub**, su proveedor original. La preparación de cuenta,
+hosting y autenticación queda comprobada; la goal general sigue pausada y no
+se despertó al coordinador ni a hijos. C04/C15 continúan incompletas como producto.
+
+- Fuente de despliegue: [`wrangler.jsonc`](../../wrangler.jsonc), cuenta
+  `57e820139ad231f48aa2f9fb7cc95074`, Worker `shirube`,
+  `https://shirube.swayinx.workers.dev`, previews deshabilitados.
+- D1 nuevo `shirube-db`: `6136f394-2a45-481d-b81a-e4309e17e16a`, binding `DB`,
+  sin tablas ni migraciones. R2 `shirube-audio` Standard, binding `AUDIO`,
+  r2.dev deshabilitado y sin dominios públicos; no se subieron medios.
+- Access app `961eb4ae-4b21-4630-82b2-ddfa5d3083f0`; policy
+  `ae556b54-06e0-4fdc-8bac-335fb39c533f`: único Allow para los dos correos de
+  [`worker/access-policy.json`](../../worker/access-policy.json), sin bypass.
+- OTP existente `5e749fa8-b02c-4723-99f2-5c97ce251b58`, único IdP de la app.
+  Issuer y AUD reales están en `vars.ACCESS_ISSUER` y `vars.ACCESS_AUD` de
+  Wrangler. JWKS público comprobado. La lectura OAuth vacía era incompleta;
+  para Access usar la sesión autorizada del panel, sin extraer cookies.
+- Solo se desplegó [`worker/preparation.ts`](../../worker/preparation.ts):
+  respuesta 503 vacía y sin caché, sin app ni datos. Versión remota
+  `69787ddc-8fc2-4dce-a572-8b7b7908cb46`. Raíz/API/activos/audio sin sesión
+  redirigen a Access; previews deshabilitados por API. El usuario confirmó PIN
+  correcto y aportó captura del 503 previsto. Logs consultados aún vacíos;
+  no se atribuye un evento no observado.
+
+[Contrato, reproducción, evidencias y límites](../funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima).
+No se contrataron planes de pago ni se tocaron otros recursos. AUTH candidato y
+C02 parcial permanecen preservados, sin integrar. No hay credenciales en Git.
+
+**Siguiente acción, solo cuando el usuario reanude el chat original:** revisar
+AUTH candidato, implementar C04/C05 y reemplazar la entrada temporal por
+`worker/index.ts` con autorización previa a todas las rutas/activos. Conservar
+bindings, issuer/AUD y previews deshabilitados; ejecutar C15 sobre el producto
+final. Esta preparación no acredita sincronización, aislamiento de datos ni
+cierre curricular. Este chat detiene el encargo al entregar el relevo.
+
+## Contexto previo a la activación (histórico)
+
+Lo siguiente conserva el relevo original; sus referencias a recursos/login
+pendientes describen el estado anterior, sustituido por el cierre de arriba.
 
 **2026-10-23. Pausa expresa del usuario:** «pausa todo por ahora» y crear otro
 chat que prepare lo necesario, esperando una respuesta que dará después.

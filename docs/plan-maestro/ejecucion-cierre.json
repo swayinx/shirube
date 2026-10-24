@@ -17,7 +17,7 @@
     "grandchildren": false,
     "goalThreadId": "01a16a72-e744-7061-a154-0e5a35525e4c",
     "nativeGoalStatusAtLastRead": "paused_by_explicit_user_request",
-    "executionAuthorization": "Pausa expresa vigente; solo el nuevo chat de preparación Cloudflare podrá actuar cuando el usuario lo active."
+    "executionAuthorization": "Cierre general pausado por el usuario. Preparación Cloudflare activada y terminada en el chat separado; no autoriza reanudar C00–C16."
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
   "baselineCommit": "86c353d2104679d581bda08210b8ca3bc2dcaa78",
@@ -42,15 +42,16 @@
     {
       "id": "EXT-01",
       "neededBy": "C04",
-      "description": "Zero Trust Free activado por usuario; equipo wispy-disk-3d8d. Access apps/identity_providers GET funcionan; crear OTP devuelve auth.forbidden 1010 con OAuth actual. Permitidos capazape@unsa.edu.pe y krisrk10@gmail.com. Pendiente configurar OTP/política exacta de Shirube, sin ampliar acceso a otras apps.",
-      "status": "in_progress",
-      "evidence": "wrangler 4.144.0 whoami: OAuth válido; cuenta 57e820139ad231f48aa2f9fb7cc95074; lista de correos solicitada una vez. Access/R2 pendientes de verificar."
+      "description": "Preparación de cuenta terminada: panel autenticado con GitHub, OTP existente verificado y app/política Shirube creadas; único Allow con correos exactos de worker/access-policy.json. Worker temporal 503 protegido; usuario confirmó PIN y captura 503. C04/C15 de producto siguen incompletas.",
+      "status": "done",
+      "evidence": "docs/funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima; output/verification/cloudflare-access-preparation-20261023.json; output/verification/cloudflare-login-preparation-20261023.json"
     },
     {
       "id": "EXT-02",
       "neededBy": "C15",
-      "description": "R2 habilitado por usuario; GET buckets exit éxito, sin buckets. Bucket privado de Shirube pendiente de crear; agente de configuración C04 activo.",
-      "status": "in_progress"
+      "description": "R2 shirube-audio Standard creado y verificado privado: r2.dev deshabilitado y sin dominios públicos. Binding AUDIO configurado. Sin medios subidos; C15 conserva integración/QA del producto pendientes.",
+      "status": "done",
+      "evidence": "output/verification/cloudflare-preparation-20261023.json; wrangler.jsonc"
     },
     {
       "id": "EXT-03",
@@ -190,7 +191,12 @@
       ],
       "commits": [],
       "evidence": [
-        "output/verification/c04-access-app-attempt.json"
+        "output/verification/c04-access-app-attempt.json",
+        "output/verification/cloudflare-preparation-20261023.json",
+        "output/verification/cloudflare-access-preparation-20261023.json",
+        "output/verification/cloudflare-login-preparation-20261023.json",
+        "docs/funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima",
+        "output/verification/cloudflare-worker-preparation-20261023.json"
       ],
       "blocker": null
     },
@@ -717,8 +723,10 @@
     "date": "2026-10-23",
     "status": "paused",
     "generalGoalStatus": "paused",
-    "reason": "Pausa expresa de todo; nuevo chat de preparación de Cloudflare espera la frase Preparar Cloudflare.",
+    "reason": "Cierre general pausado por el usuario; preparación Cloudflare separada ya terminada. No reanudar C00–C16 sin orden expresa.",
     "handoff": "docs/plan-maestro/relevo-preparacion-cloudflare.md",
-    "setupThreadId": "mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4"
+    "setupThreadId": "mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4",
+    "setupStatus": "done",
+    "setupScope": "Solo infraestructura: D1/R2, Access/OTP y Worker temporal 503; no producto ni sync."
   }
 }

@@ -160,11 +160,11 @@ inventa repasos vencidos. El selector curricular completo sigue pendiente.
 
 El [plan C00–C16](../plan-maestro/plan-final-curso-completo.md) y [su cola](../plan-maestro/ejecucion-cierre.json) sustituyen la secuencia anterior. C00 recupera candidatos de foco/audio, C01 reduce repetición de checks y C02 corrige familias de errores. Motor/memoria, acceso privado, sincronización y producción continúan por sus dependencias, no por el orden de esta tabla.
 
-**Capacidades de cierre todavía propuestas, sin evidencia de implementación:**
+**Capacidades de cierre: contratos y estado comprobado por ámbito:**
 
 | ID | Contrato / propietario previsto | Evidencia y siguiente acción |
 |---|---|---|
-| ACCESO-01 | Hasta cinco identidades permitidas; JWT y propietario desde identidad verificada. Worker/API, D1 y Access. | [Contrato y propiedad C04 fijados](acceso-y-sincronizacion.md); Zero Trust Free activo, OTP/R2 y código pendientes. |
+| ACCESO-01 | Hasta cinco identidades permitidas; JWT y propietario desde identidad verificada. Worker/API, D1 y Access. | [Preparación de infraestructura verificada](acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima): D1 vacío, R2 privado, Access con dos correos/OTP y Worker temporal 503. Usuario confirmó PIN y captura 503; código/API/sync del producto pendientes. |
 | SYNC-01 | Eventos idempotentes, outbox durable, deltas/conflictos y progreso convergente sin mezclar cuentas. Store local + Worker API. | Pendiente C05, A07/A09; no equivale al backup actual. |
 | OFFLINE-01 | Reabrir app/lección descargada y guardar durante un corte; sincronizar al volver. Caché/service worker y estado de guardado. | Pendiente C05/C06, A10; IndexedDB local por sí solo no lo acredita. |
 | MEMORIA-02 | Vencimientos por objetivo/modalidad, eventos reales y reconstrucción determinista; sin calificación ficticia de ayuda/abiertas. Adaptador compartido con repasos. | Pendiente C03, A06; la cola observada actual no es espaciado. |
