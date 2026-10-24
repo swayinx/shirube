@@ -5421,6 +5421,27 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d05.yasui",
+      "form": "安い",
+      "reading": "やすい",
+      "meaning": "barato; de precio bajo",
+      "meanings": [
+        "barato",
+        "económico",
+        "de precio bajo"
+      ],
+      "forms": [
+        "やすい"
+      ],
+      "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 安, ausente del canónico anterior. No se cuenta como lema nuevo.",
+      "source": "JMdict:1153670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "word.n5.d05.okane",
       "form": "お金",
       "reading": "おかね",
@@ -10478,6 +10499,25 @@
       ],
       "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
       "source": "JMdict:1412640 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.yomu",
+      "form": "読む",
+      "reading": "よむ",
+      "meaning": "leer",
+      "meanings": [
+        "leer"
+      ],
+      "forms": [
+        "よむ"
+      ],
+      "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 読, ausente del canónico anterior. No se cuenta como lema nuevo.",
+      "source": "JMdict:1559940 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -26750,13 +26790,13 @@
     {
       "id": "word.n4.d02.douri",
       "form": "通り",
-      "reading": "どうり",
+      "reading": "どおり",
       "meaning": "según",
       "meanings": [
         "según"
       ],
       "forms": [
-        "どうり"
+        "どおり"
       ],
       "context": "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
       "source": "Candidato JMdict NG/OpenJLPT 1432930 (jmdict-kanji-frequency; etiquetas ichi1,news1,nf05); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -64371,6 +64411,90 @@
       }
     },
     {
+      "id": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.written-form-production",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 安い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n5.d05.okane.lexical-meaning-retrieval",
       "itemId": "word.n5.d05.okane",
       "unitId": "ud.n5.d05.food-shopping-transaction",
@@ -95540,6 +95664,162 @@
       "review": {
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.yomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.written-form-production",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 読む antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.yomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -167553,16 +167833,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {
@@ -167605,16 +167891,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {
@@ -232489,14 +232781,15 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué bebida prefiere? Responde en japonés y usa el texto como evidencia.",
-          "stimulus": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+          "prompt": "¿Qué producto señala como cercano a quien habla? Responde en japonés usando el texto.",
+          "stimulus": "スーパー\nこれはミルクです。あれはアイスです。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "コーヒーはジュースよりすきです。",
+          "modelAnswer": "ミルクです。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: コーヒーはジュースよりすきです。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
+            "Interpreta これ como referente cercano a quien habla.",
+            "Identifica el producto de esa frase.",
+            "No confunde el referente con el señalado mediante あれ."
           ],
           "textRef": "text.n5.d01.reading.01",
           "payloadLoading": "deferred"
@@ -232512,14 +232805,15 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué dos bebidas compara? Responde en japonés y usa el texto como evidencia.",
-          "stimulus": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+          "prompt": "¿Qué producto señala como alejado de ambas personas? Responde en japonés usando el texto.",
+          "stimulus": "スーパー\nこれはミルクです。あれはアイスです。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "コーヒーとジュースがあります。",
+          "modelAnswer": "アイスです。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: コーヒーとジュースがあります。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
+            "Interpreta あれ como referente alejado de ambas personas.",
+            "Identifica el producto correspondiente.",
+            "No añade una preferencia que el cartel no expresa."
           ],
           "textRef": "text.n5.d01.reading.01",
           "payloadLoading": "deferred"
@@ -233522,14 +233816,15 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué come? Responde en japonés y usa el texto como evidencia.",
-          "stimulus": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+          "prompt": "¿Qué dos cosas señala como cercanas a quien habla? Escribe sus nombres en japonés usando el texto.",
+          "stimulus": "これはサンドイッチです。あれはテレビです。これはテーブルです。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "サラダとスープをたべます。",
+          "modelAnswer": "サンドイッチ、テーブル。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: サラダとスープをたべます。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
+            "Identifica los dos referentes presentados con これ.",
+            "Incluye ambos nombres, sin depender de un orden fijo.",
+            "No incluye el referente presentado con あれ."
           ],
           "textRef": "text.n5.d01.reading.02",
           "payloadLoading": "deferred"
@@ -233545,14 +233840,15 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Cuándo come el pastel? Responde en japonés y usa el texto como evidencia.",
-          "stimulus": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+          "prompt": "¿Qué objeto señala como alejado de ambas personas? Responde en japonés usando el texto.",
+          "stimulus": "これはサンドイッチです。あれはテレビです。これはテーブルです。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "ケーキはあとでたべます。",
+          "modelAnswer": "テレビです。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: ケーキはあとでたべます。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
+            "Interpreta el referente de あれ.",
+            "Identifica テレビ como ese objeto.",
+            "No añade una acción ni una comida que no aparezca en el texto."
           ],
           "textRef": "text.n5.d01.reading.02",
           "payloadLoading": "deferred"
@@ -267683,6 +267979,8 @@
         "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
         "obj.word.n5.d05.mikan.written-form-production",
         "obj.word.n5.d05.mikan.listening-comprehension",
+        "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+        "obj.word.n5.d04.amai.written-form-production",
         "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
         "obj.word.n5.d05.g2.06.nikuya.written-form-production"
       ],
@@ -268470,6 +268768,83 @@
           },
           "prompt": "Escribe la forma japonesa correspondiente al significado.",
           "stimulus": "carnicería",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.amai.meaning.guided",
+          "itemId": "word.n5.d04.amai",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 甘い y escribe su significado.",
+          "stimulus": "甘い",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.amai.meaning.isolated",
+          "itemId": "word.n5.d04.amai",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 甘い.",
+          "stimulus": "甘い",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.amai.meaning.context",
+          "itemId": "word.n5.d04.amai",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «甘い» en esta oración.",
+          "stimulus": "甘い",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.amai.form.gloss",
+          "itemId": "word.n5.d04.amai",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.amai.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "dulce",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.amai.form.context",
+          "itemId": "word.n5.d04.amai",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.amai.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «dulce» según este contexto.",
+          "stimulus": "＿＿",
+          "evidenceRevision": 3,
           "payloadLoading": "deferred"
         }
       ]
@@ -270584,6 +270959,8 @@
         "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
         "obj.word.n5.d05.chuumon.written-form-production",
         "obj.word.n5.d05.chuumon.listening-comprehension",
+        "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+        "obj.word.n5.d04.oishii.written-form-production",
         "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
         "obj.word.n5.d05.mizu.written-form-production",
         "obj.word.n5.d05.mizu.kana-structure-retrieval",
@@ -271673,6 +272050,83 @@
           ],
           "textRef": "text.n5.d05.reading.01",
           "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.oishii.meaning.guided",
+          "itemId": "word.n5.d04.oishii",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa おいしい y escribe su significado.",
+          "stimulus": "おいしい",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.oishii.meaning.isolated",
+          "itemId": "word.n5.d04.oishii",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de おいしい.",
+          "stimulus": "おいしい",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.oishii.meaning.context",
+          "itemId": "word.n5.d04.oishii",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «おいしい» en esta oración.",
+          "stimulus": "おいしい",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.oishii.form.gloss",
+          "itemId": "word.n5.d04.oishii",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.oishii.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "sabroso",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.oishii.form.context",
+          "itemId": "word.n5.d04.oishii",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.oishii.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «sabroso» según este contexto.",
+          "stimulus": "＿＿",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
         }
       ]
     },
@@ -271690,6 +272144,12 @@
         "obj.word.n5.d05.nedan.lexical-meaning-retrieval",
         "obj.word.n5.d05.nedan.written-form-production",
         "obj.word.n5.d05.nedan.listening-comprehension",
+        "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+        "obj.word.n5.d05.yasui.written-form-production",
+        "obj.word.n5.d05.yasui.kana-structure-retrieval",
+        "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+        "obj.word.n5.d04.takai.written-form-production",
+        "obj.word.n5.d04.takai.kana-structure-retrieval",
         "obj.word.n5.d05.hyakuen.lexical-meaning-retrieval",
         "obj.word.n5.d05.hyakuen.written-form-production",
         "obj.word.n5.d05.hyakuen.kana-structure-retrieval",
@@ -271731,17 +272191,19 @@
           "payloadLoading": "deferred"
         },
         {
-          "id": "word.n5.d04.yasui",
+          "id": "word.n5.d05.yasui",
           "form": "安い",
           "reading": "やすい",
-          "meaning": "barato",
+          "meaning": "barato; de precio bajo",
           "meanings": [
-            "barato"
+            "barato",
+            "económico",
+            "de precio bajo"
           ],
           "forms": [
             "やすい"
           ],
-          "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 安, ausente del canónico anterior. No se cuenta como lema nuevo.",
           "source": "JMdict:1153670 (https://www.edrdg.org/edrdg/licence.html)",
           "review": {
             "status": "draft",
@@ -272631,6 +273093,270 @@
           "prompt": "Escucha la oración y escribe su significado en español.",
           "acceptedAnswers": [
             "うどん cuesta trescientos yenes."
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.meaning.guided",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 安い y escribe su significado.",
+          "stimulus": "安い",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.meaning.isolated",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 安い.",
+          "stimulus": "安い",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.meaning.context",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «安い» en esta oración.",
+          "stimulus": "安い",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.form.gloss",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.yasui.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "barato; de precio bajo",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.form.context",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.yasui.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «barato; de precio bajo» según este contexto.",
+          "stimulus": "＿＿",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.reading.guided",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «安い» en el contexto.",
+          "stimulus": "安い",
+          "acceptedAnswers": [
+            "やすい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.reading.isolated",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «安い» en el contexto.",
+          "stimulus": "安い",
+          "acceptedAnswers": [
+            "やすい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.yasui.reading.context",
+          "itemId": "word.n5.d05.yasui",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «安い» en el contexto.",
+          "stimulus": "安い",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "やすい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.meaning.guided",
+          "itemId": "word.n5.d04.takai",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 高い y escribe su significado.",
+          "stimulus": "高い",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.meaning.isolated",
+          "itemId": "word.n5.d04.takai",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 高い.",
+          "stimulus": "高い",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.meaning.context",
+          "itemId": "word.n5.d04.takai",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «高い» en esta oración.",
+          "stimulus": "高い",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.form.gloss",
+          "itemId": "word.n5.d04.takai",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.takai.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "caro; de precio alto",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.form.context",
+          "itemId": "word.n5.d04.takai",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.takai.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «caro; de precio alto» según este contexto.",
+          "stimulus": "＿＿",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.reading.guided",
+          "itemId": "word.n5.d04.takai",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d04.takai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高い» en el contexto.",
+          "stimulus": "高い",
+          "acceptedAnswers": [
+            "たかい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.reading.isolated",
+          "itemId": "word.n5.d04.takai",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.takai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高い» en el contexto.",
+          "stimulus": "高い",
+          "acceptedAnswers": [
+            "たかい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d05.takai.reading.context",
+          "itemId": "word.n5.d04.takai",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.takai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高い» en el contexto.",
+          "stimulus": "高い",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "たかい"
           ],
           "payloadLoading": "deferred"
         }
@@ -282053,6 +282779,8 @@
         "obj.word.n5.d06.neru.lexical-meaning-retrieval",
         "obj.word.n5.d06.neru.written-form-production",
         "obj.word.n5.d06.neru.listening-comprehension",
+        "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+        "obj.word.n5.d04.okiru.written-form-production",
         "obj.word.n5.d06.tsukuru.lexical-meaning-retrieval",
         "obj.word.n5.d06.tsukuru.written-form-production",
         "obj.word.n5.d06.tsukuru.listening-comprehension",
@@ -282750,6 +283478,83 @@
           "acceptedAnswers": [
             "Leo un libro."
           ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d06.okiru.meaning.guided",
+          "itemId": "word.n5.d04.okiru",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 起きる y escribe su significado.",
+          "stimulus": "起きる",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d06.okiru.meaning.isolated",
+          "itemId": "word.n5.d04.okiru",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 起きる.",
+          "stimulus": "起きる",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d06.okiru.meaning.context",
+          "itemId": "word.n5.d04.okiru",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «起きる» en esta oración.",
+          "stimulus": "朝起きます。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d06.okiru.form.gloss",
+          "itemId": "word.n5.d04.okiru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.okiru.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "levantarse; despertarse",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d06.okiru.form.context",
+          "itemId": "word.n5.d04.okiru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d04.okiru.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «levantarse; despertarse» según este contexto.",
+          "stimulus": "朝起きます。",
+          "evidenceRevision": 2,
           "payloadLoading": "deferred"
         }
       ]
@@ -288062,7 +288867,11 @@
         "obj.word.n5.d07.fune.listening-comprehension",
         "obj.word.n5.d07.koutsuu.lexical-meaning-retrieval",
         "obj.word.n5.d07.koutsuu.written-form-production",
-        "obj.word.n5.d07.koutsuu.listening-comprehension"
+        "obj.word.n5.d07.koutsuu.listening-comprehension",
+        "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+        "obj.word.n5.d01.basu.written-form-production",
+        "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+        "obj.word.n5.d01.takushii.written-form-production"
       ],
       "coverTone": "vocabulary",
       "items": [
@@ -288925,6 +289734,160 @@
             "El transporte es conveniente."
           ],
           "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.basu.meaning.guided",
+          "itemId": "word.n5.d01.basu",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa バス y escribe su significado.",
+          "stimulus": "バス",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.basu.meaning.isolated",
+          "itemId": "word.n5.d01.basu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de バス.",
+          "stimulus": "バス",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.basu.meaning.context",
+          "itemId": "word.n5.d01.basu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «バス» en esta oración.",
+          "stimulus": "バス",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.basu.form.gloss",
+          "itemId": "word.n5.d01.basu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "autobús",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.basu.form.context",
+          "itemId": "word.n5.d01.basu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «autobús» según este contexto.",
+          "stimulus": "＿＿",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.takushii.meaning.guided",
+          "itemId": "word.n5.d01.takushii",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa タクシー y escribe su significado.",
+          "stimulus": "タクシー",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.takushii.meaning.isolated",
+          "itemId": "word.n5.d01.takushii",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de タクシー.",
+          "stimulus": "タクシー",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.takushii.meaning.context",
+          "itemId": "word.n5.d01.takushii",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «タクシー» en esta oración.",
+          "stimulus": "タクシー",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.takushii.form.gloss",
+          "itemId": "word.n5.d01.takushii",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.takushii.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "taxi",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.takushii.form.context",
+          "itemId": "word.n5.d01.takushii",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.takushii.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «taxi» según este contexto.",
+          "stimulus": "＿＿",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
         }
       ]
     },
@@ -288953,7 +289916,9 @@
         "obj.word.n5.d07.bansen.listening-comprehension",
         "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
         "obj.word.n5.d07.jikokuhyou.written-form-production",
-        "obj.word.n5.d07.jikokuhyou.listening-comprehension"
+        "obj.word.n5.d07.jikokuhyou.listening-comprehension",
+        "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+        "obj.word.n5.d02.eki.written-form-production"
       ],
       "coverTone": "vocabulary",
       "items": [
@@ -289637,6 +290602,83 @@
           "acceptedAnswers": [
             "Miro el horario."
           ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.eki.meaning.guided",
+          "itemId": "word.n5.d02.eki",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 駅 y escribe su significado.",
+          "stimulus": "駅",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.eki.meaning.isolated",
+          "itemId": "word.n5.d02.eki",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 駅.",
+          "stimulus": "駅",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.eki.meaning.context",
+          "itemId": "word.n5.d02.eki",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «駅» en esta oración.",
+          "stimulus": "駅",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.eki.form.gloss",
+          "itemId": "word.n5.d02.eki",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d02.eki.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "estación",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d07.eki.form.context",
+          "itemId": "word.n5.d02.eki",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d02.eki.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «estación» según este contexto.",
+          "stimulus": "＿＿",
+          "evidenceRevision": 3,
           "payloadLoading": "deferred"
         }
       ]
@@ -300158,6 +301200,8 @@
         "obj.word.n5.d08.yamu.lexical-meaning-retrieval",
         "obj.word.n5.d08.yamu.written-form-production",
         "obj.word.n5.d08.yamu.listening-comprehension",
+        "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+        "obj.word.n5.d06.furu.written-form-production",
         "obj.pat.n5.d08.soshite-ga-connectors.written-structure-retrieval"
       ],
       "coverTone": "vocabulary",
@@ -300963,6 +302007,83 @@
           "acceptedAnswers": [
             "El verano es caluroso, pero el invierno es frío."
           ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d08.furu.meaning.guided",
+          "itemId": "word.n5.d06.furu",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 降る y escribe su significado.",
+          "stimulus": "降る",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d08.furu.meaning.isolated",
+          "itemId": "word.n5.d06.furu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 降る.",
+          "stimulus": "降る",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d08.furu.meaning.context",
+          "itemId": "word.n5.d06.furu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «降る» en esta oración.",
+          "stimulus": "雨が降ります。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d08.furu.form.gloss",
+          "itemId": "word.n5.d06.furu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d06.furu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "caer (lluvia o nieve)",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d08.furu.form.context",
+          "itemId": "word.n5.d06.furu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d06.furu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «caer (lluvia o nieve)» según este contexto.",
+          "stimulus": "雨が降ります。",
+          "evidenceRevision": 2,
           "payloadLoading": "deferred"
         }
       ]
@@ -302766,6 +303887,11 @@
         "obj.word.n5.d09.tobu.lexical-meaning-retrieval",
         "obj.word.n5.d09.tobu.written-form-production",
         "obj.word.n5.d09.tobu.listening-comprehension",
+        "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+        "obj.word.n5.d05.nomu.written-form-production",
+        "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+        "obj.word.n5.d09.yomu.written-form-production",
+        "obj.word.n5.d09.yomu.kana-structure-retrieval",
         "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
         "obj.word.n5.d09.g2.07.kiru.written-form-production",
         "obj.pat.n5.d09.mu-bu-nu-nde.written-structure-retrieval",
@@ -302850,18 +303976,18 @@
           "payloadLoading": "deferred"
         },
         {
-          "id": "word.n5.d06.yomu",
+          "id": "word.n5.d09.yomu",
           "form": "読む",
           "reading": "よむ",
-          "meaning": "leer; recitar",
+          "meaning": "leer",
           "meanings": [
             "leer"
           ],
           "forms": [
             "よむ"
           ],
-          "context": "Verbo godan de lectura; la forma cortés no pasada es 読みます.",
-          "source": "JMdict:1456360 (https://www.edrdg.org/edrdg/licence.html)",
+          "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 読, ausente del canónico anterior. No se cuenta como lema nuevo.",
+          "source": "JMdict:1559940 (https://www.edrdg.org/edrdg/licence.html)",
           "review": {
             "status": "draft",
             "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -303423,6 +304549,215 @@
             "No añade datos que el pasaje no afirma."
           ],
           "textRef": "text.n5.d09.reading.02",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.nomu.meaning.guided",
+          "itemId": "word.n5.d05.nomu",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 飲む y escribe su significado.",
+          "stimulus": "飲む",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.nomu.meaning.isolated",
+          "itemId": "word.n5.d05.nomu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 飲む.",
+          "stimulus": "飲む",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.nomu.meaning.context",
+          "itemId": "word.n5.d05.nomu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «飲む» en esta oración.",
+          "stimulus": "水を飲みます。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.nomu.form.gloss",
+          "itemId": "word.n5.d05.nomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.nomu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "beber",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.nomu.form.context",
+          "itemId": "word.n5.d05.nomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.nomu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «beber» según este contexto.",
+          "stimulus": "水を飲みます。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.meaning.guided",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 読む y escribe su significado.",
+          "stimulus": "読む",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.meaning.isolated",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 読む.",
+          "stimulus": "読む",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.meaning.context",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «読む» en esta oración.",
+          "stimulus": "本を読みます。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.form.gloss",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d09.yomu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "leer",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.form.context",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d09.yomu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «leer» según este contexto.",
+          "stimulus": "本を読みます。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.reading.guided",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «読む» en el contexto.",
+          "stimulus": "読む",
+          "acceptedAnswers": [
+            "よむ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.reading.isolated",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «読む» en el contexto.",
+          "stimulus": "読む",
+          "acceptedAnswers": [
+            "よむ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n5.d09.yomu.reading.context",
+          "itemId": "word.n5.d09.yomu",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «読む» en el contexto.",
+          "stimulus": "本を読みます。",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "よむ"
+          ],
           "payloadLoading": "deferred"
         }
       ]
@@ -407745,12 +409080,13 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "Responde en japonés: ¿qué se hace después de salir a un lugar seguro y qué se prepara de antemano?",
-          "stimulus": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+          "prompt": "Responde en japonés: ¿qué comprueba desde un lugar seguro y qué prepara de antemano?",
+          "stimulus": "地震の時は、まず体を守ります。あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+          "modelAnswer": "あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
           "selfCheckCriteria": [
-            "Indica que sale cuando deja de temblar y comprueba si hay fuego desde un lugar seguro.",
+            "Indica que comprueba si hay fuego desde un lugar seguro.",
             "Menciona los objetos que se preparan para salir.",
             "No añade acciones ausentes del pasaje."
           ],
@@ -407769,12 +409105,13 @@
             "input": "keyboard"
           },
           "prompt": "Responde en japonés: ¿qué hace primero cuando ocurre un sismo?",
-          "stimulus": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+          "stimulus": "地震の時は、まず体を守ります。あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "まず体を守ります。揺れが止まったら外へ出ます。",
+          "modelAnswer": "まず体を守ります。",
           "selfCheckCriteria": [
             "Indica que primero protege el cuerpo.",
-            "Indica que sale cuando deja de temblar.",
+            "Distingue la primera acción de las comprobaciones posteriores.",
             "Responde con información del pasaje."
           ],
           "textRef": "text.n4.d01.earthquake-preparation",
@@ -407968,15 +409305,15 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿A dónde propone salir primero la vecina?",
+          "prompt": "¿Qué propone hacer primero la vecina?",
           "acceptedAnswers": [
-            "al exterior",
-            "afuera",
-            "fuera",
-            "salir al exterior",
-            "salir afuera"
+            "proteger el cuerpo",
+            "protegerse",
+            "proteger su cuerpo",
+            "proteger nuestro cuerpo",
+            "proteger el cuerpo primero"
           ],
-          "evidenceRevision": 2,
+          "evidenceRevision": 3,
           "textRef": "text.n4.d01.emergency-dialogue",
           "payloadLoading": "deferred"
         },
@@ -407991,13 +409328,13 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué revisará la vecina cuando deje de temblar?",
+          "prompt": "¿Qué revisará después la vecina?",
           "acceptedAnswers": [
             "el origen del fuego",
             "el fuego",
             "la fuente del fuego"
           ],
-          "evidenceRevision": 2,
+          "evidenceRevision": 3,
           "textRef": "text.n4.d01.emergency-dialogue",
           "payloadLoading": "deferred"
         }
@@ -417335,13 +418672,13 @@
         {
           "id": "word.n4.d02.douri",
           "form": "通り",
-          "reading": "どうり",
+          "reading": "どおり",
           "meaning": "según",
           "meanings": [
             "según"
           ],
           "forms": [
-            "どうり"
+            "どおり"
           ],
           "context": "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
           "source": "Candidato JMdict NG/OpenJLPT 1432930 (jmdict-kanji-frequency; etiquetas ichi1,news1,nf05); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -417690,7 +419027,8 @@
           },
           "prompt": "Observa 通り y escribe su significado.",
           "stimulus": "通り",
-          "payloadLoading": "deferred"
+          "payloadLoading": "deferred",
+          "evidenceRevision": 2
         },
         {
           "id": "content.word.n4.d02.douri.meaning.isolated",
@@ -417705,7 +419043,8 @@
           },
           "prompt": "Escribe el significado de 通り.",
           "stimulus": "通り",
-          "payloadLoading": "deferred"
+          "payloadLoading": "deferred",
+          "evidenceRevision": 2
         },
         {
           "id": "content.word.n4.d02.douri.meaning.context",
@@ -417719,8 +419058,8 @@
             "input": "keyboard"
           },
           "prompt": "Escribe en español qué significa «通り» en esta oración.",
-          "stimulus": "計画の通りに進みます。",
-          "evidenceRevision": 2,
+          "stimulus": "計画通りに進みます。",
+          "evidenceRevision": 3,
           "payloadLoading": "deferred"
         },
         {
@@ -417736,7 +419075,8 @@
           },
           "prompt": "Escribe la forma japonesa correspondiente al significado.",
           "stimulus": "según",
-          "payloadLoading": "deferred"
+          "payloadLoading": "deferred",
+          "evidenceRevision": 2
         },
         {
           "id": "content.word.n4.d02.douri.form.context",
@@ -417750,8 +419090,8 @@
             "input": "keyboard"
           },
           "prompt": "Escribe en japonés la forma de diccionario que corresponde a «según» según este contexto.",
-          "stimulus": "計画の＿＿に進みます。",
-          "evidenceRevision": 3,
+          "stimulus": "計画＿＿に進みます。",
+          "evidenceRevision": 4,
           "payloadLoading": "deferred"
         },
         {
@@ -417768,9 +419108,10 @@
           "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
           "stimulus": "通り",
           "acceptedAnswers": [
-            "どうり"
+            "どおり"
           ],
-          "payloadLoading": "deferred"
+          "payloadLoading": "deferred",
+          "evidenceRevision": 2
         },
         {
           "id": "content.word.n4.d02.douri.reading.isolated",
@@ -417786,9 +419127,10 @@
           "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
           "stimulus": "通り",
           "acceptedAnswers": [
-            "どうり"
+            "どおり"
           ],
-          "payloadLoading": "deferred"
+          "payloadLoading": "deferred",
+          "evidenceRevision": 2
         },
         {
           "id": "content.word.n4.d02.douri.reading.context",
@@ -417802,10 +419144,10 @@
             "input": "keyboard"
           },
           "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
-          "stimulus": "計画の通りに進みます。",
-          "evidenceRevision": 2,
+          "stimulus": "計画通りに進みます。",
+          "evidenceRevision": 3,
           "acceptedAnswers": [
-            "どうり"
+            "どおり"
           ],
           "payloadLoading": "deferred"
         },
@@ -418431,7 +419773,8 @@
             "input": "keyboard"
           },
           "prompt": "Responde en japonés: ¿en qué actividad piensa participar?",
-          "stimulus": "今週は大会とコンテストがあります。私は大会に出場するつもりです。そのあとで、作品の上映を見ようと思います。",
+          "stimulus": "今週は大会とコンテストがあります。わたしは大会に出場するつもりです。そのあとで、作品の上映を見ようと思います。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "大会に出場するつもりです。",
           "selfCheckCriteria": [
@@ -418454,7 +419797,8 @@
             "input": "keyboard"
           },
           "prompt": "Responde en japonés: ¿qué propone hacer después?",
-          "stimulus": "今週は大会とコンテストがあります。私は大会に出場するつもりです。そのあとで、作品の上映を見ようと思います。",
+          "stimulus": "今週は大会とコンテストがあります。わたしは大会に出場するつもりです。そのあとで、作品の上映を見ようと思います。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "作品の上映を見ようと思います。",
           "selfCheckCriteria": [
@@ -429026,7 +430370,8 @@
             "input": "keyboard"
           },
           "prompt": "Responde en japonés: ¿dónde aprende la técnica y qué necesita?",
-          "stimulus": "私は研究室で技術を習っています。一人でできない作業があるので、教員に説明してもらいます。",
+          "stimulus": "わたしは研究室で技術を習っています。一人でできない作業があるので、教員に説明してもらいます。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "研究室で技術を習っています。一人でできない作業があるので、教員に説明してもらいます。",
           "selfCheckCriteria": [
@@ -429049,7 +430394,8 @@
             "input": "keyboard"
           },
           "prompt": "Responde en japonés: ¿por qué pide una explicación?",
-          "stimulus": "私は研究室で技術を習っています。一人でできない作業があるので、教員に説明してもらいます。",
+          "stimulus": "わたしは研究室で技術を習っています。一人でできない作業があるので、教員に説明してもらいます。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "一人でできない作業があるからです。",
           "selfCheckCriteria": [
@@ -429072,7 +430418,8 @@
             "input": "keyboard"
           },
           "prompt": "Responde en japonés: ¿qué favor recibió la persona?",
-          "stimulus": "隣の人が、私が忘れた持ち物を家まで届けてくれました。私はお礼を言いました。今度は、私がその人の世話をするつもりです。",
+          "stimulus": "隣の人が、わたしが忘れた持ち物を家まで届けてくれました。わたしはお礼を言いました。今度は、わたしがその人の世話をするつもりです。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "忘れた持ち物を家まで届けてくれました。",
           "selfCheckCriteria": [
@@ -429095,7 +430442,8 @@
             "input": "keyboard"
           },
           "prompt": "Responde en japonés: ¿qué piensa hacer después?",
-          "stimulus": "隣の人が、私が忘れた持ち物を家まで届けてくれました。私はお礼を言いました。今度は、私がその人の世話をするつもりです。",
+          "stimulus": "隣の人が、わたしが忘れた持ち物を家まで届けてくれました。わたしはお礼を言いました。今度は、わたしがその人の世話をするつもりです。",
+          "evidenceRevision": 2,
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "今度は、その人の世話をするつもりです。",
           "selfCheckCriteria": [
@@ -467654,12 +469002,20 @@
       "coverStatus": "pending-selection",
       "payloadLoading": "deferred",
       "introducedObjectiveIds": [
+        "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+        "obj.word.n5.d05.kau.written-form-production",
+        "obj.word.n5.d05.kau.kana-structure-retrieval",
+        "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+        "obj.word.n5.d05.uru.written-form-production",
+        "obj.word.n5.d05.uru.kana-structure-retrieval",
         "obj.word.n4.d07.45.lexical-meaning-retrieval",
         "obj.word.n4.d07.45.written-form-production",
         "obj.word.n4.d07.45.kana-structure-retrieval",
         "obj.word.n4.d07.46.lexical-meaning-retrieval",
         "obj.word.n4.d07.46.written-form-production",
         "obj.word.n4.d07.46.kana-structure-retrieval",
+        "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+        "obj.word.n5.d01.basu.written-form-production",
         "obj.word.n4.d07.48.lexical-meaning-retrieval",
         "obj.word.n4.d07.48.written-form-production",
         "obj.word.n4.d07.48.kana-structure-retrieval",
@@ -468401,6 +469757,347 @@
             "ごれんらくします",
             "ごれんらくいたします"
           ],
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.meaning.guided",
+          "itemId": "word.n5.d05.kau",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 買う y escribe su significado.",
+          "stimulus": "買う",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.meaning.isolated",
+          "itemId": "word.n5.d05.kau",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 買う.",
+          "stimulus": "買う",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.meaning.context",
+          "itemId": "word.n5.d05.kau",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «買う» en esta oración.",
+          "stimulus": "旅行の前に切符を買いました。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.form.gloss",
+          "itemId": "word.n5.d05.kau",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kau.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "comprar",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.form.context",
+          "itemId": "word.n5.d05.kau",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kau.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «comprar» según este contexto.",
+          "stimulus": "旅行の前に切符を買いました。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.reading.guided",
+          "itemId": "word.n5.d05.kau",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.kau.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «買う» en el contexto.",
+          "stimulus": "買う",
+          "acceptedAnswers": [
+            "かう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.reading.isolated",
+          "itemId": "word.n5.d05.kau",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kau.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «買う» en el contexto.",
+          "stimulus": "買う",
+          "acceptedAnswers": [
+            "かう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.43.reading.context",
+          "itemId": "word.n5.d05.kau",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kau.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «買う» en el contexto.",
+          "stimulus": "旅行の前に切符を買いました。",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "かう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.meaning.guided",
+          "itemId": "word.n5.d05.uru",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 売る y escribe su significado.",
+          "stimulus": "売る",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.meaning.isolated",
+          "itemId": "word.n5.d05.uru",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 売る.",
+          "stimulus": "売る",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.meaning.context",
+          "itemId": "word.n5.d05.uru",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «売る» en esta oración.",
+          "stimulus": "駅の店で切手を売っています。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.form.gloss",
+          "itemId": "word.n5.d05.uru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.uru.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "vender",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.form.context",
+          "itemId": "word.n5.d05.uru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.uru.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «vender» según este contexto.",
+          "stimulus": "駅の店で切手を売っています。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.reading.guided",
+          "itemId": "word.n5.d05.uru",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.uru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «売る» en el contexto.",
+          "stimulus": "売る",
+          "acceptedAnswers": [
+            "うる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.reading.isolated",
+          "itemId": "word.n5.d05.uru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.uru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «売る» en el contexto.",
+          "stimulus": "売る",
+          "acceptedAnswers": [
+            "うる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.44.reading.context",
+          "itemId": "word.n5.d05.uru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.uru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «売る» en el contexto.",
+          "stimulus": "駅の店で切手を売っています。",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "うる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.47.meaning.guided",
+          "itemId": "word.n5.d01.basu",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa バス y escribe su significado.",
+          "stimulus": "バス",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.47.meaning.isolated",
+          "itemId": "word.n5.d01.basu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de バス.",
+          "stimulus": "バス",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.47.meaning.context",
+          "itemId": "word.n5.d01.basu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «バス» en esta oración.",
+          "stimulus": "雨の日は、駅までバスに乗ります。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.47.form.gloss",
+          "itemId": "word.n5.d01.basu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "autobús",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d07.47.form.context",
+          "itemId": "word.n5.d01.basu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «autobús» según este contexto.",
+          "stimulus": "雨の日は、駅まで＿＿に乗ります。",
           "evidenceRevision": 3,
           "payloadLoading": "deferred"
         }
@@ -479640,7 +481337,11 @@
         "obj.word.n4.d08.59.kana-structure-retrieval",
         "obj.word.n4.d08.60.lexical-meaning-retrieval",
         "obj.word.n4.d08.60.written-form-production",
-        "obj.word.n4.d08.60.kana-structure-retrieval"
+        "obj.word.n4.d08.60.kana-structure-retrieval",
+        "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+        "obj.word.n5.d12.g2.02.zutto.written-form-production",
+        "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+        "obj.word.n5.d12.motto.written-form-production"
       ],
       "coverTone": "mixed",
       "items": [
@@ -480287,6 +481988,160 @@
           "acceptedAnswers": [
             "こうほう"
           ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.61.meaning.guided",
+          "itemId": "word.n5.d12.g2.02.zutto",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa ずっと y escribe su significado.",
+          "stimulus": "ずっと",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.61.meaning.isolated",
+          "itemId": "word.n5.d12.g2.02.zutto",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de ずっと.",
+          "stimulus": "ずっと",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.61.meaning.context",
+          "itemId": "word.n5.d12.g2.02.zutto",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «ずっと» en esta oración.",
+          "stimulus": "駅から海岸までずっと歩きました。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.61.form.gloss",
+          "itemId": "word.n5.d12.g2.02.zutto",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.g2.02.zutto.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "todo el tiempo; continuamente",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.61.form.context",
+          "itemId": "word.n5.d12.g2.02.zutto",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.g2.02.zutto.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «todo el tiempo; continuamente» según este contexto.",
+          "stimulus": "駅から海岸まで＿＿歩きました。",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.62.meaning.guided",
+          "itemId": "word.n5.d12.motto",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa もっと y escribe su significado.",
+          "stimulus": "もっと",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.62.meaning.isolated",
+          "itemId": "word.n5.d12.motto",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de もっと.",
+          "stimulus": "もっと",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.62.meaning.context",
+          "itemId": "word.n5.d12.motto",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «もっと» en esta oración.",
+          "stimulus": "もっと早く駅に来てください。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.62.form.gloss",
+          "itemId": "word.n5.d12.motto",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.motto.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "más; aún más",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d08.62.form.context",
+          "itemId": "word.n5.d12.motto",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d12.motto.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «más; aún más» según este contexto.",
+          "stimulus": "＿＿早く駅に来てください。",
+          "evidenceRevision": 3,
           "payloadLoading": "deferred"
         }
       ]
@@ -505611,6 +507466,9 @@
         "obj.word.n4.d11.32.lexical-meaning-retrieval",
         "obj.word.n4.d11.32.written-form-production",
         "obj.word.n4.d11.32.kana-structure-retrieval",
+        "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+        "obj.word.n5.d03.ko.written-form-production",
+        "obj.word.n5.d03.ko.kana-structure-retrieval",
         "obj.word.n4.d11.34.lexical-meaning-retrieval",
         "obj.word.n4.d11.34.written-form-production",
         "obj.word.n4.d11.34.kana-structure-retrieval",
@@ -506618,6 +508476,138 @@
           "stimulus": "机の上に本を置く / てある",
           "acceptedAnswers": [
             "つくえのうえにほんがおいてあります"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.meaning.guided",
+          "itemId": "word.n5.d03.ko",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 子 y escribe su significado.",
+          "stimulus": "子",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.meaning.isolated",
+          "itemId": "word.n5.d03.ko",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 子.",
+          "stimulus": "子",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.meaning.context",
+          "itemId": "word.n5.d03.ko",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «子» en esta oración.",
+          "stimulus": "その子は、すぐに眠りました。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.form.gloss",
+          "itemId": "word.n5.d03.ko",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d03.ko.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "niño; niña; hijo",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.form.context",
+          "itemId": "word.n5.d03.ko",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d03.ko.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «niño; niña; hijo» según este contexto.",
+          "stimulus": "その＿＿は、すぐに眠りました。",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.reading.guided",
+          "itemId": "word.n5.d03.ko",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d03.ko.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «子» en el contexto.",
+          "stimulus": "子",
+          "acceptedAnswers": [
+            "こ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.reading.isolated",
+          "itemId": "word.n5.d03.ko",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d03.ko.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «子» en el contexto.",
+          "stimulus": "子",
+          "acceptedAnswers": [
+            "こ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d11.33.reading.context",
+          "itemId": "word.n5.d03.ko",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d03.ko.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «子» en el contexto.",
+          "stimulus": "その子は、すぐに眠りました。",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "こ"
           ],
           "payloadLoading": "deferred"
         }
@@ -514736,6 +516726,12 @@
         "obj.word.n4.d12.22.lexical-meaning-retrieval",
         "obj.word.n4.d12.22.written-form-production",
         "obj.word.n4.d12.22.kana-structure-retrieval",
+        "obj.word.n5.d10.koukou.lexical-meaning-retrieval",
+        "obj.word.n5.d10.koukou.written-form-production",
+        "obj.word.n5.d10.koukou.kana-structure-retrieval",
+        "obj.word.n5.d10.koukousei.lexical-meaning-retrieval",
+        "obj.word.n5.d10.koukousei.written-form-production",
+        "obj.word.n5.d10.koukousei.kana-structure-retrieval",
         "obj.word.n4.d12.25.lexical-meaning-retrieval",
         "obj.word.n4.d12.25.written-form-production",
         "obj.word.n4.d12.25.kana-structure-retrieval",
@@ -515620,6 +517616,270 @@
           "stimulus": "先生の作品 / 拝見する（過去）",
           "acceptedAnswers": [
             "せんせいのさくひんをはいけんしました"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.meaning.guided",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d10.koukou.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 高校 y escribe su significado.",
+          "stimulus": "高校",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.meaning.isolated",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukou.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 高校.",
+          "stimulus": "高校",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.meaning.context",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukou.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «高校» en esta oración.",
+          "stimulus": "姉は、高校の先生です。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.form.gloss",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukou.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "secundaria superior; bachillerato",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.form.context",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukou.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «secundaria superior; bachillerato» según este contexto.",
+          "stimulus": "姉は、＿＿の先生です。",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.reading.guided",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d10.koukou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高校» en el contexto.",
+          "stimulus": "高校",
+          "acceptedAnswers": [
+            "こうこう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.reading.isolated",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高校» en el contexto.",
+          "stimulus": "高校",
+          "acceptedAnswers": [
+            "こうこう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.23.reading.context",
+          "itemId": "word.n5.d10.koukou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高校» en el contexto.",
+          "stimulus": "姉は、高校の先生です。",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "こうこう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.meaning.guided",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d10.koukousei.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 高校生 y escribe su significado.",
+          "stimulus": "高校生",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.meaning.isolated",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukousei.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 高校生.",
+          "stimulus": "高校生",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.meaning.context",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukousei.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «高校生» en esta oración.",
+          "stimulus": "娘は、高校生です。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.form.gloss",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukousei.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "estudiante de secundaria superior",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.form.context",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukousei.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «estudiante de secundaria superior» según este contexto.",
+          "stimulus": "娘は、＿＿です。",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.reading.guided",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d10.koukousei.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高校生» en el contexto.",
+          "stimulus": "高校生",
+          "acceptedAnswers": [
+            "こうこうせい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.reading.isolated",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukousei.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高校生» en el contexto.",
+          "stimulus": "高校生",
+          "acceptedAnswers": [
+            "こうこうせい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.24.reading.context",
+          "itemId": "word.n5.d10.koukousei",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d10.koukousei.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «高校生» en el contexto.",
+          "stimulus": "娘は、高校生です。",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "こうこうせい"
           ],
           "payloadLoading": "deferred"
         }
@@ -519018,6 +521278,9 @@
         "obj.word.n4.d12.51.lexical-meaning-retrieval",
         "obj.word.n4.d12.51.written-form-production",
         "obj.word.n4.d12.51.kana-structure-retrieval",
+        "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+        "obj.word.n5.d05.kome.written-form-production",
+        "obj.word.n5.d05.kome.kana-structure-retrieval",
         "obj.word.n4.d12.53.lexical-meaning-retrieval",
         "obj.word.n4.d12.53.written-form-production",
         "obj.word.n4.d12.53.kana-structure-retrieval",
@@ -519966,6 +522229,138 @@
           "evidenceRevision": 2,
           "acceptedAnswers": [
             "はやし"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.meaning.guided",
+          "itemId": "word.n5.d05.kome",
+          "kind": "meaning",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Observa 米 y escribe su significado.",
+          "stimulus": "米",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.meaning.isolated",
+          "itemId": "word.n5.d05.kome",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe el significado de 米.",
+          "stimulus": "米",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.meaning.context",
+          "itemId": "word.n5.d05.kome",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en español qué significa «米» en esta oración.",
+          "stimulus": "米を洗ってから、ご飯を炊きます。",
+          "evidenceRevision": 2,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.form.gloss",
+          "itemId": "word.n5.d05.kome",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kome.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe la forma japonesa correspondiente al significado.",
+          "stimulus": "arroz crudo",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.form.context",
+          "itemId": "word.n5.d05.kome",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kome.written-form-production",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en japonés la forma de diccionario que corresponde a «arroz crudo» según este contexto.",
+          "stimulus": "＿＿を洗ってから、ご飯を炊きます。",
+          "evidenceRevision": 3,
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.reading.guided",
+          "itemId": "word.n5.d05.kome",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n5.d05.kome.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «米» en el contexto.",
+          "stimulus": "米",
+          "acceptedAnswers": [
+            "こめ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.reading.isolated",
+          "itemId": "word.n5.d05.kome",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kome.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «米» en el contexto.",
+          "stimulus": "米",
+          "acceptedAnswers": [
+            "こめ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d12.52.reading.context",
+          "itemId": "word.n5.d05.kome",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n5.d05.kome.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de diccionario de «米» en el contexto.",
+          "stimulus": "米を洗ってから、ご飯を炊きます。",
+          "evidenceRevision": 2,
+          "acceptedAnswers": [
+            "こめ"
           ],
           "payloadLoading": "deferred"
         }
@@ -523522,6 +525917,9 @@
         "obj.word.n5.d05.nedan.lexical-meaning-retrieval",
         "obj.word.n5.d05.nedan.written-form-production",
         "obj.word.n5.d05.nedan.listening-comprehension",
+        "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+        "obj.word.n5.d05.yasui.written-form-production",
+        "obj.word.n5.d05.yasui.kana-structure-retrieval",
         "obj.word.n5.d05.okane.lexical-meaning-retrieval",
         "obj.word.n5.d05.okane.written-form-production",
         "obj.word.n5.d05.okane.kana-structure-retrieval",
@@ -525418,6 +527816,9 @@
         "obj.word.n5.d09.daidokoro.lexical-meaning-retrieval",
         "obj.word.n5.d09.daidokoro.written-form-production",
         "obj.word.n5.d09.daidokoro.listening-comprehension",
+        "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+        "obj.word.n5.d09.yomu.written-form-production",
+        "obj.word.n5.d09.yomu.kana-structure-retrieval",
         "obj.word.n5.d09.g2.01.tsukeru.lexical-meaning-retrieval",
         "obj.word.n5.d09.g2.01.tsukeru.written-form-production",
         "obj.word.n5.d09.g2.02.naraberu.lexical-meaning-retrieval",
@@ -542506,6 +544907,8 @@
             "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
             "obj.word.n5.d05.mikan.written-form-production",
             "obj.word.n5.d05.mikan.listening-comprehension",
+            "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+            "obj.word.n5.d04.amai.written-form-production",
             "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
             "obj.word.n5.d05.g2.06.nikuya.written-form-production"
           ],
@@ -542968,6 +545371,8 @@
             "word.n5.d05.g2.09.tenpura"
           ],
           "introducedObjectiveIds": [
+            "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+            "obj.word.n5.d04.oishii.written-form-production",
             "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
             "obj.word.n5.d05.mizu.written-form-production",
             "obj.word.n5.d05.mizu.kana-structure-retrieval",
@@ -543091,13 +545496,13 @@
           "title": "Observa las palabras y sus sentidos",
           "paragraphs": [
             "Precio de un artículo; para tarifas de servicios se usa con frecuencia 料金.",
-            "Valoración de precio bajo en esta lección; 安い puede expresar otros valores en otros contextos.",
+            "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 安, ausente del canónico anterior. No se cuenta como lema nuevo.",
             "Valoración de precio alto en esta lección; 高い también significa “alto”.",
             "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental."
           ],
           "itemIds": [
             "word.n5.d05.nedan",
-            "word.n5.d04.yasui",
+            "word.n5.d05.yasui",
             "word.n5.d04.takai",
             "word.n5.d05.hyakuen"
           ],
@@ -543105,6 +545510,12 @@
             "obj.word.n5.d05.nedan.lexical-meaning-retrieval",
             "obj.word.n5.d05.nedan.written-form-production",
             "obj.word.n5.d05.nedan.listening-comprehension",
+            "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+            "obj.word.n5.d05.yasui.written-form-production",
+            "obj.word.n5.d05.yasui.kana-structure-retrieval",
+            "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+            "obj.word.n5.d04.takai.written-form-production",
+            "obj.word.n5.d04.takai.kana-structure-retrieval",
             "obj.word.n5.d05.hyakuen.lexical-meaning-retrieval",
             "obj.word.n5.d05.hyakuen.written-form-production",
             "obj.word.n5.d05.hyakuen.kana-structure-retrieval",
@@ -543122,7 +545533,7 @@
             },
             {
               "id": "ex.word.n5.d05.yasui.1",
-              "itemId": "word.n5.d04.yasui",
+              "itemId": "word.n5.d05.yasui",
               "context": "安い",
               "note": "barato; de precio bajo",
               "segments": [
@@ -544773,6 +547184,8 @@
             "word.n5.d06.yomu"
           ],
           "introducedObjectiveIds": [
+            "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+            "obj.word.n5.d04.okiru.written-form-production",
             "obj.word.n5.d06.tsukuru.lexical-meaning-retrieval",
             "obj.word.n5.d06.tsukuru.written-form-production",
             "obj.word.n5.d06.tsukuru.listening-comprehension",
@@ -545952,7 +548365,11 @@
           "introducedObjectiveIds": [
             "obj.word.n5.d07.koutsuu.lexical-meaning-retrieval",
             "obj.word.n5.d07.koutsuu.written-form-production",
-            "obj.word.n5.d07.koutsuu.listening-comprehension"
+            "obj.word.n5.d07.koutsuu.listening-comprehension",
+            "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+            "obj.word.n5.d01.basu.written-form-production",
+            "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+            "obj.word.n5.d01.takushii.written-form-production"
           ],
           "examples": [
             {
@@ -546095,7 +548512,9 @@
             "obj.word.n5.d07.bansen.listening-comprehension",
             "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
             "obj.word.n5.d07.jikokuhyou.written-form-production",
-            "obj.word.n5.d07.jikokuhyou.listening-comprehension"
+            "obj.word.n5.d07.jikokuhyou.listening-comprehension",
+            "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+            "obj.word.n5.d02.eki.written-form-production"
           ],
           "examples": [
             {
@@ -548475,7 +550894,9 @@
             "obj.word.n5.d08.saku.listening-comprehension",
             "obj.word.n5.d08.yamu.lexical-meaning-retrieval",
             "obj.word.n5.d08.yamu.written-form-production",
-            "obj.word.n5.d08.yamu.listening-comprehension"
+            "obj.word.n5.d08.yamu.listening-comprehension",
+            "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+            "obj.word.n5.d06.furu.written-form-production"
           ],
           "examples": [
             {
@@ -549063,15 +551484,20 @@
           "title": "Aplica las palabras en contexto",
           "paragraphs": [
             "Reutilización contextual de una entrada canónica ya enseñada; no crea un objetivo nuevo.",
-            "Reutilización contextual de una entrada canónica ya enseñada; no crea un objetivo nuevo.",
+            "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 読, ausente del canónico anterior. No se cuenta como lema nuevo.",
             "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
           ],
           "itemIds": [
             "word.n5.d05.nomu",
-            "word.n5.d06.yomu",
+            "word.n5.d09.yomu",
             "word.n5.d09.g2.07.kiru"
           ],
           "introducedObjectiveIds": [
+            "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+            "obj.word.n5.d05.nomu.written-form-production",
+            "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+            "obj.word.n5.d09.yomu.written-form-production",
+            "obj.word.n5.d09.yomu.kana-structure-retrieval",
             "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
             "obj.word.n5.d09.g2.07.kiru.written-form-production"
           ],
@@ -549089,7 +551515,7 @@
             },
             {
               "id": "ex.word.n5.d09.yomu.1",
-              "itemId": "word.n5.d06.yomu",
+              "itemId": "word.n5.d09.yomu",
               "context": "本を読みます。",
               "note": "Leo un libro.",
               "segments": [
@@ -571252,10 +573678,10 @@
             {
               "id": "ex.word.n4.d02.douri.1",
               "itemId": "word.n4.d02.douri",
-              "context": "計画の通りに進みます。",
+              "context": "計画通りに進みます。",
               "note": "Avanzo según el plan.",
               "segments": [
-                "計画の",
+                "計画",
                 "通り",
                 "に進みます。"
               ]
@@ -579978,6 +582404,12 @@
             "word.n4.d07.46"
           ],
           "introducedObjectiveIds": [
+            "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+            "obj.word.n5.d05.kau.written-form-production",
+            "obj.word.n5.d05.kau.kana-structure-retrieval",
+            "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+            "obj.word.n5.d05.uru.written-form-production",
+            "obj.word.n5.d05.uru.kana-structure-retrieval",
             "obj.word.n4.d07.45.lexical-meaning-retrieval",
             "obj.word.n4.d07.45.written-form-production",
             "obj.word.n4.d07.45.kana-structure-retrieval",
@@ -580043,6 +582475,8 @@
             "word.n4.d07.49"
           ],
           "introducedObjectiveIds": [
+            "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+            "obj.word.n5.d01.basu.written-form-production",
             "obj.word.n4.d07.48.lexical-meaning-retrieval",
             "obj.word.n4.d07.48.written-form-production",
             "obj.word.n4.d07.48.kana-structure-retrieval",
@@ -582128,7 +584562,11 @@
           "introducedObjectiveIds": [
             "obj.word.n4.d08.60.lexical-meaning-retrieval",
             "obj.word.n4.d08.60.written-form-production",
-            "obj.word.n4.d08.60.kana-structure-retrieval"
+            "obj.word.n4.d08.60.kana-structure-retrieval",
+            "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+            "obj.word.n5.d12.g2.02.zutto.written-form-production",
+            "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+            "obj.word.n5.d12.motto.written-form-production"
           ],
           "examples": [
             {
@@ -586874,6 +589312,9 @@
             "word.n4.d11.35"
           ],
           "introducedObjectiveIds": [
+            "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+            "obj.word.n5.d03.ko.written-form-production",
+            "obj.word.n5.d03.ko.kana-structure-retrieval",
             "obj.word.n4.d11.34.lexical-meaning-retrieval",
             "obj.word.n4.d11.34.written-form-production",
             "obj.word.n4.d11.34.kana-structure-retrieval",
@@ -588423,6 +590864,12 @@
             "obj.word.n4.d12.22.lexical-meaning-retrieval",
             "obj.word.n4.d12.22.written-form-production",
             "obj.word.n4.d12.22.kana-structure-retrieval",
+            "obj.word.n5.d10.koukou.lexical-meaning-retrieval",
+            "obj.word.n5.d10.koukou.written-form-production",
+            "obj.word.n5.d10.koukou.kana-structure-retrieval",
+            "obj.word.n5.d10.koukousei.lexical-meaning-retrieval",
+            "obj.word.n5.d10.koukousei.written-form-production",
+            "obj.word.n5.d10.koukousei.kana-structure-retrieval",
             "obj.word.n4.d12.25.lexical-meaning-retrieval",
             "obj.word.n4.d12.25.written-form-production",
             "obj.word.n4.d12.25.kana-structure-retrieval"
@@ -589164,6 +591611,9 @@
             "obj.word.n4.d12.51.lexical-meaning-retrieval",
             "obj.word.n4.d12.51.written-form-production",
             "obj.word.n4.d12.51.kana-structure-retrieval",
+            "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+            "obj.word.n5.d05.kome.written-form-production",
+            "obj.word.n5.d05.kome.kana-structure-retrieval",
             "obj.word.n4.d12.53.lexical-meaning-retrieval",
             "obj.word.n4.d12.53.written-form-production",
             "obj.word.n4.d12.53.kana-structure-retrieval"

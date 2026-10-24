@@ -966,14 +966,15 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué come? Responde en japonés y usa el texto como evidencia.",
-      "stimulus": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+      "prompt": "¿Qué dos cosas señala como cercanas a quien habla? Escribe sus nombres en japonés usando el texto.",
+      "stimulus": "これはサンドイッチです。あれはテレビです。これはテーブルです。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "サラダとスープをたべます。",
+      "modelAnswer": "サンドイッチ、テーブル。",
       "selfCheckCriteria": [
-        "Responde con el dato pertinente: サラダとスープをたべます。",
-        "Incluye una información que aparece en el pasaje.",
-        "No añade datos que el pasaje no afirma."
+        "Identifica los dos referentes presentados con これ.",
+        "Incluye ambos nombres, sin depender de un orden fijo.",
+        "No incluye el referente presentado con あれ."
       ],
       "textRef": "text.n5.d01.reading.02",
       "payloadLoading": "deferred"
@@ -989,14 +990,15 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Cuándo come el pastel? Responde en japonés y usa el texto como evidencia.",
-      "stimulus": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+      "prompt": "¿Qué objeto señala como alejado de ambas personas? Responde en japonés usando el texto.",
+      "stimulus": "これはサンドイッチです。あれはテレビです。これはテーブルです。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "ケーキはあとでたべます。",
+      "modelAnswer": "テレビです。",
       "selfCheckCriteria": [
-        "Responde con el dato pertinente: ケーキはあとでたべます。",
-        "Incluye una información que aparece en el pasaje.",
-        "No añade datos que el pasaje no afirma."
+        "Interpreta el referente de あれ.",
+        "Identifica テレビ como ese objeto.",
+        "No añade una acción ni una comida que no aparezca en el texto."
       ],
       "textRef": "text.n5.d01.reading.02",
       "payloadLoading": "deferred"

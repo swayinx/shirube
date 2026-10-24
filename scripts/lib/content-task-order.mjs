@@ -16,6 +16,9 @@ export function preserveContentTaskPrefix(currentArtifact, nextArtifact) {
       if (previousTaskIds.has(task.id)) throw new Error(`${previous.id}: tarea previa duplicada ${task.id}.`);
       previousTaskIds.add(task.id);
       if (!nextTasks.has(task.id)) throw new Error(`${previous.id}: la proyección elimina o cambia la identidad de la tarea previa ${task.id}; requiere migración explícita.`);
+      const nextTask = nextTasks.get(task.id);
+      for (const field of ['itemId', 'kind', 'mode', 'objectiveId']) if (nextTask[field] !== task[field])
+        throw new Error(`${previous.id}: cambia ${field} de la tarea previa ${task.id}; requiere migración explícita.`);
     }
     next.tasks = [
       ...previous.tasks.map(task => nextTasks.get(task.id)),

@@ -865,6 +865,160 @@
         "El transporte es conveniente."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.basu.meaning.guided",
+      "itemId": "word.n5.d01.basu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa バス y escribe su significado.",
+      "stimulus": "バス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.basu.meaning.isolated",
+      "itemId": "word.n5.d01.basu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de バス.",
+      "stimulus": "バス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.basu.meaning.context",
+      "itemId": "word.n5.d01.basu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «バス» en esta oración.",
+      "stimulus": "バス",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.basu.form.gloss",
+      "itemId": "word.n5.d01.basu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "autobús",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.basu.form.context",
+      "itemId": "word.n5.d01.basu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «autobús» según este contexto.",
+      "stimulus": "＿＿",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.takushii.meaning.guided",
+      "itemId": "word.n5.d01.takushii",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa タクシー y escribe su significado.",
+      "stimulus": "タクシー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.takushii.meaning.isolated",
+      "itemId": "word.n5.d01.takushii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de タクシー.",
+      "stimulus": "タクシー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.takushii.meaning.context",
+      "itemId": "word.n5.d01.takushii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «タクシー» en esta oración.",
+      "stimulus": "タクシー",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.takushii.form.gloss",
+      "itemId": "word.n5.d01.takushii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.takushii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "taxi",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.takushii.form.context",
+      "itemId": "word.n5.d01.takushii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.takushii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «taxi» según este contexto.",
+      "stimulus": "＿＿",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1737,6 +1891,110 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.basu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d01.basu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.basu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.basu.written-form-production",
+      "itemId": "word.n5.d01.basu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de バス antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.takushii",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ku antes de word.n5.d01.takushii."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.shi antes de word.n5.d01.takushii."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ta antes de word.n5.d01.takushii."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.takushii."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.takushii.written-form-production",
+      "itemId": "word.n5.d01.takushii",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de タクシー antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1865,7 +2123,11 @@
         "introducedObjectiveIds": [
           "obj.word.n5.d07.koutsuu.lexical-meaning-retrieval",
           "obj.word.n5.d07.koutsuu.written-form-production",
-          "obj.word.n5.d07.koutsuu.listening-comprehension"
+          "obj.word.n5.d07.koutsuu.listening-comprehension",
+          "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.basu.written-form-production",
+          "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+          "obj.word.n5.d01.takushii.written-form-production"
         ],
         "examples": [
           {

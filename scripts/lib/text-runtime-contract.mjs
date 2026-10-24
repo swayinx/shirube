@@ -15,7 +15,7 @@ export function buildTextCharacterProviders(learningPathLessonIds, payloadByLess
         if (objective?.modality !== 'reading' || !/^(kana|kanji|word)\./u.test(objective.itemId ?? '')) continue;
         const item = items.get(objective.itemId);
         if (!item) continue;
-        const characters = [...[item.form, ...(item.forms ?? [])].filter(Boolean).join('')];
+        const characters = [...[item.form, item.reading].filter(Boolean).join('')];
         for (const character of new Set(characters.filter(value => presentedScripts.test(value)))) {
           if (!firstTaught.has(character)) firstTaught.set(character, lessonPosition.get(lessonId));
         }

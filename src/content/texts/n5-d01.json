@@ -9,11 +9,11 @@
       "kind": "reading",
       "lessonId": "batch.n5.d01.l02",
       "itemId": "pat.n5.d01.long-vowel",
-      "genre": "nota de cafetería",
+      "genre": "cartel de dos productos",
       "editorialIds": [
         "N5.26.1"
       ],
-      "body": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+      "body": "スーパー\nこれはミルクです。あれはアイスです。",
       "source": {
         "author": "Shirube",
         "reference": "temario-02-n5-n4.md#N5-26",
@@ -23,34 +23,36 @@
       "status": "validado",
       "review": {
         "status": "draft",
-        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana. C02 2026-10-23: retirados referentes futuros de la secuencia; revisión humana pendiente."
       },
       "tasks": [
         {
           "id": "text.task.n5.d01.reading.01.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué bebida prefiere? Responde en japonés y usa el texto como evidencia.",
+          "prompt": "¿Qué producto señala como cercano a quien habla? Responde en japonés usando el texto.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "コーヒーはジュースよりすきです。",
+          "modelAnswer": "ミルクです。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: コーヒーはジュースよりすきです。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Interpreta これ como referente cercano a quien habla.",
+            "Identifica el producto de esa frase.",
+            "No confunde el referente con el señalado mediante あれ."
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "text.task.n5.d01.reading.01.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué dos bebidas compara? Responde en japonés y usa el texto como evidencia.",
+          "prompt": "¿Qué producto señala como alejado de ambas personas? Responde en japonés usando el texto.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "コーヒーとジュースがあります。",
+          "modelAnswer": "アイスです。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: コーヒーとジュースがあります。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Interpreta あれ como referente alejado de ambas personas.",
+            "Identifica el producto correspondiente.",
+            "No añade una preferencia que el cartel no expresa."
+          ],
+          "evidenceRevision": 2
         }
       ]
     },
@@ -59,11 +61,11 @@
       "kind": "reading",
       "lessonId": "batch.n5.d01.l03",
       "itemId": "pat.n5.d01.sokuon",
-      "genre": "menú breve",
+      "genre": "nota sobre objetos de una habitación",
       "editorialIds": [
         "N5.26.1"
       ],
-      "body": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+      "body": "これはサンドイッチです。あれはテレビです。これはテーブルです。",
       "source": {
         "author": "Shirube",
         "reference": "temario-02-n5-n4.md#N5-26",
@@ -73,34 +75,36 @@
       "status": "validado",
       "review": {
         "status": "draft",
-        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana. C02 2026-10-23: retirados referentes futuros de la secuencia; revisión humana pendiente."
       },
       "tasks": [
         {
           "id": "text.task.n5.d01.reading.02.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué come? Responde en japonés y usa el texto como evidencia.",
+          "prompt": "¿Qué dos cosas señala como cercanas a quien habla? Escribe sus nombres en japonés usando el texto.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "サラダとスープをたべます。",
+          "modelAnswer": "サンドイッチ、テーブル。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: サラダとスープをたべます。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Identifica los dos referentes presentados con これ.",
+            "Incluye ambos nombres, sin depender de un orden fijo.",
+            "No incluye el referente presentado con あれ."
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "text.task.n5.d01.reading.02.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Cuándo come el pastel? Responde en japonés y usa el texto como evidencia.",
+          "prompt": "¿Qué objeto señala como alejado de ambas personas? Responde en japonés usando el texto.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "ケーキはあとでたべます。",
+          "modelAnswer": "テレビです。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: ケーキはあとでたべます。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Interpreta el referente de あれ.",
+            "Identifica テレビ como ese objeto.",
+            "No añade una acción ni una comida que no aparezca en el texto."
+          ],
+          "evidenceRevision": 2
         }
       ]
     }

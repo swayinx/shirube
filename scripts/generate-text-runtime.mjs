@@ -16,16 +16,20 @@ const taskIds = new Set();
 const mediaCatalog = JSON.parse(await readFile(path.join(root, 'src/course/media-catalog.json'), 'utf8'));
 const mediaById = new Map(mediaCatalog.resources.map(media => [media.id, media]));
 const voiceCatalog = JSON.parse(await readFile(path.join(root, 'src/course/audio-voice-catalog.json'), 'utf8'));
-const payloadIndex = JSON.parse(await readFile(path.join(root, 'src/course/lesson-payloads/index.json'), 'utf8'));
-assert(Array.isArray(payloadIndex.learningPathLessonIds), 'El índice de payloads debe declarar learningPathLessonIds desde la ruta didáctica.');
-const payloadByLesson = new Map();
-for (const lessonId of payloadIndex.learningPathLessonIds) {
-  const payloadRef = payloadIndex.payloads[lessonId];
-  assert(payloadRef?.path, `${lessonId}: falta payload para una lección de learningPathLessonIds`);
-  const payloadPath = path.join(root, 'src/course', payloadRef.path.replace(/^\.\//u, ''));
-  payloadByLesson.set(lessonId, JSON.parse(await readFile(payloadPath, 'utf8')));
+// Generate metadata before constructing the new course. Validate providers against its completed payloads.
+let characterProviders;
+if (check) {
+  const payloadIndex = JSON.parse(await readFile(path.join(root, 'src/course/lesson-payloads/index.json'), 'utf8'));
+  assert(Array.isArray(payloadIndex.learningPathLessonIds), 'El índice de payloads debe declarar learningPathLessonIds desde la ruta didáctica.');
+  const payloadByLesson = new Map();
+  for (const lessonId of payloadIndex.learningPathLessonIds) {
+    const payloadRef = payloadIndex.payloads[lessonId];
+    assert(payloadRef?.path, `${lessonId}: falta payload para una lección de learningPathLessonIds`);
+    const payloadPath = path.join(root, 'src/course', payloadRef.path.replace(/^\.\//u, ''));
+    payloadByLesson.set(lessonId, JSON.parse(await readFile(payloadPath, 'utf8')));
+  }
+  characterProviders = buildTextCharacterProviders(payloadIndex.learningPathLessonIds, payloadByLesson);
 }
-const characterProviders = buildTextCharacterProviders(payloadIndex.learningPathLessonIds, payloadByLesson);
 const characterIssues = [];
 
 for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.json')).sort()) {
@@ -44,10 +48,12 @@ for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.j
     assert(passage.genre?.trim() && ['validado', 'revisado', 'usado'].includes(passage.status) && passage.review?.status, `${passage.id}: genre, estado y revisión requeridos`);
     assert(passage.source?.author && passage.source?.reference && passage.source?.accessedAt && passage.license, `${passage.id}: procedencia/licencia requerida`);
     assert(Array.isArray(passage.tasks) && passage.tasks.length >= 2, `${passage.id}: requiere al menos dos tareas`);
-    const targetPosition = characterProviders.lessonPosition.get(passage.lessonId);
-    assert(Number.isInteger(targetPosition), `${passage.id}: lessonId ausente de learningPathLessonIds`);
-    for (const character of missingPresentedCharacters(passage, targetPosition, characterProviders)) {
-      characterIssues.push(`${passage.id}: carácter ${character} sin presentación de lectura previa o simultánea en ruta`);
+    if (characterProviders) {
+      const targetPosition = characterProviders.lessonPosition.get(passage.lessonId);
+      assert(Number.isInteger(targetPosition), `${passage.id}: lessonId ausente de learningPathLessonIds`);
+      for (const character of missingPresentedCharacters(passage, targetPosition, characterProviders)) {
+        characterIssues.push(`${passage.id}: carácter ${character} sin presentación de lectura previa o simultánea en ruta`);
+      }
     }
     const independent = passage.tasks.filter(task => task.mode === 'independent');
     assert(independent.length >= 2, `${passage.id}: requiere dos tareas independientes`);

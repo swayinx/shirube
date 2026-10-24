@@ -695,6 +695,83 @@
         "Leo un libro."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.okiru.meaning.guided",
+      "itemId": "word.n5.d04.okiru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 起きる y escribe su significado.",
+      "stimulus": "起きる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.okiru.meaning.isolated",
+      "itemId": "word.n5.d04.okiru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 起きる.",
+      "stimulus": "起きる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.okiru.meaning.context",
+      "itemId": "word.n5.d04.okiru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «起きる» en esta oración.",
+      "stimulus": "朝起きます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.okiru.form.gloss",
+      "itemId": "word.n5.d04.okiru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.okiru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "levantarse; despertarse",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.okiru.form.context",
+      "itemId": "word.n5.d04.okiru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.okiru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «levantarse; despertarse» según este contexto.",
+      "stimulus": "朝起きます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -918,6 +995,64 @@
       "review": {
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.okiru",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d04.okiru."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d04.okiru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d04.okiru."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.okiru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.okiru.written-form-production",
+      "itemId": "word.n5.d04.okiru",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 起きる antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
       }
     },
     {
@@ -1165,6 +1300,8 @@
           "word.n5.d06.yomu"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n5.d04.okiru.lexical-meaning-retrieval",
+          "obj.word.n5.d04.okiru.written-form-production",
           "obj.word.n5.d06.tsukuru.lexical-meaning-retrieval",
           "obj.word.n5.d06.tsukuru.written-form-production",
           "obj.word.n5.d06.tsukuru.listening-comprehension",

@@ -808,6 +808,83 @@
         "El verano es caluroso, pero el invierno es frío."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.furu.meaning.guided",
+      "itemId": "word.n5.d06.furu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 降る y escribe su significado.",
+      "stimulus": "降る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.furu.meaning.isolated",
+      "itemId": "word.n5.d06.furu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 降る.",
+      "stimulus": "降る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.furu.meaning.context",
+      "itemId": "word.n5.d06.furu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «降る» en esta oración.",
+      "stimulus": "雨が降ります。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.furu.form.gloss",
+      "itemId": "word.n5.d06.furu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.furu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "caer (lluvia o nieve)",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.furu.form.context",
+      "itemId": "word.n5.d06.furu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.furu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «caer (lluvia o nieve)» según este contexto.",
+      "stimulus": "雨が降ります。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1340,6 +1417,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.furu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.ame.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.ame antes de word.n5.d06.furu."
+        },
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.fu antes de word.n5.d06.furu."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d06.furu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.furu.written-form-production",
+      "itemId": "word.n5.d06.furu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 降る antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d08.soshite-ga-connectors.written-structure-retrieval",
       "itemId": "pat.n5.d08.soshite-ga-connectors",
       "unitId": "ud.n5.d08.coordination-nature",
@@ -1673,7 +1802,9 @@
           "obj.word.n5.d08.saku.listening-comprehension",
           "obj.word.n5.d08.yamu.lexical-meaning-retrieval",
           "obj.word.n5.d08.yamu.written-form-production",
-          "obj.word.n5.d08.yamu.listening-comprehension"
+          "obj.word.n5.d08.yamu.listening-comprehension",
+          "obj.word.n5.d06.furu.lexical-meaning-retrieval",
+          "obj.word.n5.d06.furu.written-form-production"
         ],
         "examples": [
           {

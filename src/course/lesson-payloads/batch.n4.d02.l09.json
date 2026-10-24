@@ -47,13 +47,13 @@
     {
       "id": "word.n4.d02.douri",
       "form": "通り",
-      "reading": "どうり",
+      "reading": "どおり",
       "meaning": "según",
       "meanings": [
         "según"
       ],
       "forms": [
-        "どうり"
+        "どおり"
       ],
       "context": "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
       "source": "Candidato JMdict NG/OpenJLPT 1432930 (jmdict-kanji-frequency; etiquetas ichi1,news1,nf05); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -402,7 +402,8 @@
       },
       "prompt": "Observa 通り y escribe su significado.",
       "stimulus": "通り",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n4.d02.douri.meaning.isolated",
@@ -417,7 +418,8 @@
       },
       "prompt": "Escribe el significado de 通り.",
       "stimulus": "通り",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n4.d02.douri.meaning.context",
@@ -431,8 +433,8 @@
         "input": "keyboard"
       },
       "prompt": "Escribe en español qué significa «通り» en esta oración.",
-      "stimulus": "計画の通りに進みます。",
-      "evidenceRevision": 2,
+      "stimulus": "計画通りに進みます。",
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -448,7 +450,8 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "según",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n4.d02.douri.form.context",
@@ -462,8 +465,8 @@
         "input": "keyboard"
       },
       "prompt": "Escribe en japonés la forma de diccionario que corresponde a «según» según este contexto.",
-      "stimulus": "計画の＿＿に進みます。",
-      "evidenceRevision": 3,
+      "stimulus": "計画＿＿に進みます。",
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -480,9 +483,10 @@
       "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
       "stimulus": "通り",
       "acceptedAnswers": [
-        "どうり"
+        "どおり"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n4.d02.douri.reading.isolated",
@@ -498,9 +502,10 @@
       "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
       "stimulus": "通り",
       "acceptedAnswers": [
-        "どうり"
+        "どおり"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n4.d02.douri.reading.context",
@@ -514,10 +519,10 @@
         "input": "keyboard"
       },
       "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
-      "stimulus": "計画の通りに進みます。",
-      "evidenceRevision": 2,
+      "stimulus": "計画通りに進みます。",
+      "evidenceRevision": 3,
       "acceptedAnswers": [
-        "どうり"
+        "どおり"
       ],
       "payloadLoading": "deferred"
     },
@@ -1114,16 +1119,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {
@@ -1166,16 +1177,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {
@@ -1521,10 +1538,10 @@
           {
             "id": "ex.word.n4.d02.douri.1",
             "itemId": "word.n4.d02.douri",
-            "context": "計画の通りに進みます。",
+            "context": "計画通りに進みます。",
             "note": "Avanzo según el plan.",
             "segments": [
-              "計画の",
+              "計画",
               "通り",
               "に進みます。"
             ]

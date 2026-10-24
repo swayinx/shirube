@@ -18,4 +18,8 @@ test('rechaza desaparición de lección o cambio de identidad de tarea previa', 
     .toThrow(/elimina o cambia la identidad de la lección/u);
   expect(() => preserveContentTaskPrefix({ lessons: [lesson('lesson.a', ['task.a'])] }, { lessons: [lesson('lesson.a', ['task.renamed'])] }))
     .toThrow(/elimina o cambia la identidad de la tarea/u);
+  const oldTask={id:'task.same-id',itemId:'item.old',kind:'reading',mode:'independent',objectiveId:'obj.old'};
+  for(const field of ['itemId','kind','mode','objectiveId'])
+    expect(()=>preserveContentTaskPrefix({lessons:[{id:'lesson.a',tasks:[oldTask]}]},
+      {lessons:[{id:'lesson.a',tasks:[{...oldTask,[field]:'changed'}]}]})).toThrow(/requiere migración/u);
 });

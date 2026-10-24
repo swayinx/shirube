@@ -1118,13 +1118,13 @@
     {
       "id": "word.n4.d02.douri",
       "form": "通り",
-      "reading": "どうり",
+      "reading": "どおり",
       "meaning": "según",
       "meanings": [
         "según"
       ],
       "forms": [
-        "どうり"
+        "どおり"
       ],
       "context": "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
       "source": "Candidato JMdict NG/OpenJLPT 1432930 (jmdict-kanji-frequency; etiquetas ichi1,news1,nf05); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -4136,7 +4136,7 @@
       "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
       "stimulus": "通り",
       "acceptedAnswers": [
-        "どうり"
+        "どおり"
       ],
       "payloadLoading": "deferred"
     },
@@ -9623,16 +9623,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {
@@ -9675,16 +9681,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {

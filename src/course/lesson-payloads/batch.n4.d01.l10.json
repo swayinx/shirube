@@ -217,12 +217,13 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Responde en japonés: ¿qué se hace después de salir a un lugar seguro y qué se prepara de antemano?",
-      "stimulus": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+      "prompt": "Responde en japonés: ¿qué comprueba desde un lugar seguro y qué prepara de antemano?",
+      "stimulus": "地震の時は、まず体を守ります。あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+      "modelAnswer": "あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
       "selfCheckCriteria": [
-        "Indica que sale cuando deja de temblar y comprueba si hay fuego desde un lugar seguro.",
+        "Indica que comprueba si hay fuego desde un lugar seguro.",
         "Menciona los objetos que se preparan para salir.",
         "No añade acciones ausentes del pasaje."
       ],
@@ -241,12 +242,13 @@
         "input": "keyboard"
       },
       "prompt": "Responde en japonés: ¿qué hace primero cuando ocurre un sismo?",
-      "stimulus": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+      "stimulus": "地震の時は、まず体を守ります。あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "まず体を守ります。揺れが止まったら外へ出ます。",
+      "modelAnswer": "まず体を守ります。",
       "selfCheckCriteria": [
         "Indica que primero protege el cuerpo.",
-        "Indica que sale cuando deja de temblar.",
+        "Distingue la primera acción de las comprobaciones posteriores.",
         "Responde con información del pasaje."
       ],
       "textRef": "text.n4.d01.earthquake-preparation",

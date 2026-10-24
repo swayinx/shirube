@@ -1,11 +1,18 @@
 import { test, expect } from 'vitest';
 import { sameLexicalDecision, validateLexicalResolution } from '../src/content/lexical-resolution.ts';
-import { contentEntryObjectiveIds } from '../scripts/lib/content-entry-objectives.mjs';
+import { contentEntryObjectiveIds, contentEntryTaskRevision } from '../scripts/lib/content-entry-objectives.mjs';
 
 const candidates = [
   { word: '家', reading: 'いえ', jmdictId: 1, senseIds: ['1', '2'] },
   { word: '事', reading: 'こと', jmdictId: 2, senseIds: ['1'] },
 ];
+
+test('revisar una entrada invalida evidencia anterior sin renumerar tareas ni bajar revisiones de plantilla', () => {
+  expect(contentEntryTaskRevision()).toBe(1);
+  expect(contentEntryTaskRevision(undefined, 3)).toBe(3);
+  expect(contentEntryTaskRevision(2, 1)).toBe(2);
+  expect(contentEntryTaskRevision(2, 2)).toBe(3);
+});
 
 test('resuelve forma, lectura, ID y sentidos contra el pool local', () => {
   expect(validateLexicalResolution({ decisionId: 'decision.fixture.house', jmdictId: 1, senseIds: ['2'] }, '家', 'いえ', candidates)).toBeUndefined();
@@ -45,6 +52,7 @@ test('un alias solo comparte sentido si la decisión canónica coincide', () => 
     { id: 'obj.canonical.kana-structure-retrieval', dimension: 'kana-structure-retrieval', modality: 'reading' },
   ];
   expect(contentEntryObjectiveIds(alias, false, canonicalObjectives)).toEqual({ meaning: canonicalObjectives[0].id, form: canonicalObjectives[1].id, kanji: canonicalObjectives[2].id });
-  expect(() => contentEntryObjectiveIds({ ...alias, kanji: [] }, false, canonicalObjectives)).toThrow(/use una fila propia/u);
+  expect(contentEntryObjectiveIds({ ...alias, kanji: [] }, false, canonicalObjectives)).toEqual({meaning:canonicalObjectives[0].id,form:canonicalObjectives[1].id});
   expect(() => contentEntryObjectiveIds(alias, true, canonicalObjectives)).toThrow(/use una fila propia/u);
+  expect(() => contentEntryObjectiveIds(alias, false, [...canonicalObjectives, {...canonicalObjectives[0],id:'obj.ambiguous'}])).toThrow(/unívocamente/u);
 });

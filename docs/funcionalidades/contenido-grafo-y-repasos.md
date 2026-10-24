@@ -1126,3 +1126,52 @@ la [continuidad](../continuidad-y-orden.md) registra el alcance.
   de 750; 139 formas repetidas respecto a N5 conservan objetivos N4 propios y
   explican el neto global de +595. El desvío queda visible para el recuento
   global de G7. [Alcance N4](../plan-maestro/alcance-n4.md) · [R8](../plan-maestro/plan-remediacion-r8.md).
+
+## C02 — resolución, alias y prefijos (2026-10-23)
+
+`lexicalResolution` declara decisión estable, ID JMdict y sentidos admisibles;
+`lexical-resolution.ts` contrasta la pareja y las excepciones transparentes,
+cuya composición debe cubrir la forma/lectura completas en orden. El anclaje
+común escribió 1.253 decisiones mecánicas en N4/N3 y sus canónicos. Las glosas,
+registro y ejemplos permanecen `draft`; no equivale a selección semántica humana.
+
+`src/content/entry-objectives.ts` es el contrato común para validador y proyector:
+un alias reutiliza objetivos canónicos unívocos para cada modalidad requerida,
+puede usar un subconjunto de un canónico más rico y no oculta una modalidad nueva.
+Se retiraron aliases de 安い/読む que ocultaban reconocimiento nuevo; sus IDs de
+fila se conservan y sus objetivos propios no aumentan lemas deduplicados.
+
+`preserveContentTaskPrefix` mantiene cada posición e identidad anterior (ID,
+ítem, kind, mode y objetivo); nuevas tareas al final, eliminación/cambio exige
+migración. Cotejo integrado contra `29d8fad`: 306 lecciones y 14.537 posiciones
+históricas intactas; banco nuevo 14.664 tareas. No acredita todavía la migración
+de cursores de enseñanza cuando cambia un modelo, que sigue pendiente en C02.
+
+`evidenceRevision` de entrada añade su revisión a las revisiones existentes de
+plantilla sin modificar el default anterior. La lectura irregular どうり se corrigió
+a どおり (JMdict 1432930); el ejemplo ahora usa el sufijo en 計画通り y las ocho
+tareas de esa entrada aumentan revisión, conservando eventos viejos. No hay
+excepciones por palabra en evaluadores.
+
+Comprobado: 28 tablas de cada familia válidas; prepare reproducible exit0;
+70 pruebas integradas y typecheck exit0, además de la nueva regresión de variante
+no mostrada. Prefijos, propuesta/escritura y límites en
+`output/verification/c02-pool-20261023/`. Falta cerrar contratos de densidad,
+coherencia editorial/proveedores globales y revisión de cursores antes de C02.
+
+## C02 — proveedores reales de texto (2026-10-23)
+
+`text-runtime-contract.mjs` cuenta caracteres de forma/lectura efectivamente
+presentadas por objetivos reading en pasos docentes de la ruta; no considera
+repasos ni variantes aceptadas que no se mostraron. No segmenta ni certifica
+semánticamente todo el léxico o gramática. Se repararon siete pasajes: N5 D01 usa
+léxico ya presentado y demostrativos básicos; N4 evita 揺 futuro y presenta わたし
+en kana antes de su kanji. Se versionaron tareas; no se perdieron intentos.
+
+El generador produce primero metadatos estructurales/de voces desde tablas,
+sin depender de payloads antiguos. `--check` verifica después proveedores contra
+la ruta y payloads nuevos, además de comparar el derivado. Así el orden común
+es generar → validar, sin aceptar un índice previo como enseñanza del curso nuevo.
+`prepare:course` no sustituye `check:texts`; build/build:ui lo conservan. Pasan
+check:texts (70 pasajes/148 tareas/56 turnos) y la regresión de variante no mostrada;
+estados editoriales humanos siguen draft. Evidencia en el directorio C02 de arriba.

@@ -72,6 +72,9 @@ function runFixtureChecks(validateContentBatchSet, catalog) {
   const aliasCatalog = {
     ...catalog,
     items: [...catalog.items, { id: 'word.fixture.canonical', form: 'あ', reading: 'あ' }],
+    canonicalObjectives: [...(catalog.canonicalObjectives ?? []),
+      {id:'obj.fixture.canonical.meaning',itemId:'word.fixture.canonical',dimension:'lexical-meaning-retrieval',modality:'reading'},
+      {id:'obj.fixture.canonical.form',itemId:'word.fixture.canonical',dimension:'written-form-production',modality:'written-production'}],
   };
   const aliasLexicon = structuredClone(lexiconFixture);
   aliasLexicon.entries[0] = { ...aliasLexicon.entries[0], id: 'word.fixture.alias', reusesCanonicalItemId: 'word.fixture.canonical' };

@@ -789,6 +789,83 @@
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "carnicería",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.amai.meaning.guided",
+      "itemId": "word.n5.d04.amai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 甘い y escribe su significado.",
+      "stimulus": "甘い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.amai.meaning.isolated",
+      "itemId": "word.n5.d04.amai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 甘い.",
+      "stimulus": "甘い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.amai.meaning.context",
+      "itemId": "word.n5.d04.amai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «甘い» en esta oración.",
+      "stimulus": "甘い",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.amai.form.gloss",
+      "itemId": "word.n5.d04.amai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.amai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "dulce",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.amai.form.context",
+      "itemId": "word.n5.d04.amai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.amai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «dulce» según este contexto.",
+      "stimulus": "＿＿",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1191,6 +1268,70 @@
       }
     },
     {
+      "id": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.amai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d04.amai."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d04.amai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.amai."
+        },
+        {
+          "objectiveId": "obj.word.n5.kore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.kore antes de word.n5.d04.amai."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.amai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.amai.written-form-production",
+      "itemId": "word.n5.d04.amai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 甘い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
       "itemId": "word.n5.d05.g2.06.nikuya",
       "unitId": "ud.n5.d05.food-shopping-transaction",
@@ -1355,6 +1496,8 @@
           "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
           "obj.word.n5.d05.mikan.written-form-production",
           "obj.word.n5.d05.mikan.listening-comprehension",
+          "obj.word.n5.d04.amai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.amai.written-form-production",
           "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
           "obj.word.n5.d05.g2.06.nikuya.written-form-production"
         ],
