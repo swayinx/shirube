@@ -348,3 +348,19 @@ simulada, upgrade v1→v2 y backup explícito; typecheck y `check:profiles` comp
 abre la versión existente de DB, no intenta bajarla a v1. Evidencia:
 `output/verification/c05-20261024/`. Pendientes: cliente HTTP, hook/UI de estados,
 caché por versión/identidad y navegación/red; C05 sigue abierta.
+
+**Cliente HTTP C05 en integración.** `sync-client.ts` verifica `/me`, compara la
+vinculación y envía la precondición de propietario `protocol.ownerHeader` en cada
+transferencia; el Worker la compara con su identidad verificada. El header nunca
+elige propietario ni sustituye JWT. Evita que un cambio de cuenta entre dos
+peticiones transfiera datos con la identidad nueva. Pull inicial recupera un POST
+cuya respuesta se perdió; ack exacto y pull final confirman recibos. Cada lote
+respeta número de eventos y tamaño UTF-8 real; cada página confirma cursor junto
+con historia. Las solicitudes usan credenciales de mismo origen, no-store y
+rechazo de redirecciones/HTML de login. Un conflicto/login/error detiene el envío
+sin borrar pendientes. Hay un run por perfil/pestaña; otras pestañas conservan CAS.
+
+Pruebas locales de cliente/store/Worker: 28 pasan, incluidos dos IDB independientes
+que convergen, antes/después de POST, ack incompleto y cambio de cuenta a mitad
+de ejecución (`client-tests.log`). Sigue pendiente integración del hook/UI y
+service worker, navegación real de red y C15 remoto.
