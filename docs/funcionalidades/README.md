@@ -4,6 +4,20 @@ Actualizado: 2026-10-23. Registro mantenido por el coordinador. El estado genera
 vive en [estado-actual.md](../estado-actual.md); aquí se localiza cada capacidad.
 No crear un registro por chat ni copiar esta tabla a otros documentos.
 
+**CONTINUIDAD-01 — relevo automático (2026-10-24):**
+[`CONTINUAR.md`](../../CONTINUAR.md) reúne estado, pendientes y contrato para
+cualquier modelo sin chats. `scripts/update-continuation.mjs` proyecta la cola,
+plan, reglas y AGENTS; `.githooks/pre-commit` usa sus versiones preparadas en Git
+y confirma solo el derivado. `scripts/setup-worktree.mjs` instala el hook sin
+sustituir hooks ajenos. El coordinador mantiene avance/evidencia/`nextAction` en
+la cola; ninguna inferencia automática convierte código o mensajes en un cierre.
+Contrato, modificación, comprobación y límites en la sección «Mantener este
+relevo» del propio MD. No modifica datos de aprendizaje ni ejecuta la suite.
+Verificado con `python3 output/verification/continuation-20261024/smoke.py`:
+commits reales en repositorio temporal, lectura del índice, `commit --only`,
+idempotencia, preservación de ediciones/hook ajenos, fallo de JSON y enlaces.
+Resultado fechado: `output/verification/continuation-20261024/smoke.json`.
+
 [Guía de modificación por responsabilidad](../desarrollo/guia-de-modificaciones.md) ·
 [Auditoría de valores fijos](../desarrollo/auditoria-hardcoding.md) ·
 [Plantilla obligatoria de mantenimiento](PLANTILLA.md) ·
