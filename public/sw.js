@@ -7,6 +7,8 @@ const MANIFEST_PATH = '/offline-manifest.json';
 const OWNER_RE = /^[a-f0-9]{64}$/u;
 const shellJobs = new Map();
 let identityTransition = Promise.resolve();
+let identityGeneration = 0;
+let observationSequence = 0;
 
 const shellName = (owner, version) => `${PREFIX}shell-v1-${owner}-${version}`;
 const runtimeName = (owner, version) => `${PREFIX}runtime-v1-${owner}-${version}`;
@@ -29,10 +31,19 @@ async function purgeShirubeCaches() {
   for (const name of await caches.keys()) if (name.startsWith(PREFIX)) await caches.delete(name);
 }
 
-function rememberIdentity(identity) {
-  const transition = identityTransition.then(async () => {
+function serializeIdentity(operation) {
+  const transition = identityTransition.then(operation);
+  identityTransition = transition.catch(() => {});
+  return transition;
+}
+
+function rememberIdentity(identity, sequence) {
+  return serializeIdentity(async () => {
+    if (sequence !== observationSequence) return null;
     const previous = await readOwner();
+    if (sequence !== observationSequence) return null;
     if (previous && previous.ownerId !== identity.ownerId) {
+      identityGeneration++;
       await purgeShirubeCaches();
       await notify('identity-changed', 'La cuenta cambió; se borró la caché privada anterior.');
     }
@@ -40,9 +51,8 @@ function rememberIdentity(identity) {
       ...identity,
       artifactVersion: previous?.ownerId === identity.ownerId ? previous.artifactVersion : null,
     }));
+    return await readOwner();
   });
-  identityTransition = transition.catch(() => {});
-  return transition;
 }
 
 function validIdentityResponse(response) {
@@ -55,20 +65,25 @@ function validIdentityResponse(response) {
 }
 
 async function observeMe(request) {
+  const sequence = ++observationSequence;
   let response;
   try {
     const url = new URL('/api/v1/me', self.location.origin);
     response = await fetch(new Request(url, { method: 'GET', credentials: 'same-origin', redirect: 'manual', headers: { Accept: 'application/json' } }));
   } catch { return { identity: null, networkError: true }; }
   if (response.status === 401 || response.status === 403 || response.status >= 300 && response.status < 400) {
-    await purgeShirubeCaches();
-    await notify('identity-changed', 'La sesión terminó o no está autorizada; se borró la caché privada.');
+    if (sequence === observationSequence) await serializeIdentity(async () => {
+      if (sequence !== observationSequence) return;
+      identityGeneration++;
+      await purgeShirubeCaches();
+      await notify('identity-changed', 'La sesión terminó o no está autorizada; se borró la caché privada.');
+    });
     return { identity: null, response };
   }
   const identity = await validIdentityResponse(response);
   if (!identity) return { identity: null, response };
-  await rememberIdentity(identity);
-  return { identity: await readOwner(), response };
+  const remembered = await rememberIdentity(identity, sequence);
+  return { identity: remembered, response };
 }
 
 async function manifestForInstall() {
@@ -105,7 +120,7 @@ async function verifiedAsset(response, file) {
   return new Response(body, { status: response.status, statusText: response.statusText, headers: response.headers });
 }
 
-async function installShell(identity, manifest) {
+async function installShell(identity, manifest, generation = identityGeneration) {
   const finalName = shellName(identity.ownerId, manifest.version);
   const stageName = `${PREFIX}install-${identity.ownerId}-${manifest.version}-${Date.now()}`;
   const stage = await caches.open(stageName);
@@ -120,16 +135,18 @@ async function installShell(identity, manifest) {
         throw new Error(`No se pudo descargar ${file.path}.`);
       await stage.put(url.href, await verifiedAsset(response, file));
     }
-    const ready = new URL(READY_PATH, self.location.origin);
-    const target = await caches.open(finalName);
-    for (const request of await stage.keys()) {
-      const response = await stage.match(request);
-      await target.put(request, response);
-    }
-    await target.put(ready.href, Response.json({ ownerId: identity.ownerId, version: manifest.version }));
+    await serializeIdentity(async () => {
+      if (generation !== identityGeneration) throw new Error('La identidad cambió durante la descarga offline.');
+      const metadata = await readOwner();
+      if (metadata?.ownerId !== identity.ownerId)
+        throw new Error('La identidad cambió durante la descarga offline.');
+      const ready = new URL(READY_PATH, self.location.origin);
+      const target = await caches.open(finalName);
+      for (const request of await stage.keys()) await target.put(request, await stage.match(request));
+      await target.put(ready.href, Response.json({ ownerId: identity.ownerId, version: manifest.version }));
+      await (await caches.open(META_CACHE)).put(META_URL, Response.json({ ...metadata, artifactVersion: manifest.version }));
+    });
     await caches.delete(stageName);
-    const metadata = await readOwner();
-    await (await caches.open(META_CACHE)).put(META_URL, Response.json({ ...metadata, artifactVersion: manifest.version }));
   } catch (error) {
     await caches.delete(stageName);
     // A previous valid cache with the same name is retained unless this attempt created it.
@@ -138,12 +155,15 @@ async function installShell(identity, manifest) {
   }
 }
 
-async function prepareOwnerShell(identity) {
+async function prepareOwnerShell(identity, checkVersion = false) {
   const jobKey = identity.ownerId;
   if (shellJobs.has(jobKey)) return shellJobs.get(jobKey);
   const job = (async () => {
+    if (!checkVersion && identity.artifactVersion) return identity;
+    const generation = identityGeneration;
     const manifest = await manifestForInstall();
-    await installShell(identity, manifest);
+    if (generation !== identityGeneration) throw new Error('La identidad cambió durante la descarga offline.');
+    if (identity.artifactVersion !== manifest.version) await installShell(identity, manifest, generation);
     return await readOwner();
   })();
   shellJobs.set(jobKey, job);
@@ -155,7 +175,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
     const checked = await observeMe();
     if (!checked.identity) throw new Error('Se necesita una sesión autorizada para preparar la caché offline.');
     const manifest = await manifestForInstall();
-    await installShell(checked.identity, manifest);
+    await installShell(checked.identity, manifest, identityGeneration);
     await notify('ready', 'La app quedó descargada para esta cuenta y esta versión.');
   } catch {
     await notify('error', 'No se pudo completar la caché privada (sesión, red o cuota). La versión anterior se conserva.');
@@ -216,10 +236,12 @@ async function handlePrivateAsset(request) {
     return serveFromCache(request, previous);
   }
   let identity = checked.identity;
-  if (!identity.artifactVersion) {
-    try { identity = await prepareOwnerShell(identity); }
+  const isNavigation = request.mode === 'navigate' || request.destination === 'document';
+  if (!identity.artifactVersion || isNavigation) {
+    try { identity = await prepareOwnerShell(identity, isNavigation); }
     catch {
       await notify('error', 'No se pudo completar la descarga privada; el contenido puede requerir conexión.');
+      if (checked.identity.artifactVersion) return serveFromCache(request, checked.identity);
       return fetch(request);
     }
   }
@@ -271,10 +293,14 @@ async function serveFromCache(request, identity, online = false) {
 }
 
 self.addEventListener('message', event => {
-  if (event.data?.type === 'shirube:logout') event.waitUntil((async () => {
-    await purgeShirubeCaches();
-    await notify('identity-changed', 'Se borró la caché privada al cerrar sesión.');
-  })());
+  if (event.data?.type === 'shirube:logout') {
+    identityGeneration++;
+    observationSequence++;
+    event.waitUntil(serializeIdentity(async () => {
+      await purgeShirubeCaches();
+      await notify('identity-changed', 'Se borró la caché privada al cerrar sesión.');
+    }));
+  }
 });
 
 self.addEventListener('fetch', event => {

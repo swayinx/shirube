@@ -16,7 +16,7 @@ const shellFiles = [
 ];
 const version = digest(JSON.stringify(shellFiles));
 
-async function harness(options: { me?: () => Response | Promise<Response>; failPath?: string; quota?: boolean } = {}) {
+async function harness(options: { me?: () => Response | Promise<Response>; failPath?: string; quota?: boolean; manifest?: { files: typeof shellFiles; version: string }; beforeAsset?: (path: string) => Promise<void> } = {}) {
   const listeners = new Map<string, (event: any) => void>();
   const stores = new Map<string, Map<string, Response>>();
   const messages: unknown[] = [];
@@ -45,7 +45,11 @@ async function harness(options: { me?: () => Response | Promise<Response>; failP
     const url = new URL(request.url);
     if (options.failPath === url.pathname) throw new TypeError('offline');
     if (url.pathname === '/api/v1/me') return options.me ? options.me() : Response.json({ ownerId: owner, version: 1 });
-    if (url.pathname === '/offline-manifest.json') return Response.json({ schema: 1, version, files: shellFiles });
+    if (url.pathname === '/offline-manifest.json') {
+      const current = options.manifest || { files: shellFiles, version };
+      return Response.json({ schema: 1, ...current });
+    }
+    if (options.beforeAsset) await options.beforeAsset(url.pathname);
     if (url.pathname === '/assets/main.js') return new Response('app-code', { headers: { 'Content-Type': 'text/javascript', 'Content-Length': '8' } });
     if (url.pathname === '/course-audio/sample.ogg') return new Response('0123456789', { headers: { 'Content-Type': 'audio/ogg', 'Content-Length': '10' } });
     return new Response('<html>shell</html>', { headers: { 'Content-Type': 'text/html' } });
@@ -59,7 +63,11 @@ async function harness(options: { me?: () => Response | Promise<Response>; failP
     self, caches, fetch: fetcher, Request, Response, Headers, URL, Date, Number, RegExp, String, crypto: webcrypto, TextEncoder,
   });
   const dispatch = async (type: string, event: any) => listeners.get(type)?.(event);
-  const request = (url: string, init?: RequestInit) => new Request(`https://shirube.example${url}`, init);
+  const request = (url: string, init?: RequestInit) => {
+    const req = new Request(`https://shirube.example${url}`, init?.mode === 'navigate' ? undefined : init);
+    if (init?.mode === 'navigate') Object.defineProperty(req, 'mode', { value: 'navigate' });
+    return req;
+  };
   const fetchEvent = async (req: Request) => {
     let result: Promise<Response> | Response | undefined;
     await dispatch('fetch', { request: req, respondWith(value: Promise<Response> | Response) { result = value; } });
@@ -122,6 +130,40 @@ describe('offline service worker', () => {
     assert.ok(names.some(name => name.includes(otherOwner)));
   });
 
+  it('ignora una respuesta /me antigua que termina después de la identidad más reciente', async () => {
+    let resolveA!: (response: Response) => void;
+    let resolveB!: (response: Response) => void;
+    let calls = 0;
+    const h = await harness({ me: () => new Promise(resolve => { if (calls++ === 0) resolveA = resolve; else resolveB = resolve; }) });
+    const first = h.fetchEvent(h.request('/api/v1/me'));
+    const second = h.fetchEvent(h.request('/api/v1/me'));
+    resolveB(Response.json({ ownerId: 'b'.repeat(64), version: 1 }));
+    await second;
+    resolveA(Response.json({ ownerId: owner, version: 1 }));
+    await first;
+    const metadata = await (await h.caches.open('shirube-meta-v1')).match('https://shirube.example/__shirube__/last-owner');
+    assert.equal((await metadata!.json()).ownerId, 'b'.repeat(64));
+    assert.equal((await h.caches.keys()).some(name => name.includes(owner)), false);
+  });
+
+  it('detecta manifiesto nuevo al navegar online y solo cambia la versión tras completar el shell', async () => {
+    const newerFiles = [{ path: 'index.html', bytes: 18, sha256: digest('<html>shell</html>') }];
+    const newer = { files: newerFiles, version: digest(JSON.stringify(newerFiles)) };
+    const h = await harness({ manifest: newer });
+    const oldVersion = 'c'.repeat(64);
+    const meta = await h.caches.open('shirube-meta-v1');
+    await meta.put('https://shirube.example/__shirube__/last-owner', Response.json({ ownerId: owner, version: 1, artifactVersion: oldVersion }));
+    const old = await h.caches.open(`shirube-shell-v1-${owner}-${oldVersion}`);
+    await old.put('https://shirube.example/__shirube__/shell-ready', Response.json({ ownerId: owner, version: oldVersion }));
+    await old.put('https://shirube.example/index.html', new Response('<html>old shell</html>', { headers: { 'Content-Type': 'text/html' } }));
+
+    const response = await h.fetchEvent(h.request('/index.html', { mode: 'navigate' }));
+    assert.equal(await response!.text(), '<html>shell</html>');
+    assert.equal((await (await meta.match('https://shirube.example/__shirube__/last-owner'))!.json()).artifactVersion, newer.version);
+    assert.ok((await h.caches.keys()).includes(`shirube-shell-v1-${owner}-${newer.version}`));
+    assert.ok((await h.caches.keys()).includes(`shirube-shell-v1-${owner}-${oldVersion}`));
+  });
+
   it('conserva la versión completa anterior si falla la descarga de la nueva', async () => {
     const h = await harness({ failPath: '/assets/main.js' });
     const oldName = `shirube-shell-v1-${owner}-${'c'.repeat(64)}`;
@@ -133,6 +175,39 @@ describe('offline service worker', () => {
     await assert.rejects(install);
     assert.ok((await h.caches.keys()).includes(oldName));
     assert.equal((await h.caches.keys()).some(name => name.startsWith('shirube-install-')), false);
+  });
+
+  it('actualiza una versión online sin mezclarla y conserva el shell anterior si falla', async () => {
+    const newerFiles = [{ path: 'index.html', bytes: 17, sha256: digest('<html>new shell</html>') }];
+    const newer = { files: newerFiles, version: digest(JSON.stringify(newerFiles)) };
+    const h = await harness({ failPath: '/index.html', manifest: newer });
+    const oldVersion = 'c'.repeat(64);
+    const meta = await h.caches.open('shirube-meta-v1');
+    await meta.put('https://shirube.example/__shirube__/last-owner', Response.json({ ownerId: owner, version: 1, artifactVersion: oldVersion }));
+    const old = await h.caches.open(`shirube-shell-v1-${owner}-${oldVersion}`);
+    await old.put('https://shirube.example/__shirube__/shell-ready', Response.json({ ownerId: owner, version: oldVersion }));
+    await old.put('https://shirube.example/index.html', new Response('<html>old shell</html>', { headers: { 'Content-Type': 'text/html' } }));
+
+    const response = await h.fetchEvent(h.request('/index.html', { mode: 'navigate' }));
+    assert.equal(await response!.text(), '<html>old shell</html>');
+    assert.equal((await (await meta.match('https://shirube.example/__shirube__/last-owner'))!.json()).artifactVersion, oldVersion);
+    assert.ok((await h.caches.keys()).includes(`shirube-shell-v1-${owner}-${oldVersion}`));
+  });
+
+  it('no reinstala una instalación pendiente después del logout', async () => {
+    let releaseAsset!: () => void;
+    const assetGate = new Promise<void>(resolve => { releaseAsset = resolve; });
+    let pending: Promise<void> | undefined;
+    const h = await harness({ me: () => Response.json({ ownerId: owner, version: 1 }), beforeAsset: path => path === '/index.html' ? assetGate : Promise.resolve() });
+    await h.dispatch('install', { waitUntil(value: Promise<void>) { pending = value; } });
+    for (let i = 0; i < 10 && !h.requests.includes('https://shirube.example/index.html'); i++) await new Promise(resolve => setTimeout(resolve, 0));
+    let cleared: Promise<void> | undefined;
+    await h.dispatch('message', { data: { type: 'shirube:logout' }, waitUntil(value: Promise<void>) { cleared = value; } });
+    await cleared;
+    releaseAsset();
+    assert.ok(pending, 'install must register its completion promise');
+    await assert.rejects(pending);
+    assert.deepEqual((await h.caches.keys()).filter(name => name.startsWith('shirube-')), []);
   });
 
   it('sirve rangos completos y sufijos, rechaza rangos inválidos y comunica cuotas agotadas', async () => {
