@@ -1,3 +1,4 @@
+import { projectMemory, type MemoryProjection } from './memory-scheduler';
 import reviewPolicy from './review-policy.json';
 import { createCourseEvaluationContext, eligibilityForTaskInContext, type CourseAccess, type MissingPrerequisite } from './eligibility';
 import { didacticUnits, items, learningPathLessonIds, lessonById, lessonIndexById, lessons, objectiveById, objectives, unitById, type Objective, type Task } from './catalog-runtime';
@@ -28,8 +29,10 @@ export type ReviewTaskStatus = {
     assisted: boolean;
     correction: boolean;
   };
-  /** Fecha real del último fallo pendiente; nunca se calcula un intervalo. */
+  /** Observed failure date or computed scheduler deadline, distinguished by dueSource. */
   dueAt?: string;
+  dueSource?: 'observed-failure'|'scheduler';
+  memory?: Pick<MemoryProjection['cards'][string],'dueAt'|'lastReviewAt'|'reviewCount'>;
   clockAnomaly?: boolean;
 };
 
@@ -44,6 +47,7 @@ export type ReviewGroup = {
 
 export type ReviewOverview = {
   policyVersion: string;
+  memoryPolicyVersion: string;
   dailyQueue: ReviewGroup[];
   due: ReviewGroup[];
   available: ReviewGroup[];
@@ -87,6 +91,22 @@ function allReviewLessons() {
   return [...groupTasks.entries()].flatMap(([unitId, entries]) => entries.map(entry => ({ ...entry, lesson: reviewLessonById.get(entry.lessonId), unitId })));
 }
 
+// Structural catalog indexes live for this loaded course version; mutable editorial facts remain per query.
+const tasksByObjective = new Map<string, { lessonId: string; unitId: string; task: Task }>();
+  for (const entry of allReviewLessons()) {
+    if (!entry.lesson || !entry.unitId) continue;
+    // Un objetivo tiene un solo banco editorial. No duplicar su estado entre listas.
+    if (!tasksByObjective.has(entry.task.objectiveId)) {
+      tasksByObjective.set(entry.task.objectiveId, { lessonId: entry.lessonId, unitId: entry.unitId, task: entry.task });
+    }
+  }
+  const globalTasksByObjective = new Map((globalBank?.tasks ?? []).map(task => [task.objectiveId, task]));
+
+const curriculumOrder = new Map<string, number>();
+for (const [order, lessonId] of learningPathLessonIds.entries()) {
+  for (const objectiveId of lessonById.get(lessonId)?.introducedObjectiveIds ?? []) if (!curriculumOrder.has(objectiveId)) curriculumOrder.set(objectiveId, order);
+}
+
 /** Lista repasos por tarea sin modificar sesión, intentos, presentaciones ni fechas. */
 export function reviewOverview(
   session: Session,
@@ -97,6 +117,7 @@ export function reviewOverview(
 
   const evaluation = createCourseEvaluationContext(session, 'reviews');
   const facts = evaluation.facts;
+  const memory=projectMemory(evaluation.memoryEvents??[]);
   const lastIndependentByObjective = new Map<string, string>();
   const lastExposureByObjective = new Map<string, string>();
   for (const fact of facts.independentRecall) {
@@ -106,15 +127,6 @@ export function reviewOverview(
     if (fact.at) lastExposureByObjective.set(fact.objectiveId, fact.at);
   }
 
-  const tasksByObjective = new Map<string, { lessonId: string; unitId: string; task: Task }>();
-  for (const entry of allReviewLessons()) {
-    if (!entry.lesson || !entry.unitId || (options.unitId && entry.unitId !== options.unitId)) continue;
-    // Un objetivo tiene un solo banco editorial. No duplicar su estado entre listas.
-    if (!tasksByObjective.has(entry.task.objectiveId)) {
-      tasksByObjective.set(entry.task.objectiveId, { lessonId: entry.lessonId, unitId: entry.unitId, task: entry.task });
-    }
-  }
-  const globalTasksByObjective = new Map((globalBank?.tasks ?? []).map(task => [task.objectiveId, task]));
 
   const observedByObjective = evaluation.reviewAttemptsByObjective;
   if (!observedByObjective) throw new TypeError('Review evaluation context is missing its attempt index.');
@@ -124,6 +136,7 @@ export function reviewOverview(
   };
   const mixedBuckets: Record<'due'|'available', ReviewTaskStatus[]> = { due: [], available: [] };
   for (const [objectiveId, target] of tasksByObjective) {
+    if(options.unitId&&target.unitId!==options.unitId)continue;
     const objective = objectiveById.get(objectiveId);
     if (!objective) continue;
     const attempts = observedByObjective.get(objectiveId) ?? [];
@@ -140,6 +153,8 @@ export function reviewOverview(
       let bucket: Bucket;
       let reason: string;
       let dueAt: string | undefined;
+      let dueSource: ReviewTaskStatus['dueSource'];
+      const scheduled=memory.cards[objectiveId];
       let clockAnomaly = false;
       if (!result.eligible) {
         bucket = 'blocked';
@@ -148,15 +163,25 @@ export function reviewOverview(
       } else if (failure) {
         bucket = 'due';
         dueAt = failure.attempt.at;
+        dueSource='observed-failure';
         clockAnomaly = Date.parse(dueAt) > now.ms;
         reason = `Hay una respuesta ${failure.outcome === 'omitted' ? 'omitida' : 'incorrecta'} sin una recuperación independiente posterior para este objetivo.`;
         if (clockAnomaly) reason += ' El timestamp observado queda después del reloj consultado; se conserva el evento sin calcular otro vencimiento.';
+      } else if(scheduled&&Date.parse(scheduled.dueAt)<=now.ms) {
+        bucket='due';
+        dueAt=scheduled.dueAt;
+        dueSource='scheduler';
+        reason='Repaso programado a partir de tus recuperaciones independientes y sus fechas.';
       } else {
         bucket = 'available';
         const wasIndependent = attempts.some(entry => entry.independentSuccess);
-        reason = wasIndependent
-          ? 'Hay recuperación independiente observada; queda disponible como práctica voluntaria, sin calendario ni dominio estimado.'
+        reason = scheduled ? 'Tiene un próximo repaso programado; también puedes practicarlo voluntariamente.' : wasIndependent
+          ? 'Hay recuperación independiente observada; queda disponible como práctica voluntaria sin atribuir dominio.'
           : 'Objetivo presentado y elegible para práctica voluntaria; no tiene fecha de vencimiento asignada.';
+      }
+      if(scheduled&&Date.parse(scheduled.lastReviewAt)>now.ms) {
+        clockAnomaly=true;
+        reason+=' La fecha de un intento queda después del reloj consultado; se conserva sin inventar otra fecha.';
       }
       const entry: ReviewTaskStatus = {
         taskId: task.id,
@@ -182,7 +207,8 @@ export function reviewOverview(
           assisted: failure.attempt.assisted,
           correction: failure.attempt.correction,
         } } : {}),
-        ...(dueAt ? { dueAt } : {}),
+        ...(dueAt ? { dueAt, dueSource } : {}),
+        ...(scheduled?{memory:{dueAt:scheduled.dueAt,lastReviewAt:scheduled.lastReviewAt,reviewCount:scheduled.reviewCount}}:{}),
         ...(clockAnomaly ? { clockAnomaly: true } : {}),
       };
       const groupKey = `${objective.unitId}\u0000${lessonId}`;
@@ -218,15 +244,11 @@ export function reviewOverview(
   const mixedDue = mixedGroup(mixedBuckets.due);
   const mixedAvailable = mixedGroup(mixedBuckets.available);
   const dueGroups = toGroups(buckets.due), availableGroups = toGroups(buckets.available);
-  const curriculumOrder = new Map<string, number>();
-  for (const [order, lessonId] of learningPathLessonIds.entries()) {
-    for (const objectiveId of lessonById.get(lessonId)?.introducedObjectiveIds ?? []) if (!curriculumOrder.has(objectiveId)) curriculumOrder.set(objectiveId, order);
-  }
   const dailyLimit = Number((reviewPolicy as typeof reviewPolicy & { dailyQueueLimit?: number }).dailyQueueLimit);
   if (!Number.isSafeInteger(dailyLimit) || dailyLimit < 1) throw new TypeError('Daily review queue limit is invalid.');
   const dailyCandidates = [
     ...dueGroups.flatMap(group => group.tasks.map(task => ({ group, task, priority: 0 }))),
-    ...availableGroups.flatMap(group => group.tasks.map(task => ({ group, task, priority: 1 }))),
+    ...availableGroups.flatMap(group => group.tasks.filter(task=>!task.memory).map(task => ({ group, task, priority: 1 }))),
   ].sort((a, b) => a.priority - b.priority ||
     (a.priority === 0 ? Date.parse(a.task.dueAt ?? '') - Date.parse(b.task.dueAt ?? '') : 0) ||
     (curriculumOrder.get(a.task.objectiveId) ?? Number.MAX_SAFE_INTEGER) - (curriculumOrder.get(b.task.objectiveId) ?? Number.MAX_SAFE_INTEGER) ||
@@ -245,6 +267,7 @@ export function reviewOverview(
   }
   return {
     policyVersion: reviewPolicy.policyVersion,
+    memoryPolicyVersion: memory.policyVersion,
     dailyQueue,
     due: dueGroups,
     available: availableGroups,
