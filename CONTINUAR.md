@@ -12,8 +12,8 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: 4217bc6a013635cecfeb5c51ea91ae36445b57e10ec111c44b3b830c1390b106 -->
-**Actualización:** 2026-10-24T16:51:13.113Z. **Base Git anterior a esta generación:** `1656d17`.
+<!-- inputs-sha256: 313090a1f9ea3ab9b5467d0f16591638bf3d6d45b62af24157789ea98f2413be -->
+**Actualización:** 2026-10-24T17:57:53.826Z. **Base Git anterior a esta generación:** `32dff64`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
@@ -79,10 +79,10 @@ Siguiente acción: Reutilizar en C14; repetir solo controles afectados por cambi
 Últimos commits: `e7c200d`, `1656d17`.
 Evidencia reciente: `output/verification/c06-native-probe-20261024/firefox-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/webkit-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/firefox-coordinate-check.json`.
 
-**C07 — Reparar y completar F más N5.** F08/F09 draft e7c200d:47 clips/25 F09 planned. Integración F10:6 lecciones/12 tareas,8 clips controlados disponibles y4 planned; contrato auditivo ja/romaji y abierta española pasa fuente/UI. D13:60 lemas/10 lecciones,134 variantes contextuales aceptadas en proyección real; dos familias P1 resueltas,122 clips disponibles; aplicación gramatical marcada reutilización. Build/UI/typecheck/5 pruebas/fixture/prefijos432-81-20922 pasan; F08 escucha real y abierta bloqueada F10 comprobadas en navegador. No revisión humana ni cierre F/N5. Producción posterior:208 clips N5 previos completados;1727refs N5 disponibles y comprobadas. Controles677369e/fb474db integrados en fuente y7 clips generados, derivados pendientes. F conserva78 IDs planned, que necesitan producción explícita; N5 tiene156 disposiciones implemented, sin equipararlas a revisión humana.
-Siguiente acción: Integrar portadas del hijo activo, verificar salida acústica F10 y completar derivados. Producir fundamentos planned (F01 y convenciones escritas primero) mediante tablas/contrato común; después cierre de cobertura/muestra C07.
+**C07 — Reparar y completar F más N5.** C00–C06 conservadas done locales; C07 fuente integrada sin commit de esta pieza:77 portadas nuevas/321 SVG globales,10 pendientes F/N5 heredadas+7 F01. F01 aporta6 lecciones/6 objetivos/28 tareas y6 modelos TTS; conocimiento de escrituras separado de habilidades y presupuesto léxico. Validación común fuente/runtime unificada con red→green;5 pruebas/typecheck/prefijos432-81-20922 pasan. Primer build UI y navegador F01 pasan; contexto F10 corregido que adelantaba acción y segunda compilación/escucha abierta final pendientes.208 clips N5 previos completados,1727refs N5 verificadas.12 F10 y3 pausa F09 generados;22 F09 aún planned. Humanos144381 preservados como candidato:6 grabaciones/8refs preparadas,14faltan; contar moras no cierra ritmoF09.6. Quedan72 IDs F planned; nuevo hijo restaura objetivo acústico y completa controles.
+Siguiente acción: Terminar build/navegación F10 corregido y confirmar integración actual con derivados y docs; continuar producción de fundamentos planned desde tablas/contrato común y resolución F09. No cerrar C07 por mínimos sin cobertura/medios/portadas/muestra final.
 Últimos commits: `94ea5e4`, `e7c200d`, `1656d17`.
-Evidencia reciente: `output/verification/c07-d13-f10-links.json`; `output/playwright/c07-d13-f10-20261024/f08-browser.json`; `output/playwright/c07-d13-f10-20261024/open-listening-r2.json`.
+Evidencia reciente: `output/verification/c07-f10-acoustic-trace.json`; `output/verification/c07-orthography-source-20261024/results.json`; `output/playwright/c07-f01-20261024/f01-result.json`.
 
 ### Tramos pendientes del curso
 
@@ -112,8 +112,8 @@ Si otro modelo asume el relevo, debe existir un único coordinador escritor. Est
 
 **Hijos activos registrados: 1.**
 
-- **Portadas semánticas pendientes F/N5** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
-  Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-fn5-covers-r1-max-20261024`. Propiedad: `src/course/cover-plan.json`, `prototipo-ui/assets/sources/provenance.json`, `prototipo-ui/assets/sources/`, `scripts/generate-course-covers.py`, `scripts/check-semantic-covers.mjs`, `src/course/media.ts`.
+- **F09 contrastes controlados conservando objetivos** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
+  Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-controlled-completion-r4-max-20261024`. Propiedad: `src/course/f09-batch.json`, `src/content/audio-references/f09.json`, `scripts/generate-audio.mjs`, `scripts/check-audio-selection.mjs`.
 
 ## 1. Una definición de terminado
 
