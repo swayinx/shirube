@@ -123,7 +123,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Escribe que el té te gusta más que el agua.",
-          "stimulus": "水よりお茶のほうが好きです。",
+          "stimulus": "Preferencia entre dos bebidas: té frente a agua.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -131,7 +131,8 @@
           },
           "acceptedAnswers": [
             "みずよりおちゃのほうがすきです"
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "drill.pat.n5.d12.yori.independent.2",
@@ -140,7 +141,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Escribe que el tren es más rápido que el autobús.",
-          "stimulus": "バスより電車のほうが速いです。",
+          "stimulus": "Velocidad de dos transportes: tren frente a autobús.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -148,7 +149,8 @@
           },
           "acceptedAnswers": [
             "ばすよりでんしゃのほうがはやいです"
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ],
       "audioRef": "audio.n5.d12.pattern.yori",
@@ -281,7 +283,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Expresa que la derecha queda más cerca que la izquierda.",
-          "stimulus": "右のほうが左より近いです。",
+          "stimulus": "Compara la distancia de la derecha con la de la izquierda; la derecha queda más cerca.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -289,7 +291,8 @@
           },
           "acceptedAnswers": [
             "みぎのほうがひだりよりちかいです"
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "drill.pat.n5.d12.hou-ga.independent.2",
@@ -298,7 +301,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Expresa que la izquierda está más cerca que la derecha.",
-          "stimulus": "左のほうが右より近いです。",
+          "stimulus": "Compara la distancia de la izquierda con la de la derecha; la izquierda queda más cerca.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -306,7 +309,8 @@
           },
           "acceptedAnswers": [
             "ひだりのほうがみぎよりちかいです"
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ],
       "audioRef": "audio.n5.d12.pattern.hou-ga",
@@ -407,7 +411,25 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Pregunta cuál lado está más cerca: derecha o izquierda.",
-          "stimulus": "右と左では、どちらが近いですか。",
+          "stimulus": "Dos lados: derecha e izquierda. Pregunta cuál queda más cerca.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みぎとひだりではどちらがちかいですか"
+          ],
+          "evidenceRevision": 3
+        },
+        {
+          "id": "drill.pat.n5.d12.dochira.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta qué lado queda más cerca: derecha o izquierda.",
+          "stimulus": "Compara derecha e izquierda y pregunta cuál de las dos queda más cerca.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -417,23 +439,6 @@
             "みぎとひだりではどちらがちかいですか"
           ],
           "evidenceRevision": 2
-        },
-        {
-          "id": "drill.pat.n5.d12.dochira.independent.2",
-          "mode": "independent",
-          "kind": "short-answer",
-          "modality": "written-production",
-          "dimension": "written-structure-retrieval",
-          "prompt": "Pregunta qué lado queda más cerca: derecha o izquierda.",
-          "stimulus": "右と左では、どちらが近いですか。",
-          "responseSpec": {
-            "language": "ja",
-            "system": "hiragana",
-            "input": "keyboard"
-          },
-          "acceptedAnswers": [
-            "みぎとひだりではどちらがちかいですか"
-          ]
         }
       ],
       "audioRef": "audio.n5.d12.pattern.dochira",
@@ -562,7 +567,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Di que este es el camino más cercano entre tres caminos.",
-          "stimulus": "三つの道の中で、この道が一番近いです。",
+          "stimulus": "Hay tres caminos; el señalado es el que queda a menor distancia.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -570,7 +575,8 @@
           },
           "acceptedAnswers": [
             "みっつのみちのなかでこのみちがいちばんちかいです"
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "drill.pat.n5.d12.ichiban.independent.2",
@@ -579,7 +585,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Pregunta cuál es el lugar más conocido del mundo.",
-          "stimulus": "世界の中で、どこが一番有名ですか。",
+          "stimulus": "En el mundo, pregunta qué lugar tiene mayor fama.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -587,7 +593,8 @@
           },
           "acceptedAnswers": [
             "せかいのなかでどこがいちばんゆうめいですか"
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ],
       "audioRef": "audio.n5.d12.pattern.ichiban",
@@ -714,7 +721,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Di que el camino del norte y el del sur son distintos.",
-          "stimulus": "北の道と南の道は違います。",
+          "stimulus": "Compara el camino del norte con el camino del sur; son distintos.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -722,7 +729,8 @@
           },
           "acceptedAnswers": [
             "きたのみちとみなみのみちはちがいます"
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "drill.pat.n5.d12.same-different.independent.2",
@@ -731,7 +739,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Di que dos direcciones son iguales.",
-          "stimulus": "二つの方向は同じです。",
+          "stimulus": "Dos direcciones coinciden: expresa que son iguales.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -739,7 +747,8 @@
           },
           "acceptedAnswers": [
             "ふたつのほうこうはおなじです"
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ],
       "audioRef": "audio.n5.d12.pattern.same-different",
@@ -929,7 +938,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Escribe una respuesta breve: ¿la derecha y la izquierda son iguales?",
-          "stimulus": "いいえ、違います。",
+          "stimulus": "Según el intercambio, indica si la derecha y la izquierda son iguales.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -937,7 +946,8 @@
           },
           "acceptedAnswers": [
             "いいえちがいます"
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "drill.pat.n5.d12.integrated-reading-listening.independent.2",
@@ -946,7 +956,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Según la lectura, ¿por qué salida se entra al punto de información?",
-          "stimulus": "東口から入ります。",
+          "stimulus": "Según las indicaciones, identifica por qué salida se entra al punto de información.",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -954,7 +964,8 @@
           },
           "acceptedAnswers": [
             "ひがしぐちからはいります"
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ],
       "audioRef": "audio.n5.d12.pattern.integrated-reading-listening",
