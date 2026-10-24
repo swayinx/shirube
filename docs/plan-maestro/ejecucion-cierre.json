@@ -147,11 +147,43 @@
       ],
       "taskIds": [
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c02-open-responses-20261023",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-open-r1-20261023"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-open-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-pool-r1-20261023"
       ],
       "commits": [],
-      "evidence": [],
-      "blocker": null
+      "evidence": [
+        "output/verification/c02-playback-20261023/browser.json"
+      ],
+      "blocker": null,
+      "familyProgress": [
+        {
+          "id": "AU03b-H04",
+          "status": "verified",
+          "evidence": "output/verification/c02-playback-20261023/browser.json"
+        },
+        {
+          "id": "AU03b-H02/H03",
+          "status": "in_progress",
+          "owner": "Luna abiertas"
+        },
+        {
+          "id": "AU03a-H02/H03",
+          "status": "integrating",
+          "commits": [
+            "e52d1b1",
+            "5858119"
+          ]
+        },
+        {
+          "id": "AU03a-H04",
+          "status": "verified_in_C01",
+          "evidence": "output/verification/c01-focal-indexed-root.json"
+        },
+        {
+          "id": "AU03a-H05/H06/H07/H01/H08,AU03b-H01/H05/H06",
+          "status": "pending_or_requires_focal_recheck"
+        }
+      ]
     },
     {
       "id": "C03",
@@ -192,7 +224,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c04-auth-r1-20261023"
       ],
       "commits": [
-        "522d9a8"
+        "522d9a8",
+        "10e7a57"
       ],
       "evidence": [
         "output/verification/c04-access-app-attempt.json",
@@ -752,6 +785,22 @@
       "commit": "edff4a8a3a013da72a2831d7974574a31f4bcf94",
       "integratedCommit": "522d9a8",
       "worktree": "/home/chris/.t3/worktrees/shirube/t3-aba6da8f"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-pool-r1-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "10e7a571755efa58098eaee99f107ceb6a6d0429",
+      "owner": "Luna: parser/filtros y build-lexicon-pool, pruebas; derivado global Sol",
+      "status": "integrating_with_coordinator_correction",
+      "commit": "615ccffaafd9299c0fc9d4b261eff022079b2995",
+      "integratedCommit": "e52d1b1",
+      "coordinatorCorrection": "5858119"
     }
   ],
   "executionPause": {

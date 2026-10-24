@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { listeningPracticeUsable, mediaResources, type CourseMedia, type MediaAccess } from '../src/course/media';
+import { audioPlayedCompletely } from '../src/course/audio-playback';
 
 const files = import.meta.glob<string>('./assets/audio/**/*', { eager: true, query: '?url', import: 'default' });
 
@@ -20,6 +21,7 @@ export default function ListeningPracticeAudio({ media, url, sequence, actionRef
   const player = useRef<HTMLAudioElement>(null);
   const playAfterTrackChange = useRef(false);
   const [failed, setFailed] = useState(false);
+  const [incomplete, setIncomplete] = useState(false);
   const tracks = sequence?.length ? sequence : [{ media, url }];
   const trackIds = tracks.map(track => track.media.id).join('|');
   const [trackIndex, setTrackIndex] = useState(0);
@@ -32,6 +34,12 @@ export default function ListeningPracticeAudio({ media, url, sequence, actionRef
     void player.current.play().catch(() => { setFailed(true); onError(); });
   }, [trackIndex, onError]);
   const advance = () => {
+    const audio = player.current;
+    if (!audio || !audioPlayedCompletely(audio.duration, audio.played)) {
+      setIncomplete(true);
+      return;
+    }
+    setIncomplete(false);
     const next = trackIndex + 1;
     if (next < tracks.length) {
       playAfterTrackChange.current = true;
@@ -41,6 +49,7 @@ export default function ListeningPracticeAudio({ media, url, sequence, actionRef
     }
   };
   const playSequence = () => {
+    setIncomplete(false);
     if (trackIndex === 0 && player.current) {
       player.current.currentTime = 0;
       void player.current.play().catch(() => { setFailed(true); onError(); });
@@ -57,6 +66,7 @@ export default function ListeningPracticeAudio({ media, url, sequence, actionRef
       onEnded={advance} onError={() => { setFailed(true); onError(); }}>
       Tu navegador no puede reproducir este audio.
     </audio>
+    {incomplete && <p className="listening-audio-status" role="status">Quedan fragmentos sin reproducir. Vuelve a reproducir el audio completo para continuar.</p>}
     {tracks.length > 1 && <p className="listening-audio-label">Turno {trackIndex + 1} de {tracks.length} · {current.media.source.speaker ?? current.media.source.creator ?? current.media.source.provider}</p>}
     <p className="listening-audio-credit">
       Voz declarada: {current.media.source.speaker ?? current.media.source.creator ?? current.media.source.provider} ·{' '}

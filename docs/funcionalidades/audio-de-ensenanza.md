@@ -151,3 +151,24 @@ voz y ausencia de cambios fuera del alcance. El selector añade `--id <audioRef>
 repetible al generador existente; sin IDs mantiene su alcance global.
 La revisión funcional heredada de seis tareas/15 reproducciones se conserva;
 no se repite síntesis ni se aprueba pronunciación. QA integrada C00 pendiente.
+
+## C02 — reproducción efectiva de todos los segmentos (2026-10-23)
+
+`ListeningPracticeAudio` solo avanza de turno cuando `audioPlayedCompletely`
+(`src/course/audio-playback.ts`) comprueba que `HTMLMediaElement.played` cubre
+el clip completo. Un `ended` tras seeking deja la pregunta bloqueada y ofrece
+reproducir de nuevo. Cobertura continua de replays también vale; duración
+indeterminada, fragmentos omitidos y errores no habilitan respuesta. Cada tarea
+remonta su reproductor por ID y no hereda cobertura de otra pregunta.
+
+La precisión técnica de los bordes vive en el helper, no en preferencias ni
+umbrales de aprendizaje. No mide atención, comprensión ni velocidad; conserva
+la pregunta escrita como evidencia. Los controles nativos siguen disponibles.
+
+Regresión focal: dos pruebas del helper y typecheck UI exit 0. Navegador T3,
+Chromium/Electron 152: con el componente anterior, reproducir solo el último
+fragmento de cada clip habilita la respuesta; con el actual queda bloqueada
+tras el primer turno. Replay natural posterior reproduce ambos rangos completos
+y habilita. Son clips sintéticos de prueba ao/koe y no un diálogo curricular ni
+revisión de pronunciación. Evidencia y límites del build integrado:
+`output/verification/c02-playback-20261023/`.

@@ -1,3 +1,5 @@
+2026-10-23 — C02 familia AU03b-H04 (M UI): `played` completo por turno, seeking rechazado y replay natural habilitado, regresión anterior reproducida en Chromium T3; dos pruebas/typecheck y build UI exit 0. Avisos de chunks grandes permanecen para C13/A13. [Contrato/evidencia](funcionalidades/audio-de-ensenanza.md#c02--reproducción-efectiva-de-todos-los-segmentos-2026-10-23).
+
 2026-10-23 — C04 pieza AUTH/API (L): candidato recuperado selectivamente, API por propietario y eventos D1 inmutables; 26 pruebas locales y typecheck focal exit 0. Índice de audio autenticado derivado, despliegue/activos/sync pendientes; Worker temporal intacto. [Contrato y límites](funcionalidades/acceso-y-sincronizacion.md#c04--auth-y-api-local-2026-10-23).
 
 2026-10-23 — Relevo documental S: nuevo coordinador T3 y goal nativa `active` comprobados con `get_goal`, IDs registrados; C00/C01 y candidatos conservados, siguiente C02/C04. [Cola](plan-maestro/ejecucion-cierre.json) · [estado](estado-actual.md).
