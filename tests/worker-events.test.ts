@@ -156,4 +156,15 @@ describe('authenticated API and assets', () => {
     expect((await handleRequest(req('/assets/app.js', { method: 'POST' }), env(), identity)).status).toBe(405);
     expect((await handleRequest(req('/api/v1/events', { method: 'DELETE' }), env(), identity)).status).toBe(405);
   });
+  it('rejects a changed account between identity lookup and event transfer', async () => {
+    const headers = { [limits.ownerHeader]:'router-bob', 'Content-Type':'application/json' };
+    for (const request of [req('/api/v1/events',{headers}),req('/api/v1/events',{
+      method:'POST',headers,body:JSON.stringify({version:1,events:[event('must-not-cross-accounts')]}),
+    })]) {
+      const response=await handleRequest(request,env(),identity);
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual({error:'IDENTITY_CHANGED'});
+    }
+    expect((await readEvents(db,'router-alice',0)).events.some(value=>value.id==='must-not-cross-accounts')).toBe(false);
+  });
 });

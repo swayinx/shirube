@@ -364,8 +364,12 @@
         "A09",
         "A10"
       ],
-      "taskIds": [],
-      "commits": [],
+      "taskIds": [
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-offline-cache-20261024"
+      ],
+      "commits": [
+        "8f70c1d"
+      ],
       "evidence": [],
       "blocker": null
     },
@@ -409,7 +413,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d01d06-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d12-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d09-r2-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d10d12-r2-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d10d12-r2-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08f10-map-20261024"
       ],
       "commits": [
         "d71683e",
@@ -1246,6 +1251,34 @@
       "status": "completed_candidate_pending_integration",
       "commit": "571e5e7",
       "limits": "62 decisiones; revisar variantes de género y evidencia antes de integrar derivados/ledger."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-offline-cache-20261024",
+      "deliverable": "C05",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "8f70c1d",
+      "owner": "Luna: SW/helper/generador offline/tests",
+      "status": "completed_candidate_integrated_pending_review",
+      "commit": "503bbbc"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08f10-map-20261024",
+      "deliverable": "C07",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "medium",
+        "serviceTier": "default"
+      },
+      "baseCommit": "8f70c1d",
+      "owner": "Luna: mapa solo lectura F08–F10",
+      "status": "completed_read_only",
+      "commit": null
     }
   ],
   "executionPause": {

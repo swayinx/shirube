@@ -37,6 +37,8 @@ export async function handleRequest(request: Request, env: WorkerEnv,
       if (url.pathname === '/api/v1/me' && request.method === 'GET' && !url.search)
         return noStore(Response.json({ version: limits.version, ownerId: identity.ownerId, email: identity.email }));
       if (url.pathname !== '/api/v1/events') throw new ApiError(404, 'NOT_FOUND');
+      const expectedOwner = request.headers.get(limits.ownerHeader);
+      if (expectedOwner !== null && expectedOwner !== identity.ownerId) throw new ApiError(403, 'IDENTITY_CHANGED');
       if (request.method === 'GET') {
         if ([...url.searchParams.keys()].some(key => key !== 'after') || url.searchParams.getAll('after').length > 1)
           throw new ApiError(400, 'INVALID_CURSOR');
