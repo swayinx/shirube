@@ -10,7 +10,7 @@ export default defineConfig({
   server: { host: '127.0.0.1', port: 5174, strictPort: true },
   build: {
     assetsInlineLimit: 0,
-    outDir: '/tmp/shirube-ui-demo-dist', emptyOutDir: true,
+    outDir: fileURLToPath(new URL('../dist/ui', import.meta.url)), emptyOutDir: true,
     rolldownOptions: { input: {
       inicio: fileURLToPath(new URL('index.html', import.meta.url)),
       galeria: fileURLToPath(new URL('galeria.html', import.meta.url)),

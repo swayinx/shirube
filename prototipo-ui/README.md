@@ -31,7 +31,8 @@ npm run build:ui
 npm run typecheck
 ```
 
-El build de la maqueta sale en `/tmp/shirube-ui-demo-dist`, separado de `dist`.
+El build de la UI elegida sale en `dist/ui` dentro de cada checkout; Wrangler
+consume ese artefacto como Static Assets autenticados.
 Para repetir las comprobaciones con una sesión Playwright CLI aislada abierta:
 
 El verificador del recorrido siguiente conserva selectores anteriores al ajuste

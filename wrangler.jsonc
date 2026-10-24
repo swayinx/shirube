@@ -2,10 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shirube",
   "account_id": "57e820139ad231f48aa2f9fb7cc95074",
-  "main": "worker/preparation.ts",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-10-23",
   "workers_dev": true,
   "preview_urls": false,
+  "assets": {
+    "directory": "./dist/ui",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
   "vars": {
     "ACCESS_ISSUER": "https://wispy-disk-3d8d.cloudflareaccess.com",
     "ACCESS_AUD": "e9b4be8aa0fac4d1a83a923e4ce62691600596409f902d6e9ab532c0daeb691f"
