@@ -192,6 +192,14 @@ usará como producto ni como prueba de aislamiento de datos. C05/C15 comprobará
 sync, restauración y acceso desde dos contextos sobre el artefacto final.
 C04/C15 no se cierran con esta preparación; no se ejecutó build curricular/UI.
 
+**Repositorio y operación (ampliación del usuario):** código subido a
+[swayinx/shirube](https://github.com/swayinx/shirube), privado, con acceso Git por
+SSH ya disponible. `git push origin main` publica código; no despliega Cloudflare.
+README, LICENSE y THIRD_PARTY_NOTICES poseen las instrucciones de clonación y
+los avisos del repositorio. Los medios ignorados se restauran mediante el setup
+existente; no se modificó su distribución ni el contrato de almacenamiento.
+[Historial del envío y evidencia](../plan-maestro/relevo-preparacion-cloudflare.md#github-preparado-y-código-subido--2026-10-23-americalima).
+
 Fuentes de operaciones:
 [D1 Create](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/),
 [R2 Create](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/methods/create/),

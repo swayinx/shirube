@@ -1,3 +1,5 @@
+2026-10-23 — Código publicado por SSH en el repositorio privado swayinx/shirube, conservando ambos historiales (`0c9201d`); README, licencia privada elegida por el usuario y avisos de terceros. Sin despliegue automático ni reanudación del cierre general. [Relevo y comprobaciones](plan-maestro/relevo-preparacion-cloudflare.md#github-preparado-y-código-subido--2026-10-23-americalima).
+
 2026-10-23 — Preparación Cloudflare terminada en chat separado: D1 nuevo, R2 privado, Access/OTP con dos correos y Worker temporal 503; usuario confirmó PIN y captura 503. Configuración y comprobaciones registradas; producto/C04/C15 incompletos y goal general pausada. [Relevo](plan-maestro/relevo-preparacion-cloudflare.md) · [evidencia y límites](funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima).
 
 2026-10-23 — Pausa expresa del usuario: goal en paused, hijo C02 interrumpido con cambios parciales preservados, AUTH candidato 4f07256 sin integrar. Nuevo chat de preparación Cloudflare esperará «Preparar Cloudflare»; no reanuda el cierre general. [Relevo autosuficiente](plan-maestro/relevo-preparacion-cloudflare.md).
