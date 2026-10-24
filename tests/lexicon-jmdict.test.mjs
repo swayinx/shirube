@@ -64,3 +64,12 @@ test('conserva entradas solo kana sin exigir re_nokanji', () => {
   assert.deepEqual(allowedForms(entry).map(({word, reading, senseIds}) => ({word, reading, senseIds})),
     [{word:'いつも',reading:'いつも',senseIds:['1']}]);
 });
+
+test('una grafía ateji común conserva su pareja; una variante ateji sin prioridad sigue fuera', () => {
+  const entry = parse(`<entry><ent_seq>5</ent_seq>
+    <k_ele><keb>布団</keb><ke_inf>&ateji;</ke_inf><ke_pri>ichi1</ke_pri></k_ele>
+    <k_ele><keb>蒲団</keb><ke_inf>&ateji;</ke_inf></k_ele>
+    <r_ele><reb>ふとん</reb><re_pri>ichi1</re_pri></r_ele>
+    <sense><s_ord>1</s_ord><pos>n</pos></sense></entry>`).get(5);
+  assert.deepEqual(allowedForms(entry).map(x=>x.word), ['布団']);
+});

@@ -119,16 +119,29 @@ española de una tabla esté validada. Una entrada puramente kana no requiere
 `re_nokanji`; la revisión de integración detectó y corrigió ese caso ausente del
 candidato original.
 
-Comprobación C02 2026-10-23: cuatro pruebas focales Vitest; generación y `--check`
-exit 0; cotejo integral de 32.542 parejas con la fuente fijada, sus prioridades y
-sentidos permitidos. Por script: N4 5.198, N3 10.752, N2 6.249, N1 10.343.
-Evidencia/hash: `output/verification/c02-pool-20261023/result.json`. Cambiar reglas
-en `scripts/lexicon-jmdict.mjs` y `build-lexicon-pool.mjs`, ampliar las fixtures y
-regenerar el pool una vez; consumidores no deben resolver por palabra especial.
-Los IDs curriculares, tablas, intentos y kanji enseñados no cambian por filtrar
-candidatos. Preserva reemplazos 段/腹/矢 por 階段/空腹/矢印 y no usa CEJC/BCCWJ.
-Resolver las tablas contra el diccionario y disponer aliases por sentido/objetivo
-sigue pendiente de H05; candidato no equivale a contenido enseñado.
+Comprobación C02 2026-10-23: la primera integración cotejó 32.542 parejas.
+La revisión de fuentes detectó que excluir todo `ateji` retiraba grafías comunes
+como 布団/試合: ese tag describe grafía fonética, no rareza. El filtro conserva
+ahora únicamente la grafía ateji con prioridad común propia, sin admitir sus
+variantes marginales. Una forma común con Han ajeno al inventario interno
+obtiene banda candidata conservadora N1; no asigna nivel de enseñanza ni JLPT
+oficial y no hereda la banda de otra grafía.
+
+Último pool por script: N4 5.211, N3 10.785, N2 6.255, N1 11.483; total 33.734.
+Generación/`--check` exit 0 y siete pruebas de filtro/anclaje pasan. Evidencia y
+hash: `output/verification/c02-pool-20261023/final-result.json`; el snapshot JMdict
+permanece fijado. Modificar `scripts/lexicon-jmdict.mjs`/`build-lexicon-pool.mjs`,
+ampliar fixtures y regenerar una vez. No hay excepciones por palabra en el motor.
+
+`anchor-lexicon-sources.mjs` propone por defecto anclajes forma/lectura exactos y
+únicos, valida el ID JMdict ya declarado y conserva decisiones existentes. Solo
+`--write` modifica fuentes. Adjunta IDs de sentidos admisibles sin seleccionar
+semánticamente la glosa española: estado editorial `draft` se conserva. Incluye
+los canónicos de aliases N4–N1; no mezcla ni aprueba sentidos por igualdad de
+forma. La propuesta deja visibles parejas ausentes/ambiguas y contradicciones de
+fuente, con exit 1. Resolver los nueve aliases y la lectura irregular detectada
+sigue pendiente antes de cerrar H05. Los intentos e IDs del curso no cambian al
+actualizar candidatos. Conserva reemplazos 段/腹/矢 por 階段/空腹/矢印; sin CEJC/BCCWJ.
 
 **Evidencia de catálogo (`check:global-course`, G2):** cobertura 1.444/1.444 F–N1
 y 160/160 T; 2.783 objetivos, 219 planes, 219 lecciones curriculares, 66 unidades,
