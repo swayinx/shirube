@@ -1,7 +1,7 @@
 # ACCESO-01 / SYNC-01 / OFFLINE-01 — acceso privado y datos remotos
 
-Estado 2026-10-23: **contrato de implementación C04 fijado; producto remoto aún
-no implementado ni desplegado**. C05 posee sincronización del cliente/offline;
+Estado 2026-10-23: **infraestructura de preparación creada y protegida; producto
+remoto aún no implementado ni desplegado**. C05 posee sincronización del cliente/offline;
 C04 no acredita por sí solo convergencia ni uso desde dos dispositivos.
 
 ## Finalidad y fuentes
@@ -9,9 +9,10 @@ C04 no acredita por sí solo convergencia ni uso desde dos dispositivos.
 Hasta cinco identidades autorizadas, inicialmente capazape@unsa.edu.pe y
 krisrk10@gmail.com. Worker con Static Assets, D1 para eventos inmutables y R2
 privado para audio. Zero Trust Free activado, equipo `wispy-disk-3d8d`.
-La sesión Wrangler puede consultar Access pero crear OTP devuelve
-`auth.forbidden` (1010); ese requisito y la habilitación R2 se solicitaron al
-usuario. Ningún plan de pago contratado.
+La sesión Wrangler puede consultar Access pero crear OTP devolvió
+`auth.forbidden` (1010). D1 y R2 ya tienen recursos propios vacíos; Access y OTP
+se verificaron desde el panel tras login del usuario con GitHub. Ningún plan de
+pago contratado.
 
 - [Validar JWT Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/): firma/JWKS, emisor y audiencia de la aplicación. Usar `jose` con versión fijada, no un decodificador de JWT propio.
 - [Workers con activos](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/): el router de activos no propaga `ctx.access`. Todas las rutas ejecutan el Worker antes de servir activos.
@@ -24,11 +25,12 @@ usuario. Ningún plan de pago contratado.
 |---|---|
 | `worker/auth.ts` | JWT verificado, lista permitida y propietario estable; lo consume cada operación del Worker. |
 | `worker/access-policy.json` | Máximo de identidades y configuración de autorización, sin tokens ni claves. |
+| `worker/preparation.ts` | Entrada temporal de infraestructura: toda petición devuelve 503 vacío y `no-store`. C04 la sustituirá por su Worker final; no sirve el producto. |
 | `worker/protocol.ts`, `worker/protocol.json` | Versión y límites de transporte, sobre de evento y JSON canónico. |
 | `worker/events.ts`, `worker/migrations/0001_events.sql` | Persistencia append-only por propietario, deduplicación/conflictos y deltas paginados. |
 | `worker/index.ts` | Enrutado autenticado, respuestas, activos y medios; ningún propietario se toma de un parámetro del cliente. |
 | `worker/media-index.generated.json` | Proyección mínima de medios disponibles y su ruta/MIME; derivada del catálogo de medios. |
-| `wrangler.jsonc`, `worker/tsconfig.json` | Bindings, compatibilidad, `run_worker_first`, previews deshabilitados y comprobación del Worker. |
+| `wrangler.jsonc`, `worker/tsconfig.json` | Wrangler ya posee los bindings reales DB/AUDIO, ACCESS_ISSUER/ACCESS_AUD y previews deshabilitados. C04 añadirá tsconfig, activos con `run_worker_first` y entrada final antes de servir el producto. |
 | `tests/worker-*.test.ts` | Contratos de identidad, autorización, SQL, rutas y transporte; datos exclusivamente sintéticos. |
 
 Sol posee lockfile, configuración, derivados, API/SQL y documentación centrales.
@@ -105,7 +107,94 @@ permitido/revocado/sexto, propietario ajeno, rutas alternativas, transacción,
 idempotencia/conflicto y paginación. Pruebas locales no sustituyen C15: login,
 guardado y sync desde dos contextos reales sobre URL privada.
 
-Evidencia actual de cuenta: inventario/activación temprana; pendiente código,
-pruebas y despliegue. Los recursos `nihongo-app` y `nihongo-db` anteriores se
+Evidencia actual de cuenta: preparación descrita abajo; pendientes código,
+pruebas y despliegue del producto. Los recursos `nihongo-app` y `nihongo-db` anteriores se
 retiraron por petición del usuario después de respaldo privado y restauración
 SQLite comprobada; no se reaprovechan como datos de Shirube.
+
+## Preparación de cuenta — 2026-10-23 (America/Lima)
+
+Tramo **M de infraestructura**, separado del cierre general pausado. El usuario
+activó este encargo con «preparar cloudfare». No se integró AUTH candidato ni C02.
+
+**Implementado y comprobado:** Wrangler 4.152.0 renovó su OAuth mediante
+`npx --no-install wrangler whoami` y confirmó la cuenta responsable. Se crearon
+`shirube-db` y `shirube-audio` desde inventarios vacíos, sin datos anteriores.
+Los bindings y variables no secretas pertenecen a
+[`wrangler.jsonc`](../../wrangler.jsonc).
+GET por ID confirma D1 sin tablas; GET de R2 confirma clase Standard,
+`domains/managed.enabled=false` y `domains/custom.domains=[]`. Se verificó de
+nuevo el subdominio Workers `swayinx`. Respuestas API no secretas y fechas UTC:
+[`output/verification/cloudflare-preparation-20261023.json`](../../output/verification/cloudflare-preparation-20261023.json).
+
+**Access comprobado:** el usuario completó el login del panel con GitHub. La
+sesión del panel muestra el IdP OTP `5e749fa8-b02c-4723-99f2-5c97ce251b58` y
+la organización `wispy-disk-3d8d.cloudflareaccess.com`; JWKS público responde 200
+con dos claves RS256. La lectura OAuth limitada devolvía listas vacías y no
+representa la configuración real. App `961eb4ae-4b21-4630-82b2-ddfa5d3083f0`,
+política `ae556b54-06e0-4fdc-8bac-335fb39c533f`: exactamente una regla Allow con
+los dos emails de `worker/access-policy.json`, sin bypass ni Service Auth.
+La app cubre el hostname completo, admite solo OTP, sesión de 24 h y no permite
+bypass de OPTIONS. AUD/issuer reales constan en Wrangler. Respuesta releída:
+[`cloudflare-access-preparation-20261023.json`](../../output/verification/cloudflare-access-preparation-20261023.json).
+
+**Hosting comprobado:** se desplegó exclusivamente
+[`worker/preparation.ts`](../../worker/preparation.ts), respuesta 503 vacía para
+toda ruta, sin activos ni lecturas/escrituras de datos. Versión remota
+`69787ddc-8fc2-4dce-a572-8b7b7908cb46`; GET settings confirma DB/AUDIO y variables,
+GET subdomain confirma producción habilitada/previews deshabilitados
+([lectura remota](../../output/verification/cloudflare-worker-preparation-20261023.json)).
+`wrangler deploy --dry-run` y `wrangler deploy` salieron 0. Prueba local sobre
+GET raíz/activos/audio, POST y OPTIONS: cinco respuestas 503 vacías, `no-store`.
+Sin sesión, GET raíz/API/audio/activos y POST con assertion sintética inválida
+redirigen a Access (302); el preflight CORS completo se rechaza (403).
+La primera comprobación esperaba erróneamente 302 para OPTIONS sin cabeceras:
+recibió 400. Se corrigió la expectativa tras contrastar CORS; no se cambió la
+protección. Las comprobaciones posteriores salieron 0.
+Typecheck focal: `npx --no-install tsc --ignoreConfig --noEmit --target ES2022
+--module ESNext --lib ES2022,WebWorker --skipLibCheck worker/preparation.ts`,
+exit 0. La primera invocación sin `--ignoreConfig` fue rechazada con TS5112;
+se corrigió el comando, sin alterar la configuración TypeScript del producto.
+
+**Prueba humana:** el usuario confirmó introducir correctamente el PIN y aportó
+captura del HTTP 503 de Shirube. Esto acredita llegada al Worker tras Access,
+no login/sync del producto. La consulta puntual de logs aún devolvió `[]`; no
+se atribuye un evento ni correo que no aparezca en evidencia. Captura y lectura:
+[`cloudflare-login-preparation-20261023.json`](../../output/verification/cloudflare-login-preparation-20261023.json).
+El snapshot del preview de prueba agotó 15 s; no sustituye la evidencia humana,
+las lecturas del panel ni los controles HTTP. No se inspeccionaron códigos,
+contraseñas ni cookies de la sesión del usuario.
+
+**Reproducir o modificar:** con la sesión Wrangler vigente, consultar primero
+`wrangler d1 list` y `wrangler r2 bucket list`; si falta un recurso, crearlo con
+`wrangler d1 create shirube-db` o `wrangler r2 bucket create shirube-audio`.
+Consultar después los endpoints GET de D1 por ID, R2 por nombre y
+`r2/buckets/{bucket}/domains/{managed,custom}` de la cuenta. Los nombres/ID de los
+bindings se modifican en Wrangler. Para Access, usar la sesión autorizada del
+panel, editar exclusivamente la aplicación/política indicadas y releerlas:
+hostname completo, OTP único y Allow derivado de la lista responsable (máximo
+cinco). No crear otro equipo, no activar protección global de todos los Workers.
+Para reconstruir desde cero, crear self-hosted con ese hostname y una política
+Allow de emails exactos, seleccionar el OTP existente y copiar los nuevos
+AUD/issuer a Wrangler. Desplegar con `npx --no-install wrangler deploy`;
+para inspección local, `npx --no-install wrangler dev --local --port 8791`.
+Comprobar la redirección sin sesión y acceso humano tras PIN, conservando solo
+estado/origen/ruta y AUD en evidencias, nunca parámetros temporales del login.
+La credencial se lee privadamente desde la configuración de Wrangler; nunca
+se guarda en evidencias o Git. No hacen falta claves S3: el binding R2 ya está
+asignado al bucket propio. Esta preparación no altera perfiles ni progreso.
+
+**Pendiente para el coordinador original, cuando el usuario reanude:** revisar
+AUTH candidato e implementar Worker/API/migraciones, autorización de todas las
+rutas y activos con `run_worker_first`; sustituir `main` por la entrada final y
+conservar bindings/issuer/AUD y previews deshabilitados. El bootstrap nunca se
+usará como producto ni como prueba de aislamiento de datos. C05/C15 comprobarán
+sync, restauración y acceso desde dos contextos sobre el artefacto final.
+C04/C15 no se cierran con esta preparación; no se ejecutó build curricular/UI.
+
+Fuentes de operaciones:
+[D1 Create](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/create/),
+[R2 Create](https://developers.cloudflare.com/api/resources/r2/subresources/buckets/methods/create/),
+[dominios R2](https://developers.cloudflare.com/api/resources/r2/),
+[Access para Workers](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) y
+[CORS de Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/cors/).

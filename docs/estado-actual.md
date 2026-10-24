@@ -6,10 +6,12 @@
 
 ## Siguiente acción
 
-**Pausa expresa de todo, 2026-10-23.** C00/C01 están cerradas; C02/C04 siguen
+**Cierre general pausado, 2026-10-23.** C00/C01 están cerradas; C02/C04 siguen
 incompletas y los hijos están detenidos. No continuar el cierre general hasta
-nueva orden. El nuevo chat de preparación de Cloudflare espera la frase
-**«Preparar Cloudflare»**. [Encargo autosuficiente y candidatos preservados](plan-maestro/relevo-preparacion-cloudflare.md).
+nueva orden. El usuario activó exclusivamente la preparación Cloudflare con
+«preparar cloudfare»: D1/R2, Access/OTP y hosting de preparación comprobados.
+El usuario confirmó PIN y mostró el 503 previsto; ninguna app curricular publicada.
+[Encargo y avance](plan-maestro/relevo-preparacion-cloudflare.md).
 
 La goal nativa única permanece `paused`. No crear otra goal ni llamar
 terminado al producto. El relevo distingue la configuración de cuenta del
@@ -33,14 +35,22 @@ El [estado anterior detallado](historial/estado-2026-10-23.md) conserva el relev
 
 C04: Cloudflare OAuth disponible; permitidos inicialmente
 `capazape@unsa.edu.pe` y `krisrk10@gmail.com`, lista ampliable hasta cinco. Zero Trust Free ya está activado (equipo `wispy-disk-3d8d`); OAuth local consulta
-Access pero no puede crear OTP (`auth.forbidden`, 1010). R2 ya está habilitado; bucket privado pendiente.
+Access pero crear OTP devolvió `auth.forbidden` (1010); el panel autenticado con
+GitHub sí permitió comprobar OTP y crear app/política exacta con los dos correos.
+D1 `shirube-db` vacío y
+R2 `shirube-audio` Standard creados/verificados; r2.dev deshabilitado y sin dominios
+públicos. [Configuración no secreta](../wrangler.jsonc) y
+[evidencia/límites](funcionalidades/acceso-y-sincronizacion.md#preparación-de-cuenta--2026-10-23-americalima).
 Se mantiene el alcance gratuito y no se contrató ningún plan de pago. El 2026-10-23, por petición del usuario, se retiraron
 `nihongo-app` y `nihongo-db` tras exportar/validar restauración SQLite y guardar
 Worker/configuración en `/home/chris/Backups/cloudflare/nihongo-20261023`.
-Inventario API posterior: cero Workers/cero D1. Shirube aún no está desplegada.
+El inventario posterior al retiro fue cero Workers/cero D1; ahora existe el D1
+nuevo de Shirube. Solo está desplegado un Worker de preparación (503 vacío),
+protegido por Access; previews deshabilitados. Producto/API/sync aún pendientes.
 
 C01 cerrada: API focal con índice global de referencias y ciclos relacionados integrada
 (`c4f286d`, `fdcc2d5`), incluido ciclo externo aguas arriba. El baseline con hashes (`ff7c082`) retira la reconstrucción del CLI;
 focal exit 0, obsolescencia rechazada. Véase ficha/evidencia para el ámbito;
 no se declara mejora de rendimiento de producto. C02 corrige familias y C04
-implementa acceso/API; un hijo configura Cloudflare en la sesión autorizada.
+conserva el acceso/API pendiente; la preparación Cloudflare se limita al chat
+autorizado, con el cierre general pausado.
