@@ -1302,3 +1302,66 @@ Preview T3 agotó dos snapshots (15 s); se usó Playwright CLI con Chromium loca
 C07 sigue abierta por contenido/cobertura, bases F08–F10, medios, portadas y
 muestra final. El candidato F08 `a31d4d0` no se integra: F.08.1 usa solo vocales
 para consonante-vocal; una tarea nueva conserva/corrige la fuente y la completa.
+
+## C07 — F08/F09 declarativos y estímulos fonéticos (2026-10-24)
+
+Pieza L de integración. `supplemental-batches.json` registra fuentes; el módulo
+común `supplemental-batches.ts` reutiliza `adaptCourseBatch` y resuelve fuentes de
+enseñanza/ítems de apoyo sin código por lote. Solo las herramientas fuente cargan
+esas tablas; la app conserva partes y payloads diferidos. `catalog.ts` añade
+ítems/objetivos/unidades/lecciones y sus repasos al final del manifiesto existente;
+`teaching.ts` incorpora los planes mediante el mismo módulo. Para ampliar otro
+lote, crear la tabla compatible, registrarla y ejecutar los generadores comunes.
+
+Fuentes integradas desde `d80be45`/`06bc149`: F08 contiene 42 ítems, 7 objetivos,
+7 lecciones y 35 tareas; F09, 12 ítems, 11 objetivos, 6 lecciones y 22 tareas.
+Los 54 ítems declaran `contentRole: phonetic-stimulus`: son soportes de recepción
+fonética, no nuevos lemas/patrones. La instantánea de validación conserva el rol;
+`schema.ts` los excluye de la detección implícita de vocabulario de apoyo, sin
+excluir IDs ni requisitos explícitos. Evita que añadir una muestra から convierta
+ese fragmento en requisito nuevo de ejemplos antiguos. La regresión reproduce
+el caso y pasa tras la distinción. `metrics.mjs` no infla con ellos el presupuesto
+léxico/gramatical y los modelos permanecen en el denominador de fundamentos.
+Los datos antiguos conservan el comportamiento por defecto y Session v1.
+
+Las referencias de audio poseen transcripción canónica, `associatedItemIds` y
+`objectiveId` cuando representan otro objetivo (por ejemplo, un contraste).
+`generate-audio.mjs` comprueba asociaciones contra el índice y los IDs del
+manifiesto, respeta la voz declarada y distingue `productionMethod: voicevox`
+de `human-recording`, que exige `recordingRequirement`. El segundo se registra
+planned y no consulta el motor. La prueba con servidor local falla sin esta
+regla y pasa con ella; incluye el enlace entre transcripción y objetivo de
+contraste. No convierte una obligación de grabación en TTS por defecto.
+
+Hay 35 clips F08 disponibles y 12 F09 (4 modelos y 8 oportunidades de duración/
+sokuon); las cuatro parejas de oportunidades F09 tienen voces 2/13 y hashes
+distintos. Los 25 restantes F09 siguen planned por sus requisitos acústicos.
+La recepción F08 mide transcripción de modelos TTS; F.08.4/.5 conservan alcance
+parcial para la realización fina/variantes humanas, sin inventar certificación.
+Los 13 IDs editoriales F08/F09 tienen enlaces recíprocos y disposición parcial,
+no cobertura completa ni revisión humana. Audio disponible, enseñanza, criterio
+editorial y uso real permanecen separados. Binarios ignorados por D12: conservar
+`public/course-audio/`; setup de worktree copia por hash, no reconstruye datos
+humanos ni sintetiza de nuevo lo existente.
+
+Comprobaciones: guard F08 y adaptador SSR; 35+37 referencias/archivos/hashes;
+selección de audio con guard de grabación; regresión fonética; typecheck y build
+UI (69.622 B gzip iniciales, parte mayor 140.775 B, arranque 545.491 B). Prefijos
+432/81/20.922 por hash conservados en su corte. En Chromium compilado, una
+introducción F08 fechada y escucha completa de 0,6465 s preceden al intento
+correcto `kasa`, sin ayuda/corrección; transcripción oculta y campo bloqueado
+antes de la reproducción. Es QA sintética, no aprendizaje humano ni pronunciación
+revisada. El artefacto quedó congelado para QA en puerto 5192, evitando reemplazar
+sus chunks durante la navegación.
+
+Evidencia/entradas: `output/verification/c07-foundation-{inputs,counts,history,disposition}.json`
+(el historial es `.log`), `c07-foundation-build-ui.log`, `c07-f0{8,9}-audio-check.log`,
+`c07-audio-recording-policy-{red,green}.log`, `c07-phonetic-stimulus.log` y
+`output/playwright/c07-foundation-20261024/f08-final-browser.json`.
+**Pendiente C07-F08-RESP (P2):** la fuente/etiquetas actuales describen español
+para transcripciones latinas y el título general conserva una consigna de lectura.
+La consigna específica y evaluación funcionan, pero el próximo tramo debe usar
+el contrato `ja/romaji` ya existente y etiquetas desde el formato declarado.
+F10 añade respuesta auditiva abierta en español; corregir esa familia en la misma
+presentación común. C07 sigue abierta por ese ajuste, F10, complemento N5,
+medios/cobertura/portadas y muestra final; no se acredita cierre global A01–A04.

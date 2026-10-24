@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f09.f09-3",
+  "lessonContent": {
+    "intro": "Primero escucha y lee los modelos guiados de esta unidad; después responde por escrito en español a grabaciones independientes. No necesitas hablar ni trazar kana.",
+    "note": "Lección draft y parcial. Modelos y oportunidades TTS en dos voces, comprobados técnicamente; pronunciación pendiente. Habla y trazo no son gates N5. Portada pendiente."
+  },
+  "items": [
+    {
+      "id": "phrase.f09.kite",
+      "form": "ここにきて",
+      "reading": "ここにきて",
+      "meaning": "ven aquí",
+      "context": "Consigna contextual original; contiene きて sin mora de cierre antes de /t/.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "phrase.f09.kitte",
+      "form": "きってをください",
+      "reading": "きってをください",
+      "meaning": "un sello, por favor",
+      "context": "Consigna contextual original; contiene きって con una mora de cierre antes de /t/.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.listening.obj.phrase.f09.kite.listening-comprehension.opportunity-1",
+      "itemId": "phrase.f09.kite",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f09.kite.listening-comprehension",
+      "audioRef": "audio.f09.3.practice.kite.take-a",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la palabra principal, ¿se oye un intervalo de cierre de una mora antes de /t/? Describe lo que percibes en español.",
+      "acceptedAnswers": [
+        "no hay mora de cierre",
+        "no hay sokuon",
+        "sin mora de cierre"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.phrase.f09.kite.listening-comprehension.opportunity-2",
+      "itemId": "phrase.f09.kite",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f09.kite.listening-comprehension",
+      "audioRef": "audio.f09.3.practice.kite.take-b",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la palabra principal, ¿se oye un intervalo de cierre de una mora antes de /t/? Describe lo que percibes en español.",
+      "acceptedAnswers": [
+        "no hay mora de cierre",
+        "no hay sokuon",
+        "sin mora de cierre"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.phrase.f09.kitte.listening-comprehension.opportunity-1",
+      "itemId": "phrase.f09.kitte",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f09.kitte.listening-comprehension",
+      "audioRef": "audio.f09.3.practice.kitte.take-a",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la palabra principal, ¿se oye un intervalo de cierre de una mora antes de /t/? Describe lo que percibes en español.",
+      "acceptedAnswers": [
+        "hay una mora de cierre",
+        "hay sokuon",
+        "con mora de cierre",
+        "っ"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.phrase.f09.kitte.listening-comprehension.opportunity-2",
+      "itemId": "phrase.f09.kitte",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f09.kitte.listening-comprehension",
+      "audioRef": "audio.f09.3.practice.kitte.take-b",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la palabra principal, ¿se oye un intervalo de cierre de una mora antes de /t/? Describe lo que percibes en español.",
+      "acceptedAnswers": [
+        "hay una mora de cierre",
+        "hay sokuon",
+        "con mora de cierre",
+        "っ"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.phrase.f09.kite.listening-comprehension",
+      "itemId": "phrase.f09.kite",
+      "unitId": "ud.fund.f09-3",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Detectar la ausencia de mora de cierre en una forma sin geminación. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+      }
+    },
+    {
+      "id": "obj.phrase.f09.kitte.listening-comprehension",
+      "itemId": "phrase.f09.kitte",
+      "unitId": "ud.fund.f09-3",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Detectar la mora de cierre de っ antes de la consonante siguiente sin añadir una vocal. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f09.f09-3",
+    "steps": [
+      {
+        "id": "f09-3.teaching",
+        "kind": "explanation",
+        "title": "Sokuon: cierre, sonoridad y geminación",
+        "paragraphs": [
+          "El pequeño っ representa una mora de cierre antes de la consonante siguiente. En きて no aparece ese cierre; en きって, sí. El tiempo del cierre forma parte de la palabra: no se lee como si hubiera una vocal adicional después de っ.",
+          "La consonante siguiente puede ser sorda o sonora y el detalle del cierre depende de su lugar y modo de articulación. Las tareas de este contraste usan dos clips TTS controlados en voces distintas, sin presentar grafía durante la recuperación. Se declara la síntesis y queda pendiente revisión de pronunciación; la actividad no puntúa la producción oral ni acredita variantes alofónicas."
+        ],
+        "itemIds": [
+          "phrase.f09.kite",
+          "phrase.f09.kitte"
+        ],
+        "introducedObjectiveIds": [
+          "obj.phrase.f09.kite.listening-comprehension",
+          "obj.phrase.f09.kitte.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f09.3.1",
+            "itemId": "phrase.f09.kite",
+            "audioRef": "audio.f09.3.model.kite",
+            "context": "Modelo TTS de contraste: ここにきて; la secuencia final se segmenta き・て. No hay una mora de cierre antes de /t/.",
+            "note": "Modelo de enseñanza separado de las oportunidades independientes; audio y pronunciación pendientes.",
+            "segments": [
+              "こ",
+              "こ",
+              "に",
+              "き",
+              "て"
+            ]
+          },
+          {
+            "id": "example.f09.3.2",
+            "itemId": "phrase.f09.kitte",
+            "audioRef": "audio.f09.3.model.kitte",
+            "context": "Modelo TTS de contraste: きってをください; la secuencia se segmenta き・っ・て・を・く・だ・さ・い. っ ocupa una mora; no se añade una vocal después.",
+            "note": "Modelo de enseñanza separado de las oportunidades independientes; audio y pronunciación pendientes.",
+            "segments": [
+              "き",
+              "っ",
+              "て",
+              "を",
+              "く",
+              "だ",
+              "さ",
+              "い"
+            ]
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.temario.f09-descriptors",
+        "title": "Shirube — Fundamentos, F.09",
+        "url": "temario-01-fundamentos.md#F-09",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance editorial de F.09.1–F.09.6: duración moraica, ensordecimiento de /i,u/, sokuon, variación contextual de ん, habla conectada y ritmo moraico.",
+          "No fija estas capacidades como requisito oficial JLPT N5 ni como evaluación de habla."
+        ]
+      },
+      {
+        "id": "source.coelang.f09-sokuon",
+        "title": "Tokyo University of Foreign Studies — Mora obstruent",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-01-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "っ se cuenta como una mora; su realización depende del segmento siguiente y no se enseña añadiendo una vocal."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Explicación y ejemplos redactados; revisión lingüística/didáctica y medios pendientes."
+    }
+  }
+}

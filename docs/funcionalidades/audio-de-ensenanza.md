@@ -198,3 +198,15 @@ Fuente y evidencia: `text-runtime-contract.mjs`, `check-audio-selection.mjs`,
 `node scripts/metrics.mjs --audio-inventory-output <ruta>` emite el inventario detallado para completar C07–C13. Por defecto no escribe. Para ampliar, editar las tablas/modelos dueños y recursos, regenerar y volver a emitir; no reducir el denominador a referencias ya registradas. Las sesiones no cambian. Cuatro pruebas focales cubren ausencia de ref/archivo, planned, turnos, candidatos y alias a un modelo heredado. Evidencia integrada en `output/verification/c02-integrated-20261024/{audio-inventory.json,audio-inventory-test.log,metrics.log}`; los huecos se conservan y no acreditan A03 completo.
 
 Se corrigió una divergencia de ruta observada durante C02: el componente de enseñanza solo resolvía los originales empaquetados y ocultaba los OGG disponibles de `public/course-audio/`. `prototipo-ui/course-audio-url.ts` resuelve ambas rutas y lo consumen enseñanza y escucha. La nota distingue voz sintética y grabación, conservando créditos/licencia. Test focal exit 0; Chromium reprodujo de principio a fin el modelo estático de `word.ao`, con duración y rango `played` registrados en `output/verification/c02-model-audio-browser-20261024/browser.json`. No se sintetizó ni cambió ningún archivo; Access remoto se verifica en C15.
+
+## C07 — referencias fonéticas y método de producción (2026-10-24)
+
+`src/content/audio-references/{f08,f09}.json` declaran guiones/atribución y método;
+`media-catalog.json` posee archivos, hashes, voz, licencia y revisiones reales.
+`associatedItemIds` une muestra y objetivo de contraste sin falsear la forma
+canónica. `productionMethod: human-recording` más `recordingRequirement` evita
+síntesis y conserva el motivo; el resto usa VOICEVOX local 0.26.0, CPU y APIs
+mutables deshabilitadas. Se generaron solo 35 F08 y 12 F09 nuevos; todos pasan
+archivo/hash y voces declaradas. Las parejas F09 usan voces distintas. Otros 25
+F09 permanecen planned; TTS no acredita sus rasgos. Pronunciación sigue pending.
+[Contrato, modificación, evidencia y límites](contenido-grafo-y-repasos.md#c07--f08f09-declarativos-y-estímulos-fonéticos-2026-10-24).

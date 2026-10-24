@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f08.f08-2",
+  "lessonContent": {
+    "intro": "El modelo separa las formas objetivo: しろ (shi), ちず (chi), つき (tsu), ふね (fu), じしょ (ji). En しろ, し no forma parte de しゃ・しゅ・しょ. Los modelos se presentan antes de responder y se ocultan durante recuperación. La tarea pide transcripción libre por teclado, sin pistas ni opciones.",
+    "note": "Borrador parcial. Cinco palabras cubren las cinco formas solicitadas; no se generaliza a todas las posiciones, voces o entornos fonéticos. Los modelos de esta muestra son TTS identificados; no constituyen pronunciación aprobada."
+  },
+  "items": [
+    {
+      "id": "pattern.f08.2.target-sounds",
+      "type": "pattern",
+      "form": "Contrastes iniciales し・ち・つ・ふ・じ",
+      "reading": "",
+      "meaning": "Transcribe palabras breves que contienen cada kana objetivo; cada estímulo aporta una forma identificable.",
+      "context": "Transcripción auditiva de una palabra clara por cada kana objetivo: し・ち・つ・ふ・じ. し se muestra en kana grande mediante しろ; しゃしん no se usa para adjudicar し aislado ni yōon.",
+      "source": "temario-01-fundamentos.md#F-08",
+      "license": "Autoría curricular propia de Shirube; guiones asociados listados en src/content/audio-references/f08.json.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular; no acredita audio disponible, pronunciación revisada ni uso humano."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.2.shiro",
+      "type": "word",
+      "form": "しろ",
+      "reading": "",
+      "context": "Palabra con し en kana grande, no en yōon.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.2.sample.01",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.2.chizu",
+      "type": "word",
+      "form": "ちず",
+      "reading": "",
+      "context": "Palabra con ち en kana grande.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.2.sample.02",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.2.tsuki",
+      "type": "word",
+      "form": "つき",
+      "reading": "",
+      "context": "Palabra con つ en kana grande.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.2.sample.03",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.2.fune",
+      "type": "word",
+      "form": "ふね",
+      "reading": "",
+      "context": "Palabra con ふ en kana grande.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.2.sample.04",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.2.jisho",
+      "type": "word",
+      "form": "じしょ",
+      "reading": "",
+      "context": "Palabra con じ en kana grande; しょ no se usa para acreditar し aislado.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.2.sample.05",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f08.2.01",
+      "itemId": "pattern.f08.2.target-sounds",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.2.target-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "shiro",
+        "siro"
+      ],
+      "audioRef": "audio.f08.2.sample.01"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.2.02",
+      "itemId": "pattern.f08.2.target-sounds",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.2.target-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "chizu",
+        "tizu"
+      ],
+      "audioRef": "audio.f08.2.sample.02"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.2.03",
+      "itemId": "pattern.f08.2.target-sounds",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.2.target-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "tsuki",
+        "tuki"
+      ],
+      "audioRef": "audio.f08.2.sample.03"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.2.04",
+      "itemId": "pattern.f08.2.target-sounds",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.2.target-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "fune",
+        "hune"
+      ],
+      "audioRef": "audio.f08.2.sample.04"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.2.05",
+      "itemId": "pattern.f08.2.target-sounds",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.2.target-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "jisho",
+        "zisyo"
+      ],
+      "audioRef": "audio.f08.2.sample.05"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f08.2.target-sound-listening",
+      "editorialId": "F.08.2",
+      "itemId": "pattern.f08.2.target-sounds",
+      "unitId": "ud.fund.f08-2",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Recepción como respuesta escrita libre por teclado en al menos dos estímulos distintos; alcance seleccionado de F.08.2; modelos TTS identificados."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f08.f08-2",
+    "steps": [
+      {
+        "id": "f08-2.model",
+        "kind": "explanation",
+        "title": "Contrastes iniciales し・ち・つ・ふ・じ",
+        "paragraphs": [
+          "El modelo separa las formas objetivo: しろ (shi), ちず (chi), つき (tsu), ふね (fu), じしょ (ji). En しろ, し no forma parte de しゃ・しゅ・しょ.",
+          "La recuperación muestra audio sin transcripción, modelo ni opciones; se escribe por teclado lo oído."
+        ],
+        "itemIds": [
+          "pattern.f08.2.target-sounds",
+          "word.f08.2.shiro",
+          "word.f08.2.chizu",
+          "word.f08.2.tsuki",
+          "word.f08.2.fune",
+          "word.f08.2.jisho"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f08.2.target-sound-listening"
+        ],
+        "examples": [
+          {
+            "id": "example.f08.2.01",
+            "itemId": "word.f08.2.shiro",
+            "audioRef": "audio.f08.2.sample.01",
+            "transcript": "しろ",
+            "answer": "shiro",
+            "context": "Modelo previo visible: しろ → shiro; referencia audio.f08.2.sample.01. Palabra con し en kana grande, no en yōon.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.2.02",
+            "itemId": "word.f08.2.chizu",
+            "audioRef": "audio.f08.2.sample.02",
+            "transcript": "ちず",
+            "answer": "chizu",
+            "context": "Modelo previo visible: ちず → chizu; referencia audio.f08.2.sample.02. Palabra con ち en kana grande.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.2.03",
+            "itemId": "word.f08.2.tsuki",
+            "audioRef": "audio.f08.2.sample.03",
+            "transcript": "つき",
+            "answer": "tsuki",
+            "context": "Modelo previo visible: つき → tsuki; referencia audio.f08.2.sample.03. Palabra con つ en kana grande.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.2.04",
+            "itemId": "word.f08.2.fune",
+            "audioRef": "audio.f08.2.sample.04",
+            "transcript": "ふね",
+            "answer": "fune",
+            "context": "Modelo previo visible: ふね → fune; referencia audio.f08.2.sample.04. Palabra con ふ en kana grande.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.2.05",
+            "itemId": "word.f08.2.jisho",
+            "audioRef": "audio.f08.2.sample.05",
+            "transcript": "じしょ",
+            "answer": "jisho",
+            "context": "Modelo previo visible: じしょ → jisho; referencia audio.f08.2.sample.05. Palabra con じ en kana grande; しょ no se usa para acreditar し aislado.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f08.editorial",
+        "title": "Shirube — Temario de Fundamentos F.08",
+        "url": "temario-01-fundamentos.md#F-08",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "F.08.1–F.08.7 fijan los descriptores; las recepciones de este lote son selecciones, no una reescritura del temario."
+        ],
+        "license": "Autoría curricular interna de Shirube; la referencia no incorpora recursos de terceros."
+      },
+      {
+        "id": "source.f08.original-transcriptions",
+        "title": "Shirube — guiones y transcripciones originales de audio F.08",
+        "url": "src/content/audio-references/f08.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Los kana, pares y fragmentos se redactaron para este lote; no se copia audio ni transcripción de terceros.",
+          "Los archivos, hashes, licencias de voz y revisiones del audio se registran en media-catalog.json."
+        ],
+        "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo."
+      },
+      {
+        "id": "source.f08.voice-plan",
+        "title": "Shirube — catálogo configurado de voces VOICEVOX",
+        "url": "src/course/audio-voice-catalog.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La voz prevista por referencia sigue el selector SHA-256 existente de scripts/generate-audio.mjs y las voces configuradas.",
+          "El plan de voz no implica motor activo, síntesis ni pronunciación revisada."
+        ],
+        "license": "La licencia y crédito de voz se copiarán del catálogo al registrar el audio sintetizado."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Modelo previo completo en texto; audio y revisión humana pendientes."
+    }
+  }
+}

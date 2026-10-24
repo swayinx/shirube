@@ -1,3 +1,5 @@
+2026-10-24 — C07 F08/F09 L integrados draft: 13 lecciones/57 tareas, 47 clips TTS nuevos y 25 F09 planned; rol fonético, método de grabación y enlaces recíprocos. Build/guardias/typecheck y escucha real F08 pasan. Etiquetas/formato P2, F10 y cierre F/N5 pendientes. [Contrato/evidencia](funcionalidades/contenido-grafo-y-repasos.md#c07--f08f09-declarativos-y-estímulos-fonéticos-2026-10-24) · [CONTINUAR](../CONTINUAR.md).
+
 2026-10-24 — C06 matriz inicial: 90 navegaciones y 15 comprobaciones de Estudio hidratado en Chromium/Firefox/WebKit, sin desborde; entrada/zoom/perfiles pendientes. [Evidencia](funcionalidades/integracion-app-real.md#c06--matriz-inicial-de-motores-y-formatos-2026-10-24). [CONTINUAR.md](../CONTINUAR.md) refleja la cola al commit; encargo inicial actualizado, C05 cerrada localmente.
 
 2026-10-24 — C07 compactas/motivos auditivos M integrados: 105 canónicas/210 tareas nuevas, prefijos 432/81/20922, build y Chromium focal; C07 sigue abierta. [Contrato/evidencia](funcionalidades/contenido-grafo-y-repasos.md#c07--oportunidades-compactas-y-motivos-auditivos-integrados-2026-10-24).

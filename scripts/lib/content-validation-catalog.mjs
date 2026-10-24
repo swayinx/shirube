@@ -27,7 +27,7 @@ export function extractValidationCatalog(catalog, generatedArtifact, lexiconPool
   }
 
   return {
-    items: items.map(({ id, form, forms, reading, readings }) => ({ id, form, forms, reading, readings })),
+    items: items.map(({ id, form, forms, reading, readings, contentRole }) => ({ id, form, forms, reading, readings, ...(contentRole ? {contentRole} : {}) })),
     objectiveIds: objectivesList.map(objective => objective.id),
     lessonIds: lessons.map(lesson => lesson.id),
     unitIds: units.map(unit => unit.id),

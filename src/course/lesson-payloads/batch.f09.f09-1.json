@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f09.f09-1",
+  "lessonContent": {
+    "intro": "Primero escucha y lee los modelos guiados de esta unidad; después responde por escrito en español a grabaciones independientes. No necesitas hablar ni trazar kana.",
+    "note": "Lección draft y parcial. Modelos y oportunidades TTS en dos voces, comprobados técnicamente; pronunciación pendiente. Habla y trazo no son gates N5. Portada pendiente."
+  },
+  "items": [
+    {
+      "id": "word.f09.obasan",
+      "form": "おばさん",
+      "reading": "おばさん",
+      "meaning": "tía en el contexto familiar del modelo",
+      "context": "Término familiar: el modelo lo presenta en el contexto de parentesco para evitar la lectura de tratamiento a una mujer adulta.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f09.obaasan",
+      "form": "おばあさん",
+      "reading": "おばあさん",
+      "meaning": "abuela en el contexto familiar del modelo",
+      "context": "Término familiar: el modelo lo presenta en el contexto de parentesco.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.listening.obj.word.f09.obasan.listening-comprehension.opportunity-1",
+      "itemId": "word.f09.obasan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.obasan.listening-comprehension",
+      "audioRef": "audio.f09.1.practice.obasan.take-a",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras completas oyes en el término familiar? Escribe solo el número.",
+      "acceptedAnswers": [
+        "4",
+        "cuatro"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.word.f09.obasan.listening-comprehension.opportunity-2",
+      "itemId": "word.f09.obasan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.obasan.listening-comprehension",
+      "audioRef": "audio.f09.1.practice.obasan.take-b",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras completas oyes en el término familiar? Escribe solo el número.",
+      "acceptedAnswers": [
+        "4",
+        "cuatro"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.word.f09.obaasan.listening-comprehension.opportunity-1",
+      "itemId": "word.f09.obaasan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.obaasan.listening-comprehension",
+      "audioRef": "audio.f09.1.practice.obaasan.take-a",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras completas oyes en el término familiar? Escribe solo el número.",
+      "acceptedAnswers": [
+        "5",
+        "cinco"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.word.f09.obaasan.listening-comprehension.opportunity-2",
+      "itemId": "word.f09.obaasan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.obaasan.listening-comprehension",
+      "audioRef": "audio.f09.1.practice.obaasan.take-b",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras completas oyes en el término familiar? Escribe solo el número.",
+      "acceptedAnswers": [
+        "5",
+        "cinco"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.f09.obasan.listening-comprehension",
+      "itemId": "word.f09.obasan",
+      "unitId": "ud.fund.f09-1",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Contar la duración moraica del término corto del contraste auditivo. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+      }
+    },
+    {
+      "id": "obj.word.f09.obaasan.listening-comprehension",
+      "itemId": "word.f09.obaasan",
+      "unitId": "ud.fund.f09-1",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Contar la mora adicional de la vocal larga en el término familiar. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f09.f09-1",
+    "steps": [
+      {
+        "id": "f09-1.teaching",
+        "kind": "explanation",
+        "title": "Duración moraica: vocal corta y larga",
+        "paragraphs": [
+          "Una mora es una unidad rítmica de la palabra japonesa. En el par familiar modelado, la segunda forma contiene una mora vocálica adicional: おばさん se segmenta お・ば・さ・ん y おばあさん se segmenta お・ば・あ・さ・ん.",
+          "El modelo TTS puede ayudar a oír el contraste de longitud entre las dos formas. La duración física cambia con el hablante, el ritmo y la frase; no se exige una cantidad fija de milisegundos ni se deduce una respuesta desde la grafía durante la recuperación."
+        ],
+        "itemIds": [
+          "word.f09.obasan",
+          "word.f09.obaasan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.f09.obasan.listening-comprehension",
+          "obj.word.f09.obaasan.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f09.1.1",
+            "itemId": "word.f09.obasan",
+            "audioRef": "audio.f09.1.model.obasan",
+            "context": "Modelo TTS: おばさん. Segmentación auditiva de referencia: お・ば・さ・ん (4 moras). Se enseña duración, no una duración absoluta.",
+            "note": "Modelo de enseñanza separado de las oportunidades independientes; audio y pronunciación pendientes.",
+            "segments": [
+              "お",
+              "ば",
+              "さ",
+              "ん"
+            ]
+          },
+          {
+            "id": "example.f09.1.2",
+            "itemId": "word.f09.obaasan",
+            "audioRef": "audio.f09.1.model.obaasan",
+            "context": "Modelo TTS: おばあさん. Segmentación auditiva de referencia: お・ば・あ・さ・ん (5 moras). La diferencia es una mora, no una regla de milisegundos.",
+            "note": "Modelo de enseñanza separado de las oportunidades independientes; audio y pronunciación pendientes.",
+            "segments": [
+              "お",
+              "ば",
+              "あ",
+              "さ",
+              "ん"
+            ]
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.temario.f09-descriptors",
+        "title": "Shirube — Fundamentos, F.09",
+        "url": "temario-01-fundamentos.md#F-09",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance editorial de F.09.1–F.09.6: duración moraica, ensordecimiento de /i,u/, sokuon, variación contextual de ん, habla conectada y ritmo moraico.",
+          "No fija estas capacidades como requisito oficial JLPT N5 ni como evaluación de habla."
+        ]
+      },
+      {
+        "id": "source.coelang.f09-long-vowels",
+        "title": "Tokyo University of Foreign Studies — Long vowels",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-02-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "La vocal larga ocupa una mora adicional; los ejemplos de enseñanza pueden contrastar forma corta y larga."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Explicación y ejemplos redactados; revisión lingüística/didáctica y medios pendientes."
+    }
+  }
+}

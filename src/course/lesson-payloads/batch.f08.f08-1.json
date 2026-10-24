@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f08.f08-1",
+  "lessonContent": {
+    "intro": "Los kana de la muestra combinan consonante y vocal, por ejemplo か = ka y さ = sa. Se muestran cinco palabras; no representan el inventario completo. Los modelos se presentan antes de responder y se ocultan durante recuperación. La tarea pide transcripción libre por teclado, sin pistas ni opciones.",
+    "note": "Borrador parcial. La muestra no cubre todas las consonantes ni todas las combinaciones del inventario. Los modelos de esta muestra son TTS identificados; no constituyen pronunciación aprobada."
+  },
+  "items": [
+    {
+      "id": "pattern.f08.1.cv-reception",
+      "type": "pattern",
+      "form": "Combinaciones consonante-vocal",
+      "reading": "",
+      "meaning": "Reconoce por escucha palabras breves con combinaciones consonante-vocal y transcríbelas por teclado en letras latinas.",
+      "context": "Transcripción auditiva libre de cinco palabras breves con consonantes combinadas con vocales: かさ・たこ・ねこ・はな・みず. Es una muestra de combinaciones consonante-vocal, no una demostración del inventario completo.",
+      "source": "temario-01-fundamentos.md#F-08",
+      "license": "Autoría curricular propia de Shirube; guiones asociados listados en src/content/audio-references/f08.json.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular; no acredita audio disponible, pronunciación revisada ni uso humano."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.1.kasa",
+      "type": "word",
+      "form": "かさ",
+      "reading": "",
+      "context": "Palabra breve con dos combinaciones consonante-vocal.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.1.sample.01",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.1.tako",
+      "type": "word",
+      "form": "たこ",
+      "reading": "",
+      "context": "Palabra breve con dos combinaciones consonante-vocal.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.1.sample.02",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.1.neko",
+      "type": "word",
+      "form": "ねこ",
+      "reading": "",
+      "context": "Palabra breve con dos combinaciones consonante-vocal.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.1.sample.03",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.1.hana",
+      "type": "word",
+      "form": "はな",
+      "reading": "",
+      "context": "Palabra breve con dos combinaciones consonante-vocal.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.1.sample.04",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f08.1.mizu",
+      "type": "word",
+      "form": "みず",
+      "reading": "",
+      "context": "Palabra breve con consonantes combinadas con vocales.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.1.sample.05",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f08.1.01",
+      "itemId": "pattern.f08.1.cv-reception",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.1.cv-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "kasa"
+      ],
+      "audioRef": "audio.f08.1.sample.01"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.1.02",
+      "itemId": "pattern.f08.1.cv-reception",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.1.cv-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "tako"
+      ],
+      "audioRef": "audio.f08.1.sample.02"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.1.03",
+      "itemId": "pattern.f08.1.cv-reception",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.1.cv-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "neko"
+      ],
+      "audioRef": "audio.f08.1.sample.03"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.1.04",
+      "itemId": "pattern.f08.1.cv-reception",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.1.cv-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "hana"
+      ],
+      "audioRef": "audio.f08.1.sample.04"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.1.05",
+      "itemId": "pattern.f08.1.cv-reception",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.1.cv-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "mizu"
+      ],
+      "audioRef": "audio.f08.1.sample.05"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f08.1.cv-listening",
+      "editorialId": "F.08.1",
+      "itemId": "pattern.f08.1.cv-reception",
+      "unitId": "ud.fund.f08-1",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Recepción como respuesta escrita libre por teclado en al menos dos estímulos distintos; alcance seleccionado de F.08.1; modelos TTS identificados."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f08.f08-1",
+    "steps": [
+      {
+        "id": "f08-1.model",
+        "kind": "explanation",
+        "title": "Combinaciones consonante-vocal",
+        "paragraphs": [
+          "Los kana de la muestra combinan consonante y vocal, por ejemplo か = ka y さ = sa. Se muestran cinco palabras; no representan el inventario completo.",
+          "La recuperación muestra audio sin transcripción, modelo ni opciones; se escribe por teclado lo oído."
+        ],
+        "itemIds": [
+          "pattern.f08.1.cv-reception",
+          "word.f08.1.kasa",
+          "word.f08.1.tako",
+          "word.f08.1.neko",
+          "word.f08.1.hana",
+          "word.f08.1.mizu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f08.1.cv-listening"
+        ],
+        "examples": [
+          {
+            "id": "example.f08.1.01",
+            "itemId": "word.f08.1.kasa",
+            "audioRef": "audio.f08.1.sample.01",
+            "transcript": "かさ",
+            "answer": "kasa",
+            "context": "Modelo previo visible: かさ → kasa; referencia audio.f08.1.sample.01. Palabra breve con dos combinaciones consonante-vocal.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.1.02",
+            "itemId": "word.f08.1.tako",
+            "audioRef": "audio.f08.1.sample.02",
+            "transcript": "たこ",
+            "answer": "tako",
+            "context": "Modelo previo visible: たこ → tako; referencia audio.f08.1.sample.02. Palabra breve con dos combinaciones consonante-vocal.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.1.03",
+            "itemId": "word.f08.1.neko",
+            "audioRef": "audio.f08.1.sample.03",
+            "transcript": "ねこ",
+            "answer": "neko",
+            "context": "Modelo previo visible: ねこ → neko; referencia audio.f08.1.sample.03. Palabra breve con dos combinaciones consonante-vocal.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.1.04",
+            "itemId": "word.f08.1.hana",
+            "audioRef": "audio.f08.1.sample.04",
+            "transcript": "はな",
+            "answer": "hana",
+            "context": "Modelo previo visible: はな → hana; referencia audio.f08.1.sample.04. Palabra breve con dos combinaciones consonante-vocal.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.1.05",
+            "itemId": "word.f08.1.mizu",
+            "audioRef": "audio.f08.1.sample.05",
+            "transcript": "みず",
+            "answer": "mizu",
+            "context": "Modelo previo visible: みず → mizu; referencia audio.f08.1.sample.05. Palabra breve con consonantes combinadas con vocales.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f08.editorial",
+        "title": "Shirube — Temario de Fundamentos F.08",
+        "url": "temario-01-fundamentos.md#F-08",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "F.08.1–F.08.7 fijan los descriptores; las recepciones de este lote son selecciones, no una reescritura del temario."
+        ],
+        "license": "Autoría curricular interna de Shirube; la referencia no incorpora recursos de terceros."
+      },
+      {
+        "id": "source.f08.original-transcriptions",
+        "title": "Shirube — guiones y transcripciones originales de audio F.08",
+        "url": "src/content/audio-references/f08.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Los kana, pares y fragmentos se redactaron para este lote; no se copia audio ni transcripción de terceros.",
+          "Los archivos, hashes, licencias de voz y revisiones del audio se registran en media-catalog.json."
+        ],
+        "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo."
+      },
+      {
+        "id": "source.f08.voice-plan",
+        "title": "Shirube — catálogo configurado de voces VOICEVOX",
+        "url": "src/course/audio-voice-catalog.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La voz prevista por referencia sigue el selector SHA-256 existente de scripts/generate-audio.mjs y las voces configuradas.",
+          "El plan de voz no implica motor activo, síntesis ni pronunciación revisada."
+        ],
+        "license": "La licencia y crédito de voz se copiarán del catálogo al registrar el audio sintetizado."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Modelo previo completo en texto; audio y revisión humana pendientes."
+    }
+  }
+}
