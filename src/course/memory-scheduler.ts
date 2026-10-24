@@ -37,7 +37,7 @@ const scheduler = fsrs(policy.parameters as FSRSParameters);
 const eventIdPattern = /^[^\u0000-\u001f\u007f]+$/;
 const timestampPattern = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(Z|[+-](\d{2}):(\d{2}))$/;
 
-function isValidTimestamp(value: string): boolean {
+export function isValidMemoryTimestamp(value: string): boolean {
   const match = timestampPattern.exec(value);
   if (!match || !Number.isFinite(Date.parse(value))) return false;
   const [, year, month, day, hour, minute, second, zone, offsetHour, offsetMinute] = match;
@@ -62,7 +62,7 @@ function assertEvent(event: MemoryRatingEvent): void {
       throw new TypeError(`Invalid memory event ${field}`);
     }
   }
-  if (typeof event.at !== 'string' || !isValidTimestamp(event.at)) {
+  if (typeof event.at !== 'string' || !isValidMemoryTimestamp(event.at)) {
     throw new TypeError(`Invalid memory event date: ${event.id}`);
   }
   if (!['correct', 'wrong', 'omitted'].includes(event.outcome)) {

@@ -83,12 +83,13 @@ try {
   const bulkSession = { ...sessionApi.freshSession(), completed: [...catalog.learningPathLessonIds], attempts: bulkAttempts };
   assert.equal(bulkSession.attempts.length, 20_000 + independentByObjective.size + 35, 'La corrida incluye 20.000 eventos sintéticos además de sus casos de repaso.');
   const bulkOverview = reviews.reviewOverview(bulkSession, { now: '2026-10-21T00:00:00.000Z', access: 'preview' });
-  assert.equal(flatten(bulkOverview.due).length, 35, 'La cola diaria no recorta la lista completa de tareas vencidas.');
-  assert.equal(bulkOverview.mixedDue?.tasks.length, 35, 'El banco transversal conserva todos los vencimientos.');
+  assert.equal(flatten(bulkOverview.due).filter(task=>task.dueSource==='observed-failure').length,35,'Los 35 fallos observados siguen completos, separados de los vencimientos calculados.');
+  assert.ok(flatten(bulkOverview.due).some(task=>task.dueSource==='scheduler'),'Los aciertos también pueden vencer por FSRS.');
+  assert.equal(bulkOverview.mixedDue?.tasks.length, flatten(bulkOverview.due).length, 'El banco transversal conserva todos los vencimientos.');
   assert.ok(flatten(bulkOverview.available).length > 25, 'El fixture contiene más tareas voluntarias que el tope diario.');
   assert.ok((bulkOverview.mixedAvailable?.tasks.length ?? 0) > 25, 'El banco transversal voluntario no se recorta al tope diario.');
   assert.equal(flatten(bulkOverview.dailyQueue).length, reviewPolicy.dailyQueueLimit);
-  assert.ok(flatten(bulkOverview.dailyQueue).every(task => task.dueAt), 'Las tareas vencidas se priorizan y conservan solo sus fechas observadas.');
+  assert.ok(flatten(bulkOverview.dailyQueue).every(task => task.dueAt), 'Las tareas vencidas se priorizan con su fecha observada o calculada identificada.');
   assert.ok(flatten(bulkOverview.dailyQueue).every((task, index, tasks) => index === 0 || Date.parse(tasks[index - 1].dueAt) <= Date.parse(task.dueAt)));
   assert.ok([...bulkOverview.available, ...bulkOverview.dailyQueue].flatMap(group => group.tasks).some(task => task.lastExposureAt === undefined), 'Las presentaciones legacy siguen sin fecha inventada.');
 
@@ -151,19 +152,19 @@ try {
 
   const independentCorrect = { ...aidedCorrect, id: 'review-check-independent-correct', at: '2026-10-15T10:59:00.000Z', assisted: false };
   const resolvedByOrder = reviews.reviewOverview({ ...failed, attempts: [wrong, independentCorrect] }, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
-  assert.equal(findStatus(resolvedByOrder, 'due', simpleObjective.id), undefined, 'El orden append-only resuelve aunque el reloj regrese.');
-  assert.ok(findStatus(resolvedByOrder, 'available', simpleObjective.id));
-  assert.ok(resolvedByOrder.mixedAvailable?.objectiveIds.includes(simpleObjective.id));
-  assert.ok(!resolvedByOrder.mixedDue?.objectiveIds.includes(simpleObjective.id));
+  assert.equal(findStatus(resolvedByOrder,'due',simpleObjective.id)?.pendingFailure,undefined,'El orden append-only resuelve el fallo aunque el reloj regrese.');
+  assert.equal(findStatus(resolvedByOrder,'due',simpleObjective.id)?.dueSource,'scheduler','Resolver el fallo no borra un vencimiento FSRS.');
+  assert.ok(resolvedByOrder.mixedDue?.objectiveIds.includes(simpleObjective.id));
+  assert.ok(!resolvedByOrder.mixedAvailable?.objectiveIds.includes(simpleObjective.id));
 
   const mutableReviewSession = { ...failed, attempts: [wrong] };
   const mutableReviewAttempts = mutableReviewSession.attempts;
   reviews.reviewOverview(mutableReviewSession, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
   mutableReviewAttempts.push(independentCorrect);
   const afterReviewMutation = reviews.reviewOverview(mutableReviewSession, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
-  assert.equal(findStatus(afterReviewMutation, 'due', simpleObjective.id), undefined,
+  assert.equal(findStatus(afterReviewMutation, 'due', simpleObjective.id)?.pendingFailure, undefined,
     'Repasos vuelve a evaluar la misma sesión y lista mutadas entre consultas.');
-  assert.equal(findStatus(afterReviewMutation, 'available', simpleObjective.id)?.lastAttemptAt, independentCorrect.at);
+  assert.equal(findStatus(afterReviewMutation, 'due', simpleObjective.id)?.lastAttemptAt, independentCorrect.at);
 
   const secondObjective = simpleReviewable.find(objective => objective.id !== simpleObjective.id);
   const secondSource = independentByObjective.get(secondObjective.id);
@@ -175,7 +176,7 @@ try {
       objectiveIds: [secondObjective.id], at: '2026-10-15T11:00:30.000Z' }],
     attempts: [wrong, secondWrong, finalCorrectA],
   }, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
-  assert.equal(findStatus(interleaved, 'available', simpleObjective.id)?.lastAttemptAt, finalCorrectA.at,
+  assert.equal(findStatus(interleaved, 'due', simpleObjective.id)?.lastAttemptAt, finalCorrectA.at,
     'La secuencia A,B,A conserva la última aparición para A.');
   assert.equal(findStatus(interleaved, 'due', secondObjective.id)?.lastAttemptAt, secondWrong.at,
     'La secuencia A,B,A conserva también B sin desplazar su estado.');
@@ -205,8 +206,8 @@ try {
   const currentSuccess = revisedAttempt('review-check-current-success', 'correct', '2026-10-15T11:03:00.000Z', 2);
   const resolvedByCurrent = reviews.reviewOverview({ ...empty, presentations: [revisedIntro], attempts: [revisedFailure, currentSuccess] },
     { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
-  assert.equal(findStatus(resolvedByCurrent, 'due', revisedObjective.id), undefined, 'Un acierto independiente de la revisión vigente sí resuelve el fallo.');
-  assert.ok(findStatus(resolvedByCurrent, 'available', revisedObjective.id));
+  assert.equal(findStatus(resolvedByCurrent, 'due', revisedObjective.id)?.pendingFailure, undefined, 'Un acierto independiente de la revisión vigente sí resuelve el fallo observado.');
+  assert.equal(findStatus(resolvedByCurrent, 'due', revisedObjective.id)?.dueSource,'scheduler');
 
   const omitted = { ...wrong, id: 'review-check-omitted', at: '2026-10-15T11:03:00.000Z', answer: '', outcome: 'omitted' };
   const omittedOverview = reviews.reviewOverview({ ...failed, attempts: [omitted] }, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });

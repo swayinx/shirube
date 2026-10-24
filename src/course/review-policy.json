@@ -1,6 +1,6 @@
 {
   "schema": "shirube.review-policy.v1",
-  "policyVersion": "observed-objective-review-v2",
+  "policyVersion": "observed-objective-fsrs-review-v3",
   "dailyQueueLimit": 25,
   "supportedDimensions": {
     "kana-decoding": "reading",
@@ -44,13 +44,13 @@
     }
   },
   "eligibleWhen": "objective-introduced-and-eligibilityForTask-allows",
-  "availableWhen": "eligible-without-unresolved-recorded-failure",
+  "availableWhen": "eligible-without-unresolved-failure-and-without-an-elapsed-scheduler-deadline; future-scheduled-remains-voluntary",
   "dueOutcomes": [
     "wrong",
     "omitted"
   ],
   "failureResolution": "a-later-independent-correct-attempt-for-the-same-objective-in-append-only-event-order",
-  "dueDateRule": "unresolved-failure-is-immediately-prioritized; expose-only-the-observed-failure-timestamp",
+  "dueDateRule": "observed-unresolved-failure-priority-or-FSRS-deadline-from-first-independent-attempt-per-task-revision-round",
   "redirectedOutcome": "not-a-failure-for-this-dimension; excluded-from-independent-recall-and-remains-voluntarily-available",
   "supportedCorrectAttempt": "does-not-resolve-failure-or-create-independent-recall",
   "legacyPresentation": "may-enable-through-explicit-legacy-sin-fecha-fact-without-date",
@@ -58,12 +58,12 @@
     "memory-confidence",
     "retention-probability",
     "mastery",
-    "interval-growth",
     "latency-or-study-duration"
   ],
   "unsupportedReviewExemptions": [
     "inferential-comprehension",
     "register-production",
     "listening-comprehension"
-  ]
+  ],
+  "schedulerPolicy": "memory-policy.json"
 }

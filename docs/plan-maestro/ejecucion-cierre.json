@@ -282,9 +282,15 @@
         "A13"
       ],
       "taskIds": [
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-map-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-map-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-adapter-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-teaching-load-20261024"
       ],
-      "commits": [],
+      "commits": [
+        "499e659",
+        "447445e",
+        "f8c50dc"
+      ],
       "evidence": [
         "/home/chris/.t3/worktrees/shirube/t3-7aea9662/output/verification/c03-memory-map-20261024/README.md"
       ],
@@ -1065,6 +1071,36 @@
       "owner": "Luna: helper inventario/metrics/tests",
       "status": "completed_integrated_with_followup",
       "integratedCommit": "52e1473"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-adapter-20261024",
+      "deliverable": "C03",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "499e659",
+      "owner": "Luna: memory-scheduler/tests",
+      "status": "completed_integrated",
+      "commit": "27c9249",
+      "integratedCommit": "447445e"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-teaching-load-20261024",
+      "deliverable": "C03",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "499e659",
+      "owner": "Luna: StudyIntroduction/payload-contract/checks",
+      "status": "completed_integrated",
+      "commit": "413293b",
+      "integratedCommit": "f8c50dc"
     }
   ],
   "executionPause": {

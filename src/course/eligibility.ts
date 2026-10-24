@@ -1,3 +1,5 @@
+import { isValidMemoryTimestamp, type MemoryRatingEvent } from './memory-scheduler';
+import reviewPolicy from './review-policy.json';
 import { teachingIndexForLesson, teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
 import { didacticUnits, learningPathLessonIds, lessonById, lessons, objectiveById, objectiveIndexById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, type Modality, type Objective, type Task } from './catalog-runtime';
 import selectionPolicy from './selection-policy.json';
@@ -28,6 +30,7 @@ type LearningFactsIndex = {
   recalled: Set<string>;
   routeAttemptsByObjective?: Map<string, EvaluatedSessionAttempt[]>;
   reviewAttemptsByObjective?: Map<string, ReviewEvaluationAttempt[]>;
+  memoryEvents?: MemoryRatingEvent[];
 };
 export type CourseEvaluationContext = LearningFactsIndex & {
   evaluatedAttempts: EvaluatedSessionAttempt[];
@@ -61,6 +64,8 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
   const independentRecall: IndependentRecallFact[] = [];
   const routeAttemptsByObjective = consumer === 'route' ? new Map<string, EvaluatedSessionAttempt[]>() : undefined;
   const reviewAttemptsByObjective = consumer === 'reviews' ? new Map<string, ReviewEvaluationAttempt[]>() : undefined;
+  const memoryEvents=consumer==='reviews'?[] as MemoryRatingEvent[]:undefined;
+  const firstMemoryAttempt=new Map<string,Map<Task,Set<number>>>();
   const addAttempt = <T,>(index: Map<string, T[]>, objectiveId: string, value: T) => {
     const current = index.get(objectiveId);
     if (current) current.push(value);
@@ -75,6 +80,16 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
     if (!evidenceRevisionMatches(attempt, task)) continue;
     const objective = objectiveById.get(attempt.objectiveId ?? task.objectiveId);
     if (!objective) continue;
+    if(memoryEvents&&Object.hasOwn(reviewPolicy.supportedDimensions,objective.dimension)) {
+      let lessonAttempts=firstMemoryAttempt.get(attempt.lessonId);
+      if(!lessonAttempts)firstMemoryAttempt.set(attempt.lessonId,lessonAttempts=new Map());
+      let rounds=lessonAttempts.get(task);
+      if(!rounds)lessonAttempts.set(task,rounds=new Set());
+      if(!rounds.has(attempt.round)) {
+        rounds.add(attempt.round);
+        if(independent(attempt)&&isValidMemoryTimestamp(attempt.at)&&(outcome==='correct'||outcome==='wrong'||outcome==='omitted'))memoryEvents.push({id:attempt.id,at:attempt.at,objectiveId:objective.id,modality:objective.modality,dimension:objective.dimension,outcome});
+      }
+    }
     if (reviewAttemptsByObjective && attempt.outcome !== 'submitted-for-review') {
       addAttempt(reviewAttemptsByObjective, objective.id, { attempt, index: evaluated.index, outcome, independentSuccess: outcome === 'correct' && independent(attempt) });
     }
@@ -88,7 +103,7 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
     introduced: new Set(introduced.map(fact => fact.objectiveId)),
     recalled: new Set(independentRecall.map(fact => fact.objectiveId)),
     ...(routeAttemptsByObjective ? { routeAttemptsByObjective } : {}),
-    ...(reviewAttemptsByObjective ? { reviewAttemptsByObjective } : {}),
+    ...(reviewAttemptsByObjective ? { reviewAttemptsByObjective, memoryEvents } : {}),
   };
 }
 
