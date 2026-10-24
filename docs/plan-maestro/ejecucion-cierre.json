@@ -16,8 +16,8 @@
     "maxActiveChildren": 2,
     "grandchildren": false,
     "goalThreadId": "01a16a72-e744-7061-a154-0e5a35525e4c",
-    "nativeGoalStatusAtLastRead": "paused_by_explicit_user_request",
-    "executionAuthorization": "Cierre general pausado por el usuario. Preparación Cloudflare activada y terminada en el chat separado; no autoriza reanudar C00–C16."
+    "nativeGoalStatusAtLastRead": "paused_no_resume_operation_exposed",
+    "executionAuthorization": "Reanudación expresa trasladada del usuario: «listo, continua entonces ene l chat principal». Pausa revocada; mismo coordinador y goal original; gasto cero vigente."
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
   "baselineCommit": "86c353d2104679d581bda08210b8ca3bc2dcaa78",
@@ -723,12 +723,13 @@
   "executionPause": {
     "requestedBy": "user",
     "date": "2026-10-23",
-    "status": "paused",
-    "generalGoalStatus": "paused",
-    "reason": "Cierre general pausado por el usuario; preparación Cloudflare separada ya terminada. No reanudar C00–C16 sin orden expresa.",
+    "status": "revoked_by_user_resume",
+    "generalGoalStatus": "native_paused_no_resume_api_execution_authorized",
+    "reason": "Usuario ordena continuar el cierre general en el chat principal después de completar preparación Cloudflare.",
     "handoff": "docs/plan-maestro/relevo-preparacion-cloudflare.md",
     "setupThreadId": "mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4",
     "setupStatus": "done",
-    "setupScope": "Workers/D1 Free, Access/OTP Free y Worker temporal 503; R2 retirado, renovación cancelada y medios estáticos pendientes de implementar. Gasto cero; alerta de US$0,01 no es tope duro."
+    "setupScope": "Workers/D1 Free, Access/OTP Free y Worker temporal 503; R2 retirado, renovación cancelada y medios estáticos pendientes de implementar. Gasto cero; alerta de US$0,01 no es tope duro.",
+    "resumedOn": "2026-10-23"
   }
 }

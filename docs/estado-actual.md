@@ -1,31 +1,30 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-23. **Situación:** ejecución pausada expresamente por el usuario; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-23. **Situación:** cierre general reanudado por orden expresa del usuario; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
 ## Siguiente acción
 
-**Cierre general pausado, 2026-10-23.** C00/C01 están cerradas; C02/C04 siguen
-incompletas y los hijos están detenidos. No continuar el cierre general hasta
-nueva orden. El usuario activó exclusivamente la preparación Cloudflare con
-«preparar cloudfare»: D1, Access/OTP y hosting de preparación comprobados.
-El usuario confirmó PIN y mostró el 503 previsto; ninguna app curricular publicada.
-[Encargo y avance](plan-maestro/relevo-preparacion-cloudflare.md).
+**Cierre general reanudado, 2026-10-23.** El usuario ordenó en el chat de
+preparación «listo, continua entonces ene l chat principal» y trasladó la
+autorización a este coordinador original. La pausa queda revocada. C00/C01
+siguen cerradas; siguiente trabajo: C02 (respuestas abiertas/familias) y C04
+(revisar AUTH e implementar API/D1/activos autenticados). Sin otro coordinador
+ni otra goal. [Relevo vigente](plan-maestro/relevo-preparacion-cloudflare.md).
 
-**Gasto cero, ampliación expresa:** R2 retirado (bucket vacío eliminado y binding
-quitado); renovación cancelada para 2026-11-23. Mantener Workers/D1 y Zero Trust
-Free, medios previstos en Static Assets autenticados. La alerta de US$0,01 no
-es un tope de cargos. [Comprobaciones y límites](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
+**Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada;
+no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones
+al agotar cuota Free. La alerta de US$0,01 no impide cargos.
+[Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
-Código subido al repositorio privado [swayinx/shirube](https://github.com/swayinx/shirube),
-con README, licencia de uso privado y avisos de terceros. SSH disponible y
-`main` enlazada a `origin/main`; no hay despliegue automático. Esto no reanuda
-el cierre ni sustituye el Worker 503 por la aplicación.
+Cuenta, Access/OTP y D1 preparados; solo está publicada una respuesta temporal
+503. Repositorio privado en origin/main sin despliegue automático. No hace falta
+repetir preparación ni pedir credenciales ya disponibles.
 
-La goal nativa única permanece `paused`. No crear otra goal ni llamar
-terminado al producto. El relevo distingue la configuración de cuenta del
-cierre curricular/general, que seguirá en el chat original cuando se reanude.
+La goal nativa original conserva el estado técnico `paused` en la última lectura:
+la API expone pausa/cierre/bloqueo, sin operación de reanudación. Se conserva su
+identidad y se ejecuta esta orden expresa sin crear otra ni declararla completa.
 
 ## Base comprobada y límites
 
@@ -64,5 +63,4 @@ C01 cerrada: API focal con índice global de referencias y ciclos relacionados i
 (`c4f286d`, `fdcc2d5`), incluido ciclo externo aguas arriba. El baseline con hashes (`ff7c082`) retira la reconstrucción del CLI;
 focal exit 0, obsolescencia rechazada. Véase ficha/evidencia para el ámbito;
 no se declara mejora de rendimiento de producto. C02 corrige familias y C04
-conserva el acceso/API pendiente; la preparación Cloudflare se limita al chat
-autorizado, con el cierre general pausado.
+conserva el acceso/API pendiente; la preparación Cloudflare ya terminó y el cierre general continúa aquí.

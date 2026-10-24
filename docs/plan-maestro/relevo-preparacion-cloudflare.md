@@ -1,5 +1,15 @@
 # Relevo — preparación de Cloudflare
 
+## Reanudación vigente — 2026-10-23
+
+El usuario ordenó «listo, continua entonces ene l chat principal» y trasladó
+la autorización expresa al coordinador original
+`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`. La pausa anterior queda revocada.
+Continúan C02/C04 y las dependencias C00–C16 con la misma goal original.
+Las menciones de pausa en las secciones históricas describen su momento,
+no una instrucción vigente. La restricción de gasto cero siguiente sigue activa.
+El chat de preparación terminó y no edita en paralelo.
+
 ## Vigente: gasto cero — 2026-10-23
 
 El usuario exige no pagar y pidió un límite de un céntimo. Se comprobó que la
