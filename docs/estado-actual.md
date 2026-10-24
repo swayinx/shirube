@@ -1,18 +1,20 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-24. **Situación:** nuevo coordinador y goal nativa active verificados; C00/C01 cerradas, aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-24. **Situación:** coordinador vigente; última lectura nativa del goal: `usageLimited`; C00/C01 cerradas, aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
 ## Siguiente acción
 
-Coordinador T3 `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`, Sol 6.1 high/default. `get_goal` confirmó estado exacto `active` e identificador nativo `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` (campo `threadId`; la herramienta no devuelve `goalId` separado). Relevo registrado en la cola; el goal anterior se conserva pausado como antecedente.
+Coordinador T3 `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`, Sol 6.1 high/default. `get_goal` confirmó inicialmente `active`; la última lectura del 2026-10-24 devuelve exactamente `usageLimited` e identificador nativo `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` (campo `threadId`; la herramienta no devuelve `goalId` separado). Relevo y límite nativo registrados en la cola; el goal anterior se conserva pausado como antecedente.
 
 **C04 de implementación/preparación cerrada localmente**: AUTH/API D1 y Static Assets, 26 pruebas, revisión estática y dry-run; continúa **C02**: abiertas históricas sin nota, compuerta auditiva y rondas D14 integradas/verificadas. C02 tiene integrados resolución/aliases, proveedores de textos, densidad, cobertura estructural y migración docente; C02 queda cerrada en contratos y muestras con 91 pruebas, build UI y compatibilidad histórica; no certifica semántica/medios completos. C03 queda cerrada localmente: FSRS/selección, 109 pruebas, backup de 20k y partes compiladas dentro de A13. Sigue C05 (sync/offline) y C07 (reparación curricular F/N5), conservando C04 local cerrada. La migración/despliegue y los dos contextos reales siguen en C15; la URL publicada conserva el 503. C00/C01 cerradas; no repetir preparación Cloudflare/GitHub ni los audios integrados. [Encargo](plan-maestro/encargo-sol-6-1.md).
 
 **Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada; no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones al agotar cuota Free. La alerta de US$0,01 no impide cargos. [Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
 Cuenta, Access/OTP y D1 preparados; únicamente está publicado un Worker temporal 503. Repositorio privado en origin/main, con SSH y sin despliegue automático. No repetir preparación ni pedir credenciales/correos ya disponibles. AUTH/API y sync/offline tienen implementación y pruebas locales; resta completar revisión y aceptación integrada/remota; [relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
+
+**Corte conservado:** `f73e0c5` integra UI/caché privada y QA local de C05; reintentos pendientes por tres tests con timeout. C07 compactas (`d543ee6`) y motivos auditivos (`4152870`) recuperados en el árbol, con checks focales y derivados pendientes. El hijo F08 falló por límite de uso del proveedor. Respaldo/hash del diff y candidatos: `output/verification/usage-limited-20261024/state.json`. No se declara goal active ni completa.
 
 ## Base comprobada y límites
 
