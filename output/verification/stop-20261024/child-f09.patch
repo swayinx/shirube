@@ -1,0 +1,1567 @@
+diff --git c/scripts/check-audio-selection.mjs w/scripts/check-audio-selection.mjs
+index a6260f6..fdb2238 100644
+--- c/scripts/check-audio-selection.mjs
++++ w/scripts/check-audio-selection.mjs
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env node
+-import { applyTtsControl } from './generate-audio.mjs';
++import { applyMoraGain, applyTtsControl } from './generate-audio.mjs';
+ import assert from 'node:assert/strict';
+ import { createHash } from 'node:crypto';
+-import { spawn } from 'node:child_process';
++import { spawn, spawnSync } from 'node:child_process';
+ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+ import http from 'node:http';
+ import os from 'node:os';
+@@ -37,6 +37,21 @@ function wavSilence() {
+   return wav;
+ }
+ 
++function wavTone() {
++  const result=spawnSync('/usr/bin/ffmpeg',['-nostdin','-hide_banner','-loglevel','error','-f','lavfi','-i','sine=frequency=220:sample_rate=24000:duration=0.5','-c:a','pcm_s16le','-f','wav','pipe:1'],{maxBuffer:2*1024*1024});
++  if(result.error)throw result.error;
++  assert.equal(result.status,0,result.stderr.toString('utf8'));
++  return result.stdout;
++}
++
++function rmsDbfs(wav,startSeconds,endSeconds) {
++  const sampleRate=wav.readUInt32LE(24),dataOffset=wav.indexOf('data')+8;
++  const first=Math.floor(startSeconds*sampleRate),last=Math.floor(endSeconds*sampleRate),count=last-first;
++  let sum=0;
++  for(let index=first;index<last;index++){const sample=wav.readInt16LE(dataOffset+index*2);sum+=sample*sample;}
++  return 20*Math.log10(Math.sqrt(sum/count)/32768);
++}
++
+ function planned(id, itemId, text) {
+   return {
+     id, kind: 'audio', status: 'planned', itemIds: [itemId],
+@@ -137,7 +152,10 @@ try {
+       const speakerId = Number(url.searchParams.get('speaker'));
+       const text = url.searchParams.get('text');
+       response.setHeader('content-type', 'application/json');
+-      response.end(JSON.stringify({ text, speaker: speakerId, speedScale: 1, pitchScale: 0, intonationScale: 1, volumeScale: 1, prePhonemeLength: 0.1, postPhonemeLength: 0.1, outputSamplingRate: 24000, outputStereo: false, kana: text, accent_phrases:[{moras:[{vowel:'a',pitch:5,vowel_length:0.1},{vowel:'a',pitch:5.2,vowel_length:0.2}],is_interrogative:false}] }));
++      const moras = text === 'すき'
++        ? [{ text: 'ス', vowel: 'U', pitch: 0, consonant_length: 0.04, vowel_length: 0.07 }, { text: 'キ', vowel: 'i', pitch: 5.2, consonant_length: 0.05, vowel_length: 0.1 }]
++        : [{ vowel: 'a', pitch: 5, vowel_length: 0.1 }, { vowel: 'a', pitch: 5.2, vowel_length: 0.2 }];
++      response.end(JSON.stringify({ text, speaker: speakerId, speedScale: 1, pitchScale: 0, intonationScale: 1, volumeScale: 1, prePhonemeLength: 0.1, postPhonemeLength: 0.1, outputSamplingRate: 24000, outputStereo: false, kana: text, accent_phrases:[{moras,pause_mora:{text:'、',vowel:'pau',pitch:0,vowel_length:0.15},is_interrogative:false}] }));
+       return;
+     }
+     if (url.pathname === '/synthesis') {
+@@ -230,7 +248,8 @@ try {
+   const recordingId='audio.fixture.human-required',recordingItem='word.fixture.human',recordingOwner='pattern.fixture.contrast';
+   await mkdir(path.join(temp,'src/content/audio-references'),{recursive:true});
+   await mkdir(path.join(temp,'src/course/lesson-payloads'),{recursive:true});
+-  await writeFile(path.join(temp,'src/course/lesson-payloads/catalog-index.json'),JSON.stringify({items:[[recordingItem,transcript,transcript],[recordingOwner,'コントラスト','コントラスト']]}));
++  const sukiItem='word.fixture.suki';
++  await writeFile(path.join(temp,'src/course/lesson-payloads/catalog-index.json'),JSON.stringify({items:[[recordingItem,transcript,transcript],[recordingOwner,'コントラスト','コントラスト'],[sukiItem,'すき','すき']]}));
+   await writeFile(path.join(temp,'src/content/audio-references/recording.json'),JSON.stringify({
+     schema:'shirube.audio-reference-table.v1',level:'N5',domainId:'fixture-recording',transcriptField:'form',
+     entries:[{audioRef:recordingId,itemId:recordingItem,transcript,productionMethod:'human-recording',associatedItemIds:[recordingOwner],recordingRequirement:'Contraste acústico con realización humana controlada; TTS no acredita el rasgo.'}],
+@@ -246,13 +265,21 @@ try {
+   assert(recordingMedia.itemIds.includes(recordingOwner),'El recurso mantiene la asociación al objetivo de contraste, además de su transcripción canónica.');
+   const recordingCheck=await run(['--check','--id',recordingId],url);
+   assert.equal(recordingCheck.status,0,recordingCheck.stderr||recordingCheck.stdout);
+-  const control={moraPitchContour:['L','H'],terminalRise:true};
++  const control={moraPitchContour:['L','H'],terminalRise:true,terminalPauseMs:400};
+   const query={accent_phrases:[{moras:[{pitch:5,vowel_length:0.1},{pitch:5.2,vowel_length:0.2},{pitch:0,vowel_length:0.3}],is_interrogative:false}]};
+   applyTtsControl(query,{moraPitchContour:['L','H','L'],terminalRise:true});
+   assert(query.accent_phrases[0].moras[0].pitch<query.accent_phrases[0].moras[1].pitch);
+   assert.equal(query.accent_phrases[0].moras[2].pitch,0,'No se inventa tono en un segmento sordo.');
+   assert.deepEqual(query.accent_phrases[0].moras.map(mora=>mora.vowel_length),[0.1,0.2,0.3]);
+   assert.throws(()=>applyTtsControl(query,{moraPitchContour:['H']}),/labels for/u);
++  const gainControl={accentPhraseControls:[{moraGainDb:[0,-6],moraDurationMs:[200,200]}]};
++  const gainQuery={prePhonemeLength:0,postPhonemeLength:0.1,accent_phrases:[{moras:[{vowel:'a',pitch:5,consonant_length:null,vowel_length:0.2},{vowel:'a',pitch:5,consonant_length:null,vowel_length:0.2}],pause_mora:null}]};
++  applyTtsControl(gainQuery,gainControl);
++  const gainWav=applyMoraGain(wavTone(),gainQuery,gainControl);
++  const gainDifference=rmsDbfs(gainWav,0.04,0.16)-rmsDbfs(gainWav,0.24,0.36);
++  assert(Math.abs(gainDifference-6)<0.75,`La envolvente FFmpeg debe atenuar el segundo segmento 6 dB; diferencia=${gainDifference.toFixed(2)} dB.`);
++  assert(Math.abs(rmsDbfs(gainWav,0.42,0.48)-rmsDbfs(wavTone(),0.42,0.48))<0.2,'La cola postfonémica conserva el nivel original.');
++  assert.throws(()=>applyTtsControl(gainQuery,{accentPhraseControls:[{moraGainDb:[-6]}]}),/gain controls for/u);
+   const controlledId='audio.fixture.pitch-controlled';
+   const referencePath=path.join(temp,'src/content/audio-references/recording.json');
+   const referenceTable=JSON.parse(await readFile(referencePath,'utf8'));
+@@ -263,6 +290,7 @@ try {
+   const actualQuery=synthesisRequests.at(-1).query;
+   assert(actualQuery.accent_phrases[0].moras[0].pitch<actualQuery.accent_phrases[0].moras[1].pitch,'La consulta enviada al motor aplica el contorno.');
+   assert.equal(actualQuery.accent_phrases.at(-1).is_interrogative,true);
++  assert.equal(actualQuery.postPhonemeLength,0.4,'terminalPauseMs se convierte a segundos en AudioQuery.postPhonemeLength.');
+   const controlledMedia=JSON.parse(await readFile(catalogPath,'utf8')).resources.find(resource=>resource.id===controlledId);
+   assert.deepEqual(controlledMedia.production.ttsControl,control);
+   controlledEntry.ttsControl={moraPitchContour:['H']};await writeFile(referencePath,JSON.stringify(referenceTable));
+@@ -274,7 +302,66 @@ try {
+   assert.notEqual(invalidContour.status,0,'El contorno debe coincidir con las moras reales del motor.');
+   assert.match(invalidContour.stderr,/labels for/u);
+   assert.equal(synthesisRequests.length,beforeInvalidContour,'El contorno inválido no llega a síntesis.');
+-  console.log(`Selección de audio: 2 IDs exactos deduplicados; voces explícita/fallback ${expectedFallbackSpeaker}; intersección level/domain/id procesa solo N4; N3/JSON/hash fuera del lote intactos; --check focal/global de solo lectura; negativos de nivel, dominio inexistente y selecciones vacías sin red/escritura; grabación humana sin síntesis y contornos TTS aplicados/invalidación/moras verificadas.`);
++  controlledEntry.ttsControl=control;
++  const phraseControlledId='audio.fixture.phrase-controls';
++  const phraseControl={accentPhraseControls:[{moraPitchSemitones:[0,1],moraVowelLengthMs:[null,600],terminalRise:false,pauseAfterMs:450}]};
++  referenceTable.entries.push({audioRef:phraseControlledId,itemId:recordingItem,transcript,productionMethod:'voicevox',plannedVoiceId:'2',ttsControl:phraseControl});
++  await writeFile(referencePath,JSON.stringify(referenceTable));
++  const phraseGenerated=await run(['--id',phraseControlledId],url);
++  assert.equal(phraseGenerated.status,0,phraseGenerated.stderr||phraseGenerated.stdout);
++  const phraseQuery=synthesisRequests.at(-1).query;
++  assert(Math.abs(phraseQuery.accent_phrases[0].moras[1].pitch-(5.2+Math.LN2/12))<1e-10,'moraPitchSemitones se convierte a pitch logarítmico del motor.');
++  assert.equal(phraseQuery.accent_phrases[0].moras[1].vowel_length,0.6,'moraVowelLengthMs se convierte a segundos.');
++  assert.equal(phraseQuery.accent_phrases[0].is_interrogative,false,'terminalRise se aplica a la frase indicada.');
++  assert.equal(phraseQuery.accent_phrases[0].pause_mora.vowel_length,0.45,'pauseAfterMs se aplica al pause_mora de esa frase.');
++  const beforeInvalidPause=synthesisRequests.length;
++  referenceTable.entries.at(-1).ttsControl.accentPhraseControls[0].pauseAfterMs=0;
++  await writeFile(referencePath,JSON.stringify(referenceTable));
++  const invalidPause=await run(['--id',phraseControlledId],url);
++  assert.notEqual(invalidPause.status,0,'Una pausa de cero milisegundos se rechaza.');
++  assert.match(invalidPause.stderr,/pauseAfterMs debe ser un entero entre 50 y 3000/u);
++  assert.equal(synthesisRequests.length,beforeInvalidPause,'Un control de pausa inválido no llega a síntesis.');
++  referenceTable.entries.at(-1).ttsControl.accentPhraseControls[0].pauseAfterMs=450;
++  await writeFile(referencePath,JSON.stringify(referenceTable));
++  const pauseId='audio.fixture.f09-terminal-pause',pauseItem='word.fixture.hon';
++  const indexPath=path.join(temp,'src/course/lesson-payloads/catalog-index.json');
++  const index=JSON.parse(await readFile(indexPath,'utf8'));
++  index.items.push([pauseItem,'ほん','ほん']);
++  await writeFile(indexPath,JSON.stringify(index));
++  await writeFile(path.join(temp,'src/content/audio-references/f09.json'),JSON.stringify({
++    schema:'shirube.audio-reference-table.v1',level:'N5',domainId:'fixture-recording',transcriptField:'form',
++    entries:[{audioRef:pauseId,itemId:pauseItem,transcript:'ほん',productionMethod:'voicevox',plannedVoiceId:'2',ttsControl:{terminalPauseMs:400}}],
++  }));
++  const pauseGenerated=await run(['--id',pauseId],url);
++  assert.equal(pauseGenerated.status,0,pauseGenerated.stderr||pauseGenerated.stdout);
++  assert.equal(synthesisRequests.at(-1).query.postPhonemeLength,0.4,'F09: terminalPauseMs=400 llega al AudioQuery de ほん.');
++  const beforeBadTerminal=synthesisRequests.length;
++  const pauseTable=JSON.parse(await readFile(path.join(temp,'src/content/audio-references/f09.json'),'utf8'));
++  pauseTable.entries[0].ttsControl.terminalPauseMs=3_001;
++  await writeFile(path.join(temp,'src/content/audio-references/f09.json'),JSON.stringify(pauseTable));
++  const badTerminal=await run(['--id',pauseId],url);
++  assert.notEqual(badTerminal.status,0,'F09 rechaza pausas terminales fuera de rango.');
++  assert.match(badTerminal.stderr,/terminalPauseMs debe ser un entero entre 50 y 3000/u);
++  assert.equal(synthesisRequests.length,beforeBadTerminal,'Una pausa terminal inválida no llega a síntesis.');
++  pauseTable.entries[0].ttsControl.terminalPauseMs=400;
++  await writeFile(path.join(temp,'src/content/audio-references/f09.json'),JSON.stringify(pauseTable));
++  const durationId='audio.fixture.mora-duration',tooShortId='audio.fixture.mora-duration-invalid';
++  const sukiTable=JSON.parse(await readFile(path.join(temp,'src/content/audio-references/f09.json'),'utf8'));
++  sukiTable.entries.push(
++    {audioRef:durationId,itemId:sukiItem,transcript:'すき',productionMethod:'voicevox',plannedVoiceId:'2',ttsControl:{accentPhraseControls:[{moraDurationMs:[200,null]}]}},
++    {audioRef:tooShortId,itemId:sukiItem,transcript:'すき',productionMethod:'voicevox',plannedVoiceId:'2',ttsControl:{accentPhraseControls:[{moraDurationMs:[80,null]}]}},
++  );
++  await writeFile(path.join(temp,'src/content/audio-references/f09.json'),JSON.stringify(sukiTable));
++  const durationGenerated=await run(['--id',durationId],url);
++  assert.equal(durationGenerated.status,0,durationGenerated.stderr||durationGenerated.stdout);
++  const durationQuery=synthesisRequests.at(-1).query.accent_phrases[0].moras[0];
++  assert.equal(durationQuery.consonant_length+durationQuery.vowel_length,0.2,'La duración total por mora incluye consonante y vocal.');
++  const beforeTooShort=synthesisRequests.length;
++  const invalidDuration=await run(['--id',tooShortId],url);
++  assert.notEqual(invalidDuration.status,0,'La duración total no puede ser menor que consonante más 50 ms de vocal.');
++  assert.match(invalidDuration.stderr,/shorter than its consonant plus minimum vowel length/u);
++  assert.equal(synthesisRequests.length,beforeTooShort,'Una duración moraica imposible no llega a síntesis.');
++  console.log(`Selección de audio: IDs exactos y filtros conservados; controles por frase verifican duración total, ganancia por mora, pitch y pausas; envolvente FFmpeg medida en señal con diferencia ${gainDifference.toFixed(2)} dB; duraciones imposibles se rechazan antes de síntesis; grabaciones humanas quedan bloqueadas sin motor.`);
+ } finally {
+   if (server) await new Promise(resolve => server.close(resolve));
+   await rm(temp, { recursive: true, force: true });
+diff --git c/scripts/generate-audio.mjs w/scripts/generate-audio.mjs
+index 7ed75b4..da43ed9 100644
+--- c/scripts/generate-audio.mjs
++++ w/scripts/generate-audio.mjs
+@@ -12,6 +12,9 @@ const engineUrl = (process.env.VOICEVOX_URL ?? 'http://127.0.0.1:50021').replace
+ const ffmpeg = '/usr/bin/ffmpeg';
+ const audioUses = ['teaching-audio', 'listening-practice-unverified', 'listening-model'];
+ const kanaOnly = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{M}\p{White_Space}、。・ー゠「」『』（）［］【】！？!?…〜～]+$/u;
++const validPauseMs = value => Number.isInteger(value) && value >= 50 && value <= 3_000;
++const validMoraDurationMs = value => Number.isInteger(value) && value >= 50 && value <= 1_000;
++const validMoraGainDb = value => Number.isFinite(value) && value >= -18 && value <= 0;
+ 
+ const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
+ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+@@ -32,7 +35,7 @@ function addReference(groups, { audioRef, transcript, itemId, level, domainId, l
+   if (current.transcript !== transcript) throw new Error(`${audioRef}: se declaró con transcripciones distintas (${current.transcript} / ${transcript})`);
+   if (current.productionMethod && current.productionMethod !== productionMethod) throw new Error(`${audioRef}: métodos de producción incompatibles`);
+   if (ttsControl !== undefined) {
+-    if (!ttsControl || typeof ttsControl !== 'object' || Array.isArray(ttsControl) || productionMethod !== 'voicevox' || Object.keys(ttsControl).some(key => !['moraPitchContour','terminalRise'].includes(key)) || ttsControl.terminalRise !== undefined && typeof ttsControl.terminalRise !== 'boolean' || ttsControl.moraPitchContour !== undefined && (!Array.isArray(ttsControl.moraPitchContour) || !ttsControl.moraPitchContour.length || ttsControl.moraPitchContour.some(tone => !['L','H'].includes(tone)))) throw new Error(`${location}: ttsControl inválido`);
++    validateTtsControl(ttsControl, `${location}: ttsControl`, productionMethod);
+     if (current.ttsControl && JSON.stringify(current.ttsControl) !== JSON.stringify(ttsControl)) throw new Error(`${audioRef}: controles TTS incompatibles`);
+     current.ttsControl = ttsControl;
+   }
+@@ -53,6 +56,31 @@ function addReference(groups, { audioRef, transcript, itemId, level, domainId, l
+   groups.set(audioRef, current);
+ }
+ 
++function validateTtsControl(control, location = 'ttsControl', productionMethod = 'voicevox') {
++  const phraseKeys = ['moraPitchContour', 'moraPitchSemitones', 'moraVowelLengthMs', 'moraDurationMs', 'moraGainDb', 'terminalRise', 'pauseAfterMs'];
++  if (!control || typeof control !== 'object' || Array.isArray(control) || productionMethod !== 'voicevox' || Object.keys(control).some(key => !['moraPitchContour', 'terminalRise', 'terminalPauseMs', 'accentPhraseControls'].includes(key))) throw new Error(`${location} inválido`);
++  if (control.terminalRise !== undefined && typeof control.terminalRise !== 'boolean') throw new Error(`${location}.terminalRise debe ser booleano`);
++  if (control.terminalPauseMs !== undefined && !validPauseMs(control.terminalPauseMs)) throw new Error(`${location}.terminalPauseMs debe ser un entero entre 50 y 3000 ms`);
++  if (control.moraPitchContour !== undefined && (!Array.isArray(control.moraPitchContour) || !control.moraPitchContour.length || control.moraPitchContour.some(tone => !['L', 'H'].includes(tone)))) throw new Error(`${location}.moraPitchContour inválido`);
++  if (control.accentPhraseControls !== undefined) {
++    if (!Array.isArray(control.accentPhraseControls) || !control.accentPhraseControls.length || control.moraPitchContour !== undefined || control.terminalRise !== undefined) throw new Error(`${location}.accentPhraseControls inválido o incompatible con controles globales`);
++    for (const [phraseIndex, phrase] of control.accentPhraseControls.entries()) {
++      const prefix = `${location}.accentPhraseControls[${phraseIndex}]`;
++      if (!phrase || typeof phrase !== 'object' || Array.isArray(phrase) || Object.keys(phrase).some(key => !phraseKeys.includes(key))) throw new Error(`${prefix} inválido`);
++      if (phrase.terminalRise !== undefined && typeof phrase.terminalRise !== 'boolean') throw new Error(`${prefix}.terminalRise debe ser booleano`);
++      if (phrase.pauseAfterMs !== undefined && !validPauseMs(phrase.pauseAfterMs)) throw new Error(`${prefix}.pauseAfterMs debe ser un entero entre 50 y 3000 ms`);
++      if (phrase.moraPitchContour !== undefined && (!Array.isArray(phrase.moraPitchContour) || !phrase.moraPitchContour.length || phrase.moraPitchContour.some(tone => !['L', 'H'].includes(tone)))) throw new Error(`${prefix}.moraPitchContour inválido`);
++      if (phrase.moraPitchSemitones !== undefined && (!Array.isArray(phrase.moraPitchSemitones) || !phrase.moraPitchSemitones.length || phrase.moraPitchSemitones.some(value => !Number.isFinite(value) || value < -12 || value > 12))) throw new Error(`${prefix}.moraPitchSemitones debe contener valores entre -12 y 12 semitonos`);
++      if (phrase.moraPitchContour !== undefined && phrase.moraPitchSemitones !== undefined) throw new Error(`${prefix}: usa moraPitchContour o moraPitchSemitones, no ambos`);
++      if (phrase.moraVowelLengthMs !== undefined && (!Array.isArray(phrase.moraVowelLengthMs) || !phrase.moraVowelLengthMs.length || phrase.moraVowelLengthMs.some(value => value !== null && !validPauseMs(value)))) throw new Error(`${prefix}.moraVowelLengthMs debe contener milisegundos entre 50 y 3000 o null`);
++      if (phrase.moraDurationMs !== undefined && (!Array.isArray(phrase.moraDurationMs) || !phrase.moraDurationMs.length || phrase.moraDurationMs.some(value => value !== null && !validMoraDurationMs(value)))) throw new Error(`${prefix}.moraDurationMs debe contener duraciones totales entre 50 y 1000 ms o null`);
++      if (phrase.moraGainDb !== undefined && (!Array.isArray(phrase.moraGainDb) || !phrase.moraGainDb.length || phrase.moraGainDb.some(value => value !== null && !validMoraGainDb(value)))) throw new Error(`${prefix}.moraGainDb debe contener ganancias entre -18 y 0 dB o null`);
++      if (phrase.moraDurationMs !== undefined && phrase.moraVowelLengthMs !== undefined) throw new Error(`${prefix}: usa moraDurationMs o moraVowelLengthMs, no ambos`);
++    }
++  }
++  return control;
++}
++
+ async function discoverReferences() {
+   const groups = new Map();
+   const domainIds = new Set();
+@@ -277,9 +305,55 @@ function toOggOpus(wav) {
+   return result.stdout;
+ }
+ 
++function moraGainExpression(query, control) {
++  if (!control?.accentPhraseControls?.some(phrase => phrase.moraGainDb?.some(value => value !== null && value !== 0))) return undefined;
++  const segments = [];
++  let time = Number.isFinite(query.prePhonemeLength) ? query.prePhonemeLength : 0;
++  query.accent_phrases.forEach((phrase, phraseIndex) => {
++    const gains = control.accentPhraseControls[phraseIndex]?.moraGainDb;
++    if (gains && gains.length !== phrase.moras.length) throw new Error(`TTS phrase ${phraseIndex} has ${gains.length} gain controls for ${phrase.moras.length} moras.`);
++    phrase.moras.forEach((mora, moraIndex) => {
++      const duration = (Number.isFinite(mora.consonant_length) ? mora.consonant_length : 0) + mora.vowel_length;
++      segments.push({ start: time, end: time + duration, gainDb: gains?.[moraIndex] ?? 0 });
++      time += duration;
++    });
++    if (Number.isFinite(phrase.pause_mora?.vowel_length)) {
++      segments.push({ start: time, end: time + phrase.pause_mora.vowel_length, gainDb: 0 });
++      time += phrase.pause_mora.vowel_length;
++    }
++  });
++  // Keep any post-phoneme tail at its original level.
++  if (Number.isFinite(query.postPhonemeLength) && query.postPhonemeLength > 0) {
++    segments.push({ start: time, end: time + query.postPhonemeLength, gainDb: 0 });
++  }
++  const factors = segments.map(segment => 10 ** (segment.gainDb / 20));
++  let expression = String(factors.at(-1));
++  for (let index = segments.length - 2; index >= 0; index--) {
++    const boundary = segments[index].end;
++    const start = Math.max(0, boundary - 0.01);
++    const end = boundary + 0.01;
++    const from = factors[index];
++    const to = factors[index + 1];
++    expression = `if(lt(t,${start.toFixed(6)}),${from},if(lt(t,${end.toFixed(6)}),${from}+(${to}-${from})*(t-${start.toFixed(6)})/${(end - start).toFixed(6)},${expression}))`;
++  }
++  return expression.replaceAll(',', '\\,');
++}
++
++/** Applies a clearly controlled, non-natural mora-level intensity envelope with FFmpeg. */
++export function applyMoraGain(wav, query, control) {
++  const expression = moraGainExpression(query, control);
++  if (!expression) return wav;
++  const result = spawnSync(ffmpeg, ['-nostdin', '-hide_banner', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0', '-af', `aeval=exprs=val(0)*${expression}:channel_layout=mono`, '-c:a', 'pcm_s16le', '-f', 'wav', 'pipe:1'], { input: wav, maxBuffer: 32 * 1024 * 1024 });
++  if (result.error) throw result.error;
++  if (result.status !== 0) throw new Error(`ffmpeg no pudo aplicar la envolvente moraica: ${result.stderr.toString('utf8').trim()}`);
++  if (result.stdout.length < 44 || result.stdout.toString('ascii', 0, 4) !== 'RIFF' || result.stdout.toString('ascii', 8, 12) !== 'WAVE') throw new Error('ffmpeg no devolvió WAV al aplicar la envolvente moraica.');
++  return result.stdout;
++}
++
+ /** Controls authored demonstrations in voiced moras; never fabricates pitch for unvoiced segments. */
+ export function applyTtsControl(query, control) {
+   if (!control) return query;
++  validateTtsControl(control);
+   const phrases=query.accent_phrases;
+   if (!Array.isArray(phrases) || !phrases.length || phrases.some(phrase=>!Array.isArray(phrase.moras))) throw new Error('TTS control requires accent phrases and moras.');
+   const moras=phrases.flatMap(phrase=>phrase.moras);
+@@ -293,6 +367,48 @@ export function applyTtsControl(query, control) {
+     moras.forEach((mora,index)=>{if(mora.pitch>0)mora.pitch=center+(control.moraPitchContour[index]==='H'?offset:-offset);});
+   }
+   if (control.terminalRise!==undefined)phrases.at(-1).is_interrogative=control.terminalRise;
++  if (control.terminalPauseMs !== undefined) query.postPhonemeLength = control.terminalPauseMs / 1_000;
++  if (control.accentPhraseControls !== undefined) {
++    if (control.accentPhraseControls.length !== phrases.length) throw new Error(`TTS phrase controls have ${control.accentPhraseControls.length} entries for ${phrases.length} accent phrases.`);
++    control.accentPhraseControls.forEach((phraseControl, phraseIndex) => {
++      const phrase = phrases[phraseIndex];
++      const phraseMoras = phrase.moras;
++      if (phraseControl.moraGainDb && phraseControl.moraGainDb.length !== phraseMoras.length) throw new Error(`TTS phrase ${phraseIndex} has ${phraseControl.moraGainDb.length} gain controls for ${phraseMoras.length} moras.`);
++      if (phraseControl.moraPitchContour || phraseControl.moraPitchSemitones) {
++        const values = phraseControl.moraPitchContour ?? phraseControl.moraPitchSemitones;
++        if (values.length !== phraseMoras.length) throw new Error(`TTS phrase ${phraseIndex} has ${values.length} mora controls for ${phraseMoras.length} moras.`);
++        if (phraseControl.moraPitchContour) {
++          const voiced = phraseMoras.map(mora => mora.pitch).filter(pitch => Number.isFinite(pitch) && pitch > 0);
++          if (!voiced.length) throw new Error(`TTS phrase ${phraseIndex} contour requires voiced moras.`);
++          const center = voiced.reduce((sum, pitch) => sum + pitch, 0) / voiced.length;
++          phraseMoras.forEach((mora, index) => { if (mora.pitch > 0) mora.pitch = center + (phraseControl.moraPitchContour[index] === 'H' ? 0.25 : -0.25); });
++        } else {
++          // AudioQuery pitch is log-frequency; convert the authored semitone offset to ln(Hz).
++          phraseMoras.forEach((mora, index) => { if (mora.pitch > 0) mora.pitch += phraseControl.moraPitchSemitones[index] * Math.LN2 / 12; });
++        }
++      }
++      if (phraseControl.moraDurationMs) {
++        if (phraseControl.moraDurationMs.length !== phraseMoras.length) throw new Error(`TTS phrase ${phraseIndex} has ${phraseControl.moraDurationMs.length} duration controls for ${phraseMoras.length} moras.`);
++        phraseMoras.forEach((mora, index) => {
++          const totalMs = phraseControl.moraDurationMs[index];
++          if (totalMs === null) return;
++          const consonantSeconds = Number.isFinite(mora.consonant_length) ? mora.consonant_length : 0;
++          const vowelSeconds = totalMs / 1_000 - consonantSeconds;
++          if (vowelSeconds < 0.05) throw new Error(`TTS phrase ${phraseIndex} mora ${index} target duration is shorter than its consonant plus minimum vowel length.`);
++          mora.vowel_length = vowelSeconds;
++        });
++      }
++      if (phraseControl.moraVowelLengthMs) {
++        if (phraseControl.moraVowelLengthMs.length !== phraseMoras.length) throw new Error(`TTS phrase ${phraseIndex} has ${phraseControl.moraVowelLengthMs.length} vowel lengths for ${phraseMoras.length} moras.`);
++        phraseMoras.forEach((mora, index) => { if (phraseControl.moraVowelLengthMs[index] !== null) mora.vowel_length = phraseControl.moraVowelLengthMs[index] / 1_000; });
++      }
++      if (phraseControl.terminalRise !== undefined) phrase.is_interrogative = phraseControl.terminalRise;
++      if (phraseControl.pauseAfterMs !== undefined) {
++        if (!phrase.pause_mora || !Number.isFinite(phrase.pause_mora.vowel_length)) throw new Error(`TTS phrase ${phraseIndex} has no engine pause_mora for pauseAfterMs.`);
++        phrase.pause_mora.vowel_length = phraseControl.pauseAfterMs / 1_000;
++      }
++    });
++  }
+   return query;
+ }
+ 
+@@ -309,7 +425,7 @@ async function synthesize(reference, voice, voiceVersion, engineVersion) {
+     headers: { 'content-type': 'application/json' },
+     body: JSON.stringify(query),
+   }, 60_000);
+-  const wav = Buffer.from(await synthesisResponse.arrayBuffer());
++  const wav = applyMoraGain(Buffer.from(await synthesisResponse.arrayBuffer()), query, reference.ttsControl);
+   const ogg = toOggOpus(wav);
+   const relativeFile = path.posix.join('public/course-audio', reference.level.toLowerCase(), reference.domainIds[0], `${reference.audioRef}.ogg`);
+   const absoluteFile = path.join(root, relativeFile);
+diff --git c/src/content/audio-references/f09.json w/src/content/audio-references/f09.json
+index 4ef4ee1..2f53ab1 100644
+--- c/src/content/audio-references/f09.json
++++ w/src/content/audio-references/f09.json
+@@ -4,7 +4,7 @@
+   "domainId": "f09-listening",
+   "transcriptField": "form",
+   "authoringLicenseId": "shirube-original-private-content-2026-10-24",
+-  "planningNotice": "La tabla posee guiones y método requerido; media-catalog.json posee archivos, hashes y comprobaciones reales. El generador respeta productionMethod/recordingRequirement y conserva planned los rasgos que requieren grabación humana.",
++  "planningNotice": "La tabla conserva guiones, producción prevista y controles TTS declarativos; media-catalog.json conserva archivos, hashes y comprobaciones reales. Los medios TTS siguen planned hasta generar/verificar el archivo; human-recording requiere recordingRequirement y permanece planned. Ningún control certifica pronunciación ni rasgos acústicos excluidos.",
+   "plannedVoiceCatalog": {
+     "source": "src/course/audio-voice-catalog.json",
+     "configuredVoices": [
+@@ -17,12 +17,13 @@
+         "speaker": "VOICEVOX:青山龍星"
+       }
+     ],
+-    "permittedFor": "Modelos y oportunidades controladas en dos voces de duración léxica y sokuon; sin afirmar pronunciación revisada ni rasgos acústicos distintos.",
++    "permittedFor": "VOICEVOX se admite para modelos/estímulos TTS con contraste escrito de duración/sokuon y pausa terminal controlada tras ほん. La segmentación textual en moras no acredita ritmo natural. Los ejemplos no certifican pronunciación. También admite esquemas artificiales de duración/ganancia por mora, rotulados como sintéticos y sin afirmaciones de ritmo natural.",
+     "excludedClaims": [
+       "ensordecimiento de /i,u/",
+-      "alofonía contextual de ん",
++      "alofonía contextual de ん antes de /b,k/",
+       "reducción natural o enlace conversacional",
+-      "ritmo moraico contrastivo"
++      "ritmo moraico natural o contraste con acento dinámico español",
++      "una pausa terminal TTS como imitación de pausa natural tras ん"
+     ]
+   },
+   "recordingRubrics": [
+@@ -30,48 +31,45 @@
+       "id": "rubric.f09.1.recording-review",
+       "editorialId": "F.09.1",
+       "status": "planned",
+-      "scope": "Revisión del clip y de la pronunciación; no puntúa habla del alumno.",
++      "scope": "Comprobación técnica del contraste de moras en los TTS planificados/disponibles; pronunciación pendiente. No puntúa habla ni exige revisión nativa para mantener el estado draft.",
+       "criteria": [
+-        "La transcripción coincide con el término oído y su conteo de moras.",
+-        "La vocal larga aporta la mora adicional sin fijar una proporción universal de milisegundos.",
+-        "Las dos tomas independientes son archivos y realizaciones distintas; no se altera velocidad para simular longitud.",
+-        "Un revisor competente confirma que el contraste no depende de una vocal añadida ni de énfasis artificial."
++        "La transcripción y segmentación moraica coinciden con la entrada; la mora larga aporta una unidad adicional.",
++        "No se fija una proporción universal de milisegundos ni se cambia la velocidad para fabricar longitud.",
++        "Las tomas TTS distintas se describen como voces sintéticas; la revisión competente de pronunciación sigue pendiente y no se presenta como realizada."
+       ]
+     },
+     {
+       "id": "rubric.f09.2.recording-review",
+       "editorialId": "F.09.2",
+       "status": "planned",
+-      "scope": "Revisión humana/acústica del ensordecimiento; TTS excluido y sin puntuación de producción oral del alumno.",
++      "scope": "Contraste natural de sonoridad de /i,u/ con grabación humana. TTS solo podría ilustrar un control si la diferencia de sonoridad aparece en el WAV; AudioQuery por sí sola no sirve.",
+       "criteria": [
+-        "Se comparan realizaciones cuidadosa sonora y natural ensordecida del mismo material.",
+-        "Un hablante japonés competente confirma el contraste perceptivo/acústico sin susurro artificial.",
+-        "La transcripción y el entorno de consonantes sordas se documentan; se registra variación y no obligatoriedad.",
+-        "No se aprueba el rasgo desde VOICEVOX ni desde una explicación escrita."
++        "La consulta y la transcripción identifican la vocal alta y su entorno de consonantes sordas.",
++        "La señal del WAV muestra periodicidad/F0 en el ejemplo sonoro y su ausencia en el ejemplo ensordecido; RMS/duración solos no prueban sonoridad.",
++        "La prueba local de VOICEVOX 0.26 cambió U/pitch 0 a u/pitch positivo en AudioQuery, pero el WAV focal no mostró periodicidad suficiente; por tanto no se integra como contraste sonoro.",
++        "Las variantes naturales y su variación requieren grabaciones humanas revisadas; no se usa TTS fallido como modelo/apoyo o evaluación."
+       ]
+     },
+     {
+       "id": "rubric.f09.3.recording-review",
+       "editorialId": "F.09.3",
+       "status": "planned",
+-      "scope": "Revisión humana de contraste de sokuon; TTS solo como modelo guiado, sin puntuar habla del alumno.",
++      "scope": "Comprobación del contraste escrito/auditivo de sokuon en modelos y oportunidades TTS; pronunciación pendiente. No puntúa habla del alumno.",
+       "criteria": [
+-        "Se oye una mora de cierre en la forma con っ y no en la forma sin geminación.",
+-        "No se inserta una vocal después de っ y la consonante siguiente conserva su identidad.",
+-        "Las dos tomas por objetivo son independientes, inteligibles y no dependen de velocidad artificial.",
+-        "Un revisor competente confirma transcripción, cierre y diferencias entre sordas/sonoras donde se incluyan."
++        "Al producir audio desde la forma con っ, comprobar en /audio_query que la consulta conserva esa mora de cierre y la consonante siguiente; la segmentación textual no certifica calidad acústica.",
++        "La síntesis pendiente no se presenta como pronunciación revisada; al generar, verificar transcripción y archivo antes de usarlo.",
++        "No se inserta vocal de apoyo intencional ni se altera velocidad para simular la mora."
+       ]
+     },
+     {
+       "id": "rubric.f09.4.recording-review",
+       "editorialId": "F.09.4",
+       "status": "planned",
+-      "scope": "Revisión de alofonía nasal contextual con grabaciones humanas; no califica producción oral.",
++      "scope": "Alófonos contextuales antes de /b,k/ requieren grabación humana. Solo el objetivo distinto de pausa tras la nasal final puede usar TTS con pausa terminal controlada; no puntúa habla.",
+       "criteria": [
+-        "El segmento que sigue a ん y la presencia de pausa están identificados para cada clip.",
+-        "Un revisor competente reconoce la transición nasal contextual sin imponer un único alófono.",
+-        "Las tomas preservan habla natural, muestran variación y permiten identificar el contexto.",
+-        "No se usa TTS estándar como prueba de alofonía ni se infiere reconocimiento desde la grafía ん."
++        "Un hablante competente confirma las transiciones nasales contextuales de los clips humanos y documenta variación; TTS no acredita esos alófonos.",
++        "Para ほん, la consulta confirma dos moras y ttsControl.terminalPauseMs añade silencio terminal controlado; no se asigna un alófono a ん.",
++        "La transcripción, el segmento siguiente y la presencia de pausa constan por referencia; una pausa generada no se presenta como natural."
+       ]
+     },
+     {
+@@ -90,12 +88,12 @@
+       "id": "rubric.f09.6.recording-review",
+       "editorialId": "F.09.6",
+       "status": "planned",
+-      "scope": "Revisión acústica de ritmo moraico; no evaluación de habla.",
++      "scope": "Comprobación técnica de esquemas sintéticos con duraciones moraicas y una envolvente de intensidad artificial; no acredita prosodia natural japonesa/española ni evalúa habla.",
+       "criteria": [
+-        "Un hablante japonés competente valida la segmentación moraica y fraseo natural.",
+-        "La duración no se fuerza como metrónomo ni se iguala artificialmente en milisegundos.",
+-        "El clip no introduce acentos de intensidad españoles como clave de respuesta.",
+-        "Dos tomas independientes y una revisión acústica sostienen la comparación; TTS no basta."
++        "La transcripción coincide con el ítem-frase y el número de controles por frase coincide con las moras reales del AudioQuery.",
++        "El total consonante+vocal configurado por mora coincide con AudioQuery; la duración total de Ogg sigue la suma dentro del margen de codificación Opus. Los valores son distintos y no implican duración universal igual.",
++        "El RMS por segmentos temporales medidos según AudioQuery corresponde a la envolvente declarada frente al mismo guion/voz/tiempos sin atenuación; F0 se conserva. El control es artificial y está rotulado.",
++        "TTS solo sostiene la demostración controlada; no demuestra fraseo o ritmo natural de japonés/español ni reemplaza revisión competente."
+       ]
+     }
+   ],
+@@ -138,7 +136,7 @@
+         "objectiveId": "obj.word.f09.obasan.listening-comprehension",
+         "reviewRubricId": "rubric.f09.1.recording-review",
+         "production": "synthesized-controlled-opportunity",
+-        "realization": "toma independiente B y hablante distinto; conservar la misma forma corta sin copiar la primera toma",
++        "realization": "toma independiente B y voz sintética configurada distinta; no hablante humano distinto; conservar la misma forma corta sin copiar la primera toma",
+         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+@@ -188,7 +186,7 @@
+         "objectiveId": "obj.word.f09.obaasan.listening-comprehension",
+         "reviewRubricId": "rubric.f09.1.recording-review",
+         "production": "synthesized-controlled-opportunity",
+-        "realization": "toma independiente B y hablante distinto; mantener la mora larga sin copiar la primera toma",
++        "realization": "toma independiente B y voz sintética configurada distinta; no hablante humano distinto; mantener la mora larga sin copiar la primera toma",
+         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+@@ -219,7 +217,8 @@
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "productionMethod": "voicevox"
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "2"
+     },
+     {
+       "audioRef": "audio.f09.1.model.obaasan",
+@@ -231,7 +230,7 @@
+       "planning": {
+         "status": "planned",
+         "role": "teaching-model",
+-        "objectiveId": "obj.word.f09.obasan.listening-comprehension",
++        "objectiveId": "obj.word.f09.obaasan.listening-comprehension",
+         "reviewRubricId": "rubric.f09.1.recording-review",
+         "production": "synthesized-model-allowed",
+         "plannedVoiceId": "13",
+@@ -240,7 +239,8 @@
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "productionMethod": "voicevox"
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "13"
+     },
+     {
+       "audioRef": "audio.f09.2.practice.suki.clear",
+@@ -256,7 +256,7 @@
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-recording",
+         "realization": "lectura cuidadosa de referencia con la vocal claramente sonora; contraste acústico controlado",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -265,7 +265,7 @@
+       ],
+       "objectiveId": "obj.word.f09.suki.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.2.practice.suki.devoiced",
+@@ -280,8 +280,8 @@
+         "objectiveId": "obj.word.f09.suki.listening-comprehension",
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-recording",
+-        "realization": "realización natural ensordecida y claramente revisada por hablante competente; no sustituir por TTS",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "realization": "Toma humana prevista con /u/ naturalmente ensordecida; documentar entorno y variación; no susurro artificial.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -290,7 +290,7 @@
+       ],
+       "objectiveId": "obj.word.f09.suki.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.2.practice.kiku.clear",
+@@ -306,7 +306,7 @@
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-recording",
+         "realization": "lectura cuidadosa con /i/ claramente sonora, sin cambiar el resto de la palabra",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -315,7 +315,7 @@
+       ],
+       "objectiveId": "obj.word.f09.kiku.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.2.practice.kiku.devoiced",
+@@ -330,8 +330,8 @@
+         "objectiveId": "obj.word.f09.kiku.listening-comprehension",
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-recording",
+-        "realization": "realización natural con /i/ ensordecida entre /k/…/k/, revisada por hablante competente; no susurro artificial",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "realization": "Toma humana prevista con /i/ naturalmente ensordecida entre /k/…/k/; documentar variación; no susurro artificial.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -340,7 +340,7 @@
+       ],
+       "objectiveId": "obj.word.f09.kiku.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.2.model.suki.clear",
+@@ -356,12 +356,12 @@
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-model",
+         "realization": "lectura cuidadosa con vocal sonora",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.2.model.suki.devoiced",
+@@ -377,12 +377,12 @@
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-model",
+         "realization": "realización ensordecida natural, sin exagerar susurro",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.2.model.kiku.clear",
+@@ -394,16 +394,16 @@
+       "planning": {
+         "status": "planned",
+         "role": "teaching-model",
+-        "objectiveId": "obj.word.f09.suki.listening-comprehension",
++        "objectiveId": "obj.word.f09.kiku.listening-comprehension",
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-model",
+         "realization": "lectura cuidadosa con /i/ sonora",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.2.model.kiku.devoiced",
+@@ -415,16 +415,16 @@
+       "planning": {
+         "status": "planned",
+         "role": "teaching-model",
+-        "objectiveId": "obj.word.f09.suki.listening-comprehension",
++        "objectiveId": "obj.word.f09.kiku.listening-comprehension",
+         "reviewRubricId": "rubric.f09.2.recording-review",
+         "production": "human-controlled-model",
+         "realization": "realización natural con posible ensordecimiento de /i/",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.3.practice.kite.take-a",
+@@ -464,7 +464,7 @@
+         "objectiveId": "obj.phrase.f09.kite.listening-comprehension",
+         "reviewRubricId": "rubric.f09.3.recording-review",
+         "production": "synthesized-controlled-opportunity",
+-        "realization": "toma humana independiente, otro hablante; conservar ausencia de geminación",
++        "realization": "toma TTS independiente con otra voz sintética configurada; conservar ausencia de geminación",
+         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+@@ -514,7 +514,7 @@
+         "objectiveId": "obj.phrase.f09.kitte.listening-comprehension",
+         "reviewRubricId": "rubric.f09.3.recording-review",
+         "production": "synthesized-controlled-opportunity",
+-        "realization": "toma humana independiente, otro hablante; mantener cierre y evitar una vocal añadida",
++        "realization": "toma TTS independiente con otra voz sintética configurada; mantener cierre y evitar una vocal añadida",
+         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+@@ -545,7 +545,8 @@
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "productionMethod": "voicevox"
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "2"
+     },
+     {
+       "audioRef": "audio.f09.3.model.kitte",
+@@ -557,7 +558,7 @@
+       "planning": {
+         "status": "planned",
+         "role": "teaching-model",
+-        "objectiveId": "obj.phrase.f09.kite.listening-comprehension",
++        "objectiveId": "obj.phrase.f09.kitte.listening-comprehension",
+         "reviewRubricId": "rubric.f09.3.recording-review",
+         "production": "synthesized-model-allowed",
+         "plannedVoiceId": "13",
+@@ -566,7 +567,8 @@
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "productionMethod": "voicevox"
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "13"
+     },
+     {
+       "audioRef": "audio.f09.4.practice.shinbun.take-a",
+@@ -582,7 +584,7 @@
+         "reviewRubricId": "rubric.f09.4.recording-review",
+         "production": "human-controlled-recording",
+         "realization": "toma natural y clara de しんぶん; preservar la transición nasal antes de /b/",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -591,7 +593,7 @@
+       ],
+       "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.4.practice.shinbun.take-b",
+@@ -607,7 +609,7 @@
+         "reviewRubricId": "rubric.f09.4.recording-review",
+         "production": "human-controlled-recording",
+         "realization": "segunda toma independiente y otro hablante; no exagerar ni reemplazar la nasal por una consonante distinta",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -616,7 +618,7 @@
+       ],
+       "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.4.practice.hon.take-a",
+@@ -630,9 +632,9 @@
+         "role": "independent-opportunity",
+         "objectiveId": "obj.word.f09.hon.listening-comprehension",
+         "reviewRubricId": "rubric.f09.4.recording-review",
+-        "production": "human-controlled-recording",
+-        "realization": "toma natural de ほん seguida de pausa breve; documentar el contexto del hablante",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "production": "synthesized-controlled-opportunity",
++        "realization": "Voz sintética 2; la consulta segmenta ほん en dos moras y el generador añade una pausa terminal controlada de 400 ms; sin afirmar un alófono contextual.",
++        "requirement": "VOICEVOX modela solo las dos moras de ほん seguidas por una pausa terminal controlada de 400 ms. No afirma un alófono nasal ni una pausa natural; pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -640,8 +642,11 @@
+         "word.f09.hon"
+       ],
+       "objectiveId": "obj.word.f09.hon.listening-comprehension",
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "2",
++      "ttsControl": {
++        "terminalPauseMs": 400
++      }
+     },
+     {
+       "audioRef": "audio.f09.4.practice.hon.take-b",
+@@ -655,9 +660,9 @@
+         "role": "independent-opportunity",
+         "objectiveId": "obj.word.f09.hon.listening-comprehension",
+         "reviewRubricId": "rubric.f09.4.recording-review",
+-        "production": "human-controlled-recording",
+-        "realization": "segunda toma independiente, hablante distinto; dejar pausa real después de la nasal",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "production": "synthesized-controlled-opportunity",
++        "realization": "Voz sintética 13; misma transcripción y pausa terminal controlada de 400 ms; oportunidad independiente, no hablante humano distinto.",
++        "requirement": "VOICEVOX modela solo las dos moras de ほん seguidas por una pausa terminal controlada de 400 ms. No afirma un alófono nasal ni una pausa natural; pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -665,8 +670,11 @@
+         "word.f09.hon"
+       ],
+       "objectiveId": "obj.word.f09.hon.listening-comprehension",
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "13",
++      "ttsControl": {
++        "terminalPauseMs": 400
++      }
+     },
+     {
+       "audioRef": "audio.f09.4.model.shinbun",
+@@ -682,12 +690,12 @@
+         "reviewRubricId": "rubric.f09.4.recording-review",
+         "production": "human-controlled-model",
+         "realization": "modelo nativo pendiente: ajuste labial antes de /b/",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.4.model.genki",
+@@ -703,12 +711,12 @@
+         "reviewRubricId": "rubric.f09.4.recording-review",
+         "production": "human-controlled-model",
+         "realization": "modelo nativo pendiente: ajuste velar antes de /k/",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.4.model.hon",
+@@ -720,16 +728,19 @@
+       "planning": {
+         "status": "planned",
+         "role": "teaching-model",
+-        "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
++        "objectiveId": "obj.word.f09.hon.listening-comprehension",
+         "reviewRubricId": "rubric.f09.4.recording-review",
+-        "production": "human-controlled-model",
+-        "realization": "modelo nativo pendiente: final de palabra seguido por pausa",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "production": "synthesized-model-allowed",
++        "realization": "Modelo TTS de ほん: dos moras y pausa terminal controlada; no modela un alófono de ん.",
++        "requirement": "VOICEVOX modela solo las dos moras de ほん seguidas por una pausa terminal controlada de 400 ms. No afirma un alófono nasal ni una pausa natural; pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "2",
++      "ttsControl": {
++        "terminalPauseMs": 400
++      }
+     },
+     {
+       "audioRef": "audio.f09.5.practice.ikimasu.careful",
+@@ -745,7 +756,7 @@
+         "reviewRubricId": "rubric.f09.5.recording-review",
+         "production": "human-controlled-recording",
+         "realization": "lectura cuidadosa natural, pausas pequeñas sin cortar ni silabear artificialmente",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -754,7 +765,7 @@
+       ],
+       "objectiveId": "obj.phrase.f09.ikimasu.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.5.practice.ikimasu.connected",
+@@ -770,7 +781,7 @@
+         "reviewRubricId": "rubric.f09.5.recording-review",
+         "production": "human-controlled-recording",
+         "realization": "habla conversacional conectada; enlazar de forma natural sin borrar segmentos ni fabricar reducciones",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -779,7 +790,7 @@
+       ],
+       "objectiveId": "obj.phrase.f09.ikimasu.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.5.model.ikimasu.careful",
+@@ -795,12 +806,12 @@
+         "reviewRubricId": "rubric.f09.5.recording-review",
+         "production": "human-controlled-model",
+         "realization": "lectura cuidadosa, no silabeada",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.5.model.ikimasu.connected",
+@@ -816,40 +827,124 @@
+         "reviewRubricId": "rubric.f09.5.recording-review",
+         "production": "human-controlled-model",
+         "realization": "frase conectada y natural; posibles enlaces/reducciones revisados",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
+     },
+     {
+       "audioRef": "audio.f09.6.practice.sakura.take-a",
+-      "itemId": "phrase.f09.sakura",
+-      "transcript": "さくらがさいた",
+-      "transcriptField": "form",
++      "itemId": "word.f09.sakura.audio",
++      "transcript": "さくら",
+       "level": "F",
+       "domainId": "f09-listening",
+       "planning": {
+         "status": "planned",
+-        "role": "independent-opportunity",
+-        "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
+-        "reviewRubricId": "rubric.f09.6.recording-review",
++        "role": "teaching-model",
+         "production": "human-controlled-recording",
+-        "realization": "frase natural con ritmo japonés; no marcar golpes de intensidad ni metrónomo uniforme",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "realization": "Ejemplo humano candidato de palabra aislada (さくら); no demuestra el fraseo ni el contraste objetivo F09.6. Pronunciación/revisión pendiente.",
++        "requirement": "Mantener la transcripción publicada y la lectura canónica; no asociar a una tarea F09.6 ni usar durante recuperación hasta revisión e integración de medios.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "associatedItemIds": [
+-        "phrase.f09.sakura"
+-      ],
+-      "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
+       "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "recordingRequirement": "Archivo humano original y licencia reutilizable verificados técnicamente; contar moras en la palabra, con pronunciación y adecuación didáctica pendientes. No se presenta como revisión nativa ni como muestra de ritmo fraseológico contrastivo."
+     },
+     {
+       "audioRef": "audio.f09.6.practice.sakura.take-b",
++      "itemId": "word.f09.sakura.audio",
++      "transcript": "さくら",
++      "transcriptField": "reading",
++      "level": "F",
++      "domainId": "f09-listening",
++      "planning": {
++        "status": "planned",
++        "role": "teaching-model",
++        "production": "human-controlled-recording",
++        "realization": "Ejemplo humano candidato de palabra aislada (さくら); no demuestra el fraseo ni el contraste objetivo F09.6. Pronunciación/revisión pendiente.",
++        "requirement": "Mantener la transcripción publicada y la lectura canónica; no asociar a una tarea F09.6 ni usar durante recuperación hasta revisión e integración de medios.",
++        "pronunciationReview": "pending",
++        "contentLicenseId": "shirube-original-private-content-2026-10-24"
++      },
++      "productionMethod": "human-recording",
++      "recordingRequirement": "Archivo humano original y licencia reutilizable verificados técnicamente; contar moras en la palabra, con pronunciación y adecuación didáctica pendientes. No se presenta como revisión nativa ni como muestra de ritmo fraseológico contrastivo."
++    },
++    {
++      "audioRef": "audio.f09.6.practice.ame.take-a",
++      "itemId": "word.f09.ame.audio",
++      "transcript": "雨",
++      "level": "F",
++      "domainId": "f09-listening",
++      "planning": {
++        "status": "planned",
++        "role": "teaching-model",
++        "production": "human-controlled-recording",
++        "realization": "Ejemplo humano candidato de palabra aislada (雨); no demuestra el fraseo ni el contraste objetivo F09.6. Pronunciación/revisión pendiente.",
++        "requirement": "Mantener la transcripción publicada y la lectura canónica; no asociar a una tarea F09.6 ni usar durante recuperación hasta revisión e integración de medios.",
++        "pronunciationReview": "pending",
++        "contentLicenseId": "shirube-original-private-content-2026-10-24"
++      },
++      "productionMethod": "human-recording",
++      "recordingRequirement": "Archivo humano original y licencia reutilizable verificados técnicamente; contar moras en la palabra, con pronunciación y adecuación didáctica pendientes. No se presenta como revisión nativa ni como muestra de ritmo fraseológico contrastivo."
++    },
++    {
++      "audioRef": "audio.f09.6.practice.ame.take-b",
++      "itemId": "word.f09.ame.audio",
++      "transcript": "雨",
++      "level": "F",
++      "domainId": "f09-listening",
++      "planning": {
++        "status": "planned",
++        "role": "teaching-model",
++        "production": "human-controlled-recording",
++        "realization": "Ejemplo humano candidato de palabra aislada (雨); no demuestra el fraseo ni el contraste objetivo F09.6. Pronunciación/revisión pendiente.",
++        "requirement": "Mantener la transcripción publicada y la lectura canónica; no asociar a una tarea F09.6 ni usar durante recuperación hasta revisión e integración de medios.",
++        "pronunciationReview": "pending",
++        "contentLicenseId": "shirube-original-private-content-2026-10-24"
++      },
++      "productionMethod": "human-recording",
++      "recordingRequirement": "Archivo humano original y licencia reutilizable verificados técnicamente; contar moras en la palabra, con pronunciación y adecuación didáctica pendientes. No se presenta como revisión nativa ni como muestra de ritmo fraseológico contrastivo."
++    },
++    {
++      "audioRef": "audio.f09.6.model.sakura",
++      "itemId": "word.f09.sakura.audio",
++      "transcript": "さくら",
++      "level": "F",
++      "domainId": "f09-listening",
++      "planning": {
++        "status": "planned",
++        "role": "teaching-model",
++        "production": "human-controlled-model",
++        "realization": "Ejemplo humano candidato de palabra aislada (さくら); no demuestra el fraseo ni el contraste objetivo F09.6. Pronunciación/revisión pendiente.",
++        "requirement": "Mantener la transcripción publicada y la lectura canónica; no asociar a una tarea F09.6 ni usar durante recuperación hasta revisión e integración de medios.",
++        "pronunciationReview": "pending",
++        "contentLicenseId": "shirube-original-private-content-2026-10-24"
++      },
++      "productionMethod": "human-recording",
++      "recordingRequirement": "Archivo humano original y licencia reutilizable verificados técnicamente; contar moras en la palabra, con pronunciación y adecuación didáctica pendientes. No se presenta como revisión nativa ni como muestra de ritmo fraseológico contrastivo."
++    },
++    {
++      "audioRef": "audio.f09.6.model.ame",
++      "itemId": "word.f09.ame.audio",
++      "transcript": "雨",
++      "level": "F",
++      "domainId": "f09-listening",
++      "planning": {
++        "status": "planned",
++        "role": "teaching-model",
++        "production": "human-controlled-model",
++        "realization": "Ejemplo humano candidato de palabra aislada (雨); no demuestra el fraseo ni el contraste objetivo F09.6. Pronunciación/revisión pendiente.",
++        "requirement": "Mantener la transcripción publicada y la lectura canónica; no asociar a una tarea F09.6 ni usar durante recuperación hasta revisión e integración de medios.",
++        "pronunciationReview": "pending",
++        "contentLicenseId": "shirube-original-private-content-2026-10-24"
++      },
++      "productionMethod": "human-recording",
++      "recordingRequirement": "Archivo humano original y licencia reutilizable verificados técnicamente; contar moras en la palabra, con pronunciación y adecuación didáctica pendientes. No se presenta como revisión nativa ni como muestra de ritmo fraseológico contrastivo."
++    },
++    {
++      "audioRef": "audio.f09.6.schematic.sakura.opportunity-1",
+       "itemId": "phrase.f09.sakura",
+       "transcript": "さくらがさいた",
+       "transcriptField": "form",
+@@ -860,9 +955,9 @@
+         "role": "independent-opportunity",
+         "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
+         "reviewRubricId": "rubric.f09.6.recording-review",
+-        "production": "human-controlled-recording",
+-        "realization": "toma independiente por otro hablante; contraste de ritmo revisado sin exagerar acentos",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "production": "synthesized-controlled-opportunity",
++        "realization": "Esquema sintético con duraciones totales variables declaradas por mora; representa un control didáctico, no una voz natural.",
++        "requirement": "Los tiempos por mora están declarados en AudioQuery y la duración total Ogg, junto con RMS/F0 medidos por segmentos de consulta, consta en la evidencia. Es un modelo sintético, no revisión acústica de habla natural.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+@@ -870,61 +965,30 @@
+         "phrase.f09.sakura"
+       ],
+       "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "2",
++      "ttsControl": {
++        "accentPhraseControls": [
++          {
++            "moraDurationMs": [
++              170,
++              150,
++              130,
++              145
++            ]
++          },
++          {
++            "moraDurationMs": [
++              180,
++              125,
++              200
++            ]
++          }
++        ]
++      }
+     },
+     {
+-      "audioRef": "audio.f09.6.practice.ame.take-a",
+-      "itemId": "phrase.f09.ame",
+-      "transcript": "あめがふります",
+-      "transcriptField": "form",
+-      "level": "F",
+-      "domainId": "f09-listening",
+-      "planning": {
+-        "status": "planned",
+-        "role": "independent-opportunity",
+-        "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
+-        "reviewRubricId": "rubric.f09.6.recording-review",
+-        "production": "human-controlled-recording",
+-        "realization": "frase natural con ritmo japonés; conservar la variación de duración de cada segmento",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+-        "pronunciationReview": "pending",
+-        "contentLicenseId": "shirube-original-private-content-2026-10-24"
+-      },
+-      "associatedItemIds": [
+-        "phrase.f09.ame"
+-      ],
+-      "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+-    },
+-    {
+-      "audioRef": "audio.f09.6.practice.ame.take-b",
+-      "itemId": "phrase.f09.ame",
+-      "transcript": "あめがふります",
+-      "transcriptField": "form",
+-      "level": "F",
+-      "domainId": "f09-listening",
+-      "planning": {
+-        "status": "planned",
+-        "role": "independent-opportunity",
+-        "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
+-        "reviewRubricId": "rubric.f09.6.recording-review",
+-        "production": "human-controlled-recording",
+-        "realization": "toma independiente por otro hablante, sin introducir acento de intensidad de español",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+-        "pronunciationReview": "pending",
+-        "contentLicenseId": "shirube-original-private-content-2026-10-24"
+-      },
+-      "associatedItemIds": [
+-        "phrase.f09.ame"
+-      ],
+-      "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+-    },
+-    {
+-      "audioRef": "audio.f09.6.model.sakura",
++      "audioRef": "audio.f09.6.schematic.sakura.opportunity-2",
+       "itemId": "phrase.f09.sakura",
+       "transcript": "さくらがさいた",
+       "transcriptField": "form",
+@@ -932,20 +996,54 @@
+       "domainId": "f09-listening",
+       "planning": {
+         "status": "planned",
+-        "role": "teaching-model",
++        "role": "independent-opportunity",
+         "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
+         "reviewRubricId": "rubric.f09.6.recording-review",
+-        "production": "human-controlled-model",
+-        "realization": "frase nativa natural; modelo de segmentación temporal revisado",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "production": "synthesized-controlled-opportunity",
++        "realization": "Esquema sintético con duraciones variables y atenuación artificial de intensidad por mora; no imita el español ni ritmo japonés natural.",
++        "requirement": "Los tiempos por mora están declarados en AudioQuery y la duración total Ogg, junto con RMS/F0 medidos por segmentos de consulta, consta en la evidencia. Es un modelo sintético, no revisión acústica de habla natural.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "associatedItemIds": [
++        "phrase.f09.sakura"
++      ],
++      "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "13",
++      "ttsControl": {
++        "accentPhraseControls": [
++          {
++            "moraDurationMs": [
++              190,
++              165,
++              130,
++              150
++            ],
++            "moraGainDb": [
++              -4.5,
++              0,
++              -4.5,
++              0
++            ]
++          },
++          {
++            "moraDurationMs": [
++              170,
++              125,
++              245
++            ],
++            "moraGainDb": [
++              0,
++              -4.5,
++              0
++            ]
++          }
++        ]
++      }
+     },
+     {
+-      "audioRef": "audio.f09.6.model.ame",
++      "audioRef": "audio.f09.6.schematic.ame.opportunity-1",
+       "itemId": "phrase.f09.ame",
+       "transcript": "あめがふります",
+       "transcriptField": "form",
+@@ -953,17 +1051,95 @@
+       "domainId": "f09-listening",
+       "planning": {
+         "status": "planned",
+-        "role": "teaching-model",
+-        "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
++        "role": "independent-opportunity",
++        "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
+         "reviewRubricId": "rubric.f09.6.recording-review",
+-        "production": "human-controlled-model",
+-        "realization": "frase nativa natural; mantener fraseo y variación de duración",
+-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
++        "production": "synthesized-controlled-opportunity",
++        "realization": "Esquema sintético con duraciones totales variables declaradas por mora; representa un control didáctico, no una voz natural.",
++        "requirement": "Los tiempos por mora están declarados en AudioQuery y la duración total Ogg, junto con RMS/F0 medidos por segmentos de consulta, consta en la evidencia. Es un modelo sintético, no revisión acústica de habla natural.",
+         "pronunciationReview": "pending",
+         "contentLicenseId": "shirube-original-private-content-2026-10-24"
+       },
+-      "productionMethod": "human-recording",
+-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
++      "associatedItemIds": [
++        "phrase.f09.ame"
++      ],
++      "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "2",
++      "ttsControl": {
++        "accentPhraseControls": [
++          {
++            "moraDurationMs": [
++              130,
++              165,
++              145
++            ]
++          },
++          {
++            "moraDurationMs": [
++              150,
++              125,
++              170,
++              165
++            ]
++          }
++        ]
++      }
++    },
++    {
++      "audioRef": "audio.f09.6.schematic.ame.opportunity-2",
++      "itemId": "phrase.f09.ame",
++      "transcript": "あめがふります",
++      "transcriptField": "form",
++      "level": "F",
++      "domainId": "f09-listening",
++      "planning": {
++        "status": "planned",
++        "role": "independent-opportunity",
++        "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
++        "reviewRubricId": "rubric.f09.6.recording-review",
++        "production": "synthesized-controlled-opportunity",
++        "realization": "Esquema sintético con duraciones variables y atenuación artificial de intensidad por mora; no imita el español ni ritmo japonés natural.",
++        "requirement": "Los tiempos por mora están declarados en AudioQuery y la duración total Ogg, junto con RMS/F0 medidos por segmentos de consulta, consta en la evidencia. Es un modelo sintético, no revisión acústica de habla natural.",
++        "pronunciationReview": "pending",
++        "contentLicenseId": "shirube-original-private-content-2026-10-24"
++      },
++      "associatedItemIds": [
++        "phrase.f09.ame"
++      ],
++      "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
++      "productionMethod": "voicevox",
++      "plannedVoiceId": "13",
++      "ttsControl": {
++        "accentPhraseControls": [
++          {
++            "moraDurationMs": [
++              125,
++              150,
++              140
++            ],
++            "moraGainDb": [
++              0,
++              -4.5,
++              0
++            ]
++          },
++          {
++            "moraDurationMs": [
++              175,
++              105,
++              145,
++              250
++            ],
++            "moraGainDb": [
++              -4.5,
++              0,
++              -4.5,
++              0
++            ]
++          }
++        ]
++      }
+     }
+   ]
+ }
+diff --git c/src/course/f09-batch.json w/src/course/f09-batch.json
+index 3be652c..04d0165 100644
+--- c/src/course/f09-batch.json
++++ w/src/course/f09-batch.json
+@@ -179,28 +179,28 @@
+       "contentRole": "phonetic-stimulus"
+     },
+     {
+-      "id": "phrase.f09.sakura",
+-      "form": "さくらがさいた",
+-      "reading": "さくらがさいた",
+-      "meaning": "florecieron los cerezos",
+-      "context": "Frase original con siete moras escritas para un modelo de fraseo; no es una plantilla de duración fija.",
+-      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
++      "id": "word.f09.sakura.audio",
++      "form": "さくら",
++      "reading": "さくら",
++      "meaning": "flor de cerezo",
++      "context": "Estímulo fonético humano: contar las moras en la grabación; no se muestra la palabra durante la recuperación.",
++      "source": "Transcripción del estímulo Lingua Libre; procedencia y licencias por referencia en output/verification/c07-f09-human-assets/integration-manifest.json.",
+       "review": {
+         "status": "draft",
+-        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
++        "note": "Transcripción y archivos comprobados técnicamente; pronunciación y adecuación didáctica pendientes."
+       },
+       "contentRole": "phonetic-stimulus"
+     },
+     {
+-      "id": "phrase.f09.ame",
+-      "form": "あめがふります",
+-      "reading": "あめがふります",
+-      "meaning": "llueve",
+-      "context": "Frase original con siete moras escritas para un segundo ejemplo de ritmo.",
+-      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
++      "id": "word.f09.ame.audio",
++      "form": "雨",
++      "reading": "あめ",
++      "meaning": "lluvia",
++      "context": "Estímulo fonético humano: contar las moras en la grabación; no se muestra la palabra durante la recuperación.",
++      "source": "Transcripción del estímulo Lingua Libre; procedencia y licencias por referencia en output/verification/c07-f09-human-assets/integration-manifest.json.",
+       "review": {
+         "status": "draft",
+-        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
++        "note": "Transcripción y archivos comprobados técnicamente; pronunciación y adecuación didáctica pendientes."
+       },
+       "contentRole": "phonetic-stimulus"
+     }
+@@ -242,7 +242,7 @@
+       "prerequisites": [],
+       "review": {
+         "status": "draft",
+-        "note": "Reconocer si /u/ conserva sonoridad o se ensordece en una realización concreta. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
++        "note": "Identificar sonoridad conservada frente a ensordecimiento natural de /u/ en すき. El contraste de recepción requiere tomas humanas controladas; VOICEVOX no lo acredita."
+       }
+     },
+     {
+@@ -255,7 +255,7 @@
+       "prerequisites": [],
+       "review": {
+         "status": "draft",
+-        "note": "Reconocer la sonoridad de /i/ entre dos consonantes sordas /k/ en una realización concreta. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
++        "note": "Identificar sonoridad conservada frente a ensordecimiento natural de /i/ entre /k/ en きく. El contraste de recepción requiere tomas humanas controladas; VOICEVOX no lo acredita."
+       }
+     },
+     {
+@@ -294,7 +294,7 @@
+       "prerequisites": [],
+       "review": {
+         "status": "draft",
+-        "note": "Reconocer la aproximación bilabial contextual de ん antes de /b/. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
++        "note": "Reconocer el ajuste contextual de ん antes de /b/ en しんぶん desde grabación humana; TTS no acredita asimilación ni articulación."
+       }
+     },
+     {
+@@ -307,7 +307,7 @@
+       "prerequisites": [],
+       "review": {
+         "status": "draft",
+-        "note": "Reconocer la pausa después de la mora nasal final sin imponer un alófono único. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
++        "note": "Reconocer una pausa terminal controlada tras las dos moras de ほん; TTS es admisible para este evento de pausa. No inferir un único alófono de ん ni presentar el silencio sintético como natural."
+       }
+     },
+     {
+@@ -320,12 +320,12 @@
+       "prerequisites": [],
+       "review": {
+         "status": "draft",
+-        "note": "Distinguir articulación cuidadosa y enlace/reducción natural en habla conectada. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
++        "note": "Distinguir una lectura cuidadosa de habla conectada natural y posibles reducciones. Requiere comparación contextual de dos tomas humanas revisadas; TTS no acredita enlace/reducción natural."
+       }
+     },
+     {
+       "id": "obj.phrase.f09.sakura.listening-comprehension",
+-      "itemId": "phrase.f09.sakura",
++      "itemId": "word.f09.sakura.audio",
+       "unitId": "ud.fund.f09-6",
+       "modality": "listening",
+       "dimension": "listening-comprehension",
+@@ -333,12 +333,12 @@
+       "prerequisites": [],
+       "review": {
+         "status": "draft",
+-        "note": "Identificar el principio de agrupación temporal moraica sin confundirlo con énfasis dinámico español. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
++        "note": "Identificar el principio de agrupación temporal moraica en さくらがさいた sin confundirlo con énfasis dinámico español. Requiere tomas humanas/contextuales: audio_query solo segmenta texto y TTS no demuestra el contraste acústico. Se usan esquemas sintéticos con duraciones moraicas variables y una envolvente artificial de intensidad en una toma; no son grabaciones naturales ni imitan el español. La pronunciación y la adecuación al contraste natural siguen pendientes."
+       }
+     },
+     {
+       "id": "obj.phrase.f09.ame.listening-comprehension",
+-      "itemId": "phrase.f09.ame",
++      "itemId": "word.f09.ame.audio",
+       "unitId": "ud.fund.f09-6",
+       "modality": "listening",
+       "dimension": "listening-comprehension",
+@@ -346,7 +346,7 @@
+       "prerequisites": [],
+       "review": {
+         "status": "draft",
+-        "note": "Reconocer el ritmo moraico en una frase distinta, sin inferirlo desde el acento español. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
++        "note": "Reconocer el ritmo moraico en una frase distinta y distinguirlo del acento dinámico español. Requiere tomas humanas/contextuales; las siete moras de audio_query no demuestran ritmo natural. Se usan esquemas sintéticos con duraciones moraicas variables y una envolvente artificial de intensidad en una toma; no son grabaciones naturales ni imitan el español. La pronunciación y la adecuación al contraste natural siguen pendientes."
+       }
+     }
+   ],
+@@ -820,8 +820,8 @@
+         "obj.phrase.f09.ame.listening-comprehension"
+       ],
+       "items": [
+-        "phrase.f09.sakura",
+-        "phrase.f09.ame"
++        "word.f09.sakura.audio",
++        "word.f09.ame.audio"
+       ],
+       "tasks": [
+         {
+@@ -830,19 +830,20 @@
+           "kind": "short-answer",
+           "mode": "independent",
+           "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
+-          "audioRef": "audio.f09.6.practice.sakura.take-a",
++          "audioRef": "audio.f09.6.schematic.sakura.opportunity-1",
+           "responseSpec": {
+             "language": "es",
+             "system": "free-text",
+             "input": "keyboard"
+           },
+-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
++          "prompt": "Audio sintético esquemático con tiempos segmentales controlados; no es voz natural ni imita la prosodia española. Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
+           "acceptedAnswers": [
+             "mora",
+             "las moras",
+             "unidad moraica",
+             "mora japonesa"
+-          ]
++          ],
++          "evidenceRevision": 3
+         },
+         {
+           "id": "independent.listening.obj.phrase.f09.sakura.listening-comprehension.opportunity-2",
+@@ -850,19 +851,20 @@
+           "kind": "short-answer",
+           "mode": "independent",
+           "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
+-          "audioRef": "audio.f09.6.practice.sakura.take-b",
++          "audioRef": "audio.f09.6.schematic.sakura.opportunity-2",
+           "responseSpec": {
+             "language": "es",
+             "system": "free-text",
+             "input": "keyboard"
+           },
+-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
++          "prompt": "Audio sintético esquemático con tiempos segmentales y una envolvente artificial de intensidad; no es voz natural ni imita la prosodia española. Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
+           "acceptedAnswers": [
+             "mora",
+             "las moras",
+             "unidad moraica",
+             "mora japonesa"
+-          ]
++          ],
++          "evidenceRevision": 3
+         },
+         {
+           "id": "independent.listening.obj.phrase.f09.ame.listening-comprehension.opportunity-1",
+@@ -870,19 +872,20 @@
+           "kind": "short-answer",
+           "mode": "independent",
+           "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
+-          "audioRef": "audio.f09.6.practice.ame.take-a",
++          "audioRef": "audio.f09.6.schematic.ame.opportunity-1",
+           "responseSpec": {
+             "language": "es",
+             "system": "free-text",
+             "input": "keyboard"
+           },
+-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
++          "prompt": "Audio sintético esquemático con tiempos segmentales controlados; no es voz natural ni imita la prosodia española. Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
+           "acceptedAnswers": [
+             "mora",
+             "las moras",
+             "unidad moraica",
+             "mora japonesa"
+-          ]
++          ],
++          "evidenceRevision": 3
+         },
+         {
+           "id": "independent.listening.obj.phrase.f09.ame.listening-comprehension.opportunity-2",
+@@ -890,19 +893,20 @@
+           "kind": "short-answer",
+           "mode": "independent",
+           "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
+-          "audioRef": "audio.f09.6.practice.ame.take-b",
++          "audioRef": "audio.f09.6.schematic.ame.opportunity-2",
+           "responseSpec": {
+             "language": "es",
+             "system": "free-text",
+             "input": "keyboard"
+           },
+-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
++          "prompt": "Audio sintético esquemático con tiempos segmentales y una envolvente artificial de intensidad; no es voz natural ni imita la prosodia española. Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
+           "acceptedAnswers": [
+             "mora",
+             "las moras",
+             "unidad moraica",
+             "mora japonesa"
+-          ]
++          ],
++          "evidenceRevision": 3
+         }
+       ],
+       "status": "draft"
+@@ -1595,11 +1599,11 @@
+           "title": "Ritmo moraico y acento de intensidad",
+           "paragraphs": [
+             "El japonés se describe aquí con ritmo moraico: la mora ofrece una unidad de referencia temporal y la longitud de vocales y っ cuenta en el ritmo. El acento tonal y los límites de frase también afectan la realización.",
+-            "No es un metrónomo: las moras no ocupan siempre el mismo número de milisegundos y algunas se comprimen por contexto. Tampoco equivale a repartir golpes de intensidad como en español. Para evaluar esta comparación hacen falta hablantes competentes, grabaciones de frases reales y revisión acústica; VOICEVOX no acredita por sí solo un contraste rítmico. No se solicita imitar ni se puntúa habla."
++            "El recuento de moras en palabras grabadas permite practicar esa unidad temporal, pero no demuestra por sí solo el contraste de fraseo con el acento de intensidad del español. Las palabras aisladas de esta muestra son candidatas humanas verificadas por archivo/licencia; pronunciación y adecuación didáctica siguen pendientes. Para evaluar acento y ritmo de frase hacen falta grabaciones contextuales revisadas. No se solicita imitar ni se puntúa habla."
+           ],
+           "itemIds": [
+-            "phrase.f09.sakura",
+-            "phrase.f09.ame"
++            "word.f09.sakura.audio",
++            "word.f09.ame.audio"
+           ],
+           "introducedObjectiveIds": [
+             "obj.phrase.f09.sakura.listening-comprehension",
+@@ -1608,34 +1612,25 @@
+           "examples": [
+             {
+               "id": "example.f09.6.1",
+-              "itemId": "phrase.f09.sakura",
++              "itemId": "word.f09.sakura.audio",
+               "audioRef": "audio.f09.6.model.sakura",
+-              "context": "Modelo humano pendiente: さくらがさいた → さ・く・ら・が・さ・い・た (7 moras).",
+-              "note": "La segmentación escrita apoya el audio y no sustituye la escucha.",
++              "context": "Candidata humana de Higa4: さくら (3 moras). La transcripción ayuda a enseñar el recuento, no sustituye la escucha independiente.",
++              "note": "Pronunciación y adecuación didáctica pendientes; mantener el texto fuera de la recuperación.",
+               "segments": [
+                 "さ",
+                 "く",
+-                "ら",
+-                "が",
+-                "さ",
+-                "い",
+-                "た"
++                "ら"
+               ]
+             },
+             {
+               "id": "example.f09.6.2",
+-              "itemId": "phrase.f09.ame",
++              "itemId": "word.f09.ame.audio",
+               "audioRef": "audio.f09.6.model.ame",
+-              "context": "Modelo humano pendiente: あめがふります → あ・め・が・ふ・り・ま・す (7 moras).",
+-              "note": "Las moras no son sílabas acentuadas ni intervalos de igual cantidad exacta de milisegundos.",
++              "context": "Candidata humana de 葵心: 雨, lectura あめ (2 moras). La transcripción ayuda a enseñar el recuento, no sustituye la escucha independiente.",
++              "note": "Pronunciación y adecuación didáctica pendientes; mantener el texto fuera de la recuperación.",
+               "segments": [
+                 "あ",
+-                "め",
+-                "が",
+-                "ふ",
+-                "り",
+-                "ま",
+-                "す"
++                "め"
+               ]
+             }
+           ]

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f01.hiragana",
+  "lessonContent": {
+    "intro": "Observa las funciones y los ejemplos antes de responder sin el modelo.",
+    "note": "Las respuestas comprueban conceptos de escritura; no acreditan lectura de palabras, pronunciación, trazo ni manejo de un teclado japonés."
+  },
+  "items": [
+    {
+      "id": "pattern.f01.hiragana",
+      "contentRole": "instructional-stimulus",
+      "form": "ひらがな",
+      "reading": "ひらがな",
+      "meaning": "Hiragana: funciones frecuentes",
+      "context": "El hiragana representa unidades sonoras. Aparece en partículas, en kana que acompañan formas flexionadas y en palabras que se escriben habitualmente sin kanji. No equivale a una lista de significados.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f01.hiragana.01",
+      "itemId": "pattern.f01.hiragana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.hiragana.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Un texto escribe una partícula gramatical con は. Nombra la escritura de ese signo.",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "hiragana",
+        "hiragana japonés",
+        "silabario hiragana",
+        "escritura hiragana",
+        "sistema hiragana"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.hiragana.02",
+      "itemId": "pattern.f01.hiragana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.hiragana.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Una terminación aparece como ました después de un kanji. ¿Qué escritura se emplea en esa terminación?",
+      "stimulus": "Situación de uso 2",
+      "acceptedAnswers": [
+        "hiragana",
+        "hiragana japonés",
+        "silabario hiragana",
+        "escritura hiragana",
+        "sistema hiragana"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f01.hiragana.orthographic-understanding",
+      "itemId": "pattern.f01.hiragana",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f01.hiragana",
+    "steps": [
+      {
+        "id": "f01.hiragana.model",
+        "kind": "explanation",
+        "title": "Hiragana: funciones frecuentes",
+        "paragraphs": [
+          "El hiragana representa unidades sonoras. Aparece en partículas, en kana que acompañan formas flexionadas y en palabras que se escriben habitualmente sin kanji. No equivale a una lista de significados.",
+          "En わたしは, は puede escribir una partícula; en 食べます, べます acompaña al kanji; おはよう es una palabra escrita con hiragana. Aquí observamos la función gráfica: todavía no se pide leer ni traducir esas expresiones."
+        ],
+        "itemIds": [
+          "pattern.f01.hiragana"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f01.hiragana.orthographic-understanding"
+        ],
+        "examples": [
+          {
+            "id": "example.f01.hiragana",
+            "itemId": "pattern.f01.hiragana",
+            "context": "En わたしは, は puede escribir una partícula; en 食べます, べます acompaña al kanji; おはよう es una palabra escrita con hiragana. Aquí observamos la función gráfica: todavía no se pide leer ni traducir esas expresiones.",
+            "audioRef": "audio.f01.model.hiragana",
+            "transcript": "ひらがな"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f01.editorial",
+        "title": "Temario propio: funciones de las escrituras",
+        "url": "temario-01-fundamentos.md#F-01",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance F.01.1–F.01.6; explicaciones y preguntas originales."
+        ]
+      },
+      {
+        "id": "source.f01.jf",
+        "title": "Japan Foundation: introducción a escritura y apoyo romaji",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Distingue los sistemas escritos, el apoyo de romaji y la práctica separada de entrada. No se copian ejercicios ni ilustraciones."
+        ]
+      },
+      {
+        "id": "source.f01.bunka",
+        "title": "Bunka: handbook, Japanese Characters",
+        "url": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kyoiku/handbook/pdf/en_zensho.pdf",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Referencia de las funciones de kanji/kana; ejemplos y redacción de Shirube."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Autoría original; revisión editorial humana pendiente."
+    }
+  }
+}

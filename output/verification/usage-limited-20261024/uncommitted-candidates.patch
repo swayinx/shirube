@@ -1,0 +1,328 @@
+diff --git c/scripts/build-content-batches.mjs w/scripts/build-content-batches.mjs
+index d77ee05..e555128 100644
+--- c/scripts/build-content-batches.mjs
++++ w/scripts/build-content-batches.mjs
+@@ -16,6 +16,8 @@ const coverPlanPath = path.join(root, 'src/course/cover-plan.json');
+ const catalogOrderPath = path.join(root, 'src/course/catalog-order.json');
+ const checkOnly = process.argv.includes('--check');
+ const selfCheck = process.argv.includes('--self-check');
++const artifactOutputArg = process.argv.indexOf('--artifact-output');
++const artifactOutputPath = artifactOutputArg < 0 ? null : path.resolve(root, process.argv[artifactOutputArg + 1] ?? '');
+ const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
+ const pretty = value => `${JSON.stringify(value, null, 2)}\n`;
+ const isRecord = value => typeof value === 'object' && value !== null && !Array.isArray(value);
+@@ -447,17 +449,17 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
+       const formContextStimulus = hidesTarget
+         ? firstExample.ja.split(entry.lemma).join('＿＿')
+         : firstExample.ja;
+-      const includeContextTasks = entry.practiceDepth !== 'compact';
+-      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
++      const includeGuidedTasks = entry.practiceDepth !== 'compact';
++      if (includeGuidedTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
+         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Observa ${entry.lemma} y escribe su significado.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
+       addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.isolated`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
+         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe el significado de ${entry.lemma}.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
+-      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
++      addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
+         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe en español qué significa «${entry.lemma}» en esta oración.`, stimulus: firstExample.ja,
+         ...(entry.contextAcceptedMeaningsEs?{acceptedAnswers:[...entry.contextAcceptedMeaningsEs]}:{}), evidenceRevision: 2, payloadLoading: 'deferred' });
+       addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
+         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa correspondiente al significado.', stimulus: entry.meaningEs, payloadLoading: 'deferred' });
+-      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
++      addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
+         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: `Escribe en japonés la forma de diccionario que corresponde a «${entry.meaningEs}» según este contexto.`, stimulus: formContextStimulus, evidenceRevision: hidesTarget ? 3 : 2, payloadLoading: 'deferred' });
+       if (kanji) {
+         for (const [mode, suffix, stimulus] of [
+@@ -679,7 +681,7 @@ function fixtureFiles() {
+     id: `word.fixture.${index + 1}`, lessonId, lemma, reading, romaji,
+     meaningEs: `significado ${index + 1}`, acceptedMeaningsEs: [`significado ${index + 1}`], pos: 'noun', level: 'N5',
+     editorialIds: [editorialId], kanji: index === 0 ? [{ char: '家', role: 'recognition', readingInWord: 'いえ' }] : [], prerequisiteItemIds, registerBand: 'consenso-registros',
+-    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: lemma, reading, segments: [lemma], es: `significado ${index + 1}`, ...(exampleAudioRef ? { audioRef: exampleAudioRef, alternateAnswersEs: [`otra expresión ${index + 1}`], evidenceRevision: 2 } : {}) }],
++    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: `${lemma}です。`, reading, segments: [lemma, 'です。'], es: `significado ${index + 1}`, ...(exampleAudioRef ? { audioRef: exampleAudioRef, alternateAnswersEs: [`otra expresión ${index + 1}`], evidenceRevision: 2 } : {}) }],
+     ...(audioRef ? { audioRef } : {}),
+     source: { lexicon: 'Fixture', url: 'https://example.org/fixture', accessedAt: '2026-10-19', examplesAuthor: 'Fixture' },
+     license: { lexicon: 'Fixture-1.0', examples: 'Fixture-1.0' }, status: 'generado', review: { status: 'draft', note: 'Fixture estructural.' },
+@@ -721,6 +723,7 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
+   const fixture = fixtureFiles();
+   fixture.lexiconFiles[0].data.entries[0].acceptedMeaningsEs.push('sentido alternativo');
+   fixture.lexiconFiles[0].data.entries[0].contextAcceptedMeaningsEs = ['significado 1'];
++  fixture.lexiconFiles[0].data.entries[0].practiceDepth = 'compact';
+   const emptyArtifact = { items: [], objectives: [], lessons: [], units: [] };
+   const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact, fixture.textFiles);
+   const generated = projection.artifact;
+@@ -763,15 +766,22 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
+   const revisedTextTask = generated.lessons[0].tasks.find(task => task.id === 'text.task.fixture.content.1');
+   assert.equal(revisedTextTask.evidenceRevision, 2, 'la revisión de una respuesta abierta se propaga desde su tabla de texto.');
+   const hiddenFormContext = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.form.context');
+-  assert.equal(hiddenFormContext.stimulus, '＿＿', 'la producción contextual no muestra el lema que se acepta como respuesta.');
++  assert.equal(hiddenFormContext.stimulus, '＿＿です。', 'la producción contextual no muestra el lema que se acepta como respuesta.');
+   assert.equal(hiddenFormContext.mode, 'independent', 'la tarea contextual conserva su oportunidad independiente.');
+   assert.match(hiddenFormContext.prompt, /significado 1/u, 'el cloze contextual identifica el significado que debe recuperarse.');
+   assert.equal(hiddenFormContext.evidenceRevision, 3, 'el estímulo y la pista nuevos separan intentos históricos de la nueva atribución.');
++  assert.notEqual(hiddenFormContext.stimulus, 'significado 1', 'la forma contextual usa el ejemplo enmascarado, no la misma pista de la glosa.');
+   const contextualMeaning = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.meaning.context');
+   assert.deepEqual(contextualMeaning.acceptedAnswers, ['significado 1'], 'el contexto conserva su selección declarada sin quitar variantes de la entrada aislada');
+   assert(generated.items.find(item=>item.id==='word.fixture.1').meanings.includes('sentido alternativo'));
+   assert.match(contextualMeaning.prompt, /家/u, 'la pregunta contextual identifica el lema cuyo significado se recupera.');
+   assert.equal(contextualMeaning.evidenceRevision, 2, 'el nuevo objetivo contextual queda versionado.');
++  assert.notEqual(contextualMeaning.stimulus, '家', 'el significado contextual usa el ejemplo, no el lema aislado.');
++  assert.equal(generated.lessons[0].tasks.some(task => task.id === 'content.word.fixture.1.meaning.guided'), false, 'compact reduce la tarea guiada sin omitir contextos independientes.');
++  const legacyTasks = generated.lessons[0].tasks.filter(task => ['content.word.fixture.1.meaning.isolated', 'content.word.fixture.1.form.gloss'].includes(task.id));
++  const legacyProjection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema,
++    { ...emptyArtifact, lessons: [{ ...generated.lessons[0], tasks: legacyTasks }] }, fixture.textFiles).artifact;
++  assert.deepEqual(legacyProjection.lessons[0].tasks.slice(0, legacyTasks.length).map(task => task.id), legacyTasks.map(task => task.id), 'las tareas previas siguen como prefijo para cursores legacy; contextos nuevos se anexan.');
+   const contextualReading = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.reading.context');
+   assert.match(contextualReading.prompt, /家/u, 'la pregunta contextual identifica la palabra cuya lectura se recupera.');
+   assert.match(contextualReading.prompt, /diccionario/u, 'la lectura de una forma flexionada queda definida como lectura del lema.');
+@@ -874,15 +884,18 @@ try {
+     objectiveIds: [...catalog.objectives.map(objective => objective.id), ...projection.artifact.objectives.map(objective => objective.id)],
+     lessonIds: [...catalog.lessons.map(lesson => lesson.id), ...projection.artifact.lessons.map(lesson => lesson.id), ...projection.artifact.units.map(unit => `review.unit.${unit.id}`)],
+   });
+-  const outputs = new Map([
+-    [artifactPath, pretty(projection.artifact)],
+-    [coverPlanPath, pretty(projection.coverPlan)],
+-    [catalogOrderPath, pretty(nextOrder)],
+-  ]);
++  if (artifactOutputArg >= 0 && !process.argv[artifactOutputArg + 1]) throw new Error('--artifact-output requiere una ruta.');
++  const outputs = artifactOutputPath
++    ? new Map([[artifactOutputPath, pretty(projection.artifact)]])
++    : new Map([
++      [artifactPath, pretty(projection.artifact)],
++      [coverPlanPath, pretty(projection.coverPlan)],
++      [catalogOrderPath, pretty(nextOrder)],
++    ]);
+   if (selfCheck) await runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan, nextOrder, orderTools);
+ 
+   const stale = [];
+-  if (!checkOnly) await mkdir(path.dirname(artifactPath), { recursive: true });
++  if (!checkOnly) await mkdir(path.dirname(artifactOutputPath ?? artifactPath), { recursive: true });
+   for (const [file, content] of outputs) {
+     let existing = '';
+     try { existing = await readFile(file, 'utf8'); } catch { /* generated file is missing */ }
+diff --git c/src/course/eligibility.ts w/src/course/eligibility.ts
+index 1d89d57..daf8d32 100644
+--- c/src/course/eligibility.ts
++++ w/src/course/eligibility.ts
+@@ -5,7 +5,7 @@ import { teachingIndexForLesson, teachingPublicationIssuesFromIndex as teachingP
+ import { didacticUnits, learningPathLessonIds, lessonById, lessons, objectiveById, objectiveIndexById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, type Modality, type Objective, type Task } from './catalog-runtime';
+ import selectionPolicy from './selection-policy.json';
+ import { activeLesson, evaluatedAttempts, evidenceRevisionMatches, independent, type EvaluatedSessionAttempt, type Session } from './session';
+-import { listeningPracticeUsable } from './media';
++import { listeningPracticeUsable, mediaResources } from './media';
+ import { textAudioRefsFor } from './texts';
+ 
+ export type CourseAccess = { access: 'preview' | 'published' };
+@@ -249,10 +249,19 @@ function eligibilityForObjectives(objectiveIds: string[], options: CourseAccess,
+ function taskListeningBlockReasons(task: Task, options: CourseAccess): string[] | undefined {
+   if (objectiveById.get(task.objectiveId)?.dimension !== 'listening-comprehension') return undefined;
+   const audioRefs = task.textRef ? textAudioRefsFor(task.textRef) : task.audioRef ? [task.audioRef] : [];
+-  const media = audioRefs.map(audioRef => listeningPracticeUsable(audioRef, options.access));
+-  const reasons = media.flatMap(value => value.reasons);
+-  const usable = audioRefs.length > 0 && media.every(value => value.usable);
+-  return usable ? undefined : [`Escucha bloqueada: ${reasons.join('; ') || 'el pasaje no tiene audio declarado.'}`];
++  const blocked = audioRefs.flatMap(audioRef => {
++    const result = listeningPracticeUsable(audioRef, options.access);
++    if (result.usable) return [];
++    const resource = mediaResources.find(value => value.id === audioRef);
++    const plannedReason = resource && (resource.status === 'planned' || !resource.file)
++      ? (resource as typeof resource & { plannedReason?: string }).plannedReason
++      : undefined;
++    const detail = unique([...result.reasons, ...(plannedReason ? [plannedReason] : [])]).join('; ');
++    return [`${audioRef}: ${detail || 'medio no utilizable.'}`];
++  });
++  return audioRefs.length > 0 && blocked.length === 0
++    ? undefined
++    : [`Escucha bloqueada: ${blocked.join('; ') || 'el pasaje no tiene audio declarado.'}`];
+ }
+ 
+ function applyTaskAvailability(task: Task, result: LessonEligibilityEvaluation, options: CourseAccess): LessonEligibilityEvaluation {
+@@ -304,6 +313,7 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
+   let draftCount = 0;
+   let allTasksEligible = lesson.tasks.length > 0;
+   let anyTaskEligible = false;
++  const mediaReasons: string[] = [];
+   for (const task of lesson.tasks) {
+     const objective = objectiveById.get(task.objectiveId);
+     if (!objective) throw new RangeError(`Unknown course objective: ${task.objectiveId}`);
+@@ -333,7 +343,9 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
+       if (objectiveEligible && !review && !context.introduced.has(task.objectiveId)) newObjectiveIds.add(task.objectiveId);
+     }
+     // Check every task, even when its objective is blocked or shared with another task.
+-    const listeningBlocked = taskListeningBlockReasons(task, options) !== undefined;
++    const listeningReasons = taskListeningBlockReasons(task, options);
++    if (listeningReasons) mediaReasons.push(...listeningReasons);
++    const listeningBlocked = listeningReasons !== undefined;
+     if (!objectiveEligible || listeningBlocked) allTasksEligible = false;
+     else anyTaskEligible = true;
+   }
+@@ -347,7 +359,7 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
+   const reviewBlockedCount = publicationBlockedCount - draftCount;
+   const teachingIssues=options.access==='published'?teachingPublicationIssues(lesson.id):[];
+   const eligible = allTasksEligible && teachingIssues.length===0;
+-  const reasons: string[] = [...teachingIssues];
++  const reasons: string[] = [...teachingIssues, ...mediaReasons];
+   if (draftCount) reasons.push(options.access === 'preview'
+     ? `${draftCount} objetivo(s) siguen en borrador; el acceso de vista previa no afirma revisión editorial.` : 'Publicación bloqueada: hay objetivos que siguen en borrador.');
+   if (reviewBlockedCount) reasons.push(options.access === 'preview'
+diff --git c/src/learning/sync-client.ts w/src/learning/sync-client.ts
+index ff97220..7f9f5f8 100644
+--- c/src/learning/sync-client.ts
++++ w/src/learning/sync-client.ts
+@@ -2,12 +2,16 @@ import { limits, type LearningEvent } from '../../worker/protocol';
+ import { acknowledgeEvents, applyRemotePage, pendingEvents, readSyncBinding, type OutboxEntry, type SyncIdentity } from './profile-sync-store';
+ import { readProfileState, type ProfileState } from './profile-store';
+ import type { ReceivedEvent } from './sync-events';
++import policy from './sync-policy.json';
+ 
+ type Fetcher = typeof fetch;
+ const ajaxHeaders = {'X-Requested-With':'XMLHttpRequest'};
+ export class SyncHttpError extends Error {
+   constructor(readonly status: number, readonly code: string) { super(code); }
+ }
++export class SyncNetworkError extends TypeError {
++  constructor(message = 'Synchronization network request timed out') { super(message); }
++}
+ const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
+ async function readJson(response: Response): Promise<Record<string, unknown>> {
+   if (response.status === 401 || response.status === 403) throw new SyncHttpError(response.status, 'AUTH_REQUIRED_OR_CHANGED');
+@@ -56,8 +60,39 @@ async function synchronize(profileId: string, options: SyncOptions): Promise<Pro
+   const binding = await readSyncBinding(profileId);
+   if (!binding || binding.ownerId !== identity.ownerId) throw new SyncHttpError(403,'PROFILE_IDENTITY_MISMATCH');
+   const headers = {...ajaxHeaders,[limits.ownerHeader]:identity.ownerId};
+-  const request = async (url:string,init:RequestInit={}) => readJson(await fetcher(url,
+-    {...init,credentials:'same-origin',cache:'no-store',redirect:'error',signal:options.signal,headers:{...headers,...init.headers}}));
++  const request = async (url:string,init:RequestInit={}) => {
++    for (let attempt=0;;attempt++) {
++      if (options.signal?.aborted) throw new DOMException('The operation was aborted','AbortError');
++      const controller = new AbortController();
++      const abort = () => controller.abort();
++      options.signal?.addEventListener('abort',abort,{once:true});
++      let timedOut = false;
++      const timer = setTimeout(()=>{timedOut=true;controller.abort();},policy.requestTimeoutMs);
++      try {
++        const value = await readJson(await fetcher(url,
++          {...init,credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal,headers:{...headers,...init.headers}}));
++        return value;
++      } catch (cause) {
++        const cancelled = options.signal?.aborted || (cause instanceof DOMException && cause.name==='AbortError' && !timedOut);
++        if (cancelled) throw new DOMException('The operation was aborted','AbortError');
++        const transient = timedOut || cause instanceof TypeError || cause instanceof SyncHttpError && cause.status >= 500;
++        const delay = policy.retryDelaysMs[attempt];
++        if (!transient || delay === undefined) {
++          if (timedOut) throw new SyncNetworkError();
++          throw cause;
++        }
++        await new Promise<void>((resolve,reject)=>{
++          const onAbort=()=>{clearTimeout(wait);reject(new DOMException('The operation was aborted','AbortError'));};
++          const wait=setTimeout(()=>{options.signal?.removeEventListener('abort',onAbort);resolve();},delay);
++          options.signal?.addEventListener('abort',onAbort,{once:true});
++          if(options.signal?.aborted)onAbort();
++        });
++      } finally {
++        clearTimeout(timer);
++        options.signal?.removeEventListener('abort',abort);
++      }
++    }
++  };
+   let state = await readProfileState(profileId);
+   async function pull() {
+     let after = (await readSyncBinding(profileId))!.cursor;
+diff --git c/tests/sync-client.test.ts w/tests/sync-client.test.ts
+index 09b2a1a..07b4d58 100644
+--- c/tests/sync-client.test.ts
++++ w/tests/sync-client.test.ts
+@@ -1,8 +1,8 @@
+-import { beforeEach, describe, expect, it } from 'vitest';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
+ import { createProfile, readProfileState, saveProfileState } from '../src/learning/profile-store';
+ import { bindProfile, pendingEvents, readSyncBinding } from '../src/learning/profile-sync-store';
+-import { synchronizeProfile } from '../src/learning/sync-client';
++import { SyncNetworkError, synchronizeProfile } from '../src/learning/sync-client';
+ import { canonicalJson, limits, parseEventBatch, type LearningEvent } from '../worker/protocol';
+ import type { ReceivedEvent } from '../src/learning/sync-events';
+ import { lessons } from '../src/course/catalog-runtime';
+@@ -16,6 +16,7 @@ const task=lesson.tasks.find(value=>value.mode==='independent')!;
+ const attempt=(id:string,extra:Partial<Attempt>={}):Attempt=>({id,at,lessonId:lesson.id,taskId:task.id,itemId:task.itemId,
+   objectiveId:task.objectiveId,kind:task.kind,mode:task.mode,answer:'a',outcome:'wrong',assisted:false,correction:false,round:0,opportunityId:id,...extra});
+ beforeEach(()=>{globalThis.indexedDB=new IDBFactory();globalThis.IDBKeyRange=IDBKeyRange;});
++afterEach(()=>vi.useRealTimers());
+ 
+ function remote() {
+   const rows:ReceivedEvent[]=[],bodies:string[]=[],calls:string[]=[];
+@@ -66,17 +67,70 @@ describe('bounded authenticated delta synchronization',()=>{
+     expect(server.rows.filter(value=>value.type==='attempt')).toHaveLength(2);
+   });
+ 
+-  it('keeps pending events on offline/lost response and confirms committed data on retry',async()=>{
++  it('keeps pending events offline and reconciles a POST committed before its response was lost',async()=>{
+     const server=remote(),client=await local([attempt('lost')]);
+     server.setOffline(true);await expect(synchronizeProfile(client.profile.id,{fetcher:server.fetcher})).rejects.toThrow('offline');
+     expect((await pendingEvents(client.profile.id,identity.ownerId)).count).toBe(2);
+     server.setOffline(false);server.loseNextPost();
+-    await expect(synchronizeProfile(client.profile.id,{fetcher:server.fetcher})).rejects.toThrow('response lost');
+-    expect((await pendingEvents(client.profile.id,identity.ownerId)).count).toBe(2);
+-    expect((await readProfileState(client.profile.id)).session.attempts).toEqual(client.state.session.attempts);
+     await synchronizeProfile(client.profile.id,{fetcher:server.fetcher});
+     expect((await pendingEvents(client.profile.id,identity.ownerId)).count).toBe(0);
+-    expect(server.bodies).toHaveLength(1);
++    expect(server.bodies).toHaveLength(2);
++    expect(server.rows).toHaveLength(2);
++    expect((await readProfileState(client.profile.id)).session.attempts).toEqual(client.state.session.attempts);
++  });
++
++  it('waits between transient retries and stops at the configured retry limit',async()=>{
++    vi.useFakeTimers();
++    const client=await local([]);let calls=0;
++    const fetcher:typeof fetch=async(input,init)=>{
++      if(String(input).includes('/me'))return Response.json({version:1,...identity});
++      calls++;
++      return new Response('{}',{status:503,headers:{'Content-Type':'application/json'}});
++    };
++    const run=synchronizeProfile(client.profile.id,{fetcher});
++    await vi.advanceTimersByTimeAsync(0);expect(calls).toBe(1);
++    await vi.advanceTimersByTimeAsync(249);expect(calls).toBe(1);
++    await vi.advanceTimersByTimeAsync(1);expect(calls).toBe(2);
++    await vi.advanceTimersByTimeAsync(749);expect(calls).toBe(2);
++    await vi.advanceTimersByTimeAsync(1);expect(calls).toBe(3);
++    await expect(run).rejects.toMatchObject({status:503});
++  });
++
++  it('times out a stuck sync request as a recognizable network failure',async()=>{
++    vi.useFakeTimers();const client=await local([]);let signal:AbortSignal|undefined;
++    const fetcher:typeof fetch=async(input,init)=>{
++      if(String(input).includes('/me'))return Response.json({version:1,...identity});
++      signal=init?.signal as AbortSignal;
++      return new Promise<Response>((_resolve,reject)=>init?.signal?.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError'))));
++    };
++    const run=synchronizeProfile(client.profile.id,{fetcher});
++    await vi.advanceTimersByTimeAsync(0);
++    for(const elapsed of [12000,250,12000,750,12000])await vi.advanceTimersByTimeAsync(elapsed);
++    await expect(run).rejects.toBeInstanceOf(SyncNetworkError);
++    expect(signal?.aborted).toBe(true);
++  });
++
++  it('aborts without retrying and never retries auth or conflict responses',async()=>{
++    vi.useFakeTimers();const client=await local([]);let calls=0;
++    const fetcher:typeof fetch=async(input,init)=>{
++      if(String(input).includes('/me'))return Response.json({version:1,...identity});
++      calls++;return new Promise((_resolve,reject)=>init?.signal?.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError'))));
++    };
++    const controller=new AbortController(),run=synchronizeProfile(client.profile.id,{fetcher,signal:controller.signal});
++    await vi.advanceTimersByTimeAsync(0);controller.abort();
++    await expect(run).rejects.toMatchObject({name:'AbortError'});expect(calls).toBe(1);
++    for(const scenario of ['401','403','409','413','invalid-json','wrong-version'] as const){
++      calls=0;
++      const responseFetcher:typeof fetch=async(input)=>{
++        if(String(input).includes('/me'))return Response.json({version:1,...identity});
++        calls++;
++        if(scenario==='invalid-json')return new Response('{',{headers:{'Content-Type':'application/json'}});
++        if(scenario==='wrong-version')return Response.json({version:99,events:[],nextCursor:0,hasMore:false});
++        return Response.json({error:'expected'},{status:Number(scenario)});
++      };
++      await expect(synchronizeProfile(client.profile.id,{fetcher:responseFetcher})).rejects.toThrow();
++      expect(calls).toBe(1);
++    }
+   });
+ 
+   it('enforces both batch count and actual UTF8 body size while consuming paginated receipts',async()=>{
