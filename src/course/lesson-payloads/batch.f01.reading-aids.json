@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f01.reading-aids",
+  "lessonContent": {
+    "intro": "Observa las funciones y los ejemplos antes de responder sin el modelo.",
+    "note": "Las respuestas comprueban conceptos de escritura; no acreditan lectura de palabras, pronunciación, trazo ni manejo de un teclado japonés."
+  },
+  "items": [
+    {
+      "id": "pattern.f01.reading-aids",
+      "contentRole": "instructional-stimulus",
+      "form": "山（やま）・yama",
+      "reading": "やま",
+      "meaning": "Furigana y romaji como apoyos",
+      "context": "El furigana es una guía de lectura que suele presentarse con kana pequeños junto a un carácter o una palabra. Por ejemplo, やま puede aparecer encima o al lado de 山. Aquí anotamos 山（やま） para explicar esa ayuda; los paréntesis de esta explicación no son la disposición tipográfica del furigana.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f01.reading-aids.01",
+      "itemId": "pattern.f01.reading-aids",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En un libro, unos kana pequeños junto a un kanji indican su lectura. ¿Cómo se llama esa ayuda?",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "furigana",
+        "guía de lectura",
+        "guia de lectura",
+        "kana de lectura"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.reading-aids.02",
+      "itemId": "pattern.f01.reading-aids",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En una etiqueta, unos kana pequeños encima de una palabra ayudan a leerla. Nombra el recurso.",
+      "stimulus": "Situación de uso 2",
+      "acceptedAnswers": [
+        "furigana",
+        "guía de lectura",
+        "guia de lectura",
+        "kana de lectura"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.reading-aids.03",
+      "itemId": "pattern.f01.reading-aids",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Un material escribe una palabra japonesa como yama usando letras latinas. ¿Cómo se llama esa representación?",
+      "stimulus": "Situación de uso 3",
+      "acceptedAnswers": [
+        "romaji",
+        "rōmaji",
+        "romanización",
+        "romanizacion"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.reading-aids.04",
+      "itemId": "pattern.f01.reading-aids",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "La anotación latina takai acompaña una palabra japonesa como apoyo inicial. Nombra ese sistema de representación.",
+      "stimulus": "Situación de uso 4",
+      "acceptedAnswers": [
+        "romaji",
+        "rōmaji",
+        "romanización",
+        "romanizacion"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "itemId": "pattern.f01.reading-aids",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pattern.f01.hiragana.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        },
+        {
+          "objectiveId": "obj.pattern.f01.kanji.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f01.reading-aids",
+    "steps": [
+      {
+        "id": "f01.reading-aids.model",
+        "kind": "explanation",
+        "title": "Furigana y romaji como apoyos",
+        "paragraphs": [
+          "El furigana es una guía de lectura que suele presentarse con kana pequeños junto a un carácter o una palabra. Por ejemplo, やま puede aparecer encima o al lado de 山. Aquí anotamos 山（やま） para explicar esa ayuda; los paréntesis de esta explicación no son la disposición tipográfica del furigana.",
+          "El romaji representa japonés con letras latinas, como yama. Sirve de apoyo inicial o para ciertas tareas de entrada; no sustituye el aprendizaje de las escrituras japonesas. Una guía de lectura no es una traducción y saber leer el apoyo latino no demuestra reconocer los kana o kanji sin él."
+        ],
+        "itemIds": [
+          "pattern.f01.reading-aids"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f01.reading-aids.orthographic-understanding"
+        ],
+        "examples": [
+          {
+            "id": "example.f01.reading-aids",
+            "itemId": "pattern.f01.reading-aids",
+            "context": "El romaji representa japonés con letras latinas, como yama. Sirve de apoyo inicial o para ciertas tareas de entrada; no sustituye el aprendizaje de las escrituras japonesas. Una guía de lectura no es una traducción y saber leer el apoyo latino no demuestra reconocer los kana o kanji sin él.",
+            "audioRef": "audio.f01.model.reading-aids",
+            "transcript": "やま"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f01.editorial",
+        "title": "Temario propio: funciones de las escrituras",
+        "url": "temario-01-fundamentos.md#F-01",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance F.01.1–F.01.6; explicaciones y preguntas originales."
+        ]
+      },
+      {
+        "id": "source.f01.jf",
+        "title": "Japan Foundation: introducción a escritura y apoyo romaji",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Distingue los sistemas escritos, el apoyo de romaji y la práctica separada de entrada. No se copian ejercicios ni ilustraciones."
+        ]
+      },
+      {
+        "id": "source.f01.bunka",
+        "title": "Bunka: handbook, Japanese Characters",
+        "url": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kyoiku/handbook/pdf/en_zensho.pdf",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Referencia de las funciones de kanji/kana; ejemplos y redacción de Shirube."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Autoría original; revisión editorial humana pendiente."
+    }
+  }
+}

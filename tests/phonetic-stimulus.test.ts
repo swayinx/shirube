@@ -14,4 +14,6 @@ it('phonetic samples do not introduce vocabulary dependencies into earlier examp
   expect(validate().length).toBeGreaterThan(0);
   item.contentRole = 'phonetic-stimulus';
   expect(validate()).toEqual([]);
+  item.contentRole = 'instructional-stimulus';
+  expect(validate()).toEqual([]);
 });

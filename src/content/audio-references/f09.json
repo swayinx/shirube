@@ -4,7 +4,7 @@
   "domainId": "f09-listening",
   "transcriptField": "form",
   "authoringLicenseId": "shirube-original-private-content-2026-10-24",
-  "planningNotice": "La tabla posee guiones y método requerido; media-catalog.json posee archivos, hashes y comprobaciones reales. El generador respeta productionMethod/recordingRequirement y conserva planned los rasgos que requieren grabación humana.",
+  "planningNotice": "La tabla conserva guiones, producción prevista y controles TTS declarativos; media-catalog.json conserva archivos, hashes y comprobaciones reales. Los medios TTS siguen planned hasta generar/verificar el archivo; human-recording requiere recordingRequirement y permanece planned. Ningún control certifica pronunciación ni rasgos acústicos excluidos.",
   "plannedVoiceCatalog": {
     "source": "src/course/audio-voice-catalog.json",
     "configuredVoices": [
@@ -17,12 +17,13 @@
         "speaker": "VOICEVOX:青山龍星"
       }
     ],
-    "permittedFor": "Modelos y oportunidades controladas en dos voces de duración léxica y sokuon; sin afirmar pronunciación revisada ni rasgos acústicos distintos.",
+    "permittedFor": "VOICEVOX se admite para modelos/estímulos TTS con contraste escrito de duración/sokuon y pausa terminal controlada tras ほん. La segmentación textual en moras no acredita ritmo natural. Los ejemplos no certifican pronunciación.",
     "excludedClaims": [
       "ensordecimiento de /i,u/",
-      "alofonía contextual de ん",
+      "alofonía contextual de ん antes de /b,k/",
       "reducción natural o enlace conversacional",
-      "ritmo moraico contrastivo"
+      "ritmo moraico natural o contraste con acento dinámico español",
+      "una pausa terminal TTS como imitación de pausa natural tras ん"
     ]
   },
   "recordingRubrics": [
@@ -30,12 +31,11 @@
       "id": "rubric.f09.1.recording-review",
       "editorialId": "F.09.1",
       "status": "planned",
-      "scope": "Revisión del clip y de la pronunciación; no puntúa habla del alumno.",
+      "scope": "Comprobación técnica del contraste de moras en los TTS planificados/disponibles; pronunciación pendiente. No puntúa habla ni exige revisión nativa para mantener el estado draft.",
       "criteria": [
-        "La transcripción coincide con el término oído y su conteo de moras.",
-        "La vocal larga aporta la mora adicional sin fijar una proporción universal de milisegundos.",
-        "Las dos tomas independientes son archivos y realizaciones distintas; no se altera velocidad para simular longitud.",
-        "Un revisor competente confirma que el contraste no depende de una vocal añadida ni de énfasis artificial."
+        "La transcripción y segmentación moraica coinciden con la entrada; la mora larga aporta una unidad adicional.",
+        "No se fija una proporción universal de milisegundos ni se cambia la velocidad para fabricar longitud.",
+        "Las tomas TTS distintas se describen como voces sintéticas; la revisión competente de pronunciación sigue pendiente y no se presenta como realizada."
       ]
     },
     {
@@ -54,24 +54,22 @@
       "id": "rubric.f09.3.recording-review",
       "editorialId": "F.09.3",
       "status": "planned",
-      "scope": "Revisión humana de contraste de sokuon; TTS solo como modelo guiado, sin puntuar habla del alumno.",
+      "scope": "Comprobación del contraste escrito/auditivo de sokuon en modelos y oportunidades TTS; pronunciación pendiente. No puntúa habla del alumno.",
       "criteria": [
-        "Se oye una mora de cierre en la forma con っ y no en la forma sin geminación.",
-        "No se inserta una vocal después de っ y la consonante siguiente conserva su identidad.",
-        "Las dos tomas por objetivo son independientes, inteligibles y no dependen de velocidad artificial.",
-        "Un revisor competente confirma transcripción, cierre y diferencias entre sordas/sonoras donde se incluyan."
+        "Al producir audio desde la forma con っ, comprobar en /audio_query que la consulta conserva esa mora de cierre y la consonante siguiente; la segmentación textual no certifica calidad acústica.",
+        "La síntesis pendiente no se presenta como pronunciación revisada; al generar, verificar transcripción y archivo antes de usarlo.",
+        "No se inserta vocal de apoyo intencional ni se altera velocidad para simular la mora."
       ]
     },
     {
       "id": "rubric.f09.4.recording-review",
       "editorialId": "F.09.4",
       "status": "planned",
-      "scope": "Revisión de alofonía nasal contextual con grabaciones humanas; no califica producción oral.",
+      "scope": "Alófonos contextuales antes de /b,k/ requieren grabación humana. Solo el objetivo distinto de pausa tras la nasal final puede usar TTS con pausa terminal controlada; no puntúa habla.",
       "criteria": [
-        "El segmento que sigue a ん y la presencia de pausa están identificados para cada clip.",
-        "Un revisor competente reconoce la transición nasal contextual sin imponer un único alófono.",
-        "Las tomas preservan habla natural, muestran variación y permiten identificar el contexto.",
-        "No se usa TTS estándar como prueba de alofonía ni se infiere reconocimiento desde la grafía ん."
+        "Un hablante competente confirma las transiciones nasales contextuales de los clips humanos y documenta variación; TTS no acredita esos alófonos.",
+        "Para ほん, la consulta confirma dos moras y ttsControl.terminalPauseMs añade silencio terminal controlado; no se asigna un alófono a ん.",
+        "La transcripción, el segmento siguiente y la presencia de pausa constan por referencia; una pausa generada no se presenta como natural."
       ]
     },
     {
@@ -90,12 +88,12 @@
       "id": "rubric.f09.6.recording-review",
       "editorialId": "F.09.6",
       "status": "planned",
-      "scope": "Revisión acústica de ritmo moraico; no evaluación de habla.",
+      "scope": "El contraste auditivo de agrupación moraica y acento de intensidad requiere grabación humana/contextual; audio_query solo aporta segmentación textual. No evalúa habla.",
       "criteria": [
-        "Un hablante japonés competente valida la segmentación moraica y fraseo natural.",
-        "La duración no se fuerza como metrónomo ni se iguala artificialmente en milisegundos.",
-        "El clip no introduce acentos de intensidad españoles como clave de respuesta.",
-        "Dos tomas independientes y una revisión acústica sostienen la comparación; TTS no basta."
+        "Un hablante competente revisa segmentación, fraseo y ritmo en las dos frases; el resultado no se infiere de audio_query.",
+        "Las tomas por objetivo son independientes, inteligibles y conservan variación natural.",
+        "No se fuerza duración igual como metrónomo ni se añade acento de intensidad español como pista.",
+        "TTS no basta para enseñar el contraste curricular de ritmo natural."
       ]
     }
   ],
@@ -138,7 +136,7 @@
         "objectiveId": "obj.word.f09.obasan.listening-comprehension",
         "reviewRubricId": "rubric.f09.1.recording-review",
         "production": "synthesized-controlled-opportunity",
-        "realization": "toma independiente B y hablante distinto; conservar la misma forma corta sin copiar la primera toma",
+        "realization": "toma independiente B y voz sintética configurada distinta; no hablante humano distinto; conservar la misma forma corta sin copiar la primera toma",
         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
@@ -188,7 +186,7 @@
         "objectiveId": "obj.word.f09.obaasan.listening-comprehension",
         "reviewRubricId": "rubric.f09.1.recording-review",
         "production": "synthesized-controlled-opportunity",
-        "realization": "toma independiente B y hablante distinto; mantener la mora larga sin copiar la primera toma",
+        "realization": "toma independiente B y voz sintética configurada distinta; no hablante humano distinto; mantener la mora larga sin copiar la primera toma",
         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
@@ -219,7 +217,8 @@
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
-      "productionMethod": "voicevox"
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2"
     },
     {
       "audioRef": "audio.f09.1.model.obaasan",
@@ -240,7 +239,8 @@
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
-      "productionMethod": "voicevox"
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "13"
     },
     {
       "audioRef": "audio.f09.2.practice.suki.clear",
@@ -256,7 +256,7 @@
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-recording",
         "realization": "lectura cuidadosa de referencia con la vocal claramente sonora; contraste acústico controlado",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -265,7 +265,7 @@
       ],
       "objectiveId": "obj.word.f09.suki.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.2.practice.suki.devoiced",
@@ -280,8 +280,8 @@
         "objectiveId": "obj.word.f09.suki.listening-comprehension",
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-recording",
-        "realization": "realización natural ensordecida y claramente revisada por hablante competente; no sustituir por TTS",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Toma humana prevista con /u/ naturalmente ensordecida; documentar entorno y variación; no susurro artificial.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -290,7 +290,7 @@
       ],
       "objectiveId": "obj.word.f09.suki.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.2.practice.kiku.clear",
@@ -306,7 +306,7 @@
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-recording",
         "realization": "lectura cuidadosa con /i/ claramente sonora, sin cambiar el resto de la palabra",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -315,7 +315,7 @@
       ],
       "objectiveId": "obj.word.f09.kiku.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.2.practice.kiku.devoiced",
@@ -330,8 +330,8 @@
         "objectiveId": "obj.word.f09.kiku.listening-comprehension",
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-recording",
-        "realization": "realización natural con /i/ ensordecida entre /k/…/k/, revisada por hablante competente; no susurro artificial",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Toma humana prevista con /i/ naturalmente ensordecida entre /k/…/k/; documentar variación; no susurro artificial.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -340,7 +340,7 @@
       ],
       "objectiveId": "obj.word.f09.kiku.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.2.model.suki.clear",
@@ -356,12 +356,12 @@
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-model",
         "realization": "lectura cuidadosa con vocal sonora",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.2.model.suki.devoiced",
@@ -377,12 +377,12 @@
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-model",
         "realization": "realización ensordecida natural, sin exagerar susurro",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.2.model.kiku.clear",
@@ -398,12 +398,12 @@
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-model",
         "realization": "lectura cuidadosa con /i/ sonora",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.2.model.kiku.devoiced",
@@ -419,12 +419,12 @@
         "reviewRubricId": "rubric.f09.2.recording-review",
         "production": "human-controlled-model",
         "realization": "realización natural con posible ensordecimiento de /i/",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente con contraste de vocal sonora y realización naturalmente ensordecida, transcripción/entorno y variación documentados; VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.3.practice.kite.take-a",
@@ -464,7 +464,7 @@
         "objectiveId": "obj.phrase.f09.kite.listening-comprehension",
         "reviewRubricId": "rubric.f09.3.recording-review",
         "production": "synthesized-controlled-opportunity",
-        "realization": "toma humana independiente, otro hablante; conservar ausencia de geminación",
+        "realization": "toma TTS independiente con otra voz sintética configurada; conservar ausencia de geminación",
         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
@@ -514,7 +514,7 @@
         "objectiveId": "obj.phrase.f09.kitte.listening-comprehension",
         "reviewRubricId": "rubric.f09.3.recording-review",
         "production": "synthesized-controlled-opportunity",
-        "realization": "toma humana independiente, otro hablante; mantener cierre y evitar una vocal añadida",
+        "realization": "toma TTS independiente con otra voz sintética configurada; mantener cierre y evitar una vocal añadida",
         "requirement": "Dos voces configuradas para escuchar duración/sokuon; transcripción y archivo comprobados técnicamente, pronunciación pendiente. No evalúa habla ni rasgos alofónicos.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
@@ -545,7 +545,8 @@
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
-      "productionMethod": "voicevox"
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2"
     },
     {
       "audioRef": "audio.f09.3.model.kitte",
@@ -566,7 +567,8 @@
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
-      "productionMethod": "voicevox"
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "13"
     },
     {
       "audioRef": "audio.f09.4.practice.shinbun.take-a",
@@ -582,7 +584,7 @@
         "reviewRubricId": "rubric.f09.4.recording-review",
         "production": "human-controlled-recording",
         "realization": "toma natural y clara de しんぶん; preservar la transición nasal antes de /b/",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -591,7 +593,7 @@
       ],
       "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.4.practice.shinbun.take-b",
@@ -607,7 +609,7 @@
         "reviewRubricId": "rubric.f09.4.recording-review",
         "production": "human-controlled-recording",
         "realization": "segunda toma independiente y otro hablante; no exagerar ni reemplazar la nasal por una consonante distinta",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -616,7 +618,7 @@
       ],
       "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.4.practice.hon.take-a",
@@ -630,9 +632,9 @@
         "role": "independent-opportunity",
         "objectiveId": "obj.word.f09.hon.listening-comprehension",
         "reviewRubricId": "rubric.f09.4.recording-review",
-        "production": "human-controlled-recording",
-        "realization": "toma natural de ほん seguida de pausa breve; documentar el contexto del hablante",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "production": "synthesized-controlled-opportunity",
+        "realization": "Voz sintética 2; la consulta segmenta ほん en dos moras y el generador añade una pausa terminal controlada de 400 ms; sin afirmar un alófono contextual.",
+        "requirement": "VOICEVOX modela solo las dos moras de ほん seguidas por una pausa terminal controlada de 400 ms. No afirma un alófono nasal ni una pausa natural; pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -640,8 +642,11 @@
         "word.f09.hon"
       ],
       "objectiveId": "obj.word.f09.hon.listening-comprehension",
-      "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2",
+      "ttsControl": {
+        "terminalPauseMs": 400
+      }
     },
     {
       "audioRef": "audio.f09.4.practice.hon.take-b",
@@ -655,9 +660,9 @@
         "role": "independent-opportunity",
         "objectiveId": "obj.word.f09.hon.listening-comprehension",
         "reviewRubricId": "rubric.f09.4.recording-review",
-        "production": "human-controlled-recording",
-        "realization": "segunda toma independiente, hablante distinto; dejar pausa real después de la nasal",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "production": "synthesized-controlled-opportunity",
+        "realization": "Voz sintética 13; misma transcripción y pausa terminal controlada de 400 ms; oportunidad independiente, no hablante humano distinto.",
+        "requirement": "VOICEVOX modela solo las dos moras de ほん seguidas por una pausa terminal controlada de 400 ms. No afirma un alófono nasal ni una pausa natural; pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -665,8 +670,11 @@
         "word.f09.hon"
       ],
       "objectiveId": "obj.word.f09.hon.listening-comprehension",
-      "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "13",
+      "ttsControl": {
+        "terminalPauseMs": 400
+      }
     },
     {
       "audioRef": "audio.f09.4.model.shinbun",
@@ -682,12 +690,12 @@
         "reviewRubricId": "rubric.f09.4.recording-review",
         "production": "human-controlled-model",
         "realization": "modelo nativo pendiente: ajuste labial antes de /b/",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.4.model.genki",
@@ -703,12 +711,12 @@
         "reviewRubricId": "rubric.f09.4.recording-review",
         "production": "human-controlled-model",
         "realization": "modelo nativo pendiente: ajuste velar antes de /k/",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente del entorno nasal antes de /b/ o /k/; comprobar la transición contextual sin imponer un único alófono; VOICEVOX no sustituye la verificación articulatoria. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.4.model.hon",
@@ -722,14 +730,17 @@
         "role": "teaching-model",
         "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
         "reviewRubricId": "rubric.f09.4.recording-review",
-        "production": "human-controlled-model",
-        "realization": "modelo nativo pendiente: final de palabra seguido por pausa",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "production": "synthesized-model-allowed",
+        "realization": "Modelo TTS de ほん: dos moras y pausa terminal controlada; no modela un alófono de ん.",
+        "requirement": "VOICEVOX modela solo las dos moras de ほん seguidas por una pausa terminal controlada de 400 ms. No afirma un alófono nasal ni una pausa natural; pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
-      "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2",
+      "ttsControl": {
+        "terminalPauseMs": 400
+      }
     },
     {
       "audioRef": "audio.f09.5.practice.ikimasu.careful",
@@ -745,7 +756,7 @@
         "reviewRubricId": "rubric.f09.5.recording-review",
         "production": "human-controlled-recording",
         "realization": "lectura cuidadosa natural, pausas pequeñas sin cortar ni silabear artificialmente",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -754,7 +765,7 @@
       ],
       "objectiveId": "obj.phrase.f09.ikimasu.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.5.practice.ikimasu.connected",
@@ -770,7 +781,7 @@
         "reviewRubricId": "rubric.f09.5.recording-review",
         "production": "human-controlled-recording",
         "realization": "habla conversacional conectada; enlazar de forma natural sin borrar segmentos ni fabricar reducciones",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -779,7 +790,7 @@
       ],
       "objectiveId": "obj.phrase.f09.ikimasu.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.5.model.ikimasu.careful",
@@ -795,12 +806,12 @@
         "reviewRubricId": "rubric.f09.5.recording-review",
         "production": "human-controlled-model",
         "realization": "lectura cuidadosa, no silabeada",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.5.model.ikimasu.connected",
@@ -816,12 +827,12 @@
         "reviewRubricId": "rubric.f09.5.recording-review",
         "production": "human-controlled-model",
         "realization": "frase conectada y natural; posibles enlaces/reducciones revisados",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "requirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Dos tomas humanas/contextuales para distinguir lectura cuidadosa de habla conectada natural; revisar variación y no inventar enlace/reducción. VOICEVOX no satisface el contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.6.practice.sakura.take-a",
@@ -836,8 +847,8 @@
         "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
         "reviewRubricId": "rubric.f09.6.recording-review",
         "production": "human-controlled-recording",
-        "realization": "frase natural con ritmo japonés; no marcar golpes de intensidad ni metrónomo uniforme",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Toma humana independiente A de さくらがさいた; verificar agrupación temporal sin metrónomo ni énfasis de intensidad añadido.",
+        "requirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -846,7 +857,7 @@
       ],
       "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.6.practice.sakura.take-b",
@@ -861,8 +872,8 @@
         "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
         "reviewRubricId": "rubric.f09.6.recording-review",
         "production": "human-controlled-recording",
-        "realization": "toma independiente por otro hablante; contraste de ritmo revisado sin exagerar acentos",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Toma humana independiente B de さくらがさいた por otra persona competente; documentar variación y mantener el contraste auditivo.",
+        "requirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -871,7 +882,7 @@
       ],
       "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.6.practice.ame.take-a",
@@ -886,8 +897,8 @@
         "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
         "reviewRubricId": "rubric.f09.6.recording-review",
         "production": "human-controlled-recording",
-        "realization": "frase natural con ritmo japonés; conservar la variación de duración de cada segmento",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Toma humana independiente A de あめがふります; verificar fraseo y agrupación temporal sin un acento de intensidad importado.",
+        "requirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -896,7 +907,7 @@
       ],
       "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.6.practice.ame.take-b",
@@ -911,8 +922,8 @@
         "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
         "reviewRubricId": "rubric.f09.6.recording-review",
         "production": "human-controlled-recording",
-        "realization": "toma independiente por otro hablante, sin introducir acento de intensidad de español",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Toma humana independiente B de あめがふります por otra persona competente; documentar variación y mantener el contraste auditivo.",
+        "requirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
@@ -921,7 +932,7 @@
       ],
       "objectiveId": "obj.phrase.f09.ame.listening-comprehension",
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.6.model.sakura",
@@ -936,13 +947,13 @@
         "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
         "reviewRubricId": "rubric.f09.6.recording-review",
         "production": "human-controlled-model",
-        "realization": "frase nativa natural; modelo de segmentación temporal revisado",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Modelo humano natural de fraseo/agrupación moraica; no igualar moras como metrónomo.",
+        "requirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente."
     },
     {
       "audioRef": "audio.f09.6.model.ame",
@@ -957,13 +968,13 @@
         "objectiveId": "obj.phrase.f09.sakura.listening-comprehension",
         "reviewRubricId": "rubric.f09.6.recording-review",
         "production": "human-controlled-model",
-        "realization": "frase nativa natural; mantener fraseo y variación de duración",
-        "requirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+        "realization": "Modelo humano natural de fraseo moraico en una segunda frase; conservar variación sin acento de intensidad español.",
+        "requirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente.",
         "pronunciationReview": "pending",
         "contentLicenseId": "shirube-original-private-content-2026-10-24"
       },
       "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito."
+      "recordingRequirement": "Grabación humana competente en contexto para preservar ritmo/fraseo moraico natural y su contraste perceptible con acento de intensidad español; documentar dos tomas independientes por objetivo y revisar variación. VOICEVOX/audio_query no acredita ese contraste. Pronunciación pendiente."
     }
   ]
 }

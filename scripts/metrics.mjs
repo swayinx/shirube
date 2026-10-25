@@ -8,6 +8,8 @@ import { audioModelCategories, buildAudioModelInventory } from './lib/audio-mode
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const levels = ['F', 'N5', 'N4', 'N3', 'N2', 'N1'];
 const readJson = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
+const nonLexicalItemRoles = await readJson('src/content/item-roles.json');
+const isNonLexical = item => item.contentRole !== undefined && Object.hasOwn(nonLexicalItemRoles, item.contentRole);
 const clean = value => typeof value === 'string' ? value.normalize('NFC').trim() : '';
 const audioTypes = ['lemmas', 'examples', 'texts'];
 
@@ -133,7 +135,7 @@ async function main() {
   const patterns = new Map();
   for (const payload of payloads) {
     for (const item of payload.items ?? []) {
-      if (item.contentRole === 'phonetic-stimulus') continue;
+      if (isNonLexical(item)) continue;
       if (item.id?.startsWith('word.') || lexiconLevelById.has(item.id)) {
         if (supportEntryIds.has(item.id)) continue;
         const key = metricKey(item.form, item.reading);
@@ -183,7 +185,7 @@ async function main() {
     const modelMedia=(mediaCatalog.resources??[]).filter(media=>media.kind==='audio'&&media.itemIds?.includes(id)&&media.uses?.includes('teaching-audio'));
     const exact=modelMedia.filter(media=>[item.form,item.reading].map(clean).includes(clean(media.transcript)));
     const selected=exact.find(media=>media.status==='available'&&audioFileExists(media))??exact[0];
-    teachingModelsById.set(id,{id,category:item.contentRole !== 'phonetic-stimulus' && id.startsWith('word.')?'lemmas':'foundations',level:itemLevelById.get(id)??'F',source:`src/course/${payloadIndex.payloads[payload.lessonId].path.replace(/^\.\//,'')}`,form:item.form,reading:item.reading,audioRef:selected?.id});
+    teachingModelsById.set(id,{id,category:!isNonLexical(item) && id.startsWith('word.')?'lemmas':'foundations',level:itemLevelById.get(id)??'F',source:`src/course/${payloadIndex.payloads[payload.lessonId].path.replace(/^\.\//,'')}`,form:item.form,reading:item.reading,audioRef:selected?.id});
   }
   const audioModelInventory = buildAudioModelInventory({
     lexiconTables, grammarTables, textTables, teachingModels:[...teachingModelsById.values()], mediaResources: mediaCatalog.resources ?? [],

@@ -18,6 +18,28 @@ plan = load('src/course/cover-plan.json')
 provenance = load('prototipo-ui/assets/sources/provenance.json')
 metadata = subprocess.run(['node', '--input-type=module', '-e', "import{createServer}from'vite';const s=await createServer({configFile:false,logLevel:'silent',appType:'custom',server:{middlewareMode:true}});try{const c=await s.ssrLoadModule('/src/course/catalog.ts');process.stdout.write(JSON.stringify(c.items));}finally{await s.close();}"], cwd=ROOT, capture_output=True, text=True, check=True)
 items = {item['id']:item for item in json.loads(metadata.stdout)}
+
+# El catálogo compacto puede diferir las formas curriculares. Leer los registros fuente ya
+# existentes permite componer sus formas sin copiar contenido a cover-plan.
+source_files = sorted(ROOT.glob('src/course/*-batch.json'))
+source_files += [ROOT/'src/course/content-batches.generated.json']
+payloads = ROOT/'src/course/lesson-payloads'
+source_files += sorted(payloads.glob('*.json'))
+source_forms = {}
+def index_forms(value):
+    if isinstance(value, dict):
+        item_id, form = value.get('id'), value.get('form')
+        if isinstance(item_id, str) and isinstance(form, str) and form:
+            source_forms.setdefault(item_id, form)
+        for child in value.values(): index_forms(child)
+    elif isinstance(value, list):
+        for child in value: index_forms(child)
+for source_file in source_files:
+    if source_file.exists(): index_forms(json.loads(source_file.read_text()))
+
+def item_form(item_id):
+    return items.get(item_id, {}).get('form') or source_forms.get(item_id, '')
+
 assets = provenance['assets']
 for asset in assets.values():
     if digest((ROOT/asset['path']).read_bytes()) != asset['sha256']:
@@ -48,8 +70,7 @@ def glyph_assets(item_id):
             raise ValueError(f'{item_id}: itemGlyphs requiere 1–3 assets KanjiVG')
         ids = explicit
     else:
-        item = items[item_id]
-        form = item.get('form', '')
+        form = item_form(item_id)
         if item_id.startswith('word.'):
             characters = [char for char in form if ord(char) >= 0x3400]
         else:
@@ -61,7 +82,9 @@ def glyph_assets(item_id):
         if item_id.startswith('kana.') and len(ids) != len(characters):
             raise ValueError(f'{item_id}: falta un trazo KanjiVG para algún componente de {form}')
         if item_id.startswith('word.') and characters and len(ids) != min(3, len(characters)):
-            raise ValueError(f'{item_id}: falta un trazo KanjiVG para algún kanji de {form}')
+            # El referente OpenMoji puede representar la palabra completa cuando
+            # KanjiVG no tiene todos sus kanji; no se muestra un glifo parcial.
+            return []
         if (item_id.startswith('pattern.') or item_id.startswith('pat.')) and (not ids or len(characters) > 3):
             raise ValueError(f'{item_id}: añade una selección itemGlyphs de 1–3 trazos KanjiVG para el patrón')
     for asset_id in ids:
@@ -104,42 +127,133 @@ def draw_glyphs(svg, glyph_item_ids, top, height):
         comments += insert_glyph_item(svg, item_id, col*cell_w+(cell_w-size)/2, top+row*cell_h+(cell_h-size)/2, size, index*4)
     return comments
 
+PUNCTUATION = set('。、？！・「」『』ー…／/〜～（）＋+')
+def is_written_kana_form(item_id):
+    form = item_form(item_id)
+    return bool(form) and all(
+        '\u3040' <= char <= '\u309f' or '\u30a0' <= char <= '\u30ff' or char in PUNCTUATION or char.isspace()
+        for char in form
+    )
+def written_glyphs(form):
+    glyph_forms = provenance.get('glyphForms', {})
+    kana_forms = provenance.get('kanaForms', {})
+    result, missing = [], []
+    for char in form:
+        asset_id = glyph_forms.get(char) or kana_forms.get(char)
+        if asset_id:
+            if asset_id not in assets or assets[asset_id]['sourceId'] != 'kanjivg':
+                raise ValueError('KanaForms apunta a una fuente KanjiVG ausente: '+asset_id)
+            result.append(asset_id)
+        elif char not in PUNCTUATION and not char.isspace():
+            missing.append(char)
+    if missing:
+        raise ValueError('Falta una forma KanjiVG fijada para: '+''.join(sorted(set(missing))))
+    return result
+
+def wrap_written_form(form, max_chars):
+    lines, current = [], ''
+    for char in form:
+        current += char
+        if char in '、。？！' or len(current) >= max_chars:
+            lines.append(current)
+            current = ''
+    if current: lines.append(current)
+    return lines or ['']
+
+def draw_written_form(svg, form, x, y, width, height, serial):
+    if not form: raise ValueError('No se puede componer una forma escrita vacía')
+    lines = wrap_written_form(form, max(8, min(20, int(width/34))))
+    size = min(66, width/max(len(line) for line in lines), height/(len(lines)*1.1))
+    comments, row_y = [], y+(height-len(lines)*size*1.1)/2
+    for row, line in enumerate(lines):
+        row_width = len(line)*size
+        col_x = x+(width-row_width)/2
+        for col, char in enumerate(line):
+            asset_id = provenance.get('glyphForms', {}).get(char) or provenance.get('kanaForms', {}).get(char)
+            if asset_id:
+                comments += insert_asset(svg, asset_id, col_x+col*size, row_y+row*size*1.1, size, serial+row*64+col)
+            elif char in PUNCTUATION or char.isspace():
+                ET.SubElement(svg, tag('text'), {'x':str(col_x+(col+0.5)*size),'y':str(row_y+(row+0.82)*size*1.1),'text-anchor':'middle','font-family':'sans-serif','font-size':str(size)}).text=char
+            else:
+                raise ValueError('Carácter sin representación escrita: '+char)
+    return comments
+
+def draw_written_forms(svg, item_ids, top, height, focus=None):
+    if focus:
+        item_id, focus_form = focus['itemId'], focus['form']
+        full_form = item_form(item_id)
+        comments = draw_written_form(svg, full_form, 20, top, 600, height*0.48, 500)
+        comments += draw_written_form(svg, focus_form, 110, top+height*0.53, 420, height*0.4, 700)
+        return comments
+    forms = [item_form(item_id) for item_id in item_ids]
+    if any(not form for form in forms):
+        missing = [item_id for item_id, form in zip(item_ids, forms) if not form]
+        raise ValueError('Falta forma escrita en la fuente de contenido: '+', '.join(missing))
+    max_chars = max(len(form) for form in forms)
+    columns = 3 if len(forms) >= 6 and max_chars <= 4 else (2 if len(forms) >= 4 and max_chars <= 7 else (2 if len(forms) == 2 and max_chars <= 10 else 1))
+    rows = (len(forms)+columns-1)//columns
+    cell_w, cell_h = 640/columns, height/rows
+    comments = []
+    for index, form in enumerate(forms):
+        col, row = index%columns, index//columns
+        comments += draw_written_form(svg, form, col*cell_w+8, top+row*cell_h+5, cell_w-16, cell_h-10, index*512)
+    return comments
+
 outputs, resources = {}, []
 for cover in plan['covers']:
     if cover.get('status') == 'pending': continue
     kana = cover.get('kanaItemIds', [])
     patterns = cover.get('patternItemIds', [])
+    forms = cover.get('formItemIds', [])
     words = cover.get('wordItemIds', [])
-    used = kana+patterns+words
+    phonetic = cover.get('phoneticItemIds', [])
+    used = kana+patterns+forms+words+phonetic
     if not used or len(set(used)) != len(used): raise ValueError('Invalid cover items: '+cover['id'])
     missing = [item for item in used if item not in items]
     if missing: raise ValueError('Unknown cover items for '+cover['id']+': '+str(missing))
+    missing_forms = [item for item in patterns+forms+phonetic if not item_form(item)]
+    if missing_forms: raise ValueError('Missing written content for '+cover['id']+': '+str(missing_forms))
     icon_ids = []
     for item_id in words:
         icon_id = provenance.get('itemMedia', {}).get(item_id)
         if icon_id not in assets or not (assets[icon_id]['sourceId'] == 'openmoji' or assets[icon_id]['sourceId'].startswith('commons')):
             raise ValueError(f'{item_id}: falta un icono OpenMoji/Commons verificado para {cover["id"]}')
         icon_ids.append(icon_id)
-    glyph_items = kana+patterns
-    if cover['kind'] != 'kana-detail':
+    written_mode = cover['kind'] == 'phonetic-scene' or bool(forms) or (
+        not words and not kana and bool(patterns) and all(is_written_kana_form(item_id) for item_id in patterns)
+    )
+    glyph_items = kana+([] if written_mode else patterns)
+    if cover['kind'] != 'kana-detail' and not written_mode:
         for item_id in words:
             if glyph_assets(item_id): glyph_items.append(item_id)
     glyph_items = list(dict.fromkeys(glyph_items))
     if words: glyph_items = glyph_items[:3]
-    all_asset_ids = list(dict.fromkeys([asset for item_id in glyph_items for asset in glyph_assets(item_id)] + icon_ids))
+    written_ids = phonetic if cover['kind'] == 'phonetic-scene' else (kana+patterns+forms if written_mode else [])
+    written_assets = [asset for item_id in written_ids for asset in written_glyphs(item_form(item_id))]
+    if cover.get('phoneticFocus'):
+        written_assets += written_glyphs(cover['phoneticFocus']['form'])
+    all_asset_ids = list(dict.fromkeys([asset for item_id in glyph_items for asset in glyph_assets(item_id)] + written_assets + icon_ids))
     if not all_asset_ids: raise ValueError('No verified source assets for '+cover['id'])
 
-    forms = '・'.join(items[item]['form'] for item in kana)
-    patterns_text = '・'.join(items[item]['form'] for item in patterns)
+    kana_text = '・'.join(item_form(item) for item in kana)
+    patterns_text = '・'.join(item_form(item) for item in patterns+forms)
     meanings = ' / '.join(items[item]['meaning'] for item in words)
     focus = cover.get('focusItemId')
-    alt = ('Detalle de '+items[focus]['form']+'.' if cover['kind']=='kana-detail' else
-           ('Kana '+forms+'. ' if kana else '')+('Estructuras '+patterns_text+'. ' if patterns else '')+('Referentes de '+meanings+'.' if words else ''))
+    phonetic_forms = ' / '.join(item_form(item) for item in phonetic)
+    phonetic_focus = cover.get('phoneticFocus')
+    alt = ('Detalle de '+item_form(focus)+'.' if cover['kind']=='kana-detail' else
+           ('Estímulos fonéticos escritos: '+phonetic_forms+'. ' if phonetic else '')+
+           ('Estructuras escritas: '+patterns_text+'. ' if patterns or forms else '')+
+           (('Tramo escrito ampliado: '+phonetic_focus['form']+'. ') if phonetic_focus else '')+
+           ('Kana '+kana_text+'. ' if kana else '')+('Referentes de '+meanings+'.' if words else ''))
     svg = ET.Element(tag('svg'), {'viewBox':'0 0 640 440','width':'640','height':'440','role':'img'})
     ET.SubElement(svg, tag('title')).text=alt
     notes=[]
     if words:
-        notes += draw_glyphs(svg, glyph_items, 4, 190)
+        if written_mode:
+            notes += draw_written_forms(svg, written_ids, 4, 180)
+        else:
+            notes += draw_glyphs(svg, glyph_items, 4, 190)
         icon_count = len(words)
         columns = min(3, icon_count)
         rows = (icon_count+columns-1)//columns
@@ -153,6 +267,13 @@ for cover in plan['covers']:
             if label:
                 if label != items[item_id].get('meaning'): raise ValueError('Stale label: '+item_id)
                 ET.SubElement(svg,tag('text'),{'x':str(x+size/2),'y':str(y+size+26),'text-anchor':'middle','font-family':'sans-serif','font-size':'22'}).text=label
+            form=item_form(item_id)
+            if form:
+                font_size=min(22, max(12, 76/max(1,len(form))))
+                ET.SubElement(svg,tag('text'),{'x':str(x+size/2),'y':str(y+size+25),'text-anchor':'middle','font-family':'sans-serif','font-size':str(font_size)}).text=form
+    elif written_mode:
+        written_top = 18 if written_ids else 4
+        notes += draw_written_forms(svg, written_ids, written_top, 404, phonetic_focus if phonetic else None)
     else:
         if cover['kind'] == 'kana-detail' and focus:
             ordered = [focus]+[item for item in kana if item != focus]

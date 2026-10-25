@@ -12,6 +12,7 @@ const engineUrl = (process.env.VOICEVOX_URL ?? 'http://127.0.0.1:50021').replace
 const ffmpeg = '/usr/bin/ffmpeg';
 const audioUses = ['teaching-audio', 'listening-practice-unverified', 'listening-model'];
 const kanaOnly = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{M}\p{White_Space}、。・ー゠「」『』（）［］【】！？!?…〜～]+$/u;
+const validPauseMs = value => Number.isInteger(value) && value >= 50 && value <= 3_000;
 
 const readJson = async file => JSON.parse(await readFile(file, 'utf8'));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -32,7 +33,7 @@ function addReference(groups, { audioRef, transcript, itemId, level, domainId, l
   if (current.transcript !== transcript) throw new Error(`${audioRef}: se declaró con transcripciones distintas (${current.transcript} / ${transcript})`);
   if (current.productionMethod && current.productionMethod !== productionMethod) throw new Error(`${audioRef}: métodos de producción incompatibles`);
   if (ttsControl !== undefined) {
-    if (!ttsControl || typeof ttsControl !== 'object' || Array.isArray(ttsControl) || productionMethod !== 'voicevox' || Object.keys(ttsControl).some(key => !['moraPitchContour','terminalRise'].includes(key)) || ttsControl.terminalRise !== undefined && typeof ttsControl.terminalRise !== 'boolean' || ttsControl.moraPitchContour !== undefined && (!Array.isArray(ttsControl.moraPitchContour) || !ttsControl.moraPitchContour.length || ttsControl.moraPitchContour.some(tone => !['L','H'].includes(tone)))) throw new Error(`${location}: ttsControl inválido`);
+    validateTtsControl(ttsControl, `${location}: ttsControl`, productionMethod);
     if (current.ttsControl && JSON.stringify(current.ttsControl) !== JSON.stringify(ttsControl)) throw new Error(`${audioRef}: controles TTS incompatibles`);
     current.ttsControl = ttsControl;
   }
@@ -51,6 +52,28 @@ function addReference(groups, { audioRef, transcript, itemId, level, domainId, l
   for (const use of uses) current.uses.add(use);
   current.locations.push(location);
   groups.set(audioRef, current);
+}
+
+function validateTtsControl(control, location = 'ttsControl', productionMethod = 'voicevox') {
+  const phraseKeys = ['moraPitchContour', 'moraPitchSemitones', 'moraVowelLengthMs', 'terminalRise', 'pauseAfterMs'];
+  if (!control || typeof control !== 'object' || Array.isArray(control) || productionMethod !== 'voicevox' || Object.keys(control).some(key => !['moraPitchContour', 'terminalRise', 'terminalPauseMs', 'accentPhraseControls'].includes(key))) throw new Error(`${location} inválido`);
+  if (control.terminalRise !== undefined && typeof control.terminalRise !== 'boolean') throw new Error(`${location}.terminalRise debe ser booleano`);
+  if (control.terminalPauseMs !== undefined && !validPauseMs(control.terminalPauseMs)) throw new Error(`${location}.terminalPauseMs debe ser un entero entre 50 y 3000 ms`);
+  if (control.moraPitchContour !== undefined && (!Array.isArray(control.moraPitchContour) || !control.moraPitchContour.length || control.moraPitchContour.some(tone => !['L', 'H'].includes(tone)))) throw new Error(`${location}.moraPitchContour inválido`);
+  if (control.accentPhraseControls !== undefined) {
+    if (!Array.isArray(control.accentPhraseControls) || !control.accentPhraseControls.length || control.moraPitchContour !== undefined || control.terminalRise !== undefined) throw new Error(`${location}.accentPhraseControls inválido o incompatible con controles globales`);
+    for (const [phraseIndex, phrase] of control.accentPhraseControls.entries()) {
+      const prefix = `${location}.accentPhraseControls[${phraseIndex}]`;
+      if (!phrase || typeof phrase !== 'object' || Array.isArray(phrase) || Object.keys(phrase).some(key => !phraseKeys.includes(key))) throw new Error(`${prefix} inválido`);
+      if (phrase.terminalRise !== undefined && typeof phrase.terminalRise !== 'boolean') throw new Error(`${prefix}.terminalRise debe ser booleano`);
+      if (phrase.pauseAfterMs !== undefined && !validPauseMs(phrase.pauseAfterMs)) throw new Error(`${prefix}.pauseAfterMs debe ser un entero entre 50 y 3000 ms`);
+      if (phrase.moraPitchContour !== undefined && (!Array.isArray(phrase.moraPitchContour) || !phrase.moraPitchContour.length || phrase.moraPitchContour.some(tone => !['L', 'H'].includes(tone)))) throw new Error(`${prefix}.moraPitchContour inválido`);
+      if (phrase.moraPitchSemitones !== undefined && (!Array.isArray(phrase.moraPitchSemitones) || !phrase.moraPitchSemitones.length || phrase.moraPitchSemitones.some(value => !Number.isFinite(value) || value < -12 || value > 12))) throw new Error(`${prefix}.moraPitchSemitones debe contener valores entre -12 y 12 semitonos`);
+      if (phrase.moraPitchContour !== undefined && phrase.moraPitchSemitones !== undefined) throw new Error(`${prefix}: usa moraPitchContour o moraPitchSemitones, no ambos`);
+      if (phrase.moraVowelLengthMs !== undefined && (!Array.isArray(phrase.moraVowelLengthMs) || !phrase.moraVowelLengthMs.length || phrase.moraVowelLengthMs.some(value => value !== null && !validPauseMs(value)))) throw new Error(`${prefix}.moraVowelLengthMs debe contener milisegundos entre 50 y 3000 o null`);
+    }
+  }
+  return control;
 }
 
 async function discoverReferences() {
@@ -280,6 +303,7 @@ function toOggOpus(wav) {
 /** Controls authored demonstrations in voiced moras; never fabricates pitch for unvoiced segments. */
 export function applyTtsControl(query, control) {
   if (!control) return query;
+  validateTtsControl(control);
   const phrases=query.accent_phrases;
   if (!Array.isArray(phrases) || !phrases.length || phrases.some(phrase=>!Array.isArray(phrase.moras))) throw new Error('TTS control requires accent phrases and moras.');
   const moras=phrases.flatMap(phrase=>phrase.moras);
@@ -293,6 +317,36 @@ export function applyTtsControl(query, control) {
     moras.forEach((mora,index)=>{if(mora.pitch>0)mora.pitch=center+(control.moraPitchContour[index]==='H'?offset:-offset);});
   }
   if (control.terminalRise!==undefined)phrases.at(-1).is_interrogative=control.terminalRise;
+  if (control.terminalPauseMs !== undefined) query.postPhonemeLength = control.terminalPauseMs / 1_000;
+  if (control.accentPhraseControls !== undefined) {
+    if (control.accentPhraseControls.length !== phrases.length) throw new Error(`TTS phrase controls have ${control.accentPhraseControls.length} entries for ${phrases.length} accent phrases.`);
+    control.accentPhraseControls.forEach((phraseControl, phraseIndex) => {
+      const phrase = phrases[phraseIndex];
+      const phraseMoras = phrase.moras;
+      if (phraseControl.moraPitchContour || phraseControl.moraPitchSemitones) {
+        const values = phraseControl.moraPitchContour ?? phraseControl.moraPitchSemitones;
+        if (values.length !== phraseMoras.length) throw new Error(`TTS phrase ${phraseIndex} has ${values.length} mora controls for ${phraseMoras.length} moras.`);
+        if (phraseControl.moraPitchContour) {
+          const voiced = phraseMoras.map(mora => mora.pitch).filter(pitch => Number.isFinite(pitch) && pitch > 0);
+          if (!voiced.length) throw new Error(`TTS phrase ${phraseIndex} contour requires voiced moras.`);
+          const center = voiced.reduce((sum, pitch) => sum + pitch, 0) / voiced.length;
+          phraseMoras.forEach((mora, index) => { if (mora.pitch > 0) mora.pitch = center + (phraseControl.moraPitchContour[index] === 'H' ? 0.25 : -0.25); });
+        } else {
+          // AudioQuery pitch is log-frequency; convert the authored semitone offset to ln(Hz).
+          phraseMoras.forEach((mora, index) => { if (mora.pitch > 0) mora.pitch += phraseControl.moraPitchSemitones[index] * Math.LN2 / 12; });
+        }
+      }
+      if (phraseControl.moraVowelLengthMs) {
+        if (phraseControl.moraVowelLengthMs.length !== phraseMoras.length) throw new Error(`TTS phrase ${phraseIndex} has ${phraseControl.moraVowelLengthMs.length} vowel lengths for ${phraseMoras.length} moras.`);
+        phraseMoras.forEach((mora, index) => { if (phraseControl.moraVowelLengthMs[index] !== null) mora.vowel_length = phraseControl.moraVowelLengthMs[index] / 1_000; });
+      }
+      if (phraseControl.terminalRise !== undefined) phrase.is_interrogative = phraseControl.terminalRise;
+      if (phraseControl.pauseAfterMs !== undefined) {
+        if (!phrase.pause_mora || !Number.isFinite(phrase.pause_mora.vowel_length)) throw new Error(`TTS phrase ${phraseIndex} has no engine pause_mora for pauseAfterMs.`);
+        phrase.pause_mora.vowel_length = phraseControl.pauseAfterMs / 1_000;
+      }
+    });
+  }
   return query;
 }
 

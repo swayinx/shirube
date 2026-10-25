@@ -45395,6 +45395,84 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "pattern.f01.hiragana",
+      "contentRole": "instructional-stimulus",
+      "form": "ひらがな",
+      "reading": "ひらがな",
+      "meaning": "Hiragana: funciones frecuentes",
+      "context": "El hiragana representa unidades sonoras. Aparece en partículas, en kana que acompañan formas flexionadas y en palabras que se escriben habitualmente sin kanji. No equivale a una lista de significados.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f01.katakana",
+      "contentRole": "instructional-stimulus",
+      "form": "カタカナ",
+      "reading": "かたかな",
+      "meaning": "Katakana: préstamos, nombres y otros usos",
+      "context": "El katakana también representa unidades sonoras. Se usa con frecuencia en préstamos y nombres extranjeros, y también en onomatopeyas, nombres técnicos o efectos de énfasis. No implica por sí solo que algo sea extranjero.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f01.kanji",
+      "contentRole": "instructional-stimulus",
+      "form": "漢字",
+      "reading": "かんじ",
+      "meaning": "Kanji: forma, palabra y significado",
+      "context": "Los kanji son caracteres que participan en la escritura de palabras y compuestos. Contribuyen a distinguir palabras y significados; su lectura depende del vocabulario y del contexto. Un carácter no equivale siempre a una sola palabra ni a un único sonido.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f01.mixed",
+      "contentRole": "instructional-stimulus",
+      "form": "食べる・読みます",
+      "reading": "たべる、よみます",
+      "meaning": "Escritura mixta y okurigana",
+      "context": "La escritura japonesa combina kanji y kana dentro de un texto y también dentro de una palabra. En 食べる, 食 es kanji y べる son kana que lo acompañan. En 読みます, 読 es kanji y みます lo acompaña.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f01.reading-aids",
+      "contentRole": "instructional-stimulus",
+      "form": "山（やま）・yama",
+      "reading": "やま",
+      "meaning": "Furigana y romaji como apoyos",
+      "context": "El furigana es una guía de lectura que suele presentarse con kana pequeños junto a un carácter o una palabra. Por ejemplo, やま puede aparecer encima o al lado de 山. Aquí anotamos 山（やま） para explicar esa ayuda; los paréntesis de esta explicación no son la disposición tipográfica del furigana.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f01.modalities",
+      "contentRole": "instructional-stimulus",
+      "form": "読む・書く・入力する・話す",
+      "reading": "よむ、かく、にゅうりょくする、はなす",
+      "meaning": "Leer, escribir a mano, teclear y hablar",
+      "context": "Leer reconoce e interpreta texto. Escribir a mano produce trazos; entrar texto por teclado utiliza teclas, composición o conversión. Hablar produce una realización oral. Son capacidades relacionadas, pero una respuesta en una no acredita automáticamente las otras.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
       "id": "pattern.n5num.cardinal-sanbyaku",
       "form": "さんびゃく",
       "forms": [],
@@ -133789,6 +133867,125 @@
         "あたまがいたいです"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.pattern.f01.hiragana.orthographic-understanding",
+      "itemId": "pattern.f01.hiragana",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f01.hiragana.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Un texto escribe una partícula gramatical con は. Nombra la escritura de ese signo.",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "hiragana",
+        "hiragana japonés",
+        "silabario hiragana",
+        "escritura hiragana",
+        "sistema hiragana"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.f01.katakana.orthographic-understanding",
+      "itemId": "pattern.f01.katakana",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f01.katakana.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Un préstamo se escribe ホテル. Nombra el sistema de escritura empleado.",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "katakana",
+        "katakana japonés",
+        "silabario katakana",
+        "escritura katakana",
+        "sistema katakana"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.f01.kanji.orthographic-understanding",
+      "itemId": "pattern.f01.kanji",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f01.kanji.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En 山へ, el carácter 山 aporta el componente léxico y へ es kana. ¿Cómo se llama la escritura de 山?",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "kanji",
+        "caracteres kanji"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.f01.mixed.orthographic-understanding",
+      "itemId": "pattern.f01.mixed",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f01.mixed.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Dentro de 食べる, ¿cómo se llaman los kana べる que acompañan al kanji en esa palabra?",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "okurigana",
+        "kana okurigana"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.f01.reading-aids.orthographic-understanding",
+      "itemId": "pattern.f01.reading-aids",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En un libro, unos kana pequeños junto a un kanji indican su lectura. ¿Cómo se llama esa ayuda?",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "furigana",
+        "guía de lectura",
+        "guia de lectura",
+        "kana de lectura"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.f01.modalities.orthographic-understanding",
+      "itemId": "pattern.f01.modalities",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f01.modalities.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Reconoces una palabra en un letrero sin copiarla ni pronunciarla. ¿Qué modalidad describes?",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "lectura",
+        "lectura visual",
+        "reconocimiento visual",
+        "comprensión lectora",
+        "comprension lectora"
+      ]
     },
     {
       "id": "review.all.obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
@@ -328777,6 +328974,110 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pattern.f01.hiragana.orthographic-understanding",
+      "itemId": "pattern.f01.hiragana",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f01.katakana.orthographic-understanding",
+      "itemId": "pattern.f01.katakana",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f01.kanji.orthographic-understanding",
+      "itemId": "pattern.f01.kanji",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f01.mixed.orthographic-understanding",
+      "itemId": "pattern.f01.mixed",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pattern.f01.hiragana.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        },
+        {
+          "objectiveId": "obj.pattern.f01.kanji.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "itemId": "pattern.f01.reading-aids",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pattern.f01.hiragana.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        },
+        {
+          "objectiveId": "obj.pattern.f01.kanji.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f01.modalities.orthographic-understanding",
+      "itemId": "pattern.f01.modalities",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
       }
     },
     {

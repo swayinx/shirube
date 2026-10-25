@@ -12,7 +12,8 @@
     "kana-structure-retrieval",
     "written-structure-retrieval",
     "listening-comprehension",
-    "inferential-comprehension"
+    "inferential-comprehension",
+    "orthographic-understanding"
   ],
   "prerequisiteRelations": [
     "independent-recall",
@@ -859,7 +860,8 @@
     "Presentar AよりBのほうが + 評価 antes de interpretar un pasaje asociado.",
     "Presentar word.n3.d04.tekiou antes de pat.n3.d04.hodo-comparison.",
     "Presentar word.n3.d04.seigen antes de pat.n3.d04.shika-only.",
-    "Presentar word.n3.d04.miman antes de pat.n3.d04.shika-only."
+    "Presentar word.n3.d04.miman antes de pat.n3.d04.shika-only.",
+    "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
   ],
   "prerequisiteTemplates": [
     [
@@ -5091,6 +5093,11 @@
       0,
       1,
       840
+    ],
+    [
+      0,
+      1,
+      841
     ]
   ],
   "taskTemplates": [
@@ -11657,6 +11664,12 @@
     6489,
     6490,
     6492,
+    6494,
+    6495,
+    6496,
+    6497,
+    6498,
+    6499,
     383,
     384,
     385,
@@ -43782,6 +43795,96 @@
       1
     ],
     [
+      "pattern.f01.hiragana",
+      "ひらがな",
+      "ひらがな",
+      "Hiragana: funciones frecuentes",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "contentRole": "instructional-stimulus"
+      }
+    ],
+    [
+      "pattern.f01.katakana",
+      "カタカナ",
+      "かたかな",
+      "Katakana: préstamos, nombres y otros usos",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "contentRole": "instructional-stimulus"
+      }
+    ],
+    [
+      "pattern.f01.kanji",
+      "漢字",
+      "かんじ",
+      "Kanji: forma, palabra y significado",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "contentRole": "instructional-stimulus"
+      }
+    ],
+    [
+      "pattern.f01.mixed",
+      "食べる・読みます",
+      "たべる、よみます",
+      "Escritura mixta y okurigana",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "contentRole": "instructional-stimulus"
+      }
+    ],
+    [
+      "pattern.f01.reading-aids",
+      "山（やま）・yama",
+      "やま",
+      "Furigana y romaji como apoyos",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "contentRole": "instructional-stimulus"
+      }
+    ],
+    [
+      "pattern.f01.modalities",
+      "読む・書く・入力する・話す",
+      "よむ、かく、にゅうりょくする、はなす",
+      "Leer, escribir a mano, teclear y hablar",
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {
+        "contentRole": "instructional-stimulus"
+      }
+    ],
+    [
       "pattern.n5.verb-affirmative.nomu",
       "のみます",
       "nomimasu",
@@ -52180,7 +52283,7 @@
     ],
     [
       null,
-      2566,
+      2572,
       44,
       1,
       4,
@@ -52230,7 +52333,7 @@
     ],
     [
       null,
-      2567,
+      2573,
       45,
       1,
       4,
@@ -52264,7 +52367,7 @@
     ],
     [
       null,
-      2568,
+      2574,
       46,
       1,
       4,
@@ -52302,7 +52405,7 @@
     ],
     [
       null,
-      2569,
+      2575,
       49,
       1,
       4,
@@ -52340,7 +52443,7 @@
     ],
     [
       null,
-      2570,
+      2576,
       49,
       1,
       4,
@@ -52386,7 +52489,7 @@
     ],
     [
       null,
-      2571,
+      2577,
       49,
       1,
       4,
@@ -52428,7 +52531,7 @@
     ],
     [
       null,
-      2572,
+      2578,
       49,
       1,
       4,
@@ -52482,7 +52585,7 @@
     ],
     [
       null,
-      2573,
+      2579,
       50,
       1,
       4,
@@ -52517,7 +52620,7 @@
     ],
     [
       null,
-      2574,
+      2580,
       50,
       1,
       4,
@@ -52560,7 +52663,7 @@
     ],
     [
       null,
-      2575,
+      2581,
       50,
       1,
       4,
@@ -52599,7 +52702,7 @@
     ],
     [
       null,
-      2576,
+      2582,
       50,
       1,
       4,
@@ -52638,7 +52741,7 @@
     ],
     [
       null,
-      2577,
+      2583,
       50,
       1,
       4,
@@ -52681,7 +52784,7 @@
     ],
     [
       null,
-      2578,
+      2584,
       50,
       1,
       4,
@@ -52732,7 +52835,7 @@
     ],
     [
       null,
-      2579,
+      2585,
       50,
       1,
       4,
@@ -52763,7 +52866,7 @@
     ],
     [
       null,
-      2580,
+      2586,
       51,
       1,
       4,
@@ -52798,7 +52901,7 @@
     ],
     [
       null,
-      2581,
+      2587,
       51,
       1,
       4,
@@ -52829,7 +52932,7 @@
     ],
     [
       null,
-      2582,
+      2588,
       51,
       1,
       4,
@@ -52864,7 +52967,7 @@
     ],
     [
       null,
-      2583,
+      2589,
       51,
       1,
       4,
@@ -52891,7 +52994,7 @@
     ],
     [
       null,
-      2584,
+      2590,
       51,
       1,
       4,
@@ -52922,7 +53025,7 @@
     ],
     [
       null,
-      2585,
+      2591,
       51,
       1,
       4,
@@ -52965,7 +53068,7 @@
     ],
     [
       null,
-      2586,
+      2592,
       51,
       1,
       4,
@@ -52996,7 +53099,7 @@
     ],
     [
       null,
-      2587,
+      2593,
       51,
       1,
       4,
@@ -53047,7 +53150,7 @@
     ],
     [
       null,
-      2588,
+      2594,
       53,
       1,
       4,
@@ -53086,7 +53189,7 @@
     ],
     [
       null,
-      2589,
+      2595,
       53,
       1,
       4,
@@ -53125,7 +53228,7 @@
     ],
     [
       null,
-      2590,
+      2596,
       53,
       1,
       4,
@@ -53160,7 +53263,7 @@
     ],
     [
       null,
-      2591,
+      2597,
       53,
       1,
       4,
@@ -53199,7 +53302,7 @@
     ],
     [
       null,
-      2592,
+      2598,
       53,
       1,
       4,
@@ -53250,7 +53353,7 @@
     ],
     [
       null,
-      2593,
+      2599,
       53,
       1,
       4,
@@ -53293,7 +53396,7 @@
     ],
     [
       "obj.n5counter.people.1",
-      2594,
+      2600,
       52,
       1,
       4,
@@ -53315,7 +53418,7 @@
     ],
     [
       "obj.n5counter.people.2",
-      2595,
+      2601,
       52,
       1,
       4,
@@ -53337,7 +53440,7 @@
     ],
     [
       "obj.n5counter.age.3",
-      2596,
+      2602,
       52,
       1,
       4,
@@ -53359,7 +53462,7 @@
     ],
     [
       "obj.n5counter.age.10",
-      2597,
+      2603,
       52,
       1,
       4,
@@ -53385,7 +53488,7 @@
     ],
     [
       "obj.n5counter.sheets.2",
-      2598,
+      2604,
       52,
       1,
       4,
@@ -53407,7 +53510,7 @@
     ],
     [
       "obj.n5counter.books.2",
-      2599,
+      2605,
       52,
       1,
       4,
@@ -53429,7 +53532,7 @@
     ],
     [
       "obj.n5counter.bottles.3",
-      2600,
+      2606,
       52,
       1,
       4,
@@ -53451,7 +53554,7 @@
     ],
     [
       "obj.n5counter.apples.2",
-      2601,
+      2607,
       52,
       1,
       4,
@@ -53473,7 +53576,7 @@
     ],
     [
       "obj.n5counter.question.ikutsu",
-      2602,
+      2608,
       52,
       1,
       4,
@@ -53495,7 +53598,7 @@
     ],
     [
       "obj.n5counter.people.irregular.1",
-      2603,
+      2609,
       52,
       1,
       4,
@@ -53517,7 +53620,7 @@
     ],
     [
       "obj.n5counter.people.irregular.2",
-      2604,
+      2610,
       52,
       1,
       4,
@@ -53539,7 +53642,7 @@
     ],
     [
       "obj.n5counter.units.irregular.1",
-      2605,
+      2611,
       52,
       1,
       4,
@@ -53561,7 +53664,7 @@
     ],
     [
       "obj.n5counter.units.irregular.2",
-      2606,
+      2612,
       52,
       1,
       4,
@@ -53583,7 +53686,7 @@
     ],
     [
       "obj.n5counter.bottles.irregular.1",
-      2607,
+      2613,
       52,
       1,
       4,
@@ -160696,7 +160799,7 @@
     ],
     [
       "obj.n5.verb.affirmative.nomu",
-      2515,
+      2521,
       43,
       1,
       1,
@@ -160722,7 +160825,7 @@
     ],
     [
       "obj.n5.verb.affirmative.taberu",
-      2516,
+      2522,
       43,
       1,
       1,
@@ -160748,7 +160851,7 @@
     ],
     [
       "obj.n5.verb.affirmative.iku",
-      2517,
+      2523,
       43,
       1,
       1,
@@ -160774,7 +160877,7 @@
     ],
     [
       "obj.n5.verb.affirmative.suru",
-      2518,
+      2524,
       43,
       1,
       1,
@@ -160796,7 +160899,7 @@
     ],
     [
       "obj.n5.verb.negative.nomu",
-      2519,
+      2525,
       43,
       1,
       1,
@@ -160826,7 +160929,7 @@
     ],
     [
       "obj.n5.verb.negative.taberu",
-      2520,
+      2526,
       43,
       1,
       1,
@@ -160856,7 +160959,7 @@
     ],
     [
       "obj.n5.verb.negative.iku",
-      2521,
+      2527,
       43,
       1,
       1,
@@ -160886,7 +160989,7 @@
     ],
     [
       "obj.n5.verb.negative.suru",
-      2522,
+      2528,
       43,
       1,
       1,
@@ -160912,7 +161015,7 @@
     ],
     [
       "obj.n5.verb.past.nomu",
-      2523,
+      2529,
       43,
       1,
       1,
@@ -160942,7 +161045,7 @@
     ],
     [
       "obj.n5.verb.past.taberu",
-      2524,
+      2530,
       43,
       1,
       1,
@@ -160968,7 +161071,7 @@
     ],
     [
       "obj.n5.verb.past.iku",
-      2525,
+      2531,
       43,
       1,
       1,
@@ -160998,7 +161101,7 @@
     ],
     [
       "obj.n5.verb.past.suru",
-      2526,
+      2532,
       43,
       1,
       1,
@@ -161020,7 +161123,7 @@
     ],
     [
       "obj.n5.verb.past-negative.nomu",
-      2527,
+      2533,
       43,
       1,
       1,
@@ -161062,7 +161165,7 @@
     ],
     [
       "obj.n5.verb.past-negative.taberu",
-      2528,
+      2534,
       43,
       1,
       1,
@@ -161100,7 +161203,7 @@
     ],
     [
       "obj.n5.verb.past-negative.iku",
-      2529,
+      2535,
       43,
       1,
       1,
@@ -161142,7 +161245,7 @@
     ],
     [
       "obj.n5.verb.past-negative.suru",
-      2530,
+      2536,
       43,
       1,
       1,
@@ -161176,7 +161279,7 @@
     ],
     [
       "obj.n5.verb.dictionary.nomu",
-      2531,
+      2537,
       43,
       0,
       2,
@@ -161194,7 +161297,7 @@
     ],
     [
       "obj.n5.verb.dictionary.taberu",
-      2532,
+      2538,
       43,
       0,
       2,
@@ -161216,7 +161319,7 @@
     ],
     [
       "obj.n5.verb.dictionary.iku",
-      2533,
+      2539,
       43,
       0,
       2,
@@ -161234,7 +161337,7 @@
     ],
     [
       "obj.n5.verb.dictionary.suru",
-      2534,
+      2540,
       43,
       0,
       2,
@@ -161252,7 +161355,7 @@
     ],
     [
       "obj.form.godan-masu.hataraku.meaning",
-      2535,
+      2541,
       43,
       0,
       2,
@@ -161286,7 +161389,7 @@
     ],
     [
       "obj.form.godan-masu.hataraku.writing",
-      2535,
+      2541,
       43,
       1,
       1,
@@ -161320,7 +161423,7 @@
     ],
     [
       "obj.form.godan-masu.tsukuru.meaning",
-      2536,
+      2542,
       43,
       0,
       2,
@@ -161350,7 +161453,7 @@
     ],
     [
       "obj.form.godan-masu.tsukuru.writing",
-      2536,
+      2542,
       43,
       1,
       1,
@@ -161380,7 +161483,7 @@
     ],
     [
       "obj.form.godan-masu.nomu.meaning",
-      2537,
+      2543,
       43,
       0,
       2,
@@ -161406,7 +161509,7 @@
     ],
     [
       "obj.form.godan-masu.nomu.writing",
-      2537,
+      2543,
       43,
       1,
       1,
@@ -161432,7 +161535,7 @@
     ],
     [
       "obj.form.godan-masu.oyogu.meaning",
-      2538,
+      2544,
       43,
       0,
       2,
@@ -161462,7 +161565,7 @@
     ],
     [
       "obj.form.godan-masu.oyogu.writing",
-      2538,
+      2544,
       43,
       1,
       1,
@@ -161492,7 +161595,7 @@
     ],
     [
       "obj.form.godan-masu.hanasu.meaning",
-      2539,
+      2545,
       43,
       0,
       2,
@@ -161522,7 +161625,7 @@
     ],
     [
       "obj.form.godan-masu.hanasu.writing",
-      2539,
+      2545,
       43,
       1,
       1,
@@ -161552,7 +161655,7 @@
     ],
     [
       "obj.form.godan-masu.kau.meaning",
-      2540,
+      2546,
       43,
       0,
       2,
@@ -161578,7 +161681,7 @@
     ],
     [
       "obj.form.godan-masu.kau.writing",
-      2540,
+      2546,
       43,
       1,
       1,
@@ -161604,7 +161707,7 @@
     ],
     [
       "obj.form.ichidan-masu.miru.meaning",
-      2541,
+      2547,
       43,
       0,
       2,
@@ -161626,7 +161729,7 @@
     ],
     [
       "obj.form.ichidan-masu.miru.writing",
-      2541,
+      2547,
       43,
       1,
       1,
@@ -161648,7 +161751,7 @@
     ],
     [
       "obj.form.ichidan-masu.taberu.meaning",
-      2542,
+      2548,
       43,
       0,
       2,
@@ -161674,7 +161777,7 @@
     ],
     [
       "obj.form.ichidan-masu.taberu.writing",
-      2542,
+      2548,
       43,
       1,
       1,
@@ -161700,7 +161803,7 @@
     ],
     [
       "obj.form.irregular-masu.suru.meaning",
-      2543,
+      2549,
       43,
       0,
       2,
@@ -161722,7 +161825,7 @@
     ],
     [
       "obj.form.irregular-masu.suru.writing",
-      2543,
+      2549,
       43,
       1,
       1,
@@ -161744,7 +161847,7 @@
     ],
     [
       "obj.form.irregular-masu.kuru.meaning",
-      2544,
+      2550,
       43,
       0,
       2,
@@ -161766,7 +161869,7 @@
     ],
     [
       "obj.form.irregular-masu.kuru.writing",
-      2544,
+      2550,
       43,
       1,
       1,
@@ -161788,7 +161891,7 @@
     ],
     [
       "obj.form.nai.hataraku.meaning",
-      2545,
+      2551,
       43,
       0,
       2,
@@ -161822,7 +161925,7 @@
     ],
     [
       "obj.form.nai.hataraku.writing",
-      2545,
+      2551,
       43,
       1,
       1,
@@ -161856,7 +161959,7 @@
     ],
     [
       "obj.form.nai.tsukuru.meaning",
-      2546,
+      2552,
       43,
       0,
       2,
@@ -161886,7 +161989,7 @@
     ],
     [
       "obj.form.nai.tsukuru.writing",
-      2546,
+      2552,
       43,
       1,
       1,
@@ -161916,7 +162019,7 @@
     ],
     [
       "obj.form.nai.nomu.meaning",
-      2547,
+      2553,
       43,
       0,
       2,
@@ -161942,7 +162045,7 @@
     ],
     [
       "obj.form.nai.nomu.writing",
-      2547,
+      2553,
       43,
       1,
       1,
@@ -161968,7 +162071,7 @@
     ],
     [
       "obj.form.nai.oyogu.meaning",
-      2548,
+      2554,
       43,
       0,
       2,
@@ -161998,7 +162101,7 @@
     ],
     [
       "obj.form.nai.oyogu.writing",
-      2548,
+      2554,
       43,
       1,
       1,
@@ -162028,7 +162131,7 @@
     ],
     [
       "obj.form.nai.hanasu.meaning",
-      2549,
+      2555,
       43,
       0,
       2,
@@ -162054,7 +162157,7 @@
     ],
     [
       "obj.form.nai.hanasu.writing",
-      2549,
+      2555,
       43,
       1,
       1,
@@ -162080,7 +162183,7 @@
     ],
     [
       "obj.form.nai.kau.meaning",
-      2550,
+      2556,
       43,
       0,
       2,
@@ -162106,7 +162209,7 @@
     ],
     [
       "obj.form.nai.kau.writing",
-      2550,
+      2556,
       43,
       1,
       1,
@@ -162132,7 +162235,7 @@
     ],
     [
       "obj.form.nai.miru.meaning",
-      2551,
+      2557,
       43,
       0,
       2,
@@ -162154,7 +162257,7 @@
     ],
     [
       "obj.form.nai.miru.writing",
-      2551,
+      2557,
       43,
       1,
       1,
@@ -162176,7 +162279,7 @@
     ],
     [
       "obj.form.nai.taberu.meaning",
-      2552,
+      2558,
       43,
       0,
       2,
@@ -162202,7 +162305,7 @@
     ],
     [
       "obj.form.nai.taberu.writing",
-      2552,
+      2558,
       43,
       1,
       1,
@@ -162228,7 +162331,7 @@
     ],
     [
       "obj.form.nai.suru.meaning",
-      2553,
+      2559,
       43,
       0,
       2,
@@ -162250,7 +162353,7 @@
     ],
     [
       "obj.form.nai.suru.writing",
-      2553,
+      2559,
       43,
       1,
       1,
@@ -162272,7 +162375,7 @@
     ],
     [
       "obj.form.nai.kuru.meaning",
-      2554,
+      2560,
       43,
       0,
       2,
@@ -162294,7 +162397,7 @@
     ],
     [
       "obj.form.nai.kuru.writing",
-      2554,
+      2560,
       43,
       1,
       1,
@@ -162316,7 +162419,7 @@
     ],
     [
       "obj.form.ta.hataraku.meaning",
-      2555,
+      2561,
       43,
       0,
       2,
@@ -162342,7 +162445,7 @@
     ],
     [
       "obj.form.ta.hataraku.writing",
-      2555,
+      2561,
       43,
       1,
       1,
@@ -162368,7 +162471,7 @@
     ],
     [
       "obj.form.ta.tsukuru.meaning",
-      2556,
+      2562,
       43,
       0,
       2,
@@ -162394,7 +162497,7 @@
     ],
     [
       "obj.form.ta.tsukuru.writing",
-      2556,
+      2562,
       43,
       1,
       1,
@@ -162420,7 +162523,7 @@
     ],
     [
       "obj.form.ta.nomu.meaning",
-      2557,
+      2563,
       43,
       0,
       2,
@@ -162442,7 +162545,7 @@
     ],
     [
       "obj.form.ta.nomu.writing",
-      2557,
+      2563,
       43,
       1,
       1,
@@ -162464,7 +162567,7 @@
     ],
     [
       "obj.form.ta.oyogu.meaning",
-      2558,
+      2564,
       43,
       0,
       2,
@@ -162490,7 +162593,7 @@
     ],
     [
       "obj.form.ta.oyogu.writing",
-      2558,
+      2564,
       43,
       1,
       1,
@@ -162516,7 +162619,7 @@
     ],
     [
       "obj.form.ta.hanasu.meaning",
-      2559,
+      2565,
       43,
       0,
       2,
@@ -162542,7 +162645,7 @@
     ],
     [
       "obj.form.ta.hanasu.writing",
-      2559,
+      2565,
       43,
       1,
       1,
@@ -162568,7 +162671,7 @@
     ],
     [
       "obj.form.ta.kau.meaning",
-      2560,
+      2566,
       43,
       0,
       2,
@@ -162590,7 +162693,7 @@
     ],
     [
       "obj.form.ta.kau.writing",
-      2560,
+      2566,
       43,
       1,
       1,
@@ -162612,7 +162715,7 @@
     ],
     [
       "obj.form.ta.miru.meaning",
-      2561,
+      2567,
       43,
       0,
       2,
@@ -162630,7 +162733,7 @@
     ],
     [
       "obj.form.ta.miru.writing",
-      2561,
+      2567,
       43,
       1,
       1,
@@ -162648,7 +162751,7 @@
     ],
     [
       "obj.form.ta.taberu.meaning",
-      2562,
+      2568,
       43,
       0,
       2,
@@ -162666,7 +162769,7 @@
     ],
     [
       "obj.form.ta.taberu.writing",
-      2562,
+      2568,
       43,
       1,
       1,
@@ -162684,7 +162787,7 @@
     ],
     [
       "obj.form.ta.suru.meaning",
-      2563,
+      2569,
       43,
       0,
       2,
@@ -162702,7 +162805,7 @@
     ],
     [
       "obj.form.ta.suru.writing",
-      2563,
+      2569,
       43,
       1,
       1,
@@ -162720,7 +162823,7 @@
     ],
     [
       "obj.form.ta.kuru.meaning",
-      2564,
+      2570,
       43,
       0,
       2,
@@ -162738,7 +162841,7 @@
     ],
     [
       "obj.form.ta.kuru.writing",
-      2564,
+      2570,
       43,
       1,
       1,
@@ -162756,7 +162859,7 @@
     ],
     [
       "obj.form.ta.iku.meaning",
-      2565,
+      2571,
       43,
       0,
       2,
@@ -162778,7 +162881,7 @@
     ],
     [
       "obj.form.ta.iku.writing",
-      2565,
+      2571,
       43,
       1,
       1,
@@ -190400,6 +190503,78 @@
           323
         ]
       ]
+    ],
+    [
+      null,
+      2515,
+      102,
+      0,
+      7,
+      null,
+      []
+    ],
+    [
+      null,
+      2516,
+      102,
+      0,
+      7,
+      null,
+      []
+    ],
+    [
+      null,
+      2517,
+      102,
+      0,
+      7,
+      null,
+      []
+    ],
+    [
+      null,
+      2518,
+      102,
+      0,
+      7,
+      null,
+      [
+        [
+          6494,
+          846
+        ],
+        [
+          6496,
+          846
+        ]
+      ]
+    ],
+    [
+      null,
+      2519,
+      102,
+      0,
+      7,
+      null,
+      [
+        [
+          6494,
+          846
+        ],
+        [
+          6496,
+          846
+        ]
+      ]
+    ],
+    [
+      null,
+      2520,
+      102,
+      0,
+      7,
+      null,
+      []
     ]
   ],
   "lessons": [
@@ -197990,8 +198165,8 @@
         ]
       ],
       [
-        2575,
-        2574
+        2581,
+        2580
       ],
       1,
       null,
@@ -198533,8 +198708,8 @@
         ]
       ],
       [
-        2593,
-        2588
+        2599,
+        2594
       ],
       1,
       null,
@@ -309147,7 +309322,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309208,7 +309383,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309293,7 +309468,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309348,7 +309523,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309403,7 +309578,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309458,7 +309633,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309513,7 +309688,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309567,7 +309742,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309621,7 +309796,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309675,7 +309850,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309733,7 +309908,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309772,7 +309947,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309826,7 +310001,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309869,7 +310044,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309912,7 +310087,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309955,7 +310130,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -309998,7 +310173,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -310020,12 +310195,14 @@
             [
               "independent.short-answer.f10.5.suggestion",
               10,
-              "audio.f10.5.take-a"
+              "audio.f10.5.take-a",
+              2
             ],
             [
               "independent.short-answer.f10.5.doubt",
               19,
-              "audio.f10.5.take-b"
+              "audio.f10.5.take-b",
+              2
             ]
           ]
         ]
@@ -310041,7 +310218,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -310084,7 +310261,7 @@
       "draft",
       null,
       {
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -310409,7 +310586,7 @@
           "commonCount": 6,
           "newsRankMedian": 22.5
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -310729,7 +310906,7 @@
           "commonCount": 6,
           "newsRankMedian": 12
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -311049,7 +311226,7 @@
           "commonCount": 6,
           "newsRankMedian": 22
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -311369,7 +311546,7 @@
           "commonCount": 6,
           "newsRankMedian": 13
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -311689,7 +311866,7 @@
           "commonCount": 6,
           "newsRankMedian": 12
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -312009,7 +312186,7 @@
           "commonCount": 6,
           "newsRankMedian": 3
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -312361,7 +312538,7 @@
           "commonCount": 6,
           "newsRankMedian": 32
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       },
       [
         6493
@@ -312684,7 +312861,7 @@
           "commonCount": 6,
           "newsRankMedian": 25.5
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -313004,7 +313181,7 @@
           "commonCount": 6,
           "newsRankMedian": 14
         },
-        "coverStatus": "pending-selection"
+        "coverStatus": "selected-preview"
       }
     ],
     [
@@ -313330,6 +313507,267 @@
     [
       "review.unit.ud.n5.d13.daily-life",
       66,
+      null
+    ],
+    [
+      "batch.f01.hiragana",
+      "F.01.1",
+      "Reconocer partículas y terminaciones",
+      null,
+      null,
+      "foundation",
+      [
+        [
+          0,
+          [
+            [
+              "independent.short-answer.f01.hiragana.01",
+              10
+            ],
+            [
+              "independent.short-answer.f01.hiragana.02",
+              10
+            ]
+          ]
+        ]
+      ],
+      null,
+      1,
+      null,
+      102,
+      "draft",
+      null,
+      {
+        "coverStatus": "pending-selection"
+      }
+    ],
+    [
+      "batch.f01.katakana",
+      "F.01.2",
+      "Reconocer préstamos, nombres y énfasis",
+      null,
+      null,
+      "foundation",
+      [
+        [
+          0,
+          [
+            [
+              "independent.short-answer.f01.katakana.01",
+              10
+            ],
+            [
+              "independent.short-answer.f01.katakana.02",
+              10
+            ],
+            [
+              "independent.short-answer.f01.katakana.03",
+              10
+            ],
+            [
+              "independent.short-answer.f01.katakana.04",
+              10
+            ],
+            [
+              "independent.short-answer.f01.katakana.05",
+              10
+            ],
+            [
+              "independent.short-answer.f01.katakana.06",
+              10
+            ],
+            [
+              "independent.short-answer.f01.katakana.07",
+              10
+            ],
+            [
+              "independent.short-answer.f01.katakana.08",
+              10
+            ]
+          ]
+        ]
+      ],
+      null,
+      1,
+      null,
+      102,
+      "draft",
+      null,
+      {
+        "coverStatus": "pending-selection"
+      }
+    ],
+    [
+      "batch.f01.kanji",
+      "F.01.3",
+      "Reconocer el componente léxico",
+      null,
+      null,
+      "foundation",
+      [
+        [
+          0,
+          [
+            [
+              "independent.short-answer.f01.kanji.01",
+              10
+            ],
+            [
+              "independent.short-answer.f01.kanji.02",
+              10
+            ]
+          ]
+        ]
+      ],
+      null,
+      1,
+      null,
+      102,
+      "draft",
+      null,
+      {
+        "coverStatus": "pending-selection"
+      }
+    ],
+    [
+      "batch.f01.mixed",
+      "F.01.4",
+      "Combinar caracteres y kana",
+      null,
+      null,
+      "foundation",
+      [
+        [
+          0,
+          [
+            [
+              "independent.short-answer.f01.mixed.01",
+              10
+            ],
+            [
+              "independent.short-answer.f01.mixed.02",
+              10
+            ],
+            [
+              "independent.short-answer.f01.mixed.03",
+              10
+            ],
+            [
+              "independent.short-answer.f01.mixed.04",
+              10
+            ]
+          ]
+        ]
+      ],
+      null,
+      1,
+      null,
+      102,
+      "draft",
+      null,
+      {
+        "coverStatus": "pending-selection"
+      }
+    ],
+    [
+      "batch.f01.reading-aids",
+      "F.01.5",
+      "Distinguir apoyos de lectura",
+      null,
+      null,
+      "foundation",
+      [
+        [
+          0,
+          [
+            [
+              "independent.short-answer.f01.reading-aids.01",
+              10
+            ],
+            [
+              "independent.short-answer.f01.reading-aids.02",
+              10
+            ],
+            [
+              "independent.short-answer.f01.reading-aids.03",
+              10
+            ],
+            [
+              "independent.short-answer.f01.reading-aids.04",
+              10
+            ]
+          ]
+        ]
+      ],
+      null,
+      1,
+      null,
+      102,
+      "draft",
+      null,
+      {
+        "coverStatus": "pending-selection"
+      }
+    ],
+    [
+      "batch.f01.modalities",
+      "F.01.6",
+      "Distinguir las habilidades",
+      null,
+      null,
+      "foundation",
+      [
+        [
+          0,
+          [
+            [
+              "independent.short-answer.f01.modalities.01",
+              10
+            ],
+            [
+              "independent.short-answer.f01.modalities.02",
+              10
+            ],
+            [
+              "independent.short-answer.f01.modalities.03",
+              10
+            ],
+            [
+              "independent.short-answer.f01.modalities.04",
+              10
+            ],
+            [
+              "independent.short-answer.f01.modalities.05",
+              10
+            ],
+            [
+              "independent.short-answer.f01.modalities.06",
+              10
+            ],
+            [
+              "independent.short-answer.f01.modalities.07",
+              10
+            ],
+            [
+              "independent.short-answer.f01.modalities.08",
+              10
+            ]
+          ]
+        ]
+      ],
+      null,
+      1,
+      null,
+      102,
+      "draft",
+      null,
+      {
+        "coverStatus": "pending-selection"
+      }
+    ],
+    [
+      "review.unit.ud.fund.writing-functions",
+      102,
       null
     ]
   ],
@@ -314524,8 +314962,9 @@
         96
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -314935,8 +315374,9 @@
         129
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -315179,8 +315619,9 @@
         147
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -315262,8 +315703,9 @@
         151
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -315325,8 +315767,9 @@
         157
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -315396,8 +315839,9 @@
         160
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -318215,8 +318659,9 @@
         543
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322482,8 +322927,9 @@
         496
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322512,8 +322958,9 @@
         498
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322542,8 +322989,9 @@
         500
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322572,8 +323020,9 @@
         502
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322602,8 +323051,9 @@
         504
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322632,8 +323082,9 @@
         506
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322662,8 +323113,9 @@
         508
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322692,8 +323144,9 @@
         510
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322722,8 +323175,9 @@
         512
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322752,8 +323206,9 @@
         514
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322782,8 +323237,9 @@
         516
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322812,8 +323268,9 @@
         518
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322842,8 +323299,9 @@
         520
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322872,8 +323330,9 @@
         522
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322902,8 +323361,9 @@
         524
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322932,8 +323392,9 @@
         526
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322962,8 +323423,9 @@
         528
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -322992,8 +323454,9 @@
         530
       ],
       {
-        "status": "pending-selection",
-        "unique": true
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
       },
       {
         "status": "draft"
@@ -323020,6 +323483,92 @@
       ],
       [
         532
+      ],
+      {
+        "status": "selected-preview",
+        "unique": true,
+        "mediaId": null
+      },
+      {
+        "status": "draft"
+      },
+      null,
+      null
+    ],
+    [
+      "ud.fund.writing-functions",
+      "Cómo funciona la escritura japonesa",
+      "foundation",
+      null,
+      [
+        [
+          "part.f01.hiragana",
+          "F.01.1",
+          "temario-01-fundamentos.md#F-01",
+          null,
+          "implemented",
+          [
+            545
+          ]
+        ],
+        [
+          "part.f01.katakana",
+          "F.01.2",
+          "temario-01-fundamentos.md#F-01",
+          null,
+          "implemented",
+          [
+            546
+          ]
+        ],
+        [
+          "part.f01.kanji",
+          "F.01.3",
+          "temario-01-fundamentos.md#F-01",
+          null,
+          "implemented",
+          [
+            547
+          ]
+        ],
+        [
+          "part.f01.mixed",
+          "F.01.4",
+          "temario-01-fundamentos.md#F-01",
+          null,
+          "implemented",
+          [
+            548
+          ]
+        ],
+        [
+          "part.f01.reading-aids",
+          "F.01.5",
+          "temario-01-fundamentos.md#F-01",
+          null,
+          "implemented",
+          [
+            549
+          ]
+        ],
+        [
+          "part.f01.modalities",
+          "F.01.6",
+          "temario-01-fundamentos.md#F-01",
+          null,
+          "implemented",
+          [
+            550
+          ]
+        ]
+      ],
+      [
+        545,
+        546,
+        547,
+        548,
+        549,
+        550
       ],
       {
         "status": "pending-selection",
@@ -323474,7 +324023,13 @@
     526,
     528,
     530,
-    532
+    532,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550
   ],
   "responseSpecs": [
     {

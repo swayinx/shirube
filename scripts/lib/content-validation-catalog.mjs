@@ -47,7 +47,7 @@ export async function validationCatalogInputs(root) {
   const courseSources = entries
     .filter(entry => entry.isFile() && (entry.name.endsWith('.ts') || entry.name.endsWith('.json')))
     .map(entry => `src/course/${entry.name}`);
-  return [...courseSources, 'src/generated/curriculum-index.json', 'src/content/lexicon-pool.generated.json', 'scripts/lib/content-validation-catalog.mjs', 'scripts/generate-validation-catalog.mjs']
+  return [...courseSources, 'src/generated/curriculum-index.json', 'src/content/lexicon-pool.generated.json', 'src/content/item-roles.json', 'scripts/lib/content-validation-catalog.mjs', 'scripts/generate-validation-catalog.mjs']
     .sort();
 }
 

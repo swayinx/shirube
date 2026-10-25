@@ -8,7 +8,7 @@ const supportedModalities = reviewPolicy.supportedModalities as Record<Objective
 const responseSpecs = reviewPolicy.responseSpecs as Record<Objective['dimension'], Task['responseSpec']>;
 const unsupportedReviewExemptions = new Set<Objective['dimension']>(reviewPolicy.unsupportedReviewExemptions as Objective['dimension'][]);
 const compatibleResponse = (kind: ReviewTaskKind, response: Task['responseSpec'], objective: Objective) => response.input === 'keyboard' && (
-  kind === 'short-answer' ? shortAnswerResponseSupported(response, objective.dimension === 'written-structure-retrieval')
+  kind === 'short-answer' ? shortAnswerResponseSupported(response, objective.dimension === 'written-structure-retrieval' || objective.dimension === 'orthographic-understanding')
     : kind === 'reading' ? response.language === 'ja' && response.system === 'romaji'
     : kind === 'meaning' ? response.language === 'es' && response.system === 'free-text'
       : response.language === 'ja' && (response.system === 'hiragana' || response.system === 'katakana')

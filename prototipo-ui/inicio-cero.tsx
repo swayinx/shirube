@@ -1,4 +1,4 @@
-import { listeningPracticeHeading } from '../src/course/response-contract';
+import { practiceHeadingForDimension } from '../src/course/response-contract';
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, Home, Layers, ListTree, Menu, RotateCcw, Settings, X } from 'lucide-react';
 import { evaluateAttempt, independent, itemFor, lessons, activeLesson, nextTask, objectiveForTask } from './beginner-course';
@@ -194,7 +194,7 @@ export default function BeginnerApp() {
           </>}
 
           {page==='estudio'&&!studyBlocked&&session.phase==='practice'&&<>
-            <Title label={`${lesson.reference} · ${lesson.review?'REPASA':'PRACTICA'}`} title={session.feedback?'Tu resultado.':objectiveForTask(task).dimension==='listening-comprehension'?listeningPracticeHeading:task.kind==='meaning'?'¿Qué significa esta palabra?':writing?'Del significado a la palabra.':item.meaning?'Lee esta palabra.':'Reconoce este signo.'}><a className="text-link" href="#inicio"><ArrowLeft size={16}/>Pausar</a></Title>
+            <Title label={`${lesson.reference} · ${lesson.review?'REPASA':'PRACTICA'}`} title={session.feedback?'Tu resultado.':practiceHeadingForDimension(objectiveForTask(task).dimension)??(task.kind==='meaning'?'¿Qué significa esta palabra?':writing?'Del significado a la palabra.':item.meaning?'Lee esta palabra.':'Reconoce este signo.')}><a className="text-link" href="#inicio"><ArrowLeft size={16}/>Pausar</a></Title>
             <div className="beginner-task-progress"><span>{lesson.title}</span><span>Ronda {practiceWindow.number} de {practiceWindow.count} · Pregunta {practiceWindow.position} de {practiceWindow.size}</span><progress aria-label="Avance de preguntas en esta ronda" value={practiceWindow.position-1} max={practiceWindow.size}/></div>
             <Suspense fallback={<p role="status">Abriendo la práctica…</p>}><BeginnerPractice key={`${lesson.id}:${task.id}:${session.round}`} session={session} lesson={lesson} task={task} access={courseAccess.access} ready={!storage.loading&&!storage.blocked} setSession={setSession} onAdvance={advance}/></Suspense>
           </>}

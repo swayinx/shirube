@@ -1,6 +1,6 @@
 import { catalogIndex, teachingIndex, unitRequirementsIndex } from './course-shards';
 import { buildUnitReviews } from './review-catalog';
-import { shortAnswerResponseSupported } from './response-contract';
+import { validateTaskResponseContract } from './response-contract';
 import { textRefForTask } from './texts';
 import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson, ModalityRequirement, Objective, ResponseSpec, Task } from './catalog';
 export type * from './catalog';
@@ -255,37 +255,14 @@ export function itemFor(id: string): Item {
   if (!item) throw new RangeError(`Unknown course item: ${id}`);
   return item;
 }
-export function inputModeForResponse(spec: ResponseSpec): 'latin' | 'hiragana' | 'katakana' {
-  if (spec.input !== 'keyboard') throw new Error(`Unsupported response input: ${spec.input}`);
-  if (spec.system === 'romaji' || spec.system === 'free-text') return 'latin';
-  if (spec.system === 'hiragana' || spec.system === 'katakana') return spec.system;
-  throw new Error(`Unsupported keyboard response system: ${spec.system}`);
-}
+export { inputModeForResponse } from './response-contract';
 export function objectiveForTask(task: Task): Objective {
   const objective = objectiveById.get(task.objectiveId);
   if (!objective) throw new RangeError(`Unknown objective for task: ${task.objectiveId}`);
   return objective;
 }
 export function validateTaskContract(task: Task): void {
-  if (task.payloadLoading === 'deferred') return;
-  inputModeForResponse(task.responseSpec);
-  if (task.kind === 'short-answer' && (!task.prompt?.trim() || !Array.isArray(task.acceptedAnswers) || !task.acceptedAnswers.length || task.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${task.id}`);
-  if (task.kind === 'open-response' && (!task.prompt?.trim() || !task.stimulus?.trim() || !task.rubricRef?.trim() || !task.modelAnswer?.trim() || !Array.isArray(task.selfCheckCriteria) || !task.selfCheckCriteria.length || task.selfCheckCriteria.some(value => typeof value !== 'string' || !value.trim()) || task.acceptedAnswers !== undefined || task.responseSpec.input !== 'keyboard' || task.responseSpec.language !== 'ja' || task.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric, model answer, self-check criteria, and Japanese keyboard free text: ${task.id}`);
-  const objective = objectiveForTask(task);
-  if (task.audioRef && objective.dimension !== 'listening-comprehension') throw new TypeError(`Audio references require a listening objective: ${task.id}`);
-  const compatible = objective.itemId === task.itemId && (
-    task.kind === 'reading'
-      ? objective.dimension === 'kana-decoding' && objective.modality === 'reading' && task.responseSpec.language === 'ja' && task.responseSpec.system === 'romaji'
-      : task.kind === 'writing'
-        ? objective.dimension === 'written-form-production' && objective.modality === 'written-production' && task.responseSpec.language === 'ja' && ['hiragana', 'katakana'].includes(task.responseSpec.system)
-        : task.kind === 'meaning'
-          ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text'
-          : task.kind === 'short-answer'
-            ? objective.dimension === 'listening-comprehension' && objective.modality === 'listening'
-              ? task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text' && task.responseSpec.input === 'keyboard' && (!!task.audioRef?.trim() || !!task.textRef?.trim()) && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
-              : (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(task.responseSpec, objective.dimension === 'written-structure-retrieval') && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
-            : task.kind === 'open-response' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production'));
-  if (!compatible) throw new TypeError(`Task response/objective mismatch: ${task.id}`);
+  validateTaskResponseContract(task, objectiveForTask);
 }
 
 const reviewScopes: EditorialReviewScope[] = ['objective', 'prerequisites', 'form', 'reading', 'meaning', 'structure', 'source'];

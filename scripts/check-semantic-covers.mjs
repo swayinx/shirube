@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const planPath = path.join(root, 'src/course/cover-plan.json');
-const knownKinds = new Set(['unit-overview', 'kana-detail', 'lexical-scene', 'pattern-scene']);
+const knownKinds = new Set(['unit-overview', 'kana-detail', 'lexical-scene', 'pattern-scene', 'phonetic-scene']);
 const sorted = values => [...values].sort();
 const same = (left, right) => JSON.stringify(sorted(left)) === JSON.stringify(sorted(right));
 const isIdList = value => Array.isArray(value) && value.every(id => typeof id === 'string' && id.trim()) && new Set(value).size === value.length;
@@ -57,15 +57,16 @@ export function validateSemanticCovers(course, plan, resources) {
     prior.push(cover);
     coversByTarget.set(cover.targetId, prior);
     if (cover.status === 'pending') {
-      if (cover.kind !== undefined || cover.kanaItemIds !== undefined || cover.patternItemIds !== undefined || cover.wordItemIds !== undefined || cover.focusItemId !== undefined) {
+      if (cover.kind !== undefined || cover.kanaItemIds !== undefined || cover.patternItemIds !== undefined || cover.formItemIds !== undefined || cover.wordItemIds !== undefined || cover.phoneticItemIds !== undefined || cover.focusItemId !== undefined || cover.phoneticFocus !== undefined) {
         fail(where, 'una portada pendiente no declara arte ni selección de contenido');
       }
       continue;
     }
     if (cover.status !== undefined && cover.status !== 'selected') fail(where, 'status debe ser selected o pending');
     if (!knownKinds.has(cover.kind)) fail(where, 'kind desconocido');
-    if (!isIdList(cover.kanaItemIds) || !isIdList(cover.wordItemIds) || (cover.patternItemIds !== undefined && !isIdList(cover.patternItemIds))) fail(where, 'kanaItemIds, patternItemIds y wordItemIds deben ser listas de IDs únicas');
+    if (!isIdList(cover.kanaItemIds) || !isIdList(cover.wordItemIds) || (cover.patternItemIds !== undefined && !isIdList(cover.patternItemIds)) || (cover.formItemIds !== undefined && !isIdList(cover.formItemIds)) || (cover.phoneticItemIds !== undefined && !isIdList(cover.phoneticItemIds))) fail(where, 'las listas de contenido deben contener IDs únicos');
     if (cover.focusItemId !== undefined && (typeof cover.focusItemId !== 'string' || !cover.focusItemId.trim())) fail(where, 'focusItemId debe ser un ID no vacío');
+    if (cover.phoneticFocus !== undefined && (!cover.phoneticFocus || typeof cover.phoneticFocus !== 'object' || typeof cover.phoneticFocus.itemId !== 'string' || !cover.phoneticFocus.itemId.trim() || typeof cover.phoneticFocus.form !== 'string' || !cover.phoneticFocus.form.trim())) fail(where, 'phoneticFocus requiere itemId y form no vacíos');
 
     const target = expected.get(cover.targetId);
     if (!target) continue;
@@ -75,7 +76,7 @@ export function validateSemanticCovers(course, plan, resources) {
       if (assignedId !== `cover.reference.${cover.id}`) fail(where, `la portada seleccionada debe estar asignada al destino ${cover.targetId}`);
     }
     if (cover.kind === 'unit-overview' && !isUnit) fail(where, 'unit-overview solo corresponde a unidad');
-    if (cover.kind !== 'unit-overview' && isUnit) fail(where, 'una unidad requiere unit-overview');
+    if (cover.kind !== 'unit-overview' && cover.kind !== 'phonetic-scene' && isUnit) fail(where, 'una unidad requiere unit-overview o phonetic-scene');
     if (cover.kind === 'kana-detail' && !cover.focusItemId) fail(where, 'kana-detail requiere focusItemId');
     if (cover.kind !== 'kana-detail' && cover.focusItemId) fail(where, 'focusItemId solo se usa en kana-detail');
 
@@ -90,8 +91,10 @@ export function validateSemanticCovers(course, plan, resources) {
     const allowedItems = isUnit && cover.kind === 'unit-overview' ? overviewItems : relevantItems;
     const kanaIds = Array.isArray(cover.kanaItemIds) ? cover.kanaItemIds : [];
     const patternIds = Array.isArray(cover.patternItemIds) ? cover.patternItemIds : [];
+    const formIds = Array.isArray(cover.formItemIds) ? cover.formItemIds : [];
     const wordIds = Array.isArray(cover.wordItemIds) ? cover.wordItemIds : [];
-    const allIds = [...kanaIds, ...patternIds, ...wordIds];
+    const phoneticIds = Array.isArray(cover.phoneticItemIds) ? cover.phoneticItemIds : [];
+    const allIds = [...kanaIds, ...patternIds, ...formIds, ...wordIds, ...phoneticIds];
     if (new Set(allIds).size !== allIds.length) fail(where, 'un mismo ítem no puede repetirse entre listas de contenido');
     if (!allIds.length) fail(where, 'la cubierta debe vincularse a contenido real');
     for (const itemId of kanaIds) {
@@ -109,16 +112,38 @@ export function validateSemanticCovers(course, plan, resources) {
       else if (!itemId.startsWith('pattern.') && !itemId.startsWith('pat.')) fail(where, `${itemId} no es ID de patrón`);
       if (!relevantItems.has(itemId)) fail(where, `${itemId} no pertenece al destino ni a su unidad`);
     }
+    for (const itemId of formIds) {
+      if (!itemsById.has(itemId)) fail(where, `forma inexistente: ${itemId}`);
+      else if (!itemId.startsWith('form.')) fail(where, `${itemId} no es ID de forma gramatical`);
+      if (!allowedItems.has(itemId)) fail(where, `${itemId} no pertenece al destino ni a su unidad`);
+    }
+    for (const itemId of phoneticIds) {
+      const item = itemsById.get(itemId);
+      if (!item) fail(where, `estímulo fonético inexistente: ${itemId}`);
+      else if (item.contentRole !== 'phonetic-stimulus') fail(where, `${itemId} no declara contentRole phonetic-stimulus`);
+      if (!allowedItems.has(itemId)) fail(where, `${itemId} no pertenece al destino ni a sus componentes curriculares`);
+    }
+    if (cover.phoneticFocus !== undefined) {
+      const { itemId, form } = cover.phoneticFocus ?? {};
+      const item = itemsById.get(itemId);
+      if (cover.kind !== 'phonetic-scene' || !phoneticIds.includes(itemId)) fail(where, 'phoneticFocus debe apuntar a un estímulo de la misma cubierta');
+      else if (item?.contentRole !== 'phonetic-stimulus' || !item.form?.includes(form)) fail(where, 'phoneticFocus debe ser un tramo literal de la forma del estímulo');
+    }
     if (cover.kind === 'unit-overview') {
       const editorialIds = target.unit.editorialIds ?? target.unit.parts?.map(part => part.editorialId) ?? [];
       const kanaRow = editorialIds.length > 0 && editorialIds.every(id => /^F\.0[1-6](?:\.|$)/.test(id));
       if (kanaRow) {
         if (!kanaIds.length || wordIds.length || patternIds.length) fail(where, 'una fila F.01–F.06 enfoca sus kana, sin referentes léxicos ni patrones');
       } else {
-        if (wordIds.length < 2 || wordIds.length > 4) fail(where, 'un panorama no-kana requiere 2–4 referentes léxicos reales');
-        const kanjiWords = wordIds.some(id => /\p{Script=Han}/u.test(itemsById.get(id)?.form ?? ''));
-        if (!kanaIds.length && !patternIds.length && !kanjiWords) fail(where, 'un panorama no-kana necesita trazos kana/patrón o referentes léxicos con kanji');
-        if (kanaIds.length + patternIds.length > 5) fail(where, 'un panorama mixto admite hasta 5 glifos de kana/patrón');
+        const structuralIds = patternIds.length + formIds.length;
+        if (wordIds.length) {
+          if (wordIds.length < 2 || wordIds.length > 4) fail(where, 'un panorama no-kana con léxico requiere 2–4 referentes reales');
+          const kanjiWords = wordIds.some(id => /\p{Script=Han}/u.test(itemsById.get(id)?.form ?? ''));
+          if (!kanaIds.length && !patternIds.length && !formIds.length && !kanjiWords) fail(where, 'un panorama no-kana necesita trazos kana/patrón o referentes léxicos con kanji');
+        } else if (kanaIds.length || structuralIds < 2 || structuralIds > 5) {
+          fail(where, 'un panorama estructural sin léxico requiere 2–5 patrones/formas reales');
+        }
+        if (kanaIds.length + structuralIds > 5) fail(where, 'un panorama mixto admite hasta 5 glifos de kana/patrón/forma');
       }
     } else if (cover.kind === 'kana-detail') {
       if (kanaIds.length < 1 || kanaIds.length > 5 || wordIds.length || patternIds.length) fail(where, 'kana-detail enfoca entre 1 y 5 kana de la lección');
@@ -126,8 +151,12 @@ export function validateSemanticCovers(course, plan, resources) {
     } else if (cover.kind === 'lexical-scene') {
       if (wordIds.length < 1 || wordIds.length > 3 || kanaIds.length > 4 || patternIds.length > 3) fail(where, 'lexical-scene requiere 1–3 palabras y admite glifos kana/patrón de la misma lección');
     } else if (cover.kind === 'pattern-scene') {
-      if (patternIds.length < 1 || patternIds.length > 3 || wordIds.length > 3 || kanaIds.length > 4) fail(where, 'pattern-scene requiere 1–3 patrones y admite hasta 3 referentes y 4 kana de la misma lección');
+      if (patternIds.length + formIds.length < 1 || patternIds.length + formIds.length > 3 || wordIds.length > 3 || kanaIds.length > 4) fail(where, 'pattern-scene requiere 1–3 patrones/formas y admite hasta 3 referentes y 4 kana de la misma lección');
+    } else if (cover.kind === 'phonetic-scene') {
+      if (phoneticIds.length < 1 || phoneticIds.length > 12 || kanaIds.length || patternIds.length || formIds.length || wordIds.length) fail(where, 'phonetic-scene requiere 1–12 estímulos fonéticos escritos y no admite listas léxicas/paralelas');
     }
+    if (cover.kind !== 'phonetic-scene' && (phoneticIds.length || cover.phoneticFocus !== undefined)) fail(where, 'phoneticItemIds y phoneticFocus solo se usan en phonetic-scene');
+    if (formIds.length && !['unit-overview', 'pattern-scene'].includes(cover.kind)) fail(where, 'formItemIds solo se usan en panoramas estructurales o escenas de patrón');
   }
 
   const expectedTargets = new Set(expected.keys());
@@ -151,7 +180,7 @@ export function validateSemanticCovers(course, plan, resources) {
     const cover = plan.covers.find(candidate => candidate?.id === planId);
     if (!cover) { fail(`media:${resource.id ?? 'sin-id'}`, `semantic.planId sin plan: ${String(planId)}`); continue; }
     const where = `media:${resource.id ?? 'sin-id'}`;
-    const linkedItems = [...(cover.kanaItemIds ?? []), ...(cover.patternItemIds ?? []), ...(cover.wordItemIds ?? [])];
+    const linkedItems = [...(cover.kanaItemIds ?? []), ...(cover.patternItemIds ?? []), ...(cover.formItemIds ?? []), ...(cover.wordItemIds ?? []), ...(cover.phoneticItemIds ?? [])];
     if (resource.kind !== 'image') fail(where, 'una cubierta semántica debe ser image');
     if (semantic.relation !== cover.kind) fail(where, 'semantic.relation no coincide con kind del plan');
     if (!same(semantic.itemIds ?? [], linkedItems)) fail(where, 'semantic.itemIds no coincide con los IDs de contenido del plan');

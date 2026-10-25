@@ -137,7 +137,7 @@ try {
       const speakerId = Number(url.searchParams.get('speaker'));
       const text = url.searchParams.get('text');
       response.setHeader('content-type', 'application/json');
-      response.end(JSON.stringify({ text, speaker: speakerId, speedScale: 1, pitchScale: 0, intonationScale: 1, volumeScale: 1, prePhonemeLength: 0.1, postPhonemeLength: 0.1, outputSamplingRate: 24000, outputStereo: false, kana: text, accent_phrases:[{moras:[{vowel:'a',pitch:5,vowel_length:0.1},{vowel:'a',pitch:5.2,vowel_length:0.2}],is_interrogative:false}] }));
+      response.end(JSON.stringify({ text, speaker: speakerId, speedScale: 1, pitchScale: 0, intonationScale: 1, volumeScale: 1, prePhonemeLength: 0.1, postPhonemeLength: 0.1, outputSamplingRate: 24000, outputStereo: false, kana: text, accent_phrases:[{moras:[{vowel:'a',pitch:5,vowel_length:0.1},{vowel:'a',pitch:5.2,vowel_length:0.2}],pause_mora:{text:'、',vowel:'pau',pitch:0,vowel_length:0.15},is_interrogative:false}] }));
       return;
     }
     if (url.pathname === '/synthesis') {
@@ -246,7 +246,7 @@ try {
   assert(recordingMedia.itemIds.includes(recordingOwner),'El recurso mantiene la asociación al objetivo de contraste, además de su transcripción canónica.');
   const recordingCheck=await run(['--check','--id',recordingId],url);
   assert.equal(recordingCheck.status,0,recordingCheck.stderr||recordingCheck.stdout);
-  const control={moraPitchContour:['L','H'],terminalRise:true};
+  const control={moraPitchContour:['L','H'],terminalRise:true,terminalPauseMs:400};
   const query={accent_phrases:[{moras:[{pitch:5,vowel_length:0.1},{pitch:5.2,vowel_length:0.2},{pitch:0,vowel_length:0.3}],is_interrogative:false}]};
   applyTtsControl(query,{moraPitchContour:['L','H','L'],terminalRise:true});
   assert(query.accent_phrases[0].moras[0].pitch<query.accent_phrases[0].moras[1].pitch);
@@ -263,6 +263,7 @@ try {
   const actualQuery=synthesisRequests.at(-1).query;
   assert(actualQuery.accent_phrases[0].moras[0].pitch<actualQuery.accent_phrases[0].moras[1].pitch,'La consulta enviada al motor aplica el contorno.');
   assert.equal(actualQuery.accent_phrases.at(-1).is_interrogative,true);
+  assert.equal(actualQuery.postPhonemeLength,0.4,'terminalPauseMs se convierte a segundos en AudioQuery.postPhonemeLength.');
   const controlledMedia=JSON.parse(await readFile(catalogPath,'utf8')).resources.find(resource=>resource.id===controlledId);
   assert.deepEqual(controlledMedia.production.ttsControl,control);
   controlledEntry.ttsControl={moraPitchContour:['H']};await writeFile(referencePath,JSON.stringify(referenceTable));
@@ -274,7 +275,48 @@ try {
   assert.notEqual(invalidContour.status,0,'El contorno debe coincidir con las moras reales del motor.');
   assert.match(invalidContour.stderr,/labels for/u);
   assert.equal(synthesisRequests.length,beforeInvalidContour,'El contorno inválido no llega a síntesis.');
-  console.log(`Selección de audio: 2 IDs exactos deduplicados; voces explícita/fallback ${expectedFallbackSpeaker}; intersección level/domain/id procesa solo N4; N3/JSON/hash fuera del lote intactos; --check focal/global de solo lectura; negativos de nivel, dominio inexistente y selecciones vacías sin red/escritura; grabación humana sin síntesis y contornos TTS aplicados/invalidación/moras verificadas.`);
+  controlledEntry.ttsControl=control;
+  const phraseControlledId='audio.fixture.phrase-controls';
+  const phraseControl={accentPhraseControls:[{moraPitchSemitones:[0,1],moraVowelLengthMs:[null,600],terminalRise:false,pauseAfterMs:450}]};
+  referenceTable.entries.push({audioRef:phraseControlledId,itemId:recordingItem,transcript,productionMethod:'voicevox',plannedVoiceId:'2',ttsControl:phraseControl});
+  await writeFile(referencePath,JSON.stringify(referenceTable));
+  const phraseGenerated=await run(['--id',phraseControlledId],url);
+  assert.equal(phraseGenerated.status,0,phraseGenerated.stderr||phraseGenerated.stdout);
+  const phraseQuery=synthesisRequests.at(-1).query;
+  assert(Math.abs(phraseQuery.accent_phrases[0].moras[1].pitch-(5.2+Math.LN2/12))<1e-10,'moraPitchSemitones se convierte a pitch logarítmico del motor.');
+  assert.equal(phraseQuery.accent_phrases[0].moras[1].vowel_length,0.6,'moraVowelLengthMs se convierte a segundos.');
+  assert.equal(phraseQuery.accent_phrases[0].is_interrogative,false,'terminalRise se aplica a la frase indicada.');
+  assert.equal(phraseQuery.accent_phrases[0].pause_mora.vowel_length,0.45,'pauseAfterMs se aplica al pause_mora de esa frase.');
+  const beforeInvalidPause=synthesisRequests.length;
+  referenceTable.entries.at(-1).ttsControl.accentPhraseControls[0].pauseAfterMs=0;
+  await writeFile(referencePath,JSON.stringify(referenceTable));
+  const invalidPause=await run(['--id',phraseControlledId],url);
+  assert.notEqual(invalidPause.status,0,'Una pausa de cero milisegundos se rechaza.');
+  assert.match(invalidPause.stderr,/pauseAfterMs debe ser un entero entre 50 y 3000/u);
+  assert.equal(synthesisRequests.length,beforeInvalidPause,'Un control de pausa inválido no llega a síntesis.');
+  referenceTable.entries.at(-1).ttsControl.accentPhraseControls[0].pauseAfterMs=450;
+  await writeFile(referencePath,JSON.stringify(referenceTable));
+  const pauseId='audio.fixture.f09-terminal-pause',pauseItem='word.fixture.hon';
+  const indexPath=path.join(temp,'src/course/lesson-payloads/catalog-index.json');
+  const index=JSON.parse(await readFile(indexPath,'utf8'));
+  index.items.push([pauseItem,'ほん','ほん']);
+  await writeFile(indexPath,JSON.stringify(index));
+  await writeFile(path.join(temp,'src/content/audio-references/f09.json'),JSON.stringify({
+    schema:'shirube.audio-reference-table.v1',level:'N5',domainId:'fixture-recording',transcriptField:'form',
+    entries:[{audioRef:pauseId,itemId:pauseItem,transcript:'ほん',productionMethod:'voicevox',plannedVoiceId:'2',ttsControl:{terminalPauseMs:400}}],
+  }));
+  const pauseGenerated=await run(['--id',pauseId],url);
+  assert.equal(pauseGenerated.status,0,pauseGenerated.stderr||pauseGenerated.stdout);
+  assert.equal(synthesisRequests.at(-1).query.postPhonemeLength,0.4,'F09: terminalPauseMs=400 llega al AudioQuery de ほん.');
+  const beforeBadTerminal=synthesisRequests.length;
+  const pauseTable=JSON.parse(await readFile(path.join(temp,'src/content/audio-references/f09.json'),'utf8'));
+  pauseTable.entries[0].ttsControl.terminalPauseMs=3_001;
+  await writeFile(path.join(temp,'src/content/audio-references/f09.json'),JSON.stringify(pauseTable));
+  const badTerminal=await run(['--id',pauseId],url);
+  assert.notEqual(badTerminal.status,0,'F09 rechaza pausas terminales fuera de rango.');
+  assert.match(badTerminal.stderr,/terminalPauseMs debe ser un entero entre 50 y 3000/u);
+  assert.equal(synthesisRequests.length,beforeBadTerminal,'Una pausa terminal inválida no llega a síntesis.');
+  console.log(`Selección de audio: IDs exactos y filtros conservados; grabación humana sigue bloqueada sin motor; controles globales y por frase aplican pitch, duración, interrogación y pausas; F09 ほん terminalPauseMs=400 llega a postPhonemeLength=0.4; pausas inválidas se rechazan antes de síntesis.`);
 } finally {
   if (server) await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });

@@ -1,3 +1,5 @@
+import nonLexicalItemRoles from './item-roles.json';
+import type { ItemContentRole } from '../course/catalog';
 import { sameLexicalDecision, validateLexicalResolution } from './lexical-resolution';
 import { contentEntryObjectiveIds } from './entry-objectives';
 import { densityEntryRoleIssue, productionDensityIssues, productionLessonKinds } from './production-density';
@@ -105,7 +107,7 @@ export type GrammarBatch = { schema: 1; domainId: string; level: ContentLevel; u
 export type TextBatch = { schema: 1; domainId: string; batchId: string; level: ContentLevel; passages: Array<Record<string, unknown>> };
 export type ContentBatchFile = { file: string; data: unknown };
 export type CatalogSnapshot = {
-  items: Array<{ contentRole?: 'phonetic-stimulus'; id: string; form: string; forms?: string[]; reading?: string; readings?: string[] }>;
+  items: Array<{ contentRole?: ItemContentRole; id: string; form: string; forms?: string[]; reading?: string; readings?: string[] }>;
   objectiveIds?: string[];
   lessonIds: string[];
   unitIds: string[];
@@ -609,7 +611,7 @@ export function validateContentBatchSet(
   const canonicalIds = new Set([...catalog.items.map(item => item.id), ...(catalog.objectiveIds ?? []), ...catalog.lessonIds, ...catalog.unitIds]);
   const itemForms = new Map<string, string[]>();
   for (const item of catalog.items) {
-    if (item.contentRole === 'phonetic-stimulus') continue;
+    if (item.contentRole && Object.hasOwn(nonLexicalItemRoles, item.contentRole)) continue;
     for (const form of [item.form, ...(item.forms ?? [])]) if (form) itemForms.set(form, [...(itemForms.get(form) ?? []), item.id]);
   }
   const domainOrder = new Map([...lexByDomain.keys()].map((id, index) => [id, index]));

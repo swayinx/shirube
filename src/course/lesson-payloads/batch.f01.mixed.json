@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f01.mixed",
+  "lessonContent": {
+    "intro": "Observa las funciones y los ejemplos antes de responder sin el modelo.",
+    "note": "Las respuestas comprueban conceptos de escritura; no acreditan lectura de palabras, pronunciación, trazo ni manejo de un teclado japonés."
+  },
+  "items": [
+    {
+      "id": "pattern.f01.mixed",
+      "contentRole": "instructional-stimulus",
+      "form": "食べる・読みます",
+      "reading": "たべる、よみます",
+      "meaning": "Escritura mixta y okurigana",
+      "context": "La escritura japonesa combina kanji y kana dentro de un texto y también dentro de una palabra. En 食べる, 食 es kanji y べる son kana que lo acompañan. En 読みます, 読 es kanji y みます lo acompaña.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f01.mixed.01",
+      "itemId": "pattern.f01.mixed",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.mixed.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Dentro de 食べる, ¿cómo se llaman los kana べる que acompañan al kanji en esa palabra?",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "okurigana",
+        "kana okurigana"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.mixed.02",
+      "itemId": "pattern.f01.mixed",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.mixed.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Dentro de 読みます, nombra la función gráfica de みます como kana que acompañan al kanji en esa palabra.",
+      "stimulus": "Situación de uso 2",
+      "acceptedAnswers": [
+        "okurigana",
+        "kana okurigana"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.mixed.03",
+      "itemId": "pattern.f01.mixed",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.mixed.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Una frase combina kanji y kana, en vez de emplear un único sistema. ¿Cómo llamamos a esta combinación en el texto?",
+      "stimulus": "Situación de uso 3",
+      "acceptedAnswers": [
+        "escritura mixta",
+        "escritura mixta japonesa",
+        "combinación de kanji y kana",
+        "mezcla de kanji y kana"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.mixed.04",
+      "itemId": "pattern.f01.mixed",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.mixed.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "El texto utiliza 漢字 junto a ひらがな y カタカナ. Nombra esta organización general de la escritura.",
+      "stimulus": "Situación de uso 4",
+      "acceptedAnswers": [
+        "escritura mixta",
+        "escritura mixta japonesa",
+        "combinación de kanji y kana",
+        "mezcla de kanji y kana"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f01.mixed.orthographic-understanding",
+      "itemId": "pattern.f01.mixed",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pattern.f01.hiragana.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        },
+        {
+          "objectiveId": "obj.pattern.f01.kanji.orthographic-understanding",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f01.mixed",
+    "steps": [
+      {
+        "id": "f01.mixed.model",
+        "kind": "explanation",
+        "title": "Escritura mixta y okurigana",
+        "paragraphs": [
+          "La escritura japonesa combina kanji y kana dentro de un texto y también dentro de una palabra. En 食べる, 食 es kanji y べる son kana que lo acompañan. En 読みます, 読 es kanji y みます lo acompaña.",
+          "Los kana que se escriben a continuación de un kanji dentro de ciertas palabras se llaman okurigana. Ayudan a representar la palabra y sus formas. No son lo mismo que las pequeñas guías de lectura llamadas furigana, ni debe suponerse que todo hiragana después de un kanji sea okurigana: una partícula puede ser otra unidad."
+        ],
+        "itemIds": [
+          "pattern.f01.mixed"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f01.mixed.orthographic-understanding"
+        ],
+        "examples": [
+          {
+            "id": "example.f01.mixed",
+            "itemId": "pattern.f01.mixed",
+            "context": "Los kana que se escriben a continuación de un kanji dentro de ciertas palabras se llaman okurigana. Ayudan a representar la palabra y sus formas. No son lo mismo que las pequeñas guías de lectura llamadas furigana, ni debe suponerse que todo hiragana después de un kanji sea okurigana: una partícula puede ser otra unidad.",
+            "audioRef": "audio.f01.model.mixed",
+            "transcript": "たべる、よみます"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f01.editorial",
+        "title": "Temario propio: funciones de las escrituras",
+        "url": "temario-01-fundamentos.md#F-01",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance F.01.1–F.01.6; explicaciones y preguntas originales."
+        ]
+      },
+      {
+        "id": "source.f01.jf",
+        "title": "Japan Foundation: introducción a escritura y apoyo romaji",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Distingue los sistemas escritos, el apoyo de romaji y la práctica separada de entrada. No se copian ejercicios ni ilustraciones."
+        ]
+      },
+      {
+        "id": "source.f01.bunka",
+        "title": "Bunka: handbook, Japanese Characters",
+        "url": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kyoiku/handbook/pdf/en_zensho.pdf",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Referencia de las funciones de kanji/kana; ejemplos y redacción de Shirube."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Autoría original; revisión editorial humana pendiente."
+    }
+  }
+}

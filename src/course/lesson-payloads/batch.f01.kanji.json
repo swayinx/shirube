@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f01.kanji",
+  "lessonContent": {
+    "intro": "Observa las funciones y los ejemplos antes de responder sin el modelo.",
+    "note": "Las respuestas comprueban conceptos de escritura; no acreditan lectura de palabras, pronunciación, trazo ni manejo de un teclado japonés."
+  },
+  "items": [
+    {
+      "id": "pattern.f01.kanji",
+      "contentRole": "instructional-stimulus",
+      "form": "漢字",
+      "reading": "かんじ",
+      "meaning": "Kanji: forma, palabra y significado",
+      "context": "Los kanji son caracteres que participan en la escritura de palabras y compuestos. Contribuyen a distinguir palabras y significados; su lectura depende del vocabulario y del contexto. Un carácter no equivale siempre a una sola palabra ni a un único sonido.",
+      "source": "temario-01-fundamentos.md#F-01",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f01.kanji.01",
+      "itemId": "pattern.f01.kanji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.kanji.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En 山へ, el carácter 山 aporta el componente léxico y へ es kana. ¿Cómo se llama la escritura de 山?",
+      "stimulus": "Situación de uso 1",
+      "acceptedAnswers": [
+        "kanji",
+        "caracteres kanji"
+      ]
+    },
+    {
+      "id": "independent.short-answer.f01.kanji.02",
+      "itemId": "pattern.f01.kanji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f01.kanji.orthographic-understanding",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En 食べる, 食 es el carácter que se combina con kana. Nombra la escritura de 食.",
+      "stimulus": "Situación de uso 2",
+      "acceptedAnswers": [
+        "kanji",
+        "caracteres kanji"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f01.kanji.orthographic-understanding",
+      "itemId": "pattern.f01.kanji",
+      "unitId": "ud.fund.writing-functions",
+      "modality": "reading",
+      "dimension": "orthographic-understanding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f01.kanji",
+    "steps": [
+      {
+        "id": "f01.kanji.model",
+        "kind": "explanation",
+        "title": "Kanji: forma, palabra y significado",
+        "paragraphs": [
+          "Los kanji son caracteres que participan en la escritura de palabras y compuestos. Contribuyen a distinguir palabras y significados; su lectura depende del vocabulario y del contexto. Un carácter no equivale siempre a una sola palabra ni a un único sonido.",
+          "山 aparece en palabras relacionadas con montaña y 食 participa en 食べる. Reconocer que son kanji no demuestra que ya sepamos leer esas palabras. Al aprender vocabulario se estudian juntas la forma, la lectura y el significado de cada palabra."
+        ],
+        "itemIds": [
+          "pattern.f01.kanji"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f01.kanji.orthographic-understanding"
+        ],
+        "examples": [
+          {
+            "id": "example.f01.kanji",
+            "itemId": "pattern.f01.kanji",
+            "context": "山 aparece en palabras relacionadas con montaña y 食 participa en 食べる. Reconocer que son kanji no demuestra que ya sepamos leer esas palabras. Al aprender vocabulario se estudian juntas la forma, la lectura y el significado de cada palabra.",
+            "audioRef": "audio.f01.model.kanji",
+            "transcript": "かんじ"
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f01.editorial",
+        "title": "Temario propio: funciones de las escrituras",
+        "url": "temario-01-fundamentos.md#F-01",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance F.01.1–F.01.6; explicaciones y preguntas originales."
+        ]
+      },
+      {
+        "id": "source.f01.jf",
+        "title": "Japan Foundation: introducción a escritura y apoyo romaji",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Distingue los sistemas escritos, el apoyo de romaji y la práctica separada de entrada. No se copian ejercicios ni ilustraciones."
+        ]
+      },
+      {
+        "id": "source.f01.bunka",
+        "title": "Bunka: handbook, Japanese Characters",
+        "url": "https://www.bunka.go.jp/seisaku/kokugo_nihongo/kyoiku/handbook/pdf/en_zensho.pdf",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Referencia de las funciones de kanji/kana; ejemplos y redacción de Shirube."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Autoría original; revisión editorial humana pendiente."
+    }
+  }
+}

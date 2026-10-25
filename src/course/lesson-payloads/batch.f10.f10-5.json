@@ -2,8 +2,8 @@
   "schema": 1,
   "lessonId": "batch.f10.f10-5",
   "lessonContent": {
-    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
-    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Las referencias y sus controles están declarados; los archivos aún no se sintetizan y la pronunciación sigue pendiente de revisión.",
+    "note": "Los clips de estas tareas están disponibles como audio generado sin revisión nativa. La respuesta escrita no certifica pronunciación ni producción oral."
   },
   "items": [
     {
@@ -55,12 +55,13 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "El grupo ya terminó de prepararse para salir. Escucha y escribe qué acción propone la segunda intervención en esta escena.",
+      "prompt": "El grupo ya está reunido y preparado para una actividad común. Escucha y escribe qué propone la segunda intervención en esta escena.",
       "acceptedAnswers": [
         "propone salir juntos",
         "sugiere ir juntos"
       ],
-      "audioRef": "audio.f10.5.take-a"
+      "audioRef": "audio.f10.5.take-a",
+      "evidenceRevision": 2
     },
     {
       "id": "independent.short-answer.f10.5.doubt",
@@ -77,12 +78,13 @@
       "audioRef": "audio.f10.5.take-b",
       "stimulus": "En esta escena, alguien acaba de afirmar que tú serás quien vaya; escucha cómo responde la otra persona.",
       "rubricRef": "rubric.listening-contextual-prosody.v1",
-      "modelAnswer": "En este contexto concreto, una subida lenta y gradual de la mora final puede sonar escéptica. Eso no permite concluir que toda subida exprese duda, sorpresa o cortesía: la interpretación depende de la frase y la situación.",
+      "modelAnswer": "En esta escena podría ser una petición de confirmación sobre quién va, con posible extrañeza o duda. La subida final no demuestra por sí sola escepticismo, sorpresa o cortesía: también importan el contexto y la realización concreta.",
       "selfCheckCriteria": [
         "Relacioné la realización de este diálogo con el contexto explícito.",
-        "Describí la subida lenta y gradual como un matiz posible de esta toma, no como significado fijo.",
+        "Describí lo que oí en esta toma y lo distinguí de una intención posible, sin atribuir una intención fija a toda subida.",
         "Evité generalizar duda, sorpresa o cortesía a cualquier entonación ascendente."
-      ]
+      ],
+      "evidenceRevision": 2
     }
   ],
   "objectives": [
@@ -96,7 +98,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos y controles TTS están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
       }
     }
   ],
@@ -110,6 +112,7 @@
         "paragraphs": [
           "La sugerencia se practica en el contexto concreto que TUFS da para そろそろ行きますか: todo el grupo ya está reunido y listo para salir.",
           "TUFS describe que una subida lenta y gradual al final de あなた？ puede sonar escéptica en el ejemplo específico explicado. Esa observación no establece una clave general para sorpresa, duda o cortesía.",
+          "Las tomas sintéticas permiten explorar el efecto del contexto; no se presentan como una reproducción verificada de la subida lenta del ejemplo de TUFS. Describe lo que oyes y separa esa observación de una intención que solo es posible.",
           "La primera respuesta conserva una clave breve porque el contexto fija la acción propuesta. La segunda es abierta: se envía sin nota y después muestra un modelo y criterios de autoevaluación que no registran acierto."
         ],
         "itemIds": [
@@ -125,13 +128,13 @@
             "id": "example.f10.5.contextual-suggestion",
             "itemId": "dialogue.f10.5.pragmatic-pair",
             "context": "Grupo reunido y preparado; la frase de salida funciona como propuesta en ese contexto concreto.",
-            "note": "Paráfrasis de source.coelang.f10-intonation. El archivo final requiere grabación humana contextual; no se afirma naturalidad antes de revisar."
+            "note": "Paráfrasis de source.coelang.f10-intonation. El control TTS deja sin subida la frase de propuesta y conserva su contexto; la naturalidad queda pendiente de escuchar el archivo y revisarlo."
           },
           {
             "id": "example.f10.5.contextual-skepticism",
             "itemId": "dialogue.f10.5.pragmatic-pair",
-            "context": "Una afirmación previa sobre quién irá recibe una respuesta con subida final lenta en un contexto delimitado.",
-            "note": "Paráfrasis de source.coelang.f10-accent-intonation; la toma no crea una regla universal de duda."
+            "context": "Una afirmación previa sobre quién irá recibe una pregunta breve; describe la realización de esta toma y las interpretaciones que permite su contexto.",
+            "note": "La fuente describe un caso escéptico concreto. El control alarga la mora final y configura una subida, pero el archivo no se etiqueta como réplica de una subida lenta y gradual comprobada."
           }
         ]
       }
@@ -160,7 +163,7 @@
     ],
     "review": {
       "status": "draft",
-      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      "note": "Borrador con fuentes y controles declarados; la revisión humana de naturalidad y didáctica permanece pendiente."
     }
   }
 }

@@ -1,3 +1,4 @@
+import nonLexicalItemRoles from '../content/item-roles.json';
 // Catálogo aditivo: los seis índices originales permanecen estables para los guardados.
 import { buildUnitReviews } from './review-catalog';
 import { batchItems, batchObjectives, batchLessons, batchUnits, batchLearningPathLessonIds } from './fundamentals-batch';
@@ -14,16 +15,17 @@ import n5SmallMetadata from './n5-small-catalog-metadata.json';
 import contentBatchMetadata from './content-batches.generated.json';
 import catalogOrderSource from './catalog-order.json';
 import { orderCatalogRecords } from './catalog-order';
-import { openResponseSupported, shortAnswerResponseSupported } from './response-contract';
+import { validateTaskResponseContract } from './response-contract';
 import editorialIndex from '../generated/curriculum-index.json';
 export type Modality = 'reading' | 'listening' | 'keyboard' | 'handwriting' | 'written-production' | 'speaking';
 export type ResponseSpec = { language: string; system: string; input: 'keyboard' | 'handwriting' | 'speech' };
-export type ObjectiveDimension = 'kana-decoding' | 'lexical-meaning-retrieval' | 'written-form-production' | 'kana-structure-retrieval' | 'written-structure-retrieval' | 'listening-comprehension' | 'inferential-comprehension' | 'register-production';
+export type ObjectiveDimension = 'kana-decoding' | 'lexical-meaning-retrieval' | 'written-form-production' | 'kana-structure-retrieval' | 'written-structure-retrieval' | 'listening-comprehension' | 'inferential-comprehension' | 'register-production' | 'orthographic-understanding';
 export type ObjectivePrerequisite = { objectiveId: string; modality: Modality; relation: 'introduced' | 'independent-recall'; reason: string };
 export type EditorialReviewScope = 'objective'|'prerequisites'|'form'|'reading'|'meaning'|'structure'|'source';
 export type EditorialReview = { status: 'draft'; note: string } | { status: 'approved'; reviewer: string; reviewedAt: string; scope: EditorialReviewScope[]; note?: string };
 export type Objective = { id: string; itemId: string; unitId: string; modality: Modality; dimension: ObjectiveDimension; status: 'draft' | 'published'; prerequisites: ObjectivePrerequisite[]; supportEditorialIds?: string[]; review: EditorialReview };
-export type Item = { contentRole?: 'phonetic-stimulus'; id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
+export type ItemContentRole = keyof typeof nonLexicalItemRoles;
+export type Item = { contentRole?: ItemContentRole; id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
 export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; modelAnswer?: string; selfCheckCriteria?: string[]; textRef?: string; audioRef?: string; evidenceRevision?: number; payloadLoading?: 'deferred' };
 export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; requiredIntroducedObjectiveIds?: string[]; selectionFrequency?: {source:'JMdict priority tags';lemmaCount:number;sampleSize:number;commonCount:number;newsRankMedian?:number}; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
 type ContentBatchArtifact = {
@@ -129,38 +131,14 @@ const task = (itemId:string,kind:Task['kind']='reading',mode:Task['mode']='indep
       : { language: 'ja', system: 'hiragana', input: 'keyboard' };
   return { id:`${mode}.${kind}.${itemId}${suffix}`,itemId,kind,mode,objectiveId:objectiveRef,responseSpec };
 };
-export function inputModeForResponse(spec: ResponseSpec): 'latin' | 'hiragana' | 'katakana' {
-  if (spec.input !== 'keyboard') throw new Error(`Unsupported response input: ${spec.input}`);
-  if (spec.system === 'romaji' || spec.system === 'free-text') return 'latin';
-  if (spec.system === 'hiragana' || spec.system === 'katakana') return spec.system;
-  throw new Error(`Unsupported keyboard response system: ${spec.system}`);
-}
+export { inputModeForResponse } from './response-contract';
 export function objectiveForTask(taskValue: Task): Objective {
   const objective = objectiveById.get(taskValue.objectiveId);
   if (!objective) throw new RangeError(`Unknown objective for task: ${taskValue.objectiveId}`);
   return objective;
 }
 export function validateTaskContract(taskValue: Task): void {
-  if (taskValue.evidenceRevision !== undefined && (!Number.isSafeInteger(taskValue.evidenceRevision) || taskValue.evidenceRevision < 1)) throw new TypeError(`Invalid evidence revision: ${taskValue.id}`);
-  if (taskValue.payloadLoading === 'deferred') return;
-  inputModeForResponse(taskValue.responseSpec);
-  if (taskValue.kind === 'short-answer' && (!taskValue.prompt?.trim() || !Array.isArray(taskValue.acceptedAnswers) || !taskValue.acceptedAnswers.length || taskValue.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${taskValue.id}`);
-  if (taskValue.kind === 'open-response' && (!taskValue.prompt?.trim() || !taskValue.stimulus?.trim() || !taskValue.rubricRef?.trim() || !taskValue.modelAnswer?.trim() || !Array.isArray(taskValue.selfCheckCriteria) || !taskValue.selfCheckCriteria.length || taskValue.acceptedAnswers !== undefined || !openResponseSupported(taskValue.responseSpec))) throw new TypeError(`Open response requires a prompt, stimulus, rubric, model answer, self-check criteria, and supported keyboard free text: ${taskValue.id}`);
-  const objective = objectiveForTask(taskValue);
-  if (taskValue.audioRef && objective.dimension !== 'listening-comprehension') throw new TypeError(`Audio references require a listening objective: ${taskValue.id}`);
-  const compatible = objective.itemId === taskValue.itemId && (
-    taskValue.kind === 'reading'
-      ? objective.dimension === 'kana-decoding' && objective.modality === 'reading' && taskValue.responseSpec.language === 'ja' && taskValue.responseSpec.system === 'romaji'
-      : taskValue.kind === 'writing'
-        ? objective.dimension === 'written-form-production' && objective.modality === 'written-production' && taskValue.responseSpec.language === 'ja' && ['hiragana', 'katakana'].includes(taskValue.responseSpec.system)
-        : taskValue.kind === 'meaning'
-          ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text'
-          : taskValue.kind === 'short-answer'
-            ? objective.dimension === 'listening-comprehension' && objective.modality === 'listening'
-              ? shortAnswerResponseSupported(taskValue.responseSpec) && (!!taskValue.audioRef?.trim() || !!taskValue.textRef?.trim()) && !!taskValue.prompt?.trim() && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
-              : (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(taskValue.responseSpec, objective.dimension === 'written-structure-retrieval') && !!taskValue.prompt && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
-            : taskValue.kind === 'open-response' && (objective.dimension === 'listening-comprehension' && objective.modality === 'listening' && (!!taskValue.audioRef?.trim() || !!taskValue.textRef?.trim()) || taskValue.responseSpec.language === 'ja' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production')));
-  if (!compatible) throw new TypeError(`Task response/objective mismatch: ${taskValue.id}`);
+  validateTaskResponseContract(taskValue, objectiveForTask);
 }
 export const lessons: Lesson[] = [
   {id:'demo.vowels',reference:'F.03.1',title:'Las cinco vocales',description:'あ・い・う・え・お y su lectura.',intro:'Estos son tus primeros cinco signos de hiragana. Cada uno tiene una lectura básica: a, i, u, e, o.',note:'Primero practicarás con la lectura a la vista. Después reconocerás los signos en otro orden. Aquí respondes con letras latinas; aún no necesitas un teclado japonés.',art:'thematic.demo.vowels',coverMediaId:'cover.reference.thematic.demo.vowels',introducedObjectiveIds:['obj.kana.a.kana-decoding','obj.kana.i.kana-decoding','obj.kana.u.kana-decoding','obj.kana.e.kana-decoding','obj.kana.o.kana-decoding'],coverTone:'foundation',items:vowels,tasks:[task('kana.a','reading','guided'),task('kana.u','reading','guided'),...[2,0,4,1,3].map(i=>task(vowels[i].id))]},
@@ -193,7 +171,7 @@ export function objectivePublicationIssues(objective: Objective): string[] {
   const item = items.find(candidate => candidate.id === objective.itemId);
   if (!item) return ['missing-content'];
   const contentScope: EditorialReviewScope = objective.dimension === 'kana-decoding' || objective.dimension === 'inferential-comprehension' ? 'reading'
-    : objective.dimension === 'written-form-production' ? 'form' : objective.dimension === 'kana-structure-retrieval' || objective.dimension === 'written-structure-retrieval' ? 'structure' : 'meaning';
+    : objective.dimension === 'written-form-production' ? 'form' : objective.dimension === 'kana-structure-retrieval' || objective.dimension === 'written-structure-retrieval' || objective.dimension === 'orthographic-understanding' ? 'structure' : 'meaning';
   return [
     objective.status !== 'published' ? 'objective-unpublished' : '',
     !approvedFor(objective.review, ['objective','prerequisites']) ? 'objective-review-incomplete' : '',
@@ -559,6 +537,7 @@ export function validateCatalog(): CatalogValidationReport {
   const knownLessons = new Set(lessons.map(lesson => lesson.id));
   const knownUnits = new Set(didacticUnits.map(unit => unit.id));
   const missingReferences: string[] = [];
+  for (const item of items) if (item.contentRole !== undefined && !Object.hasOwn(nonLexicalItemRoles, item.contentRole)) missingReferences.push(`item:${item.id}->contentRole:${item.contentRole}`);
   const badPrerequisiteModalities: string[] = [];
   const prerequisites: PrerequisiteValidation[] = [];
   const editorialSupportLinks: CatalogValidationReport['editorialSupportLinks'] = [];

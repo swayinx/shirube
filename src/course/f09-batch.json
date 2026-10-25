@@ -242,7 +242,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Reconocer si /u/ conserva sonoridad o se ensordece en una realización concreta. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Identificar sonoridad conservada frente a ensordecimiento natural de /u/ en すき. El contraste de recepción requiere tomas humanas controladas; VOICEVOX no lo acredita."
       }
     },
     {
@@ -255,7 +255,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Reconocer la sonoridad de /i/ entre dos consonantes sordas /k/ en una realización concreta. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Identificar sonoridad conservada frente a ensordecimiento natural de /i/ entre /k/ en きく. El contraste de recepción requiere tomas humanas controladas; VOICEVOX no lo acredita."
       }
     },
     {
@@ -294,7 +294,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Reconocer la aproximación bilabial contextual de ん antes de /b/. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Reconocer el ajuste contextual de ん antes de /b/ en しんぶん desde grabación humana; TTS no acredita asimilación ni articulación."
       }
     },
     {
@@ -307,7 +307,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Reconocer la pausa después de la mora nasal final sin imponer un alófono único. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Reconocer una pausa terminal controlada tras las dos moras de ほん; TTS es admisible para este evento de pausa. No inferir un único alófono de ん ni presentar el silencio sintético como natural."
       }
     },
     {
@@ -320,7 +320,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Distinguir articulación cuidadosa y enlace/reducción natural en habla conectada. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Distinguir una lectura cuidadosa de habla conectada natural y posibles reducciones. Requiere comparación contextual de dos tomas humanas revisadas; TTS no acredita enlace/reducción natural."
       }
     },
     {
@@ -333,7 +333,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Identificar el principio de agrupación temporal moraica sin confundirlo con énfasis dinámico español. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Identificar el principio de agrupación temporal moraica en さくらがさいた sin confundirlo con énfasis dinámico español. Requiere tomas humanas/contextuales: audio_query solo segmenta texto y TTS no demuestra el contraste acústico."
       }
     },
     {
@@ -346,7 +346,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Reconocer el ritmo moraico en una frase distinta, sin inferirlo desde el acento español. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Reconocer el ritmo moraico en una frase distinta y distinguirlo del acento dinámico español. Requiere tomas humanas/contextuales; las siete moras de audio_query no demuestran ritmo natural."
       }
     }
   ],
@@ -836,7 +836,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+          "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
           "acceptedAnswers": [
             "mora",
             "las moras",
@@ -856,7 +856,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+          "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
           "acceptedAnswers": [
             "mora",
             "las moras",
@@ -876,7 +876,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+          "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
           "acceptedAnswers": [
             "mora",
             "las moras",
@@ -896,7 +896,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+          "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
           "acceptedAnswers": [
             "mora",
             "las moras",

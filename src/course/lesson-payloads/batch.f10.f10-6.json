@@ -2,8 +2,8 @@
   "schema": 1,
   "lessonId": "batch.f10.f10-6",
   "lessonContent": {
-    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
-    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Las referencias y sus controles están declarados; los archivos aún no se sintetizan y la pronunciación sigue pendiente de revisión.",
+    "note": "Los clips de estas tareas están disponibles como audio generado sin revisión nativa. La respuesta escrita no certifica pronunciación ni producción oral."
   },
   "items": [
     {
@@ -91,7 +91,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos y controles TTS están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
       }
     }
   ],
@@ -105,7 +105,7 @@
         "paragraphs": [
           "En habla conectada se sigue un grupo de sentido por las pausas que realmente se oyen, no por una coma que se muestre al responder.",
           "Modelo de altura: TUFS muestra que una pregunta puede elevar la última mora y mantener el patrón de acento de la palabra. Ese principio no autoriza a inventar el contorno de cada palabra del guion nuevo.",
-          "Dos grabaciones humanas separadas muestran los mismos límites de frase, pero alternan en cuál pregunta sube la mora final. La pausa requiere una realización oral; ttsControl solo declara altura por mora y subida terminal, por lo que no se atribuye a TTS una pausa no controlada.",
+          "Dos referencias TTS conservan el mismo texto y las mismas pausas controladas tras cada tópico; alternan en cuál pregunta recibe la subida terminal. El control se comprobó en AudioQuery, pero los archivos aún no se sintetizaron y la realización sonora sigue sin revisar.",
           "La respuesta escrita describe un hecho acústico del clip. Producción de fraseo, pausas espontáneas y habla quedan fuera y son opcionales, sin scoring ni puerta N5."
         ],
         "itemIds": [
@@ -121,13 +121,13 @@
             "id": "example.f10.6.first-rise",
             "itemId": "dialogue.f10.6.continuous-questions",
             "context": "En la primera toma, la pausa sigue a cada tópico y sube la última mora de la primera pregunta.",
-            "note": "Requisito de grabación humana; alcance de F.10.6 parcial."
+            "note": "AudioQuery admite la pausa tras cada tópico y la subida de la primera pregunta; archivo pendiente de síntesis y pronunciación pendiente de revisión."
           },
           {
             "id": "example.f10.6.second-rise",
             "itemId": "dialogue.f10.6.continuous-questions",
             "context": "En la segunda toma se conservan las pausas y la subida cambia a la segunda pregunta.",
-            "note": "Requisito de grabación humana; la imitación oral queda como práctica opcional separada."
+            "note": "AudioQuery admite la pausa tras cada tópico y la subida de la segunda pregunta; archivo pendiente de síntesis. Habla e imitación oral siguen opcionales, sin scoring."
           }
         ]
       }
@@ -146,7 +146,7 @@
     ],
     "review": {
       "status": "draft",
-      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      "note": "Borrador con fuentes y controles declarados; la revisión humana de naturalidad y didáctica permanece pendiente."
     }
   }
 }

@@ -1183,10 +1183,19 @@
       ]
     },
     {
-      "id": "pending.ud.fund.mora-f07-1",
+      "id": "thematic.ud.fund.mora-f07-1",
       "targetId": "ud.fund.mora-f07-1",
-      "status": "pending",
-      "note": "Pendiente: la unidad contiene un solo referente léxico (きって), por debajo de los 2–4 exigidos para un panorama; no se añade un objeto genérico."
+      "status": "selected",
+      "note": "Panorama escrito de la consonante doble con っ／ッ y del contraste つ／っ; ambos patrones reales de la unidad.",
+      "kind": "unit-overview",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.f07.sokuon",
+        "pattern.f07.tsusmall"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.f07.f07-1",
@@ -1616,64 +1625,163 @@
       ]
     },
     {
-      "id": "pending.unit.n5-verb-bridge",
+      "id": "thematic.ud.n5.verb-bridge",
       "targetId": "ud.n5.verb-bridge",
-      "status": "pending",
-      "note": "Pendiente: la unidad solo contiene estructuras y formas verbales, sin 2–4 ítems léxicos de la unidad que puedan anclar un panorama."
+      "status": "selected",
+      "note": "Panorama de cuatro formas escritas de のむ: afirmativo, negativo, pasado y forma de diccionario, seleccionadas de la unidad puente verbal.",
+      "kind": "unit-overview",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5.verb-affirmative.nomu",
+        "pattern.n5.verb-negative.nomu",
+        "pattern.n5.verb-past.nomu",
+        "pattern.n5.verb-dictionary.nomu"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-verb-affirmative",
+      "id": "thematic.batch.n5.verb.affirmative",
       "targetId": "batch.n5.verb.affirmative",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas del patrón affirmative con nomu, taberu, iku; estímulos estructurales de batch.n5.verb.affirmative.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5.verb-affirmative.nomu",
+        "pattern.n5.verb-affirmative.taberu",
+        "pattern.n5.verb-affirmative.iku"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-verb-negative",
+      "id": "thematic.batch.n5.verb.negative",
       "targetId": "batch.n5.verb.negative",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas del patrón negative con nomu, taberu, iku; estímulos estructurales de batch.n5.verb.negative.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5.verb-negative.nomu",
+        "pattern.n5.verb-negative.taberu",
+        "pattern.n5.verb-negative.iku"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-verb-past",
+      "id": "thematic.batch.n5.verb.past",
       "targetId": "batch.n5.verb.past",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas del patrón past con nomu, taberu, iku; estímulos estructurales de batch.n5.verb.past.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5.verb-past.nomu",
+        "pattern.n5.verb-past.taberu",
+        "pattern.n5.verb-past.iku"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-verb-dictionary",
+      "id": "thematic.batch.n5.verb.dictionary",
       "targetId": "batch.n5.verb.dictionary",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas del patrón dictionary con nomu, taberu, iku; estímulos estructurales de batch.n5.verb.dictionary.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5.verb-dictionary.nomu",
+        "pattern.n5.verb-dictionary.taberu",
+        "pattern.n5.verb-dictionary.iku"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-inflection-godan-masu",
+      "id": "thematic.batch.n5.inflection.godan-masu",
       "targetId": "batch.n5.inflection.godan-masu",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas hataraku, nomu, oyogu seleccionadas de la lección batch.n5.inflection.godan-masu.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [
+        "form.godan-masu.hataraku",
+        "form.godan-masu.nomu",
+        "form.godan-masu.oyogu"
+      ],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-inflection-ichidan-masu",
+      "id": "thematic.batch.n5.inflection.ichidan-masu",
       "targetId": "batch.n5.inflection.ichidan-masu",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas miru, taberu seleccionadas de la lección batch.n5.inflection.ichidan-masu.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [
+        "form.ichidan-masu.miru",
+        "form.ichidan-masu.taberu"
+      ],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-inflection-irregular-masu",
+      "id": "thematic.batch.n5.inflection.irregular-masu",
       "targetId": "batch.n5.inflection.irregular-masu",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas suru, kuru seleccionadas de la lección batch.n5.inflection.irregular-masu.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [
+        "form.irregular-masu.suru",
+        "form.irregular-masu.kuru"
+      ],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-inflection-nai",
+      "id": "thematic.batch.n5.inflection.nai",
       "targetId": "batch.n5.inflection.nai",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas hataraku, nomu, miru seleccionadas de la lección batch.n5.inflection.nai.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [
+        "form.nai.hataraku",
+        "form.nai.nomu",
+        "form.nai.miru"
+      ],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.batch-n5-inflection-ta",
+      "id": "thematic.batch.n5.inflection.ta",
       "targetId": "batch.n5.inflection.ta",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas hataraku, nomu, iku seleccionadas de la lección batch.n5.inflection.ta.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [
+        "form.ta.hataraku",
+        "form.ta.nomu",
+        "form.ta.iku"
+      ],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
       "id": "pending.unit.ud-n4-short-forms-verbs",
@@ -1694,112 +1802,287 @@
       "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
     },
     {
-      "id": "pending.unit.ud-n5-numbers-prices",
+      "id": "thematic.ud.n5.numbers-prices",
       "targetId": "ud.n5.numbers-prices",
-      "status": "pending",
-      "note": "Pendiente: el catálogo de esta unidad contiene estructuras numéricas, sin palabras con referentes icónicos; no se usa una calculadora genérica."
+      "status": "selected",
+      "note": "Panorama de numerales, un compuesto transferible y la pregunta de precio escritos, todos de esta unidad N5.",
+      "kind": "unit-overview",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5num.cardinal-sanbyaku",
+        "pattern.n5num.cardinal-compound-2900",
+        "pattern.n5num.cardinal-transfer-9200",
+        "pattern.n5num.price-ask-ikura"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5num-cardinal-compounds",
+      "id": "thematic.lesson.n5num.cardinal-compounds",
       "targetId": "lesson.n5num.cardinal-compounds",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas pattern.n5num.cardinal-sanbyaku, pattern.n5num.cardinal-compound-2900 trabajadas en lesson.n5num.cardinal-compounds.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5num.cardinal-sanbyaku",
+        "pattern.n5num.cardinal-compound-2900"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5num-cardinal-transfer",
+      "id": "thematic.lesson.n5num.cardinal-transfer",
       "targetId": "lesson.n5num.cardinal-transfer",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas pattern.n5num.cardinal-transfer-9200, pattern.n5num.cardinal-compound-2900 trabajadas en lesson.n5num.cardinal-transfer.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5num.cardinal-transfer-9200",
+        "pattern.n5num.cardinal-compound-2900"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5num-price-inquiry-response",
+      "id": "thematic.lesson.n5num.price-inquiry-response",
       "targetId": "lesson.n5num.price-inquiry-response",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas pattern.n5num.price-ask-ikura, pattern.n5num.price-answer-300yen trabajadas en lesson.n5num.price-inquiry-response.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5num-price-compound-quantification",
+      "id": "thematic.lesson.n5num.price-compound-quantification",
       "targetId": "lesson.n5num.price-compound-quantification",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Formas escritas pattern.n5num.price-answer-2900yen, pattern.n5num.quantity-takusan trabajadas en lesson.n5num.price-compound-quantification.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5num.price-answer-2900yen",
+        "pattern.n5num.quantity-takusan"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.unit.ud-n5-time-agenda",
+      "id": "thematic.ud.n5.time-agenda",
       "targetId": "ud.n5.time-agenda",
-      "status": "pending",
-      "note": "Pendiente: el catálogo contiene estructuras de hora y agenda, sin palabras-referente para una portada de unidad; no se añade un reloj ajeno al contenido."
+      "status": "selected",
+      "note": "Panorama de hora, día, duración y coordinación, mediante formas escritas enseñadas en esta unidad.",
+      "kind": "unit-overview",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5time.clock-half",
+        "pattern.n5time.calendar-day",
+        "pattern.n5time.duration-hours",
+        "pattern.n5time.coordination-decline"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5time-clock",
+      "id": "thematic.lesson.n5time.clock",
       "targetId": "lesson.n5time.clock",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5time.clock-half y pattern.n5time.point-ni que organizan lesson.n5time.clock.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5time.clock-half",
+        "pattern.n5time.point-ni"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5time-calendar",
+      "id": "thematic.lesson.n5time.calendar",
       "targetId": "lesson.n5time.calendar",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5time.calendar-day y pattern.n5time.relative-day que organizan lesson.n5time.calendar.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5time.calendar-day",
+        "pattern.n5time.relative-day"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5time-duration-span",
+      "id": "thematic.lesson.n5time.duration-span",
       "targetId": "lesson.n5time.duration-span",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5time.duration-hours y pattern.n5time.span-kara-made que organizan lesson.n5time.duration-span.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5time.duration-hours",
+        "pattern.n5time.span-kara-made"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5time-coordination",
+      "id": "thematic.lesson.n5time.coordination",
       "targetId": "lesson.n5time.coordination",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5time.coordination-agree y pattern.n5time.coordination-decline que organizan lesson.n5time.coordination.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5time.coordination-agree",
+        "pattern.n5time.coordination-decline"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.unit.ud-n5-counters",
+      "id": "thematic.ud.n5.counters",
       "targetId": "ud.n5.counters",
-      "status": "pending",
-      "note": "Pendiente: el lote contiene patrones de contadores sin vocabulario léxico asociado a la unidad; faltan referentes propios para el panorama."
+      "status": "selected",
+      "note": "Panorama escrito de personas, edad, hojas y libros usando cinco patrones de contadores enseñados en la unidad.",
+      "kind": "unit-overview",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5counter.people.1",
+        "pattern.n5counter.people.2",
+        "pattern.n5counter.age.3",
+        "pattern.n5counter.sheets.2",
+        "pattern.n5counter.books.2"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5counter-n5-05-2",
+      "id": "thematic.lesson.n5counter.n5-05-2",
       "targetId": "lesson.n5counter.n5-05-2",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5counter.people.1, pattern.n5counter.people.2, pattern.n5counter.age.3 de la selección de contadores de lesson.n5counter.n5-05-2.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5counter.people.1",
+        "pattern.n5counter.people.2",
+        "pattern.n5counter.age.3"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5counter-n5-05-3",
+      "id": "thematic.lesson.n5counter.n5-05-3",
       "targetId": "lesson.n5counter.n5-05-3",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5counter.sheets.2, pattern.n5counter.books.2, pattern.n5counter.bottles.3 de la selección de contadores de lesson.n5counter.n5-05-3.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5counter.sheets.2",
+        "pattern.n5counter.books.2",
+        "pattern.n5counter.bottles.3"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5counter-n5-05-4",
+      "id": "thematic.lesson.n5counter.n5-05-4",
       "targetId": "lesson.n5counter.n5-05-4",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5counter.apples.2, pattern.n5counter.question.ikutsu de la selección de contadores de lesson.n5counter.n5-05-4.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5counter.apples.2",
+        "pattern.n5counter.question.ikutsu"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson.lesson-n5counter-n5-05-5",
+      "id": "thematic.lesson.n5counter.n5-05-5",
       "targetId": "lesson.n5counter.n5-05-5",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las formas escritas pattern.n5counter.people.irregular.1, pattern.n5counter.units.irregular.2, pattern.n5counter.bottles.irregular.1 de la selección de contadores de lesson.n5counter.n5-05-5.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5counter.people.irregular.1",
+        "pattern.n5counter.units.irregular.2",
+        "pattern.n5counter.bottles.irregular.1"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.ud-n5-journeys-action-place",
+      "id": "thematic.ud.n5.journeys-action-place",
       "targetId": "ud.n5.journeys-action-place",
-      "status": "pending",
-      "note": "Pendiente: la unidad contiene estructuras de trayecto, pero aún no declara palabras-referente que justifiquen iconos de transporte o lugares."
+      "status": "selected",
+      "note": "Panorama de partículas escritas para objeto, destino y límites espaciales dentro de las rutas de esta unidad.",
+      "kind": "unit-overview",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5journey.object-wo",
+        "pattern.n5journey.destination-ni",
+        "pattern.n5journey.spatial-origin-kara",
+        "pattern.n5journey.spatial-limit-made"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson-n5journey-route",
+      "id": "thematic.lesson.n5journey.route",
       "targetId": "lesson.n5journey.route",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las partículas escritas pattern.n5journey.destination-ni y pattern.n5journey.spatial-origin-kara y pattern.n5journey.spatial-limit-made empleadas en lesson.n5journey.route.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5journey.destination-ni",
+        "pattern.n5journey.spatial-origin-kara",
+        "pattern.n5journey.spatial-limit-made"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
-      "id": "pending.lesson-n5journey-route-actions",
+      "id": "thematic.lesson.n5journey.route-actions",
       "targetId": "lesson.n5journey.route-actions",
-      "status": "pending",
-      "note": "Pendiente: la lección trabaja patrones o formas gramaticales sin ítems léxicos con un referente icónico propio; se espera contenido relacionado antes de dibujar una escena."
+      "status": "selected",
+      "note": "Muestra las partículas escritas pattern.n5journey.action-place-de y pattern.n5journey.object-wo empleadas en lesson.n5journey.route-actions.",
+      "kind": "pattern-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [
+        "pattern.n5journey.action-place-de",
+        "pattern.n5journey.object-wo"
+      ],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.ud.n5.d01.katakana-usos",
@@ -4804,296 +5087,797 @@
     {
       "id": "thematic.ud.n5.d13.daily-life",
       "targetId": "ud.n5.d13.daily-life",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.n5.d13.daily-life, sin relleno."
+      "status": "selected",
+      "note": "Panorama de cuatro referentes exactos del temario: libro de texto, cuchillo de cocina, prenda exterior y tomate.",
+      "kind": "unit-overview",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.kyoukasho",
+        "word.n5.d13.houchou",
+        "word.n5.d13.uwagi",
+        "word.n5.d13.tomato"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l01",
       "targetId": "batch.n5.d13.l01",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l01, sin relleno."
+      "status": "selected",
+      "note": "Materiales de clase: libro de texto, lápiz y etiqueta con nombre.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.kyoukasho",
+        "word.n5.d13.enpitsu",
+        "word.n5.d13.nafuda"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l02",
       "targetId": "batch.n5.d13.l02",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l02, sin relleno."
+      "status": "selected",
+      "note": "Utensilios de cocina: palillos, cuchillo y plato.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.hashi",
+        "word.n5.d13.houchou",
+        "word.n5.d13.sara"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l03",
       "targetId": "batch.n5.d13.l03",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l03, sin relleno."
+      "status": "selected",
+      "note": "Aparatos y descanso en casa: la selección muestra la lavadora (word.n5.d13.sentakuki), con pictograma directo verificado. No intenta representar los otros cinco elementos sin pictogramas adecuados.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.sentakuki"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l04",
       "targetId": "batch.n5.d13.l04",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l04, sin relleno."
+      "status": "selected",
+      "note": "Ropa y accesorios: gorra, calcetines y gafas.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.boushi",
+        "word.n5.d13.kutsushita",
+        "word.n5.d13.megane"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l05",
       "targetId": "batch.n5.d13.l05",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l05, sin relleno."
+      "status": "selected",
+      "note": "Partes de la cara: ojo, nariz y boca.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.me",
+        "word.n5.d13.hana",
+        "word.n5.d13.kuchi"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l06",
       "targetId": "batch.n5.d13.l06",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l06, sin relleno."
+      "status": "selected",
+      "note": "Partes del cuerpo: diente, mano y pie.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.ha",
+        "word.n5.d13.te",
+        "word.n5.d13.ashi"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l07",
       "targetId": "batch.n5.d13.l07",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l07, sin relleno."
+      "status": "selected",
+      "note": "Atención de salud: termómetro, ambulancia y venda.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.taionkei",
+        "word.n5.d13.kyuukyuusha",
+        "word.n5.d13.houtai"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l08",
       "targetId": "batch.n5.d13.l08",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l08, sin relleno."
+      "status": "selected",
+      "note": "Verduras: tomate, zanahoria y cebolla.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.tomato",
+        "word.n5.d13.ninjin",
+        "word.n5.d13.tamanegi"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l09",
       "targetId": "batch.n5.d13.l09",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l09, sin relleno."
+      "status": "selected",
+      "note": "Comida: mantequilla y durazno.",
+      "kind": "lexical-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [
+        "word.n5.d13.bataa",
+        "word.n5.d13.momo"
+      ],
+      "phoneticItemIds": []
     },
     {
       "id": "thematic.batch.n5.d13.l10",
       "targetId": "batch.n5.d13.l10",
       "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.n5.d13.l10, sin relleno."
+      "note": "Pendiente: la lección contiene seis verbos (olvidar, memorizar, cambiarse, tender, entibiar y enfriar), pero las fuentes fijadas no aportan pictogramas directos para esas acciones. Objetos o símbolos aproximados no las representarían con precisión."
     },
     {
       "id": "thematic.ud.fund.f08-1",
       "targetId": "ud.fund.f08-1",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f08-1, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f08.1.kasa, word.f08.1.tako, word.f08.1.neko; muestra solo las formas presentes en ud.fund.f08-1.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.1.kasa",
+        "word.f08.1.tako",
+        "word.f08.1.neko"
+      ]
     },
     {
       "id": "thematic.batch.f08.f08-1",
       "targetId": "batch.f08.f08-1",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f08.f08-1, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f08.1.hana, word.f08.1.mizu de batch.f08.f08-1, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.1.hana",
+        "word.f08.1.mizu"
+      ]
     },
     {
       "id": "thematic.ud.fund.f08-2",
       "targetId": "ud.fund.f08-2",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f08-2, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f08.2.shiro, word.f08.2.chizu, word.f08.2.tsuki; muestra solo las formas presentes en ud.fund.f08-2.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.2.shiro",
+        "word.f08.2.chizu",
+        "word.f08.2.tsuki"
+      ]
     },
     {
       "id": "thematic.batch.f08.f08-2",
       "targetId": "batch.f08.f08-2",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f08.f08-2, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f08.2.fune, word.f08.2.jisho de batch.f08.f08-2, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.2.fune",
+        "word.f08.2.jisho"
+      ]
     },
     {
       "id": "thematic.ud.fund.f08-3",
       "targetId": "ud.fund.f08-3",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f08-3, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos kana.f08.3.ka, kana.f08.3.ga, kana.f08.3.sa, kana.f08.3.za, kana.f08.3.ta, kana.f08.3.da, kana.f08.3.ha, kana.f08.3.ba, kana.f08.3.pa; muestra solo las formas presentes en ud.fund.f08-3.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "kana.f08.3.ka",
+        "kana.f08.3.ga",
+        "kana.f08.3.sa",
+        "kana.f08.3.za",
+        "kana.f08.3.ta",
+        "kana.f08.3.da",
+        "kana.f08.3.ha",
+        "kana.f08.3.ba",
+        "kana.f08.3.pa"
+      ]
     },
     {
       "id": "thematic.batch.f08.f08-3",
       "targetId": "batch.f08.f08-3",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f08.f08-3, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos kana.f08.3.ha, kana.f08.3.ba, kana.f08.3.pa de batch.f08.f08-3, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "kana.f08.3.ha",
+        "kana.f08.3.ba",
+        "kana.f08.3.pa"
+      ]
     },
     {
       "id": "thematic.ud.fund.f08-4",
       "targetId": "ud.fund.f08-4",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f08-4, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f08.4.kara, word.f08.4.tora, word.f08.4.kuruma; muestra solo las formas presentes en ud.fund.f08-4.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.4.kara",
+        "word.f08.4.tora",
+        "word.f08.4.kuruma"
+      ]
     },
     {
       "id": "thematic.batch.f08.f08-4",
       "targetId": "batch.f08.f08-4",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f08.f08-4, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f08.4.tori de batch.f08.f08-4, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.4.tori"
+      ]
     },
     {
       "id": "thematic.ud.fund.f08-5",
       "targetId": "ud.fund.f08-5",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f08-5, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f08.5.fuyu, word.f08.5.shio, word.f08.5.tsuna; muestra solo las formas presentes en ud.fund.f08-5.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.5.fuyu",
+        "word.f08.5.shio",
+        "word.f08.5.tsuna"
+      ]
     },
     {
       "id": "thematic.batch.f08.f08-5",
       "targetId": "batch.f08.f08-5",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f08.f08-5, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f08.5.chika de batch.f08.f08-5, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f08.5.chika"
+      ]
     },
     {
       "id": "thematic.ud.fund.f08-6",
       "targetId": "ud.fund.f08-6",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f08-6, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos fragment.f08.6.kya, fragment.f08.6.sha; muestra solo las formas presentes en ud.fund.f08-6.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "fragment.f08.6.kya",
+        "fragment.f08.6.sha"
+      ]
     },
     {
       "id": "thematic.batch.f08.f08-6",
       "targetId": "batch.f08.f08-6",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f08.f08-6, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos fragment.f08.6.kya, fragment.f08.6.kiya de batch.f08.f08-6, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "fragment.f08.6.kya",
+        "fragment.f08.6.kiya"
+      ]
     },
     {
       "id": "thematic.ud.fund.f08-7",
       "targetId": "ud.fund.f08-7",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f08-7, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos kana.f08.7.su, kana.f08.7.tsu, kana.f08.7.ji, kana.f08.7.zu; muestra solo las formas presentes en ud.fund.f08-7.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "kana.f08.7.su",
+        "kana.f08.7.tsu",
+        "kana.f08.7.ji",
+        "kana.f08.7.zu"
+      ]
     },
     {
       "id": "thematic.batch.f08.f08-7",
       "targetId": "batch.f08.f08-7",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f08.f08-7, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos kana.f08.7.su, kana.f08.7.tsu de batch.f08.f08-7, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "kana.f08.7.su",
+        "kana.f08.7.tsu"
+      ]
     },
     {
       "id": "thematic.ud.fund.f09-1",
       "targetId": "ud.fund.f09-1",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f09-1, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f09.obasan, word.f09.obaasan; muestra solo las formas presentes en ud.fund.f09-1.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f09.obasan",
+        "word.f09.obaasan"
+      ]
     },
     {
       "id": "thematic.batch.f09.f09-1",
       "targetId": "batch.f09.f09-1",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f09.f09-1, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f09.obaasan de batch.f09.f09-1, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f09.obaasan"
+      ]
     },
     {
       "id": "thematic.ud.fund.f09-2",
       "targetId": "ud.fund.f09-2",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f09-2, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f09.suki, word.f09.kiku; muestra solo las formas presentes en ud.fund.f09-2.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f09.suki",
+        "word.f09.kiku"
+      ]
     },
     {
       "id": "thematic.batch.f09.f09-2",
       "targetId": "batch.f09.f09-2",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f09.f09-2, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f09.suki de batch.f09.f09-2, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f09.suki"
+      ]
     },
     {
       "id": "thematic.ud.fund.f09-3",
       "targetId": "ud.fund.f09-3",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f09-3, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos phrase.f09.kite, phrase.f09.kitte; muestra solo las formas presentes en ud.fund.f09-3.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f09.kite",
+        "phrase.f09.kitte"
+      ]
     },
     {
       "id": "thematic.batch.f09.f09-3",
       "targetId": "batch.f09.f09-3",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f09.f09-3, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos phrase.f09.kitte de batch.f09.f09-3, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f09.kitte"
+      ]
     },
     {
       "id": "thematic.ud.fund.f09-4",
       "targetId": "ud.fund.f09-4",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f09-4, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f09.shinbun, word.f09.hon, word.f09.genki; muestra solo las formas presentes en ud.fund.f09-4.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f09.shinbun",
+        "word.f09.hon",
+        "word.f09.genki"
+      ]
     },
     {
       "id": "thematic.batch.f09.f09-4",
       "targetId": "batch.f09.f09-4",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f09.f09-4, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f09.shinbun, word.f09.genki de batch.f09.f09-4, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f09.shinbun",
+        "word.f09.genki"
+      ]
     },
     {
       "id": "thematic.ud.fund.f09-5",
       "targetId": "ud.fund.f09-5",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f09-5, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos phrase.f09.ikimasu; muestra solo las formas presentes en ud.fund.f09-5.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f09.ikimasu"
+      ]
     },
     {
       "id": "thematic.batch.f09.f09-5",
       "targetId": "batch.f09.f09-5",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f09.f09-5, sin relleno."
+      "status": "selected",
+      "note": "Muestra la transcripción completa phrase.f09.ikimasu y amplía el tramo escrito «いきます» como foco ortográfico de batch.f09.f09-5; no codifica significado ni audio.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f09.ikimasu"
+      ],
+      "phoneticFocus": {
+        "itemId": "phrase.f09.ikimasu",
+        "form": "いきます"
+      }
     },
     {
       "id": "thematic.ud.fund.f09-6",
       "targetId": "ud.fund.f09-6",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.f09-6, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos phrase.f09.sakura, phrase.f09.ame; muestra solo las formas presentes en ud.fund.f09-6.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f09.sakura",
+        "phrase.f09.ame"
+      ]
     },
     {
       "id": "thematic.batch.f09.f09-6",
       "targetId": "batch.f09.f09-6",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f09.f09-6, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos phrase.f09.sakura de batch.f09.f09-6, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f09.sakura"
+      ]
     },
     {
       "id": "thematic.ud.fund.prosody-f10-1",
       "targetId": "ud.fund.prosody-f10-1",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.prosody-f10-1, sin relleno."
+      "status": "selected",
+      "note": "Panorama fonético escrito: はなが y el estímulo homógrafo はし (word.f10.model.hashi-bridge); solo transcripción, sin significado ni contorno añadido.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f10.1.hanaga",
+        "word.f10.model.hashi-bridge"
+      ]
     },
     {
       "id": "thematic.batch.f10.f10-1",
       "targetId": "batch.f10.f10-1",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f10.f10-1, sin relleno."
+      "status": "selected",
+      "note": "Foco ortográfico en el estímulo はし (word.f10.model.hashi-chopsticks), ampliado respecto del panorama; comparte escritura con el otro estímulo y no se distingue por significado ni contorno en esta cubierta.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f10.model.hashi-chopsticks"
+      ],
+      "phoneticFocus": {
+        "itemId": "word.f10.model.hashi-chopsticks",
+        "form": "はし"
+      }
     },
     {
       "id": "thematic.ud.fund.prosody-f10-2",
       "targetId": "ud.fund.prosody-f10-2",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.prosody-f10-2, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos phrase.f10.2.accent-list, word.f10.model.mizuumi, word.f10.model.natsuyasumi; muestra solo las formas presentes en ud.fund.prosody-f10-2.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f10.2.accent-list",
+        "word.f10.model.mizuumi",
+        "word.f10.model.natsuyasumi"
+      ]
     },
     {
       "id": "thematic.batch.f10.f10-2",
       "targetId": "batch.f10.f10-2",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f10.f10-2, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos phrase.f10.2.accent-list, word.f10.model.mizuumi de batch.f10.f10-2, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "phrase.f10.2.accent-list",
+        "word.f10.model.mizuumi"
+      ]
     },
     {
       "id": "thematic.ud.fund.prosody-f10-3",
       "targetId": "ud.fund.prosody-f10-3",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.prosody-f10-3, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos word.f10.3.shinbun, word.f10.model.anata, word.f10.model.hashi-chopsticks; muestra solo las formas presentes en ud.fund.prosody-f10-3.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f10.3.shinbun",
+        "word.f10.model.anata",
+        "word.f10.model.hashi-chopsticks"
+      ]
     },
     {
       "id": "thematic.batch.f10.f10-3",
       "targetId": "batch.f10.f10-3",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f10.f10-3, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos word.f10.3.shinbun, word.f10.model.anata de batch.f10.f10-3, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "word.f10.3.shinbun",
+        "word.f10.model.anata"
+      ]
     },
     {
       "id": "thematic.ud.fund.prosody-f10-4",
       "targetId": "ud.fund.prosody-f10-4",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.prosody-f10-4, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos sentence.f10.4.ikimasuka, sentence.f10.model.ikimasu, sentence.f10.model.soudesuka; muestra solo las formas presentes en ud.fund.prosody-f10-4.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "sentence.f10.4.ikimasuka",
+        "sentence.f10.model.ikimasu",
+        "sentence.f10.model.soudesuka"
+      ]
     },
     {
       "id": "thematic.batch.f10.f10-4",
       "targetId": "batch.f10.f10-4",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f10.f10-4, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos sentence.f10.4.ikimasuka, sentence.f10.model.ikimasu de batch.f10.f10-4, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "sentence.f10.4.ikimasuka",
+        "sentence.f10.model.ikimasu"
+      ]
     },
     {
       "id": "thematic.ud.fund.prosody-f10-5",
       "targetId": "ud.fund.prosody-f10-5",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.prosody-f10-5, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos dialogue.f10.5.pragmatic-pair, sentence.f10.model.taberu, sentence.f10.model.suggestion; muestra solo las formas presentes en ud.fund.prosody-f10-5.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "dialogue.f10.5.pragmatic-pair",
+        "sentence.f10.model.taberu",
+        "sentence.f10.model.suggestion"
+      ]
     },
     {
       "id": "thematic.batch.f10.f10-5",
       "targetId": "batch.f10.f10-5",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f10.f10-5, sin relleno."
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos dialogue.f10.5.pragmatic-pair, sentence.f10.model.suggestion de batch.f10.f10-5, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "dialogue.f10.5.pragmatic-pair",
+        "sentence.f10.model.suggestion"
+      ]
     },
     {
       "id": "thematic.ud.fund.prosody-f10-6",
       "targetId": "ud.fund.prosody-f10-6",
-      "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.prosody-f10-6, sin relleno."
+      "status": "selected",
+      "note": "Panorama de los estímulos fonéticos escritos dialogue.f10.6.continuous-questions, sentence.f10.model.pause, word.f10.model.anata; muestra solo las formas presentes en ud.fund.prosody-f10-6.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "dialogue.f10.6.continuous-questions",
+        "sentence.f10.model.pause",
+        "word.f10.model.anata"
+      ]
     },
     {
       "id": "thematic.batch.f10.f10-6",
       "targetId": "batch.f10.f10-6",
+      "status": "selected",
+      "note": "Muestra los estímulos fonéticos escritos dialogue.f10.6.continuous-questions, sentence.f10.model.pause de batch.f10.f10-6, con una composición propia de esta lección.",
+      "kind": "phonetic-scene",
+      "kanaItemIds": [],
+      "patternItemIds": [],
+      "formItemIds": [],
+      "wordItemIds": [],
+      "phoneticItemIds": [
+        "dialogue.f10.6.continuous-questions",
+        "sentence.f10.model.pause"
+      ]
+    },
+    {
+      "id": "thematic.ud.fund.writing-functions",
+      "targetId": "ud.fund.writing-functions",
       "status": "pending",
-      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f10.f10-6, sin relleno."
+      "note": "Portada propia pendiente; definirla desde el contenido real de ud.fund.writing-functions, sin relleno."
+    },
+    {
+      "id": "thematic.batch.f01.hiragana",
+      "targetId": "batch.f01.hiragana",
+      "status": "pending",
+      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f01.hiragana, sin relleno."
+    },
+    {
+      "id": "thematic.batch.f01.katakana",
+      "targetId": "batch.f01.katakana",
+      "status": "pending",
+      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f01.katakana, sin relleno."
+    },
+    {
+      "id": "thematic.batch.f01.kanji",
+      "targetId": "batch.f01.kanji",
+      "status": "pending",
+      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f01.kanji, sin relleno."
+    },
+    {
+      "id": "thematic.batch.f01.mixed",
+      "targetId": "batch.f01.mixed",
+      "status": "pending",
+      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f01.mixed, sin relleno."
+    },
+    {
+      "id": "thematic.batch.f01.reading-aids",
+      "targetId": "batch.f01.reading-aids",
+      "status": "pending",
+      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f01.reading-aids, sin relleno."
+    },
+    {
+      "id": "thematic.batch.f01.modalities",
+      "targetId": "batch.f01.modalities",
+      "status": "pending",
+      "note": "Portada propia pendiente; definirla desde el contenido real de batch.f01.modalities, sin relleno."
     }
   ]
 }

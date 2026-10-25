@@ -200,8 +200,29 @@
       "level": "F",
       "domainId": "fundamentos",
       "contentRole": "phonetic-stimulus",
-      "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de dos voces en una escena concreta: el grupo ya terminó de prepararse para salir y la intervención «そろそろいきますか» funciona como propuesta de partir juntos. Mantener conversación natural y legible; no convertir esta realización contextual en regla universal de cortesía o sorpresa.",
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2",
+      "ttsControl": {
+        "accentPhraseControls": [
+          {},
+          {},
+          {},
+          {
+            "moraPitchContour": [
+              "L",
+              "L",
+              "H",
+              "H",
+              "L"
+            ],
+            "terminalRise": false,
+            "pauseAfterMs": 400
+          },
+          {
+            "terminalRise": true
+          }
+        ]
+      },
       "associatedItemIds": [
         "dialogue.f10.5.pragmatic-pair"
       ],
@@ -215,8 +236,39 @@
       "level": "F",
       "domainId": "fundamentos",
       "contentRole": "phonetic-stimulus",
-      "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana de dos voces. Contexto explícito: una persona acaba de afirmar que el interlocutor irá; la última intervención «あなた？» responde a esa afirmación con una subida lenta y gradual de la mora final, como el ejemplo específico que TUFS dice que puede sonar escéptico. Hacer audible el contexto y no generalizar ese matiz a otras frases.",
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2",
+      "ttsControl": {
+        "accentPhraseControls": [
+          {},
+          {},
+          {},
+          {
+            "moraPitchContour": [
+              "L",
+              "L",
+              "H",
+              "H",
+              "L"
+            ],
+            "terminalRise": false,
+            "pauseAfterMs": 400
+          },
+          {
+            "moraPitchSemitones": [
+              0,
+              -3.3,
+              2
+            ],
+            "moraVowelLengthMs": [
+              null,
+              null,
+              650
+            ],
+            "terminalRise": true
+          }
+        ]
+      },
       "associatedItemIds": [
         "dialogue.f10.5.pragmatic-pair"
       ],
@@ -230,8 +282,41 @@
       "level": "F",
       "domainId": "fundamentos",
       "contentRole": "phonetic-stimulus",
-      "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana en habla conectada, con pausa audible y natural después de cada tópico (あしたは / きょうは). En esta toma, elevar la mora final de la primera pregunta (いきますか) y no la de la segunda. Mantener las dos frases completas y sin añadir palabras.",
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2",
+      "ttsControl": {
+        "accentPhraseControls": [
+          {
+            "pauseAfterMs": 450
+          },
+          {},
+          {
+            "moraPitchContour": [
+              "L",
+              "L",
+              "H",
+              "H",
+              "L"
+            ],
+            "terminalRise": true,
+            "pauseAfterMs": 650
+          },
+          {
+            "pauseAfterMs": 450
+          },
+          {},
+          {
+            "moraPitchContour": [
+              "L",
+              "L",
+              "H",
+              "H",
+              "L"
+            ],
+            "terminalRise": false
+          }
+        ]
+      },
       "associatedItemIds": [
         "dialogue.f10.6.continuous-questions"
       ],
@@ -245,8 +330,41 @@
       "level": "F",
       "domainId": "fundamentos",
       "contentRole": "phonetic-stimulus",
-      "productionMethod": "human-recording",
-      "recordingRequirement": "Grabación humana en habla conectada, con pausa audible y natural después de cada tópico (あしたは / きょうは). En esta toma, no elevar la mora final de la primera pregunta y elevar la de la segunda. Mantener las dos frases completas y sin añadir palabras.",
+      "productionMethod": "voicevox",
+      "plannedVoiceId": "2",
+      "ttsControl": {
+        "accentPhraseControls": [
+          {
+            "pauseAfterMs": 450
+          },
+          {},
+          {
+            "moraPitchContour": [
+              "L",
+              "L",
+              "H",
+              "H",
+              "L"
+            ],
+            "terminalRise": false,
+            "pauseAfterMs": 650
+          },
+          {
+            "pauseAfterMs": 450
+          },
+          {},
+          {
+            "moraPitchContour": [
+              "L",
+              "L",
+              "H",
+              "H",
+              "L"
+            ],
+            "terminalRise": true
+          }
+        ]
+      },
       "associatedItemIds": [
         "dialogue.f10.6.continuous-questions"
       ],

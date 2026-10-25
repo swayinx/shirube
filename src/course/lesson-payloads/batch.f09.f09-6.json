@@ -46,7 +46,7 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+      "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
       "acceptedAnswers": [
         "mora",
         "las moras",
@@ -66,7 +66,7 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+      "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
       "acceptedAnswers": [
         "mora",
         "las moras",
@@ -86,7 +86,7 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+      "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
       "acceptedAnswers": [
         "mora",
         "las moras",
@@ -106,7 +106,7 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué unidad prosódica representa cada pulso breve en el modelo japonés? Escribe el término en español.",
+      "prompt": "Al escuchar la frase, ¿qué unidad breve organiza el ritmo japonés? Responde con el término en español; no transcribas la frase.",
       "acceptedAnswers": [
         "mora",
         "las moras",
@@ -126,7 +126,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Identificar el principio de agrupación temporal moraica sin confundirlo con énfasis dinámico español. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Identificar el principio de agrupación temporal moraica en さくらがさいた sin confundirlo con énfasis dinámico español. Requiere tomas humanas/contextuales: audio_query solo segmenta texto y TTS no demuestra el contraste acústico."
       }
     },
     {
@@ -139,7 +139,7 @@
       "prerequisites": [],
       "review": {
         "status": "draft",
-        "note": "Reconocer el ritmo moraico en una frase distinta, sin inferirlo desde el acento español. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+        "note": "Reconocer el ritmo moraico en una frase distinta y distinguirlo del acento dinámico español. Requiere tomas humanas/contextuales; las siete moras de audio_query no demuestran ritmo natural."
       }
     }
   ],

@@ -7,14 +7,16 @@
     "written-form-production": "writing",
     "lexical-meaning-retrieval": "meaning",
     "kana-structure-retrieval": "short-answer",
-    "written-structure-retrieval": "short-answer"
+    "written-structure-retrieval": "short-answer",
+    "orthographic-understanding": "short-answer"
   },
   "supportedModalities": {
     "kana-decoding": "reading",
     "written-form-production": "written-production",
     "lexical-meaning-retrieval": "reading",
     "kana-structure-retrieval": "reading",
-    "written-structure-retrieval": "written-production"
+    "written-structure-retrieval": "written-production",
+    "orthographic-understanding": "reading"
   },
   "responseSpecs": {
     "kana-decoding": {
@@ -39,6 +41,11 @@
     },
     "written-structure-retrieval": {
       "language": "ja",
+      "system": "free-text",
+      "input": "keyboard"
+    },
+    "orthographic-understanding": {
+      "language": "es",
       "system": "free-text",
       "input": "keyboard"
     }

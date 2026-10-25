@@ -22,7 +22,8 @@
       "kana-structure-retrieval",
       "written-structure-retrieval",
       "listening-comprehension",
-      "inferential-comprehension"
+      "inferential-comprehension",
+      "orthographic-understanding"
     ],
     "prerequisiteRelations": [
       "independent-recall",
@@ -869,7 +870,8 @@
       "Presentar AよりBのほうが + 評価 antes de interpretar un pasaje asociado.",
       "Presentar word.n3.d04.tekiou antes de pat.n3.d04.hodo-comparison.",
       "Presentar word.n3.d04.seigen antes de pat.n3.d04.shika-only.",
-      "Presentar word.n3.d04.miman antes de pat.n3.d04.shika-only."
+      "Presentar word.n3.d04.miman antes de pat.n3.d04.shika-only.",
+      "Reconocer la función de este sistema gráfico antes de compararlo con una escritura mixta o su apoyo de lectura."
     ],
     "prerequisiteTemplates": [
       [
@@ -5101,6 +5103,11 @@
         0,
         1,
         840
+      ],
+      [
+        0,
+        1,
+        841
       ]
     ],
     "taskTemplates": [
@@ -11667,6 +11674,12 @@
       6489,
       6490,
       6492,
+      6494,
+      6495,
+      6496,
+      6497,
+      6498,
+      6499,
       383,
       384,
       385,
@@ -14219,6 +14232,12 @@
       "word.n5.d13.atatameru",
       "word.n5.d13.hiyasu",
       "pat.n5.d13.body-part-pain",
+      "pattern.f01.hiragana",
+      "pattern.f01.katakana",
+      "pattern.f01.kanji",
+      "pattern.f01.mixed",
+      "pattern.f01.reading-aids",
+      "pattern.f01.modalities",
       "pattern.n5.verb-affirmative.nomu",
       "pattern.n5.verb-affirmative.taberu",
       "pattern.n5.verb-affirmative.iku",
@@ -20807,7 +20826,13 @@
       "obj.word.n5.d13.hiyasu.written-form-production",
       "obj.word.n5.d13.hiyasu.listening-comprehension",
       "obj.pat.n5.d13.body-part-pain.written-structure-retrieval",
-      "obj.pat.n5.d13.body-part-pain.listening-comprehension"
+      "obj.pat.n5.d13.body-part-pain.listening-comprehension",
+      "obj.pattern.f01.hiragana.orthographic-understanding",
+      "obj.pattern.f01.katakana.orthographic-understanding",
+      "obj.pattern.f01.kanji.orthographic-understanding",
+      "obj.pattern.f01.mixed.orthographic-understanding",
+      "obj.pattern.f01.reading-aids.orthographic-understanding",
+      "obj.pattern.f01.modalities.orthographic-understanding"
     ],
     "lessonIds": [
       "demo.vowels",
@@ -21354,7 +21379,14 @@
       "batch.n5.d13.l08",
       "batch.n5.d13.l09",
       "batch.n5.d13.l10",
-      "review.unit.ud.n5.d13.daily-life"
+      "review.unit.ud.n5.d13.daily-life",
+      "batch.f01.hiragana",
+      "batch.f01.katakana",
+      "batch.f01.kanji",
+      "batch.f01.mixed",
+      "batch.f01.reading-aids",
+      "batch.f01.modalities",
+      "review.unit.ud.fund.writing-functions"
     ],
     "unitIds": [
       "ud.fund.hiragana.vocales",
@@ -21458,7 +21490,8 @@
       "ud.fund.prosody-f10-3",
       "ud.fund.prosody-f10-4",
       "ud.fund.prosody-f10-5",
-      "ud.fund.prosody-f10-6"
+      "ud.fund.prosody-f10-6",
+      "ud.fund.writing-functions"
     ],
     "learningPathLessonIds": [
       0,
@@ -21902,7 +21935,13 @@
       526,
       528,
       530,
-      532
+      532,
+      545,
+      546,
+      547,
+      548,
+      549,
+      550
     ],
     "responseSpecs": [
       {
@@ -21993,7 +22032,11 @@
       },
       {
         "status": "draft",
-        "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+        "note": "Borrador con fuentes y controles declarados; la revisión humana de naturalidad y didáctica permanece pendiente."
+      },
+      {
+        "status": "draft",
+        "note": "Autoría original; revisión editorial humana pendiente."
       },
       {
         "status": "draft",
@@ -22559,6 +22602,42 @@
       [
         "Shirube composition from kanjivg, openmoji",
         "Ulrich Apel and KanjiVG contributors; Martin Wehl; Nadja Grün; Sina Schulz"
+      ],
+      [
+        "Shirube composition from kanjivg, openmoji",
+        "Ulrich Apel and KanjiVG contributors; Jonas Roßner; Daniel Quiros; Marius Schnabel"
+      ],
+      [
+        "Shirube composition from openmoji",
+        "Jonas Roßner; Rana Cakir; Selina Lange"
+      ],
+      [
+        "Shirube composition from openmoji",
+        "Jonas Roßner"
+      ],
+      [
+        "Shirube composition from openmoji",
+        "Kai Wanschura"
+      ],
+      [
+        "Shirube composition from kanjivg, openmoji",
+        "Ulrich Apel and KanjiVG contributors; Jennifer Pätzold; Laura Schießer; Jonas Roßner"
+      ],
+      [
+        "Shirube composition from kanjivg, openmoji",
+        "Ulrich Apel and KanjiVG contributors; Laura Schießer; Julian Grüneberg; Daniel Utz"
+      ],
+      [
+        "Shirube composition from openmoji",
+        "Vanessa Boutzikoudi; Ronja Bäurlen; Sam Eckert"
+      ],
+      [
+        "Shirube composition from kanjivg, openmoji",
+        "Ulrich Apel and KanjiVG contributors; Marius Schnabel; Yasmin Abdullahi"
+      ],
+      [
+        "Shirube composition from openmoji",
+        "Evelyn Soos; Marius Schnabel"
       ]
     ],
     "coverLicenses": [
@@ -22629,6 +22708,10 @@
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03082.svg",
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03078.svg",
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03092.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0306e.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03059.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03075.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03067.svg",
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/030fc.svg",
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/030d0.svg",
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/030c3.svg",
@@ -22728,13 +22811,24 @@
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/099c5.svg",
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04ea4.svg",
       "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05730.svg",
-      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/06bd4.svg"
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/06bd4.svg",
+      "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F4D6.svg",
+      "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F962.svg",
+      "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/E1CF.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/09774.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/053e3.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0624b.svg",
+      "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F321.svg",
+      "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F9C8.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03068.svg",
+      "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/03061.svg"
     ],
     "coverRelations": [
       "unit-overview",
       "kana-detail",
       "lexical-scene",
-      "pattern-scene"
+      "pattern-scene",
+      "phonetic-scene"
     ],
     "voicevoxVoices": [
       [
@@ -22775,12 +22869,12 @@
     ]
   },
   "counts": {
-    "items": 2608,
-    "objectives": 6494,
-    "lessons": 545,
-    "didacticUnits": 102,
-    "teachingPlans": 440,
-    "mediaResources": 2173
+    "items": 2614,
+    "objectives": 6500,
+    "lessons": 552,
+    "didacticUnits": 103,
+    "teachingPlans": 446,
+    "mediaResources": 2256
   },
   "shardFilesByLevel": {
     "F": [

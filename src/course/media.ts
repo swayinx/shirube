@@ -14,7 +14,7 @@ export type CourseMedia = {
   alt?: string;
   /** IDs exactos de unidades o lecciones que reciben esta obra como cubierta propia. */
   coverFor?: string[];
-  semantic?: { planId:string; itemIds:string[]; relation:'unit-overview'|'kana-detail'|'lexical-scene'|'pattern-scene'; note:string };
+  semantic?: { planId:string; itemIds:string[]; relation:'unit-overview'|'kana-detail'|'lexical-scene'|'pattern-scene'|'phonetic-scene'; note:string };
   derivedFrom?: string[];
   objective?: { id: string; statement: string };
   /** Ítems del curso a los que pertenece este modelo; se guarda en el medio para evitar listas paralelas. */

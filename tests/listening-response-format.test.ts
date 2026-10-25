@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { validateTaskContract as validateSourceTaskContract } from '../src/course/catalog';
 import { expect, it } from 'vitest';
 import { openResponseSupported, responseFormatLabel, responseLanguageTag, shortAnswerResponseSupported } from '../src/course/response-contract';
-import { itemFor, lessons, objectiveForTask } from '../src/course/catalog-runtime';
+import { itemFor, lessons, objectiveForTask, validateTaskContract as validateRuntimeTaskContract } from '../src/course/catalog-runtime';
 import { decodeSession, freshSession, independent, recordAnswer } from '../src/course/session';
 
 it('describes the declared answer format independently of listening', () => {
@@ -30,5 +32,22 @@ it('keeps a Spanish listening interpretation ungraded after saving and replay', 
     expect(replayed.attempts.at(-1)?.answer).toBe(answer);
     expect(independent(replayed.attempts.at(-1)!)).toBe(false);
     expect(replayed.attempts.at(-1)?.evaluationVersion).toBeUndefined();
+  }
+});
+
+it('validates hydrated listening tasks identically in source and runtime', () => {
+  const f01 = JSON.parse(readFileSync('src/course/f01-batch.json','utf8'));
+  const f08 = JSON.parse(readFileSync('src/course/f08-batch.json','utf8'));
+  const f10 = JSON.parse(readFileSync('src/course/f10-batch.json','utf8'));
+  const tasks = [f01.lessons[0].tasks[0], f08.lessons[0].tasks[0], f10.lessons.flatMap((lesson: any) => lesson.tasks).find((task: any) => task.kind === 'open-response')];
+  for (const task of tasks) {
+    const hydrated = {...task, payloadLoading: undefined};
+    expect(() => validateSourceTaskContract(hydrated)).not.toThrow();
+    expect(() => validateRuntimeTaskContract(hydrated)).not.toThrow();
+    if (hydrated.kind === 'open-response') {
+      const scored = {...hydrated,acceptedAnswers:['clave ficticia']};
+      expect(() => validateSourceTaskContract(scored)).toThrow();
+      expect(() => validateRuntimeTaskContract(scored)).toThrow();
+    }
   }
 });
