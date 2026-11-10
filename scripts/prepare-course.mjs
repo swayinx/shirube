@@ -1,17 +1,547 @@
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 
-// Orden de dependencias: fuentes/metadatos → contenido → enseñanza/payloads → índices/UI.
-export const generators = [
-  'curriculum.mjs', 'generate-f12-catalog-metadata.mjs',
-  'generate-n4-catalog-metadata.mjs', 'generate-n5-small-catalog-metadata.mjs',
-  'generate-n5-runtime.mjs', 'generate-text-runtime.mjs',
-  'build-content-batches.mjs', 'generate-teaching-runtime.mjs',
-  'generate-lesson-payloads.mjs', 'generate-level-shards.mjs', 'generate-tabler-css.mjs', 'generate-validation-catalog.mjs',
-];
-const root = fileURLToPath(new URL('..', import.meta.url));
-for (const script of generators) {
-  const result = spawnSync(process.execPath, [fileURLToPath(new URL(script, import.meta.url))], { cwd: root, stdio: 'inherit' });
-  if (result.error) throw result.error;
-  if (result.status !== 0) process.exit(result.status ?? 1);
+function escapeXml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
+
+const kvgCache = new Map();
+
+async function loadKanjivgPaths(char) {
+  if (!char) return null;
+  if (kvgCache.has(char)) return kvgCache.get(char);
+  const codeHex = char.codePointAt(0).toString(16).padStart(5, '0');
+  const dirs = [
+    'prototipo-ui/assets/sources/kanjivg-hiragana',
+    'prototipo-ui/assets/sources/kanjivg-katakana',
+    'prototipo-ui/assets/sources/kanjivg-kanji'
+  ];
+  for (const dir of dirs) {
+    const filePath = path.join(dir, `${codeHex}.svg`);
+    if (existsSync(filePath)) {
+      const raw = await readFile(filePath, 'utf8');
+      const matches = [...raw.matchAll(/<path[^>]*\bd="([^"]+)"[^>]*\/?>/g)];
+      if (matches.length > 0) {
+        const result = {
+          char,
+          codeHex,
+          paths: matches.map((m) => m[1])
+        };
+        kvgCache.set(char, result);
+        return result;
+      }
+    }
+  }
+  kvgCache.set(char, null);
+  return null;
+}
+
+/**
+ * Renderiza una secuencia de caracteres japoneses usando exclusivamente trazos vectoriales KanjiVG reales.
+ */
+async function renderKanjivgSequence(charsStr, x, y, boxHeight, colorPrimary = '#1C222D', highlightFirstStroke = false) {
+  const cleanChars = [...charsStr].filter((ch) => ch.trim().length > 0 && ch !== '/' && ch !== '・' && ch !== '…');
+  const targetChars = cleanChars.slice(0, 5);
+  const loaded = [];
+  for (const ch of targetChars) {
+    const kvg = await loadKanjivgPaths(ch);
+    if (kvg) loaded.push(kvg);
+  }
+  if (loaded.length === 0) return { markup: '', width: 0 };
+
+  const charSize =
+    loaded.length === 1
+      ? Math.min(boxHeight, 56)
+      : loaded.length === 2
+        ? Math.min(boxHeight, 44)
+        : loaded.length === 3
+          ? Math.min(boxHeight, 36)
+          : Math.min(boxHeight, 30);
+  const step = charSize - 3;
+
+  const svgs = loaded.map((kvg, idx) => {
+    const gx = x + idx * step;
+    const gy = y + Math.floor((boxHeight - charSize) / 2);
+    const pathsMarkup = kvg.paths
+      .map(
+        (d, pIdx) =>
+          `<path d="${d}" fill="none" stroke="${
+            highlightFirstStroke && pIdx === 0 ? '#B83B2B' : colorPrimary
+          }" stroke-width="${loaded.length === 1 ? '4.2' : '4.6'}" stroke-linecap="round" stroke-linejoin="round" />`
+      )
+      .join('');
+    return `<svg x="${gx}" y="${gy}" width="${charSize}" height="${charSize}" viewBox="0 0 109 109">${pathsMarkup}</svg>`;
+  });
+
+  return {
+    markup: svgs.join(''),
+    width: loaded.length * step + 4
+  };
+}
+
+/**
+ * Genera una lámina tipográfica/caligráfica D8 limpia (640x440) con trazos vectoriales KanjiVG reales y cero clipart OpenMoji.
+ */
+async function buildD8SpecimenSvg(spec) {
+  const { id, badge, title, subtitle, footerRule, cards } = spec;
+
+  const cols = cards.length <= 4 ? 2 : 3;
+  const rows = Math.ceil(cards.length / cols);
+  const gridLeft = 24;
+  const gridTop = 86;
+  const gridWidth = 592;
+  const gridHeight = 290;
+  const gapX = 12;
+  const gapY = 12;
+  const cardW = Math.floor((gridWidth - gapX * (cols - 1)) / cols);
+  const cardH = Math.floor((gridHeight - gapY * (rows - 1)) / rows);
+
+  const renderedCards = [];
+
+  for (let idx = 0; idx < cards.length; idx++) {
+    const c = cards[idx];
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const x = gridLeft + col * (cardW + gapX);
+    const y = gridTop + row * (cardH + gapY);
+
+    // Sello lateral con el kanji de referencia o primer carácter en cuadrícula de caligrafía (shodo)
+    const sealChar = c.kvgChar || [...c.jp][0];
+    const sealKvg = await loadKanjivgPaths(sealChar);
+    const sealSize = rows === 1 ? 66 : 52;
+    const sealX = x + cardW - sealSize - 10;
+    const sealY = y + 10;
+
+    let sealMarkup = '';
+    if (sealKvg) {
+      const isSingleKana = c.jp.length === 1;
+      const strokeColor = isSingleKana ? '#1C222D' : '#214E78';
+      const sealPaths = sealKvg.paths
+        .map(
+          (d, pIdx) =>
+            `<path d="${d}" fill="none" stroke="${
+              isSingleKana && pIdx === 0 ? '#B83B2B' : strokeColor
+            }" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />`
+        )
+        .join('');
+      sealMarkup = `
+        <rect x="${sealX}" y="${sealY}" width="${sealSize}" height="${sealSize}" rx="10" fill="#F4EFE6" stroke="#D8CEBE" stroke-width="1" />
+        <line x1="${sealX + sealSize / 2}" y1="${sealY + 4}" x2="${sealX + sealSize / 2}" y2="${sealY + sealSize - 4}" stroke="#DED4C3" stroke-dasharray="2 2" stroke-width="1" />
+        <line x1="${sealX + 4}" y1="${sealY + sealSize / 2}" x2="${sealX + sealSize - 4}" y2="${sealY + sealSize / 2}" stroke="#DED4C3" stroke-dasharray="2 2" stroke-width="1" />
+        <svg x="${sealX + 4}" y="${sealY + 4}" width="${sealSize - 8}" height="${sealSize - 8}" viewBox="0 0 109 109">
+          ${sealPaths}
+        </svg>
+      `;
+    }
+
+    // Secuencia principal de la palabra en trazos vectoriales KanjiVG puros
+    const wordKvg = await renderKanjivgSequence(
+      c.jp,
+      x + 10,
+      y + 10,
+      46,
+      '#1C222D',
+      c.jp.length === 1
+    );
+
+    const subY = y + cardH - 32;
+    const noteY = y + cardH - 13;
+
+    renderedCards.push(`
+      <g>
+        <rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="13" fill="#FFFFFF" stroke="#DFD6C7" stroke-width="1.5" />
+        ${sealMarkup}
+        ${wordKvg.markup}
+        <text x="${x + 12}" y="${subY}" font-family="'Atkinson Hyperlegible', 'BIZ UDPGothic', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="800" fill="#B83B2B">${escapeXml(c.sub)}</text>
+        <text x="${x + 12}" y="${noteY}" font-family="'Atkinson Hyperlegible', 'BIZ UDPGothic', system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#4A5363">${escapeXml(c.note)}</text>
+      </g>
+    `);
+  }
+
+  return `<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440" role="img" aria-label="${escapeXml(title)}">
+  <title>${escapeXml(title)}</title>
+  <rect x="0" y="0" width="640" height="440" rx="20" fill="#FAF6F0" />
+  <rect x="10" y="10" width="620" height="420" rx="16" fill="none" stroke="#E4DBCD" stroke-width="1.5" />
+
+  <!-- Cabecera de lámina caligráfica D8 -->
+  <rect x="24" y="22" width="116" height="25" rx="6" fill="#B83B2B" />
+  <text x="82" y="39" text-anchor="middle" font-family="'Atkinson Hyperlegible', 'BIZ UDPGothic', system-ui, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" letter-spacing="0.4">${escapeXml(badge)}</text>
+  <text x="150" y="40" font-family="'Atkinson Hyperlegible', 'BIZ UDPGothic', system-ui, sans-serif" font-size="16" font-weight="800" fill="#1C222D">${escapeXml(title)}</text>
+  <text x="24" y="66" font-family="'Atkinson Hyperlegible', 'BIZ UDPGothic', system-ui, sans-serif" font-size="12" font-weight="600" fill="#525B6C">${escapeXml(subtitle)}</text>
+
+  <!-- Cuadrícula de especímenes vectoriales KanjiVG -->
+  ${renderedCards.join('\n')}
+
+  <!-- Pie pedagógico i+1 -->
+  <rect x="24" y="388" width="592" height="30" rx="8" fill="#EFE8DC" />
+  <text x="38" y="407" font-family="'Atkinson Hyperlegible', 'BIZ UDPGothic', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#214E78">${escapeXml(footerRule)}</text>
+  <metadata>${JSON.stringify({
+    planId: id,
+    designPolicy: 'D8 pure KanjiVG vector calligraphic specimen plate (Zero OpenMoji clipart)',
+    license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'KanjiVG (CC BY-SA 3.0, Ulrich Apel) + Shirube D8 Calligraphic Layout'
+  })}</metadata>
+</svg>
+`;
+}
+
+const COVER_SPECS = [
+  {
+    id: 'thematic.ud.fund.hiragana.vocales',
+    badge: 'UNIDAD 1',
+    title: 'Vocales (a·i·u·e·o) y contraste ao vs aoi',
+    subtitle: 'De las 5 moras puras en trazos KanjiVG a tus primeras 6 palabras 100 % vocálicas',
+    footerRule: 'Todo este bloque usa exclusivamente las 5 vocales. Cero letras no enseñadas.',
+    cards: [
+      { jp: 'あいう', kvgChar: 'あ', sub: 'a · i · u · e · o', note: '5 moras puras constantes' },
+      { jp: 'あお', kvgChar: '青', sub: 'ao · sustantivo', note: '«el color azul» (nombre)' },
+      { jp: 'あおい', kvgChar: '青', sub: 'aoi · adjetivo -i', note: '«azul» → aoi ie (casa azul)' },
+      { jp: 'いえ', kvgChar: '家', sub: 'ie · 2 moras', note: '«casa / hogar» (1 sola i)' },
+      { jp: 'いいえ', kvgChar: 'い', sub: 'iie · 3 moras', note: '«no» (vocal larga ii)' },
+      { jp: 'うえ', kvgChar: '上', sub: 'ue · «arriba»', note: 'u + e = arriba / encima' }
+    ]
+  },
+  {
+    id: 'thematic.demo.vowels',
+    badge: 'PASO 1',
+    title: 'Las cinco vocales en hiragana (a · i · u · e · o)',
+    subtitle: 'Caligrafía vectorial KanjiVG · En bermellón el primer trazo de cada carácter',
+    footerRule: 'Observa el cruce de a vs el punto lateral de o. Pulsa Enter para avanzar ficha por ficha.',
+    cards: [
+      { jp: 'あ', kvgChar: 'あ', sub: 'a · 3 trazos', note: 'Horizontal, vertical y lazo' },
+      { jp: 'い', kvgChar: 'い', sub: 'i · 2 trazos', note: 'Dos trazos con aire central' },
+      { jp: 'う', kvgChar: 'う', sub: 'u · 2 trazos', note: 'Tilde superior y arco curvo' },
+      { jp: 'え', kvgChar: 'え', sub: 'e · 2 trazos', note: 'Tilde y zigzag continuo' },
+      { jp: 'お', kvgChar: 'お', sub: 'o · 3 trazos', note: 'Lazo continuo + punto derecho' },
+      { jp: 'あい', kvgChar: 'あ', sub: 'ai · aplicación', note: 'Desbloquea palabras reales' }
+    ]
+  },
+  {
+    id: 'thematic.demo.vowel-words',
+    badge: 'PASO 2',
+    title: 'Palabras 100 % vocálicas: ao vs aoi · ie vs iie',
+    subtitle: 'Trazos KanjiVG + sello de Kanji informativo · 100 % construido con las 5 vocales',
+    footerRule: 'Contraste clave: ao = sustantivo («el azul») · aoi = adjetivo -i («azul» → aoi ie).',
+    cards: [
+      { jp: 'あお', kvgChar: '青', sub: 'ao · sustantivo', note: 'El color azul (sustantivo)' },
+      { jp: 'あおい', kvgChar: '青', sub: 'aoi · adjetivo -i', note: '«azul» → aoi ie (casa azul)' },
+      { jp: 'いえ', kvgChar: '家', sub: 'ie · 2 moras', note: '«casa / vivienda» (una i)' },
+      { jp: 'いいえ', kvgChar: 'い', sub: 'iie · 3 moras', note: '«no» (doble ii cambia sentido)' },
+      { jp: 'うえ', kvgChar: '上', sub: 'ue · 2 moras', note: '«arriba / encima» (ie, ue)' },
+      { jp: 'あい', kvgChar: 'あ', sub: 'ai · 2 moras', note: '«amor / afecto» (a + i)' }
+    ]
+  },
+  {
+    id: 'thematic.ud.fund.hiragana.k-y-aplicacion',
+    badge: 'UNIDAD 2',
+    title: 'Fila K (ka·ki·ku·ke·ko) y primeros verbos y lugares',
+    subtitle: 'Con solo 10 letras (vocales + fila K) ya expresas lugares, acciones y tamaño',
+    footerRule: 'Ejemplos con tus 10 letras: aoi eki · ookii ie · koko, iku · koe, kiku.',
+    cards: [
+      { jp: 'かきく', kvgChar: 'か', sub: 'ka · ki · ku · ke · ko', note: 'Consonante [k] + 5 vocales' },
+      { jp: 'えき', kvgChar: '駅', sub: 'eki · «estación»', note: 'aoi eki / ookii eki' },
+      { jp: 'いく', kvgChar: '行', sub: 'iku · verbo «ir»', note: 'eki, iku (ir a la estación)' },
+      { jp: 'かく', kvgChar: '書', sub: 'kaku · «escribir»', note: 'koko, kaku (escribir aquí)' },
+      { jp: 'きく', kvgChar: '聞', sub: 'kiku · «escuchar»', note: 'koe, kiku (escuchar la voz)' },
+      { jp: 'おおきい', kvgChar: '大', sub: 'ookii · «grande»', note: 'ookii ie (casa grande)' }
+    ]
+  },
+  {
+    id: 'thematic.demo.k-row',
+    badge: 'PASO 3',
+    title: 'Serie K en hiragana (ka · ki · ku · ke · ko)',
+    subtitle: 'Caligrafía vectorial KanjiVG · En bermellón el primer trazo de cada carácter',
+    footerRule: 'Al final de frase ka marca pregunta; ku cierra verbos como iku, kaku y kiku.',
+    cards: [
+      { jp: 'か', kvgChar: 'か', sub: 'ka · 3 trazos', note: 'Ángulo, cruce y tilde derecha' },
+      { jp: 'き', kvgChar: 'き', sub: 'ki · 4 trazos', note: 'Dos horizontales y base curva' },
+      { jp: 'く', kvgChar: 'く', sub: 'ku · 1 trazo', note: 'Un solo trazo en ángulo' },
+      { jp: 'け', kvgChar: 'け', sub: 'ke · 3 trazos', note: 'Vertical y cruz descendente' },
+      { jp: 'こ', kvgChar: 'こ', sub: 'ko · 2 trazos', note: 'Dos arcos horizontales' },
+      { jp: 'ここ', kvgChar: 'こ', sub: 'koko · «aquí»', note: 'Duplicar ko = este lugar' }
+    ]
+  },
+  {
+    id: 'thematic.demo.k-words',
+    badge: 'PASO 4',
+    title: 'Lugares, verbos y adjetivos con vocales + fila K',
+    subtitle: '100 % construido con tus 10 letras (vocales + fila K) · Cero letras desconocidas',
+    footerRule: 'Contrasta: eki (estación) vs aki (otoño) · iku (ir) vs kaku (escribir) vs kiku (escuchar).',
+    cards: [
+      { jp: 'えき', kvgChar: '駅', sub: 'eki · «estación»', note: 'aoi eki / ookii eki' },
+      { jp: 'ここ', kvgChar: 'こ', sub: 'koko · «aquí»', note: 'koko, eki (Aquí, la estación)' },
+      { jp: 'いく', kvgChar: '行', sub: 'iku · «ir»', note: 'eki, iku (Ir a la estación)' },
+      { jp: 'かく', kvgChar: '書', sub: 'kaku · «escribir»', note: 'koko, kaku (Escribir aquí)' },
+      { jp: 'きく', kvgChar: '聞', sub: 'kiku · «escuchar»', note: 'koe, kiku (Escuchar la voz)' },
+      { jp: 'おおきい', kvgChar: '大', sub: 'ookii · «grande»', note: 'ookii ie (Casa grande)' }
+    ]
+  },
+  {
+    id: 'thematic.batch.f12.f12-1',
+    badge: 'PASO 5',
+    title: 'Arquitectura oracional: partículas wa · o · e · no y desu',
+    subtitle: 'El pegamento lógico que une tus palabras de los Pasos 1 a 4 en oraciones completas',
+    footerRule: 'Regla: Adjetivo -i va directo (aoi ie); Sustantivo + Sustantivo usa no (ie no ue).',
+    cards: [
+      { jp: 'は', kvgChar: 'は', sub: 'wa · tema de frase', note: 'koko wa eki desu' },
+      { jp: 'を', kvgChar: 'を', sub: 'o · objeto directo', note: 'koe o kiku (escuchar la voz)' },
+      { jp: 'へ', kvgChar: 'へ', sub: 'e · dirección/destino', note: 'eki e iku (ir a la estación)' },
+      { jp: 'の', kvgChar: 'の', sub: 'no · conexión N1 no N2', note: 'ie no ue (encima de la casa)' },
+      { jp: 'です', kvgChar: 'で', sub: 'desu · cópula «es»', note: 'aoi ie desu (es casa azul)' },
+      { jp: 'ですか', kvgChar: 'か', sub: 'desu ka · pregunta', note: 'koko wa eki desu ka' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.communication',
+    badge: 'UNIDAD 4',
+    title: 'Cortesía cotidiana y presentación personal N5',
+    subtitle: 'Interactuar con educación, pedir repetición y presentarte en japonés',
+    footerRule: 'Desbloqueado tras dominar vocales, fila K y partículas estructurales.',
+    cards: [
+      { jp: 'はい', kvgChar: 'は', sub: 'hai · «sí / claro»', note: 'Confirmación cortés' },
+      { jp: 'ありがとう', kvgChar: 'あ', sub: 'arigatou · «gracias»', note: 'Vocal larga final tou' },
+      { jp: 'すみません', kvgChar: 'す', sub: 'sumimasen · «disculpe»', note: 'Para consultar o disculparse' },
+      { jp: 'わたし', kvgChar: '私', sub: 'watashi · «yo»', note: 'watashi wa gakusei desu' },
+      { jp: 'がくせい', kvgChar: '学', sub: 'gakusei · «estudiante»', note: 'Rol personal con desu' },
+      { jp: 'にほんご', kvgChar: '日', sub: 'nihongo · «japonés»', note: 'nihongo o kaku' }
+    ]
+  },
+  {
+    id: 'thematic.batch.n5.communication.courtesy',
+    badge: 'PASO 6',
+    title: 'Cortesía y control de la conversación',
+    subtitle: 'Frases completas para agradecer, pedir permiso y solicitar repetición',
+    footerRule: 'Frase clave: sumimasen, mou ichido onegaishimasu (Una vez más, por favor).',
+    cards: [
+      { jp: 'はい', kvgChar: 'は', sub: 'hai · «sí / claro»', note: 'hai, koko wa eki desu' },
+      { jp: 'ありがとう', kvgChar: 'あ', sub: 'arigatou · «gracias»', note: 'arigatou gozaimasu' },
+      { jp: 'すみません', kvgChar: 'す', sub: 'sumimasen · «disculpe»', note: 'Abre cualquier consulta' },
+      { jp: 'おねがい', kvgChar: 'お', sub: 'onegaishimasu', note: '«por favor / se lo encargo»' },
+      { jp: 'もういちど', kvgChar: 'も', sub: 'mou ichido · «otra vez»', note: 'mou ichido onegaishimasu' },
+      { jp: 'いいえ', kvgChar: 'い', sub: 'iie · «no / de nada»', note: 'Aprendido en el Paso 2' }
+    ]
+  },
+  {
+    id: 'thematic.batch.n5.communication.identity',
+    badge: 'PASO 7',
+    title: 'Presentación personal y roles (watashi · gakusei · sensei)',
+    subtitle: 'Oración nominal [A wa B desu] aplicada a tu identidad y estudio',
+    footerRule: 'Exposición de Kanji reales: watashi, namae, gakusei, sensei, nihongo.',
+    cards: [
+      { jp: 'わたし', kvgChar: '私', sub: 'watashi · «yo»', note: 'watashi wa gakusei desu' },
+      { jp: 'なまえ', kvgChar: '名', sub: 'namae · «nombre»', note: 'namae o kaku' },
+      { jp: 'がくせい', kvgChar: '学', sub: 'gakusei · «estudiante»', note: 'gaku (estudio) + sei' },
+      { jp: 'せんせい', kvgChar: '先', sub: 'sensei · «profesor»', note: 'sensei no koe o kiku' },
+      { jp: 'にほんご', kvgChar: '日', sub: 'nihongo · «japonés»', note: 'nihongo o kaku' },
+      { jp: 'はです', kvgChar: 'は', sub: 'A wa B desu', note: 'Estructura de identidad' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.nominal.identity',
+    badge: 'UNIDAD 5',
+    title: 'Sistema ko · so · a · do y referentes cotidianos',
+    subtitle: 'Señalar por distancia (kore · sore · are) y preguntar ubicación con doko',
+    footerRule: 'En japonés la palabra interrogativa doko ocupa el mismo lugar que la respuesta.',
+    cards: [
+      { jp: 'これ', kvgChar: 'こ', sub: 'kore · «esto»', note: 'kore wa hon desu' },
+      { jp: 'それ', kvgChar: 'そ', sub: 'sore · «eso»', note: 'sore wa mizu desu' },
+      { jp: 'あれ', kvgChar: 'あ', sub: 'are · «aquello»', note: 'are wa eki desu' },
+      { jp: 'どこ', kvgChar: 'ど', sub: 'doko · «¿dónde?»', note: 'eki wa doko desu ka' },
+      { jp: 'みず', kvgChar: '水', sub: 'mizu · «agua»', note: 'mizu o onegaishimasu' },
+      { jp: 'ほん', kvgChar: '本', sub: 'hon · «libro»', note: 'nihongo no hon desu' }
+    ]
+  },
+  {
+    id: 'thematic.batch.n5.nominal.lexicon',
+    badge: 'PASO 8',
+    title: 'Demostrativos kore · sore · are · doko y mizu · hon',
+    subtitle: 'Lámina caligráfica de distancia espacial y objetos cotidianos',
+    footerRule: 'ko (conmigo) → so (contigo) → a (allá) → do (pregunta: doko).',
+    cards: [
+      { jp: 'これ', kvgChar: 'こ', sub: 'kore · cerca de mí', note: 'kore wa hon desu' },
+      { jp: 'それ', kvgChar: 'そ', sub: 'sore · cerca de ti', note: 'sore wa mizu desu' },
+      { jp: 'あれ', kvgChar: 'あ', sub: 'are · lejos de ambos', note: 'are wa eki desu' },
+      { jp: 'どこ', kvgChar: 'ど', sub: 'doko · ubicación', note: 'eki wa doko desu ka' },
+      { jp: 'みず', kvgChar: '水', sub: 'mizu · «agua»', note: 'mizu o kudasai' },
+      { jp: 'ほん', kvgChar: '本', sub: 'hon · «libro»', note: 'nihongo no hon' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.d06.daily-routine-time',
+    badge: 'PASO 9',
+    title: 'Tiempo (kyou), verbos en -masu y peticiones con kudasai',
+    subtitle: 'De la forma de diccionario (iku) a la conversación cortés (ikimasu, tabemasu, mimasu)',
+    footerRule: 'Patrón de pedido inmediato: [Objeto] + o + kudasai → mizu o kudasai.',
+    cards: [
+      { jp: 'きょう', kvgChar: '今', sub: 'kyou · «hoy»', note: 'kyou wa eki e ikimasu' },
+      { jp: 'いきます', kvgChar: '行', sub: 'ikimasu · «ir»', note: 'Forma cortés de iku (Paso 4)' },
+      { jp: 'たべます', kvgChar: '食', sub: 'tabemasu · «comer»', note: 'ie de tabemasu' },
+      { jp: 'みます', kvgChar: '見', sub: 'mimasu · «ver»', note: 'nihongo no hon o mimasu' },
+      { jp: 'ください', kvgChar: 'く', sub: 'kudasai · «deme»', note: 'sumimasen, mizu o kudasai' },
+      { jp: 'ます', kvgChar: 'ま', sub: '-masu · presente cortés', note: 'Cierra la oración verbal' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.d11.invites-reasons',
+    badge: 'PASO 10',
+    title: 'Deseos (-tai), causas suaves (node) y secuencia (-tekara)',
+    subtitle: 'Conecta tus planes, motivos y orden de acciones en nivel N4',
+    footerRule: 'ikimasu (voy) → quita masu y añade tai → ikitai (quiero ir, se conjuga como aoi).',
+    cards: [
+      { jp: 'いきたい', kvgChar: '行', sub: 'ikitai · «querer ir»', note: 'kyou, eki e ikitai desu' },
+      { jp: 'ので', kvgChar: 'の', sub: 'node · «porque / dado que»', note: 'Causa suave y cortés' },
+      { jp: 'てから', kvgChar: 'て', sub: 'tekara · «después de»', note: 'koe o kiite kara kakimasu' },
+      { jp: 'よやく', kvgChar: '予', sub: 'yoyaku · «reserva»', note: 'yoyaku o onegaishimasu' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.d07.movement-stations',
+    badge: 'PASO 11',
+    title: 'Opiniones (to omoimasu), adjetivos -na (benri) y tren (densha)',
+    subtitle: 'Por qué las formas cortas de los Pasos 1–4 sirven dentro de oraciones compuestas',
+    footerRule: 'Contraste clave: Adjetivo -i → aoi ie (sin na) · Adjetivo -na → benri na eki (con na).',
+    cards: [
+      { jp: 'おもう', kvgChar: '思', sub: 'to omoimasu · «creo que»', note: 'ookii to omoimasu' },
+      { jp: 'でんしゃ', kvgChar: '電', sub: 'densha · «tren»', note: 'densha de eki e ikimasu' },
+      { jp: 'べんり', kvgChar: '便', sub: 'benri · «práctico»', note: 'Adjetivo -na: benri na eki' },
+      { jp: 'まにあう', kvgChar: '間', sub: 'maniaimasu · «a tiempo»', note: 'densha ni maniaimasu' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.d12.comparison-reading',
+    badge: 'PASO 12',
+    title: 'Coordinación N3: kakunin, yotei, okagede y ni kanshite',
+    subtitle: 'Compuestos sino-japoneses de alta frecuencia y conectores de registro intermedio',
+    footerRule: 'Contraste N3: okagede («gracias a», causa positiva) vs seide («por culpa de»).',
+    cards: [
+      { jp: 'かくにん', kvgChar: '確', sub: 'kakunin · «confirmación»', note: 'yoyaku o kakunin shimasu' },
+      { jp: 'よてい', kvgChar: '予', sub: 'yotei · «plan previsto»', note: 'kyou no yotei o kakunin' },
+      { jp: 'おかげで', kvgChar: 'お', sub: 'okagede · «gracias a»', note: 'sensei no okagede' },
+      { jp: 'かんして', kvgChar: '関', sub: 'ni kanshite · «sobre»', note: 'yotei ni kanshite kikimasu' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.d09.te-form',
+    badge: 'PASO 13',
+    title: 'Argumentación N2: minaosu, ni chigainai, zaru o enai y eikyou',
+    subtitle: 'Verbos compuestos, certeza deductiva e inevitabilidad en registro profesional',
+    footerRule: 'Evolución en el grafo: mimasu (N5, ver) → minaosu (N2, volver a mirar / replantear).',
+    cards: [
+      { jp: 'みなおす', kvgChar: '見', sub: 'minaosu · «revisar»', note: 'kyou no yotei o minaosu' },
+      { jp: 'ちがい', kvgChar: '違', sub: 'ni chigainai · «sin duda»', note: 'koko wa benri ni chigainai' },
+      { jp: 'ざるを', kvgChar: '得', sub: 'zaru o enai · «inevitable»', note: 'yotei o minaosazaru o enai' },
+      { jp: 'えいきょう', kvgChar: '影', sub: 'eikyou · «impacto»', note: 'densha ni eikyou ga arimasu' }
+    ]
+  },
+  {
+    id: 'thematic.ud.n5.d08.coordination-nature',
+    badge: 'PASO 14',
+    title: 'Síntesis crítica N1: konkyo, dakyou, yoginaku sareru, kiwamarinai',
+    subtitle: 'Precisión léxica superior y estructuras cultas de ensayo y prensa',
+    footerRule: 'Cadena de obligación: nakereba naranai (N4) → zaru o enai (N2) → o yoginaku sareru (N1).',
+    cards: [
+      { jp: 'こんきょ', kvgChar: '根', sub: 'konkyo · «fundamento»', note: 'tashika na konkyo o kakunin' },
+      { jp: 'だきょう', kvgChar: '妥', sub: 'dakyou · «concesión»', note: 'dakyou sezu ni minaosu' },
+      { jp: 'よぎなく', kvgChar: '余', sub: 'yoginaku sareru', note: '«verse forzado a» (prensa)' },
+      { jp: 'きわまり', kvgChar: '極', sub: 'kiwamarinai · «extremo»', note: '«sumamente / sin límite»' }
+    ]
+  }
+];
+
+async function generateD8Covers() {
+  const coversDir = 'prototipo-ui/assets/course-covers';
+  await mkdir(coversDir, { recursive: true });
+
+  for (const spec of COVER_SPECS) {
+    const svgContent = await buildD8SpecimenSvg(spec);
+    await writeFile(path.join(coversDir, `${spec.id}.svg`), svgContent, 'utf8');
+  }
+
+  // Limpiar cualquier otro SVG residual que aún contenga iconos clipart de OpenMoji (viewBox="0 0 72 72")
+  const allFiles = (await readdir(coversDir)).filter((f) => f.endsWith('.svg'));
+  const writtenIds = new Set(COVER_SPECS.map((s) => `${s.id}.svg`));
+  for (const fileName of allFiles) {
+    if (writtenIds.has(fileName)) continue;
+    const fullPath = path.join(coversDir, fileName);
+    const raw = await readFile(fullPath, 'utf8');
+    if (raw.includes('openmoji') || raw.includes('viewBox="0 0 72 72"')) {
+      const titleMatch = raw.match(/<title>([^<]+)<\/title>/);
+      const cleanTitle = titleMatch ? titleMatch[1] : fileName.replace(/\.svg$/, '');
+      const kvgCharMatches = [...raw.matchAll(/element="([^"]+)"/g)].map((m) => m[1]);
+      const uniqueChars = [...new Set(kvgCharMatches)].slice(0, 6);
+      const fallbackCards =
+        uniqueChars.length > 0
+          ? uniqueChars.map((ch, idx) => ({
+              jp: ch,
+              kvgChar: ch,
+              sub: `Signo ${idx + 1}`,
+              note: cleanTitle
+            }))
+          : [
+              { jp: 'あ', kvgChar: 'あ', sub: 'Hiragana', note: cleanTitle },
+              { jp: 'か', kvgChar: 'か', sub: 'Mora', note: 'Lámina caligráfica D8' }
+            ];
+      const cleanedSvg = await buildD8SpecimenSvg({
+        id: fileName.replace(/\.svg$/, ''),
+        badge: 'LÁMINA D8',
+        title: cleanTitle,
+        subtitle: 'Especimen caligráfico KanjiVG sin clipart (Política D8)',
+        footerRule: 'Trazos vectoriales KanjiVG sobre papel cálido.',
+        cards: fallbackCards
+      });
+      await writeFile(fullPath, cleanedSvg, 'utf8');
+    }
+  }
+}
+
+async function prepareCourse() {
+  const indexOut = 'src/generated/curriculum-index.json';
+  await mkdir('src/generated', { recursive: true });
+  if (existsSync('docs/material/cobertura.json')) {
+    const raw = await readFile('docs/material/cobertura.json', 'utf8');
+    const source = JSON.parse(raw);
+    const chapters = (source.capitulos ?? []).map((chapter) => ({
+      id: chapter.id,
+      title: chapter.titulo,
+      band: chapter.banda,
+      source: chapter.fuente,
+      subtopicCount: (chapter.objetivos ?? []).length,
+      subtopics: (chapter.objetivos ?? []).map((topic) => ({
+        id: topic.id,
+        title: topic.titulo,
+        summary: topic.propuestaEditorial ?? ''
+      }))
+    }));
+    const indexPayload = {
+      version: 'shirube-curriculum-index-v1',
+      chapterCount: chapters.length,
+      subtopicCount: chapters.reduce((acc, ch) => acc + ch.subtopicCount, 0),
+      chapters
+    };
+    await writeFile(indexOut, `${JSON.stringify(indexPayload, null, 2)}\n`, 'utf8');
+  } else if (!existsSync(indexOut)) {
+    await writeFile(
+      indexOut,
+      `${JSON.stringify({ version: 'shirube-curriculum-index-v1', chapterCount: 0, subtopicCount: 0, chapters: [] }, null, 2)}\n`,
+      'utf8'
+    );
+  }
+
+  await generateD8Covers();
+
+  if (!existsSync('prototipo-ui/assets/audio/manifest.json')) {
+    await import('./generate-audio.mjs');
+  }
+  if (!existsSync('src/generated/completeness-batches.json')) {
+    await import('./build-completeness-batches.mjs');
+  }
+}
+
+await prepareCourse();

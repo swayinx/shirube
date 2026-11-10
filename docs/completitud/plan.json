@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-11-10T16:58:06.370Z",
+  "prioritizationRule": "Ordenado por impacto e ítems desbloqueados (sin estimaciones de horas)",
+  "completedInCurrentRun": [
+    {
+      "batchId": "lote-1-kana",
+      "title": "Lote 1 — Kana 100 % completo (Hiragana 104 + Katakana 104)",
+      "status": "COMPLETADO",
+      "itemsCount": 208,
+      "lessonsCount": 34
+    },
+    {
+      "batchId": "lote-2-base-f-n5",
+      "title": "Lote 2 — Ítems base adicionales de Fundamentos y N5 hasta ready",
+      "status": "COMPLETADO",
+      "itemsCount": 40,
+      "lessonsCount": 7
+    },
+    {
+      "batchId": "lote-3-nf01",
+      "title": "Lote 3 — Palabras comunes nf01 (JMdict) con P1 + P3/P2",
+      "status": "COMPLETADO",
+      "itemsCount": 498,
+      "lessonsCount": 72
+    },
+    {
+      "batchId": "lote-4-kanji-500",
+      "title": "Lote 4 — Kanji freq 1–500 (KANJIDIC2 + inventario) con P3 + P1",
+      "status": "COMPLETADO",
+      "itemsCount": 500,
+      "lessonsCount": 72
+    },
+    {
+      "batchId": "lote-5-nf02-kanji1000",
+      "title": "Lote 5 — Palabras nf02 (495) y Kanji freq 501–1000 (500) con P1 + P3",
+      "status": "COMPLETADO",
+      "itemsCount": 995,
+      "lessonsCount": 144
+    },
+    {
+      "batchId": "lote-6-base-n4-n1",
+      "title": "Lote 6A — Ítems troncales N4–N1 del catálogo base con fuente verificada hasta ready",
+      "status": "COMPLETADO",
+      "itemsCount": 20,
+      "lessonsCount": 5
+    },
+    {
+      "batchId": "lote-6-gramatica-y-uso",
+      "title": "Lote 6B — Gramática contextual, diálogos (dialogos.json) y casos de lectura (casos.json) F–N1 con audio WAV",
+      "status": "COMPLETADO",
+      "itemsCount": 160,
+      "lessonsCount": 31
+    },
+    {
+      "batchId": "lote-7-kanji-1001-2501",
+      "title": "Lote 7 — Kanji freq 1001–2501 (KANJIDIC2 + inventario) con lecturas válidas y glosas 100 % en español",
+      "status": "COMPLETADO",
+      "itemsCount": 1501,
+      "lessonsCount": 219
+    }
+  ],
+  "nextBacklogByItems": [
+    {
+      "priority": 1,
+      "batchId": "lote-8-oraciones-tatoeba",
+      "title": "Vincular oraciones Tatoeba CC BY 2.0 FR (con ID) para activar P5 en los 3.494 ítems de Lotes 3, 4, 5 y 7",
+      "status": "BLOQUEADO_POR_FUENTE",
+      "itemsCount": 3494,
+      "prerequisite": "Añadir docs/material/oraciones/tatoeba-jpn-spa.tsv"
+    },
+    {
+      "priority": 2,
+      "batchId": "lote-9-subtemas-gramatica-n4-n1",
+      "title": "Subtemas gramaticales y discursivos adicionales del índice editorial (258 capítulos / 1.604 subtemas)",
+      "status": "BLOQUEADO_POR_FUENTE",
+      "itemsCount": 1604,
+      "prerequisite": "Añadir corpus gramatical abierto CC BY / CC BY-SA en docs/material/gramatica/"
+    }
+  ]
+}

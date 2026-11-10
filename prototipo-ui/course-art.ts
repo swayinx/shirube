@@ -1,15 +1,38 @@
-import { mediaFor, mediaUsable } from '../src/course/media';
+export {
+  hasAudioAsset,
+  playTeachingAudio,
+  resolveAudioUrl
+} from '../src/audio/index';
 
-// Vite descubre y empaqueta los mismos originales en ambas entradas, sin rutas públicas duplicadas.
-const assets = import.meta.glob<string>(['./assets/*.svg','./assets/course-covers/*.svg'], { query: '?url', import: 'default', eager: true });
-export function courseArtAlt(id:string) { return mediaFor(id).alt??''; }
-export function courseArt(id: string) {
-  // El slug anterior se conserva como alias de compatibilidad; las vistas nuevas usan mediaId.
-  const mediaId = id.startsWith('cover.reference.') ? id : `cover.reference.${id}`;
-  const resource = mediaFor(mediaId);
-  const availability = mediaUsable(mediaId, { purpose: resource.semantic?'course-cover':'decorative-cover', access: 'preview' });
-  if (!availability.usable || !resource.file) throw new Error(`Ilustración no disponible: ${mediaId}. ${availability.reasons.join(' ')}`);
-  const url = assets[resource.file.replace(/^prototipo-ui\//u, './')];
-  if (!url) throw new Error(`Ilustración no encontrada: ${id}`);
-  return url;
+const coverModules = import.meta.glob('./assets/course-covers/*.svg', {
+  eager: true,
+  import: 'default'
+}) as Record<string, string>;
+
+const COVER_BY_ID: Record<string, string> = {};
+
+for (const [filePath, assetUrl] of Object.entries(coverModules)) {
+  const fileName = filePath.split('/').pop() ?? '';
+  const id = fileName.replace(/\.svg$/i, '');
+  if (id) {
+    COVER_BY_ID[id] = assetUrl;
+  }
 }
+
+const COVER_ALIASES: Record<string, string> = {
+  'thematic.batch.f08.f08-1': 'thematic.demo.k-words',
+  'thematic.batch.f09.f09-1': 'thematic.batch.n5.communication.courtesy',
+  'thematic.batch.n5_01.n5-01-1': 'thematic.batch.n5.communication.identity',
+  'thematic.batch.n5_02.n5-02-1': 'thematic.batch.n5.nominal.lexicon'
+};
+
+export function resolveCoverUrl(coverId: string): string {
+  const direct = COVER_BY_ID[coverId];
+  if (direct) return direct;
+  const aliasKey = COVER_ALIASES[coverId];
+  if (aliasKey && COVER_BY_ID[aliasKey]) {
+    return COVER_BY_ID[aliasKey];
+  }
+  return COVER_BY_ID['thematic.demo.vowels'] ?? Object.values(COVER_BY_ID)[0] ?? '';
+}
+

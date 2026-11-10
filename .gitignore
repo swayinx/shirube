@@ -1,6 +1,5 @@
 node_modules/
 dist/
-src/generated/
 coverage/
 output/
 public/course-audio/
@@ -13,6 +12,7 @@ public/course-audio/
 
 # Estado local de Wrangler y variables privadas del Worker.
 .wrangler/
+.local-sync/
 .dev.vars
 .dev.vars.*
 !.dev.vars.example

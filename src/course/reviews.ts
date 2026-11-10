@@ -1,278 +1,301 @@
-import { projectMemory, type MemoryProjection } from './memory-scheduler';
+import { createEmptyCard, fsrs, Rating, State, type Card as FsrsCard } from 'ts-fsrs';
 import reviewPolicy from './review-policy.json';
-import { createCourseEvaluationContext, eligibilityForTaskInContext, type CourseAccess, type MissingPrerequisite } from './eligibility';
-import { didacticUnits, items, learningPathLessonIds, lessonById, lessonIndexById, lessons, objectiveById, objectives, unitById, type Objective, type Task } from './catalog-runtime';
-import { buildUnitReviews } from './review-catalog';
-import { type Attempt, type Session } from './session';
+import {
+  items,
+  objectives,
+  itemFor,
+  objectiveFor,
+  type Item,
+  type Modality,
+  type Objective,
+  type Task
+} from './catalog';
+import { independent, type Attempt, type Session } from './session';
 
-export type ReviewTaskStatus = {
-  taskId: string;
+export type ReviewStatus = 'overdue' | 'due_soon' | 'stable' | 'unscheduled';
+
+export interface ItemReviewState {
+  item: Item;
   objectiveId: string;
-  kind: Task['kind'];
-  modality: Objective['modality'];
-  dimension: Objective['dimension'];
-  reason: string;
-  missingPrerequisites: MissingPrerequisite[];
-  lastExposureAt?: string;
-  lastAttemptAt?: string;
-  lastIndependentRecallAt?: string;
-  lastAttempt?: {
-    at: string;
-    outcome: Attempt['outcome'];
-    assisted: boolean;
-    correction: boolean;
-    independent: boolean;
-  };
-  pendingFailure?: {
-    at: string;
-    outcome: 'wrong'|'omitted';
-    assisted: boolean;
-    correction: boolean;
-  };
-  /** Observed failure date or computed scheduler deadline, distinguished by dueSource. */
-  dueAt?: string;
-  dueSource?: 'observed-failure'|'scheduler';
-  memory?: Pick<MemoryProjection['cards'][string],'dueAt'|'lastReviewAt'|'reviewCount'>;
-  clockAnomaly?: boolean;
-};
-
-export type ReviewGroup = {
-  unitId?: string;
-  lessonId: string;
-  taskIds: string[];
-  objectiveIds: string[];
-  reasons: string[];
-  tasks: ReviewTaskStatus[];
-};
-
-export type ReviewOverview = {
-  policyVersion: string;
-  memoryPolicyVersion: string;
-  dailyQueue: ReviewGroup[];
-  due: ReviewGroup[];
-  available: ReviewGroup[];
-  blocked: ReviewGroup[];
-  mixedDue?: ReviewGroup;
-  mixedAvailable?: ReviewGroup;
-};
-
-type Bucket = keyof Pick<ReviewOverview, 'due' | 'available' | 'blocked'>;
-const isGlobalReviewBank = (lesson: typeof lessons[number]) => 'reviewBank' in lesson && lesson.reviewBank === true;
-
-const dueOutcomes = new Set<Attempt['outcome']>(reviewPolicy.dueOutcomes as Attempt['outcome'][]);
-const baseLessons = lessons.filter(lesson => !lesson.reviewForUnitId && !isGlobalReviewBank(lesson));
-const catalogReviewById = new Map(lessons.filter(lesson => lesson.reviewForUnitId || isGlobalReviewBank(lesson)).map(lesson => [lesson.id, lesson]));
-const reviewLessons = buildUnitReviews(didacticUnits, baseLessons, objectives, items)
-  .map(generated => catalogReviewById.get(generated.id) ?? generated);
-const courseLessons = [...baseLessons, ...reviewLessons];
-const groupTasks = new Map<string, Array<{ lessonId: string; unitId: string; task: Task }>>();
-let globalBank: { lessonId: string; tasks: Task[] } | undefined;
-for (const lesson of courseLessons) for (const task of lesson.tasks) {
-  if (!lesson.review) continue;
-  if (isGlobalReviewBank(lesson)) {
-    globalBank = { lessonId: lesson.id, tasks: lesson.tasks };
-    continue;
-  }
-  if (!lesson.reviewForUnitId) continue;
-  const entries = groupTasks.get(lesson.reviewForUnitId) ?? [];
-  entries.push({ lessonId: lesson.id, unitId: lesson.reviewForUnitId ?? '', task });
-  groupTasks.set(lesson.reviewForUnitId, entries);
+  modality: Modality;
+  status: ReviewStatus;
+  dueAt: string | null;
+  lastReviewedAt: string | null;
+  stabilityDays: number;
+  difficulty: number;
+  reps: number;
+  lapses: number;
+  independentCount: number;
+  assistedCount: number;
+  recommendedTask: Task;
 }
 
-function validateNow(now: string | Date): { at: string; ms: number } {
-  const date = now instanceof Date ? now : new Date(now);
-  const ms = date.getTime();
-  if (!Number.isFinite(ms)) throw new TypeError('Invalid review clock');
-  return { at: date.toISOString(), ms };
+export interface ObjectiveReviewGroup {
+  objective: Objective;
+  status: ReviewStatus;
+  dueCount: number;
+  stableCount: number;
+  items: ItemReviewState[];
 }
 
-const reviewLessonById = new Map(courseLessons.map(lesson => [lesson.id, lesson]));
-function allReviewLessons() {
-  return [...groupTasks.entries()].flatMap(([unitId, entries]) => entries.map(entry => ({ ...entry, lesson: reviewLessonById.get(entry.lessonId), unitId })));
+export interface ReviewQueueSummary {
+  dueNow: ItemReviewState[];
+  dueSoon: ItemReviewState[];
+  stable: ItemReviewState[];
+  groups: ObjectiveReviewGroup[];
+  nextRecommendedReview?: ItemReviewState;
 }
 
-// Structural catalog indexes live for this loaded course version; mutable editorial facts remain per query.
-const tasksByObjective = new Map<string, { lessonId: string; unitId: string; task: Task }>();
-  for (const entry of allReviewLessons()) {
-    if (!entry.lesson || !entry.unitId) continue;
-    // Un objetivo tiene un solo banco editorial. No duplicar su estado entre listas.
-    if (!tasksByObjective.has(entry.task.objectiveId)) {
-      tasksByObjective.set(entry.task.objectiveId, { lessonId: entry.lessonId, unitId: entry.unitId, task: entry.task });
-    }
-  }
-  const globalTasksByObjective = new Map((globalBank?.tasks ?? []).map(task => [task.objectiveId, task]));
+const scheduler = fsrs({
+  request_retention: reviewPolicy.fsrsRequestRetention,
+  maximum_interval: reviewPolicy.maximumIntervalDays
+});
 
-const curriculumOrder = new Map<string, number>();
-for (const [order, lessonId] of learningPathLessonIds.entries()) {
-  for (const objectiveId of lessonById.get(lessonId)?.introducedObjectiveIds ?? []) if (!curriculumOrder.has(objectiveId)) curriculumOrder.set(objectiveId, order);
-}
-
-/** Lista repasos por tarea sin modificar sesión, intentos, presentaciones ni fechas. */
-export function reviewOverview(
-  session: Session,
-  options: CourseAccess & { now: string | Date; unitId?: string },
-): ReviewOverview {
-  const now = validateNow(options.now);
-  if (options.unitId && !unitById.has(options.unitId)) throw new RangeError(`Unknown course unit: ${options.unitId}`);
-
-  const evaluation = createCourseEvaluationContext(session, 'reviews');
-  const facts = evaluation.facts;
-  const memory=projectMemory(evaluation.memoryEvents??[]);
-  const lastIndependentByObjective = new Map<string, string>();
-  const lastExposureByObjective = new Map<string, string>();
-  for (const fact of facts.independentRecall) {
-    lastIndependentByObjective.set(fact.objectiveId, fact.at);
-  }
-  for (const fact of facts.introduced) {
-    if (fact.at) lastExposureByObjective.set(fact.objectiveId, fact.at);
-  }
-
-
-  const observedByObjective = evaluation.reviewAttemptsByObjective;
-  if (!observedByObjective) throw new TypeError('Review evaluation context is missing its attempt index.');
-
-  const buckets: Record<Bucket, Map<string, { unitId: string; lessonId: string; tasks: ReviewTaskStatus[] }>> = {
-    due: new Map(), available: new Map(), blocked: new Map(),
-  };
-  const mixedBuckets: Record<'due'|'available', ReviewTaskStatus[]> = { due: [], available: [] };
-  for (const [objectiveId, target] of tasksByObjective) {
-    if(options.unitId&&target.unitId!==options.unitId)continue;
-    const objective = objectiveById.get(objectiveId);
-    if (!objective) continue;
-    const attempts = observedByObjective.get(objectiveId) ?? [];
-    const latestExposure = lastExposureByObjective.get(objectiveId);
-    const lastAttemptAt = attempts.at(-1)?.attempt.at;
-    const latestIndependentIndex = attempts.reduce((latest, entry) =>
-      entry.independentSuccess ? entry.index : latest, -1);
-    const unresolvedFailures = attempts.filter(entry => entry.index > latestIndependentIndex && dueOutcomes.has(entry.outcome));
-    const failure = unresolvedFailures.at(-1);
-    const lastIndependentRecallAt = lastIndependentByObjective.get(objectiveId);
-
-      const { lessonId, task } = target;
-      const result = eligibilityForTaskInContext(task, options, evaluation);
-      let bucket: Bucket;
-      let reason: string;
-      let dueAt: string | undefined;
-      let dueSource: ReviewTaskStatus['dueSource'];
-      const scheduled=memory.cards[objectiveId];
-      let clockAnomaly = false;
-      if (!result.eligible) {
-        bucket = 'blocked';
-        reason = [...result.reasons, ...result.missingPrerequisites.map(missing => missing.reason)].join(' ')
-          || 'Faltan requisitos observados o revisión editorial para esta tarea.';
-      } else if (failure) {
-        bucket = 'due';
-        dueAt = failure.attempt.at;
-        dueSource='observed-failure';
-        clockAnomaly = Date.parse(dueAt) > now.ms;
-        reason = `Hay una respuesta ${failure.outcome === 'omitted' ? 'omitida' : 'incorrecta'} sin una recuperación independiente posterior para este objetivo.`;
-        if (clockAnomaly) reason += ' El timestamp observado queda después del reloj consultado; se conserva el evento sin calcular otro vencimiento.';
-      } else if(scheduled&&Date.parse(scheduled.dueAt)<=now.ms) {
-        bucket='due';
-        dueAt=scheduled.dueAt;
-        dueSource='scheduler';
-        reason='Repaso programado a partir de tus recuperaciones independientes y sus fechas.';
-      } else {
-        bucket = 'available';
-        const wasIndependent = attempts.some(entry => entry.independentSuccess);
-        reason = scheduled ? 'Tiene un próximo repaso programado; también puedes practicarlo voluntariamente.' : wasIndependent
-          ? 'Hay recuperación independiente observada; queda disponible como práctica voluntaria sin atribuir dominio.'
-          : 'Objetivo presentado y elegible para práctica voluntaria; no tiene fecha de vencimiento asignada.';
-      }
-      if(scheduled&&Date.parse(scheduled.lastReviewAt)>now.ms) {
-        clockAnomaly=true;
-        reason+=' La fecha de un intento queda después del reloj consultado; se conserva sin inventar otra fecha.';
-      }
-      const entry: ReviewTaskStatus = {
-        taskId: task.id,
-        objectiveId,
-        kind: task.kind,
-        modality: objective.modality,
-        dimension: objective.dimension,
-        reason,
-        missingPrerequisites: result.missingPrerequisites,
-        ...(latestExposure ? { lastExposureAt: latestExposure } : {}),
-        ...(lastAttemptAt ? { lastAttemptAt } : {}),
-        ...(lastIndependentRecallAt ? { lastIndependentRecallAt } : {}),
-        ...(attempts.length ? { lastAttempt: {
-          at: attempts.at(-1)!.attempt.at,
-          outcome: attempts.at(-1)!.outcome,
-          assisted: attempts.at(-1)!.attempt.assisted,
-          correction: attempts.at(-1)!.attempt.correction,
-          independent: attempts.at(-1)!.independentSuccess,
-        } } : {}),
-        ...(failure ? { pendingFailure: {
-          at: failure.attempt.at,
-          outcome: failure.outcome as 'wrong'|'omitted',
-          assisted: failure.attempt.assisted,
-          correction: failure.attempt.correction,
-        } } : {}),
-        ...(dueAt ? { dueAt, dueSource } : {}),
-        ...(scheduled?{memory:{dueAt:scheduled.dueAt,lastReviewAt:scheduled.lastReviewAt,reviewCount:scheduled.reviewCount}}:{}),
-        ...(clockAnomaly ? { clockAnomaly: true } : {}),
-      };
-      const groupKey = `${objective.unitId}\u0000${lessonId}`;
-      const group = buckets[bucket].get(groupKey) ?? { unitId: objective.unitId, lessonId, tasks: [] };
-      group.tasks.push(entry);
-      buckets[bucket].set(groupKey, group);
-      const mixedTask = globalTasksByObjective.get(objectiveId);
-      if (mixedTask && bucket !== 'blocked') {
-        mixedBuckets[bucket].push({ ...entry, taskId: mixedTask.id });
-      }
-  }
-
-  const toGroups = (bucket: Map<string, { unitId: string; lessonId: string; tasks: ReviewTaskStatus[] }>): ReviewGroup[] =>
-    [...bucket.values()].map(group => ({
-      unitId: group.unitId,
-      lessonId: group.lessonId,
-      taskIds: group.tasks.map(task => task.taskId),
-      objectiveIds: group.tasks.map(task => task.objectiveId),
-      reasons: [...new Set(group.tasks.map(task => task.reason))],
-      tasks: group.tasks,
-    }));
-
-  const mixedGroup = (tasks: ReviewTaskStatus[]): ReviewGroup | undefined => {
-    if (!tasks.length || !globalBank) return undefined;
+function buildReviewTask(item: Item, objective: Objective): Task {
+  const isMeaningTask = Boolean(item.meaning) && objective.modality === 'reading';
+  if (isMeaningTask) {
     return {
-      lessonId: globalBank.lessonId,
-      taskIds: tasks.map(task => task.taskId),
-      objectiveIds: tasks.map(task => task.objectiveId),
-      reasons: [...new Set(tasks.map(task => task.reason))],
-      tasks,
+      id: `rev-${objective.id}-${item.id}-meaning`,
+      lessonId: objective.lessonId,
+      itemId: item.id,
+      objectiveId: objective.id,
+      kind: 'meaning',
+      modality: 'reading',
+      prompt: `Repaso: ¿qué significa «${item.jp}» en español?`,
+      contextJp: item.contextSentence,
+      contextEs: item.contextTranslation
     };
-  };
-  const mixedDue = mixedGroup(mixedBuckets.due);
-  const mixedAvailable = mixedGroup(mixedBuckets.available);
-  const dueGroups = toGroups(buckets.due), availableGroups = toGroups(buckets.available);
-  const dailyLimit = Number((reviewPolicy as typeof reviewPolicy & { dailyQueueLimit?: number }).dailyQueueLimit);
-  if (!Number.isSafeInteger(dailyLimit) || dailyLimit < 1) throw new TypeError('Daily review queue limit is invalid.');
-  const dailyCandidates = [
-    ...dueGroups.flatMap(group => group.tasks.map(task => ({ group, task, priority: 0 }))),
-    ...availableGroups.flatMap(group => group.tasks.filter(task=>!task.memory).map(task => ({ group, task, priority: 1 }))),
-  ].sort((a, b) => a.priority - b.priority ||
-    (a.priority === 0 ? Date.parse(a.task.dueAt ?? '') - Date.parse(b.task.dueAt ?? '') : 0) ||
-    (curriculumOrder.get(a.task.objectiveId) ?? Number.MAX_SAFE_INTEGER) - (curriculumOrder.get(b.task.objectiveId) ?? Number.MAX_SAFE_INTEGER) ||
-    (lessonIndexById.get(a.group.lessonId) ?? Number.MAX_SAFE_INTEGER) - (lessonIndexById.get(b.group.lessonId) ?? Number.MAX_SAFE_INTEGER));
-  const dailyQueue: ReviewGroup[] = [];
-  for (const { group, task } of dailyCandidates.slice(0, dailyLimit)) {
-    let selected = dailyQueue.at(-1);
-    if (!selected || selected.lessonId !== group.lessonId || selected.unitId !== group.unitId) {
-      selected = { ...group, taskIds: [], objectiveIds: [], reasons: [], tasks: [] };
-      dailyQueue.push(selected);
-    }
-    selected.taskIds.push(task.taskId);
-    selected.objectiveIds.push(task.objectiveId);
-    selected.tasks.push(task);
-    if (!selected.reasons.includes(task.reason)) selected.reasons.push(task.reason);
   }
+
+  if (objective.modality === 'listening' && item.audioAssetId) {
+    return {
+      id: `rev-${objective.id}-${item.id}-audio`,
+      lessonId: objective.lessonId,
+      itemId: item.id,
+      objectiveId: objective.id,
+      kind: 'audio',
+      modality: 'listening',
+      prompt: `Repaso auditivo: escucha la mora y escríbela en hiragana`
+    };
+  }
+
+  if (item.meaning) {
+    return {
+      id: `rev-${objective.id}-${item.id}-kana`,
+      lessonId: objective.lessonId,
+      itemId: item.id,
+      objectiveId: objective.id,
+      kind: 'kana',
+      modality: 'production',
+      prompt: `Repaso escrito: escribe «${item.meaning}» en japonés (hiragana)`,
+      contextJp: item.contextSentence,
+      contextEs: item.contextTranslation
+    };
+  }
+
   return {
-    policyVersion: reviewPolicy.policyVersion,
-    memoryPolicyVersion: memory.policyVersion,
-    dailyQueue,
-    due: dueGroups,
-    available: availableGroups,
-    blocked: toGroups(buckets.blocked),
-    ...(mixedDue ? { mixedDue } : {}),
-    ...(mixedAvailable ? { mixedAvailable } : {}),
+    id: `rev-${objective.id}-${item.id}-kana`,
+    lessonId: objective.lessonId,
+    itemId: item.id,
+    objectiveId: objective.id,
+    kind: 'kana',
+    modality: 'keyboard',
+    prompt: `Repaso: escribe en hiragana la mora «${item.romaji}»`
   };
+}
+
+function replayAttemptsWithFsrs(itemAttempts: Attempt[], referenceNow: Date): {
+  card: FsrsCard;
+  lastReviewedAt: string | null;
+} {
+  const sorted = [...itemAttempts].sort(
+    (a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()
+  );
+  const firstAt = sorted[0] ? new Date(sorted[0].at) : referenceNow;
+  let card: FsrsCard = createEmptyCard(firstAt);
+
+  for (const att of sorted) {
+    const attemptDate = new Date(att.at);
+    let rating = Rating.Again;
+    if (att.rating === 'Easy') {
+      rating = Rating.Easy;
+    } else if (att.rating === 'Good') {
+      rating = Rating.Good;
+    } else if (att.rating === 'Hard') {
+      rating = Rating.Hard;
+    } else if (att.rating === 'Again') {
+      rating = Rating.Again;
+    } else if (independent(att)) {
+      rating = Rating.Good;
+    } else if (att.correct && (att.assisted || att.correction)) {
+      rating = Rating.Hard;
+    }
+    const scheduled = scheduler.repeat(card, attemptDate);
+    card = scheduled[rating].card;
+  }
+
+  return {
+    card,
+    lastReviewedAt: sorted.length > 0 ? sorted[sorted.length - 1].at : null
+  };
+}
+
+const reviewQueueCache = new WeakMap<Session, ReviewQueueSummary>();
+const itemReviewCache = new WeakMap<Session, Map<string, ItemReviewState | null>>();
+
+export function buildReviewQueue(session: Session, now?: Date): ReviewQueueSummary {
+  const useCache = !now;
+  if (useCache) {
+    const cached = reviewQueueCache.get(session);
+    if (cached) return cached;
+  }
+
+  const effectiveNow = now ?? new Date();
+  const allStates: ItemReviewState[] = [];
+  const seenItemIds = new Set<string>();
+
+  // Pre-index attempts by itemId for O(1) lookup instead of O(N*M) filtering
+  const attemptsByItem = new Map<string, Attempt[]>();
+  for (const att of session.attempts) {
+    const list = attemptsByItem.get(att.itemId);
+    if (list) {
+      list.push(att);
+    } else {
+      attemptsByItem.set(att.itemId, [att]);
+    }
+  }
+
+  for (const objective of objectives) {
+    for (const itemId of objective.itemIds) {
+      if (seenItemIds.has(itemId)) continue;
+      seenItemIds.add(itemId);
+
+      const item = itemFor(itemId);
+      if (!item) continue;
+
+      const itemAttempts = attemptsByItem.get(itemId) ?? [];
+
+      if (itemAttempts.length === 0) {
+        allStates.push({
+          item,
+          objectiveId: objective.id,
+          modality: objective.modality,
+          status: 'unscheduled',
+          dueAt: null,
+          lastReviewedAt: null,
+          stabilityDays: 0,
+          difficulty: 0,
+          reps: 0,
+          lapses: 0,
+          independentCount: 0,
+          assistedCount: 0,
+          recommendedTask: buildReviewTask(item, objective)
+        });
+        continue;
+      }
+
+      const { card, lastReviewedAt } = replayAttemptsWithFsrs(itemAttempts, effectiveNow);
+      const independentCount = itemAttempts.filter(independent).length;
+      const assistedCount = itemAttempts.filter((a) => a.correct && (a.assisted || a.correction)).length;
+      const lastAttempt = itemAttempts[itemAttempts.length - 1];
+
+      const dueTime = card.due.getTime();
+      const nowTime = effectiveNow.getTime();
+      const hoursUntilDue = (dueTime - nowTime) / (1000 * 60 * 60);
+
+      let status: ReviewStatus = 'stable';
+      if (!lastAttempt.correct || independentCount === 0 || dueTime <= nowTime) {
+        status = 'overdue';
+      } else if (hoursUntilDue <= reviewPolicy.urgentWindowHours || card.state === State.Learning || card.state === State.Relearning) {
+        status = 'due_soon';
+      }
+
+      allStates.push({
+        item,
+        objectiveId: objective.id,
+        modality: objective.modality,
+        status,
+        dueAt: card.due.toISOString(),
+        lastReviewedAt,
+        stabilityDays: Number(card.stability.toFixed(1)),
+        difficulty: Number(card.difficulty.toFixed(1)),
+        reps: card.reps,
+        lapses: card.lapses,
+        independentCount,
+        assistedCount,
+        recommendedTask: buildReviewTask(item, objective)
+      });
+    }
+  }
+
+  const dueNow = allStates
+    .filter((s) => s.status === 'overdue')
+    .sort((a, b) => (a.dueAt ?? '').localeCompare(b.dueAt ?? ''))
+    .slice(0, reviewPolicy.maxDailyRecommendedReviews);
+
+  const dueSoon = allStates
+    .filter((s) => s.status === 'due_soon')
+    .sort((a, b) => (a.dueAt ?? '').localeCompare(b.dueAt ?? ''));
+
+  const stable = allStates.filter((s) => s.status === 'stable');
+
+  const groups: ObjectiveReviewGroup[] = objectives.map((objective) => {
+    const groupItems = allStates.filter((s) => s.objectiveId === objective.id && s.status !== 'unscheduled');
+    const dueCount = groupItems.filter((s) => s.status === 'overdue' || s.status === 'due_soon').length;
+    const stableCount = groupItems.filter((s) => s.status === 'stable').length;
+
+    let status: ReviewStatus = 'unscheduled';
+    if (groupItems.some((s) => s.status === 'overdue')) {
+      status = 'overdue';
+    } else if (groupItems.some((s) => s.status === 'due_soon')) {
+      status = 'due_soon';
+    } else if (stableCount > 0) {
+      status = 'stable';
+    }
+
+    return {
+      objective,
+      status,
+      dueCount,
+      stableCount,
+      items: groupItems
+    };
+  });
+
+  const result: ReviewQueueSummary = {
+    dueNow,
+    dueSoon,
+    stable,
+    groups,
+    nextRecommendedReview: dueNow[0] ?? dueSoon[0]
+  };
+
+  if (useCache) {
+    reviewQueueCache.set(session, result);
+  }
+  return result;
+}
+
+export function reviewSummaryForItem(session: Session, itemId: string): ItemReviewState | undefined {
+  if (session.attempts.length === 0) return undefined;
+
+  let perSessionMap = itemReviewCache.get(session);
+  if (!perSessionMap) {
+    perSessionMap = new Map<string, ItemReviewState | null>();
+    const queue = buildReviewQueue(session);
+    for (const entry of queue.dueNow) perSessionMap.set(entry.item.id, entry);
+    for (const entry of queue.dueSoon) perSessionMap.set(entry.item.id, entry);
+    for (const entry of queue.stable) perSessionMap.set(entry.item.id, entry);
+    itemReviewCache.set(session, perSessionMap);
+  }
+
+  return perSessionMap.get(itemId) ?? undefined;
+}
+
+export function allReviewableItemsCount(): number {
+  return items.length;
+}
+
+export function objectiveTitleFor(objectiveId: string): string {
+  return objectiveFor(objectiveId)?.title ?? objectiveId;
 }

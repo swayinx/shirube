@@ -102,7 +102,7 @@ por bloque.
 - No confundir capítulo del índice con bloque didáctico, lección lista o dominio.
 - Ofrecer usos reales en cuanto sus requisitos por modalidad estén disponibles;
   no esperar a cerrar capítulos. Priorizar utilidad y frecuencia documentadas.
-- No mostrar minutos estimados, cuenta regresiva ni calificar por velocidad.
+- No mostrar minutos estimados ni cuenta regresiva. La velocidad solo puede subir una calificación (Good → Easy), nunca bajarla ni mostrarse. Decisión de Christian, 2026-11-07.
 - No presentar cantidades/listas editoriales de kanji como requisitos oficiales
   JLPT; contar cobertura real deduplicada y registrar fuentes.
 

@@ -1,31 +1,14 @@
 {
-  "id": "shirube-available-use-and-documented-frequency-v2",
+  "id": "shirube-selection-policy-v2",
   "access": "preview",
-  "maxSuggestions": 3,
-  "maxPreviewItems": 5,
-  "preferredNextStepRequiresIndependentRecall": true,
-  "preferredObjectiveDimensions": [
-    "written-form-production",
-    "written-structure-retrieval",
-    "inferential-comprehension",
-    "register-production",
-    "listening-comprehension"
-  ],
-  "levelTieBreakOrder": [
-    "F",
-    "N5",
-    "N4",
-    "N3",
-    "N2",
-    "N1"
-  ],
-  "priorityOrder": [
-    "available-application",
-    "editorial-level-tie-break",
-    "documented-common-ratio",
-    "documented-news-rank",
-    "stable-route-order"
-  ],
-  "applicationReason": "Aplicación disponible con las bases que ya recuperaste.",
-  "frequencySource": "JMdict priority tags; absence is unknown, not rare"
+  "maxSuggestions": 4,
+  "maxPreviewItems": 6,
+  "minIndependentAttemptsForMastery": 1,
+  "explanations": {
+    "resume": "Actividad en curso; continúa en el punto exacto donde quedó pausada.",
+    "learn": "Disponible porque ya recuperaste sus bases requeridas por modalidad.",
+    "review": "Repaso disponible sobre objetivos ya presentados en el recorrido.",
+    "blocked": "Requiere recuperar primero las bases pendientes.",
+    "complete": "Recorriste las actividades disponibles en este corte; no equivale a dominio."
+  }
 }

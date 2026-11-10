@@ -1,133 +1,99 @@
-import { itemFor, objectiveById, taskByLessonAndId, unitById, type Lesson, type Modality, type ModalityRequirement, type ObjectiveDimension } from './catalog-runtime';
-import { evaluateAttempt, evidenceRevisionMatches, evidenceRevisionOf, independent, objectiveIdForAttempt, type Attempt, type Session } from './session';
+import {
+  didacticUnits,
+  itemFor,
+  objectiveFor,
+  type DidacticUnit,
+  type Modality
+} from './catalog';
+import { independent, type Session } from './session';
 
-export type ObjectiveEvidence = {
-  objectiveId: string;
-  itemId: string;
-  form: string;
-  correct: number;
-  total: number;
-  percent: number | null;
-  helped: number;
-  redirected: number;
-  wrong: number;
-  omitted: number;
-};
-export type EvidenceRow = {
+export interface ModalityEvidenceSummary {
   modality: Modality;
-  dimension: ObjectiveDimension;
-  objectives: ObjectiveEvidence[];
-  correct: number;
-  total: number;
-  percent: number | null;
-  coveredObjectives: number;
-  totalObjectives: number;
-  helped: number;
-  redirected: number;
-  wrong: number;
-  omitted: number;
+  label: string;
+  independentHits: number;
+  assistedHits: number;
+  errors: number;
+  distinctItemsVerified: number;
+  totalItemsTarget: number;
+}
+
+export interface UnitEvidenceBreakdown {
+  unit: DidacticUnit;
+  modalities: ModalityEvidenceSummary[];
+  totalIndependentHits: number;
+  totalAssistedHits: number;
+  totalErrors: number;
+  verifiedItemLabels: string[];
+  pendingItemLabels: string[];
+}
+
+const MODALITY_LABELS: Record<Modality, string> = {
+  reading: 'Lectura comprensiva',
+  listening: 'Escucha y discriminación',
+  keyboard: 'Entrada por teclado (kana)',
+  handwriting: 'Trazo y escritura manual',
+  production: 'Producción escrita en contexto',
+  speaking: 'Pronunciación y habla'
 };
-export type UnitEvidence = {
-  unitId: string;
-  rows: EvidenceRow[];
-  notEvaluated: Array<{ modality: Modality; basis: string }>;
-};
 
-type Counts = Pick<ObjectiveEvidence, 'correct'|'total'|'helped'|'redirected'|'wrong'|'omitted'>;
-const emptyCounts = (): Counts => ({ correct: 0, total: 0, helped: 0, redirected: 0, wrong: 0, omitted: 0 });
-const percent = ({ correct, total }: Counts) => total ? correct / total * 100 : null;
+export function buildUnitEvidence(session: Session, unitId: string): UnitEvidenceBreakdown | undefined {
+  const unit = didacticUnits.find((u) => u.id === unitId);
+  if (!unit) return undefined;
 
-function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<Session, 'attempts'>): EvidenceRow[] {
-  const selected = [...new Set(objectiveIds)];
-  const unitObjectives = selected.map(id => {
-    const objective = objectiveById.get(id);
-    if (!objective) throw new RangeError(`Unknown objective: ${id}`);
-    return objective;
-  });
-  const objectiveSet = new Set(selected);
-  // Los intentos son append-only: el orden del arreglo registra el orden de ocurrencia.
-  // `at` conserva la fecha real, pero un reloj local puede retroceder y no ordena intentos.
-  const first = new Map<string, Attempt>();
-  for (const attempt of session.attempts) {
-    const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
-    const objectiveId = objectiveIdForAttempt(attempt);
-    if (!task || !objectiveId || !objectiveSet.has(objectiveId) || !Number.isSafeInteger(attempt.round) || attempt.round < 0 || !Number.isFinite(Date.parse(attempt.at))) continue;
-    const revision = evidenceRevisionOf(attempt);
-    const key = `${attempt.lessonId}\u0000${attempt.taskId}\u0000${revision}\u0000${attempt.round}`;
-    if (!first.has(key)) first.set(key, attempt);
-  }
+  const allItemIds = Array.from(new Set(unit.parts.flatMap((p) => p.itemIds)));
+  const unitObjectiveIds = Array.from(new Set(unit.parts.flatMap((p) => p.objectiveIds)));
 
-  const statsByObjective = new Map<string, Counts>(unitObjectives.map(objective => [objective.id, emptyCounts()]));
-  for (const attempt of first.values()) {
-    const task = taskByLessonAndId.get(attempt.lessonId)!.get(attempt.taskId)!;
-    if (task.kind === 'open-response') continue;
-    const stats = statsByObjective.get(objectiveIdForAttempt(attempt)!)!;
-    if (!evidenceRevisionMatches(attempt, task)) {
-      // Se conserva el intento histórico, pero no se atribuye como recuperación
-      // independiente bajo una revisión de estímulo distinta.
-      stats.helped++;
-      continue;
-    }
-    const evaluated = evaluateAttempt(attempt);
-    if (evaluated.outcome === 'submitted-for-review') continue;
-    if (evaluated.outcome === 'redirected' || evaluated.diagnosis === 'target-mismatch') {
-      stats.redirected++;
-    } else if (!independent(evaluated)) {
-      stats.helped++;
-    } else {
-      stats.total++;
-      if (evaluated.outcome === 'correct') stats.correct++;
-      else if (evaluated.outcome === 'wrong') stats.wrong++;
-      else stats.omitted++;
-    }
-  }
+  const unitAttempts = session.attempts.filter(
+    (a) => allItemIds.includes(a.itemId) || unitObjectiveIds.includes(a.objectiveId)
+  );
 
-  const grouped = new Map<string, typeof unitObjectives>();
-  for (const objective of unitObjectives) {
-    const key = `${objective.modality}\u0000${objective.dimension}`;
-    grouped.set(key, [...(grouped.get(key) ?? []), objective]);
-  }
-  const rows: EvidenceRow[] = [...grouped.values()].map(group => {
-    const objectiveRows = group.map(objective => {
-      const item = itemFor(objective.itemId);
-      const counts = statsByObjective.get(objective.id)!;
-      return { objectiveId: objective.id, itemId: objective.itemId, form: item.form, ...counts, percent: percent(counts) };
-    });
-    const sum = objectiveRows.reduce((total, row) => {
-      for (const key of ['correct','total','helped','redirected','wrong','omitted'] as const) total[key] += row[key];
-      return total;
-    }, emptyCounts());
+  const activeModalities: Modality[] = ['reading', 'listening', 'keyboard', 'production'];
+  const modalities: ModalityEvidenceSummary[] = activeModalities.map((modality) => {
+    const modAttempts = unitAttempts.filter((a) => a.modality === modality);
+    const indHits = modAttempts.filter(independent);
+    const assistedHits = modAttempts.filter((a) => a.correct && (a.assisted || a.correction));
+    const errors = modAttempts.filter((a) => !a.correct);
+    const distinctVerified = new Set(indHits.map((a) => a.itemId)).size;
+
+    const targetItemsForMod = unitObjectiveIds
+      .map((id) => objectiveFor(id))
+      .filter((o) => o && o.modality === modality)
+      .flatMap((o) => o?.itemIds ?? []);
+
+    const targetCount = targetItemsForMod.length > 0 ? new Set(targetItemsForMod).size : allItemIds.length;
+
     return {
-      modality: group[0].modality, dimension: group[0].dimension, objectives: objectiveRows,
-      ...sum, percent: percent(sum), coveredObjectives: objectiveRows.filter(row => row.total > 0).length,
-      totalObjectives: objectiveRows.length,
+      modality,
+      label: MODALITY_LABELS[modality],
+      independentHits: indHits.length,
+      assistedHits: assistedHits.length,
+      errors: errors.length,
+      distinctItemsVerified: distinctVerified,
+      totalItemsTarget: targetCount
     };
   });
 
-  return rows;
-}
+  const verifiedItemLabels: string[] = [];
+  const pendingItemLabels: string[] = [];
 
-/** Descriptive evidence for explicit objectives, including review tasks that retain their objectiveId. */
-export function evidenceForObjectives(objectiveIds: readonly string[], session: Pick<Session, 'attempts'>): EvidenceRow[] {
-  return evidenceForObjectiveSet(objectiveIds, session);
-}
+  for (const id of allItemIds) {
+    const item = itemFor(id);
+    const label = item ? (item.meaning ? `${item.jp} (${item.meaning})` : `${item.jp} (${item.romaji})`) : id;
+    const hasIndependent = unitAttempts.some((a) => a.itemId === id && independent(a));
+    if (hasIndependent) {
+      verifiedItemLabels.push(label);
+    } else {
+      pendingItemLabels.push(label);
+    }
+  }
 
-/** Evidence for this lesson's objectives, including attempts in other activities and reviews. */
-export function evidenceForLesson(lesson: Lesson, session: Pick<Session, 'attempts'>): EvidenceRow[] {
-  const ids = lesson.review
-    ? lesson.tasks.map(task => task.objectiveId)
-    : [...lesson.introducedObjectiveIds, ...lesson.tasks.map(task => task.objectiveId)];
-  return evidenceForObjectiveSet(ids, session);
-}
-
-/** Proyecta solo evidencia de los objetivos explícitos de una unidad. Los repasos se incluyen por objectiveId. */
-export function evidenceForUnit(unitId: string, session: Session, requirements: ModalityRequirement[]): UnitEvidence {
-  const unit = unitById.get(unitId);
-  if (!unit) throw new RangeError(`Unknown didactic unit: ${unitId}`);
   return {
-    unitId,
-    rows: evidenceForObjectives([...unit.objectiveIds, ...(unit.supportObjectiveIds ?? [])], session),
-    notEvaluated: requirements.filter(requirement => requirement.status !== 'present-demo')
-      .map(({ modality, basis }) => ({ modality, basis })),
+    unit,
+    modalities,
+    totalIndependentHits: unitAttempts.filter(independent).length,
+    totalAssistedHits: unitAttempts.filter((a) => a.correct && (a.assisted || a.correction)).length,
+    totalErrors: unitAttempts.filter((a) => !a.correct).length,
+    verifiedItemLabels,
+    pendingItemLabels
   };
 }

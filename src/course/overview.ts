@@ -1,87 +1,152 @@
-import { didacticUnits, itemFor, lessonById, lessons, objectiveById, taskByLessonAndId, type Lesson } from './catalog-runtime';
-import {modalityLabels} from './labels';
-export {modalityLabels} from './labels';
-import { createCourseEvaluationContext, eligibilityForActiveLessonInContext, eligibilityForLessonInContext, nextLearningStepInContext, type CourseAccess, type MissingPrerequisite } from './eligibility';
-import { activeLesson, evidenceRevisionMatches, independent, type Session } from './session';
-import policy from './selection-policy.json';
+import {
+  didacticUnits,
+  items,
+  lessons,
+  objectives,
+  lessonFor,
+  teachingForLesson,
+  unitFor,
+  type DidacticUnit,
+  type Lesson
+} from './catalog';
+import { allLessonEligibilities, evaluateObjectiveEligibility } from './eligibility';
+import { buildReviewQueue } from './reviews';
+import { activeLesson, independent, type Session } from './session';
 
-if (policy.access !== 'preview' && policy.access !== 'published') throw new TypeError('Acceso curricular no reconocido.');
-if (!Number.isSafeInteger(policy.maxSuggestions) || policy.maxSuggestions < 1) throw new TypeError('Límite de sugerencias no válido.');
-if (!Number.isSafeInteger(policy.maxPreviewItems) || policy.maxPreviewItems < 1) throw new TypeError('Límite de ejemplos no válido.');
-export const courseAccess: CourseAccess = { access: policy.access };
-export const selectionPolicyVersion = policy.id;
-const unitByLessonId = new Map(didacticUnits.flatMap(unit => unit.lessons.map(lessonId => [lessonId, unit] as const)));
-const supportUnitByObjective = new Map(didacticUnits.flatMap(unit => (unit.supportObjectiveIds ?? []).map(objectiveId => [objectiveId, unit] as const)));
-const introducingLessonByObjectiveId = new Map<string, Lesson>();
-for (const lesson of lessons) if (!lesson.review) for (const objectiveId of lesson.introducedObjectiveIds) {
-  if (!introducingLessonByObjectiveId.has(objectiveId)) introducingLessonByObjectiveId.set(objectiveId, lesson);
+export interface NextActionRecommendation {
+  kind: 'resume_checkpoint' | 'review_due' | 'start_next_lesson' | 'practice_current';
+  title: string;
+  subtitle: string;
+  reason: string;
+  ctaLabel: string;
+  lesson: Lesson;
+  unit: DidacticUnit;
+  dueReviewsCount: number;
 }
 
-export function prerequisiteDetails(requirements: MissingPrerequisite[]) {
-  return [...new Map(requirements.map(requirement=>[requirement.objectiveId,requirement])).values()].map(requirement=>{
-    const objective=objectiveById.get(requirement.objectiveId);
-    if(!objective)throw new Error('El requisito no tiene un objetivo declarado.');
-    const item=itemFor(objective.itemId);
-    const supportUnit=supportUnitByObjective.get(objective.id);
-    const lesson=supportUnit?.lessons.map(id=>lessonById.get(id)).find((candidate):candidate is Lesson=>!!candidate&&candidate.introducedObjectiveIds.includes(objective.id))
-      ??introducingLessonByObjectiveId.get(objective.id);
-    return {objectiveId:objective.id,form:item.form,reading:item.reading,label:modalityLabels[objective.modality],lessonId:lesson?.id};
-  });
+export interface CourseOverview {
+  activeLesson: Lesson;
+  activeUnit: DidacticUnit;
+  recommendation: NextActionRecommendation;
+  totalItems: number;
+  introducedItems: number;
+  independentMasteredItems: number;
+  totalObjectives: number;
+  masteredObjectives: number;
+  completedLessons: number;
+  totalLessons: number;
+  dueReviewsCount: number;
+  dueSoonReviewsCount: number;
 }
 
-/** Datos de Inicio derivados de catálogo y eventos. No acredita habilidades ni genera intentos. */
-export function courseOverview(session: Session, options: CourseAccess = courseAccess) {
-  const evaluation = createCourseEvaluationContext(session);
-  const active = activeLesson(session);
-  const next = nextLearningStepInContext(session, options, evaluation);
-  const target = next.kind==='resume'?active:next.lessonId ? lessonById.get(next.lessonId) ?? active : active;
-  const facts = evaluation.facts;
-  const practiced = new Set<string>();
-  const recovered = new Set(facts.independentRecall.map(fact => fact.objectiveId));
-  const completed = new Set(session.completed);
-  let independentCorrectAttempts = 0, reviewAttempts = 0;
-  for (const { attempt, outcome } of evaluation.evaluatedAttempts) {
-    const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
-    if (outcome !== 'redirected') {
-      if (task) practiced.add(task.objectiveId);
-    }
-    if (outcome === 'correct' && task && evidenceRevisionMatches(attempt, task) && independent(attempt)) independentCorrectAttempts++;
-    if (attempt.mode === 'review') reviewAttempts++;
+const overviewCache = new WeakMap<Session, CourseOverview>();
+
+export function buildCourseOverview(session: Session): CourseOverview {
+  const cached = overviewCache.get(session);
+  if (cached) return cached;
+
+  const currentLesson = activeLesson(session);
+  const currentUnit = unitFor(currentLesson.unitId) ?? didacticUnits[0];
+  const reviewQueue = buildReviewQueue(session);
+  const eligibilities = allLessonEligibilities(session);
+
+  const dueReviewsCount = reviewQueue.dueNow.length;
+  const dueSoonReviewsCount = reviewQueue.dueSoon.length;
+
+  const introducedItemSet = new Set<string>([
+    ...session.presentations.map((p) => p.itemId),
+    ...session.attempts.map((a) => a.itemId)
+  ]);
+
+  const independentItemSet = new Set<string>(
+    session.attempts.filter(independent).map((a) => a.itemId)
+  );
+
+  const masteredObjectives = objectives.filter(
+    (obj) => evaluateObjectiveEligibility(session, obj).status === 'mastered'
+  ).length;
+
+  const completedLessons = eligibilities.filter((e) => e.status === 'mastered').length;
+
+  const checkpoint = session.checkpoints[currentLesson.id];
+  const planSteps = teachingForLesson(currentLesson.id)?.steps.length ?? 0;
+
+  let recommendation: NextActionRecommendation;
+
+  if (dueReviewsCount >= 3) {
+    const firstDue = reviewQueue.dueNow[0];
+    const targetLesson =
+      (firstDue ? lessonFor(firstDue.recommendedTask.lessonId) : undefined) ?? currentLesson;
+    const targetUnit = unitFor(targetLesson.unitId) ?? currentUnit;
+    recommendation = {
+      kind: 'review_due',
+      title: `Repasar ${dueReviewsCount} elementos pendientes de consolidación`,
+      subtitle: `${targetUnit.code} · ${targetLesson.title}`,
+      reason: 'Priorizamos estabilizar lo ya presentado antes de añadir carga nueva.',
+      ctaLabel: 'Ir a repasos ahora',
+      lesson: targetLesson,
+      unit: targetUnit,
+      dueReviewsCount
+    };
+  } else if (checkpoint && checkpoint.phase === 'practice' && checkpoint.taskIndex > 0) {
+    recommendation = {
+      kind: 'resume_checkpoint',
+      title: `Retomar práctica: ${currentLesson.title}`,
+      subtitle: `Pregunta ${checkpoint.taskIndex + 1} de ${currentLesson.tasks.length} · ${currentUnit.title}`,
+      reason: 'Tienes una sesión de práctica activa guardada exactamente donde la dejaste.',
+      ctaLabel: 'Continuar práctica',
+      lesson: currentLesson,
+      unit: currentUnit,
+      dueReviewsCount
+    };
+  } else if (session.phase === 'teaching' && session.teachingStepIndex > 0 && session.teachingStepIndex < planSteps) {
+    recommendation = {
+      kind: 'resume_checkpoint',
+      title: `Continuar introducción: ${currentLesson.title}`,
+      subtitle: `Tarjeta ${session.teachingStepIndex + 1} de ${planSteps} · ${currentUnit.title}`,
+      reason: 'Termina de revisar las tarjetas de presentación para pasar a la práctica sin modelo.',
+      ctaLabel: 'Seguir viendo tarjetas',
+      lesson: currentLesson,
+      unit: currentUnit,
+      dueReviewsCount
+    };
+  } else {
+    const nextReady =
+      eligibilities.find((e) => e.status === 'in_progress') ??
+      eligibilities.find((e) => e.status === 'ready') ??
+      eligibilities[0];
+    const targetLesson = nextReady ? nextReady.lesson : lessons[0];
+    const targetUnit = unitFor(targetLesson.unitId) ?? didacticUnits[0];
+    const isFresh = session.attempts.length === 0 && session.presentations.length === 0;
+
+    recommendation = {
+      kind: isFresh ? 'start_next_lesson' : 'practice_current',
+      title: isFresh
+        ? `Empezar desde cero: ${targetLesson.title}`
+        : `Continuar con ${targetLesson.code}: ${targetLesson.title}`,
+      subtitle: `${targetUnit.code} · ${targetLesson.goal}`,
+      reason: nextReady?.reason ?? 'Siguiente bloque desbloqueado en tu ruta didáctica.',
+      ctaLabel: isFresh ? 'Empezar primera unidad' : 'Abrir bloque de estudio',
+      lesson: targetLesson,
+      unit: targetUnit,
+      dueReviewsCount
+    };
   }
-  const candidates: Array<{ lesson: Lesson; availability: ReturnType<typeof eligibilityForLessonInContext> }> = [];
-  for (const lesson of lessons) {
-    if (candidates.length >= policy.maxSuggestions) break;
-    if (completed.has(lesson.id) || lesson.id === next.lessonId) continue;
-    const availability = eligibilityForLessonInContext(lesson.id, options, evaluation);
-    if (availability.eligible) candidates.push({ lesson, availability });
-  }
-  const currentUnit = unitByLessonId.get(target.id);
-  const counts = {
-    attempts: session.attempts.length,
-    practicedObjectives: practiced.size,
-    independentCorrectObjectives: recovered.size,
-    independentCorrectAttempts,
-    reviewAttempts,
-    introducedObjectives: new Set(facts.introduced.map(fact => fact.objectiveId)).size,
-    courseUnits: didacticUnits.length,
-    courseLessons: lessons.filter(lesson => !lesson.review).length,
-    courseReviews: lessons.filter(lesson => lesson.review).length,
-    completedLessons: completed.size,
-  };
-  return {
-    active, target, next, candidates, currentUnit, counts,
-    targetEligibility: next.kind==='resume'
-      ? eligibilityForActiveLessonInContext(session, options, evaluation)
-      : eligibilityForLessonInContext(target.id, options, evaluation),
-    preview: options.access === 'preview',
-    policyVersion: selectionPolicyVersion,
-    started: session.started || session.attempts.length > 0,
-    previewItems: target.items.slice(0,policy.maxPreviewItems),
-  };
-}
 
-export function resumeDescription(session: Session, _lesson: Lesson) {
-  if (session.phase === 'practice') return `Retoma la pregunta ${session.taskIndex + 1} de ${activeLesson(session).tasks.length}${session.feedback ? ' con su resultado' : ''}. Se conservan tu respuesta y las ayudas utilizadas.`;
-  if (session.phase === 'complete') return 'Terminaste este tramo. Puedes revisar tus intentos y continuar con una actividad cuyos requisitos estén disponibles.';
-  return 'Retoma la explicación antes de practicar.';
+  const result: CourseOverview = {
+    activeLesson: currentLesson,
+    activeUnit: currentUnit,
+    recommendation,
+    totalItems: items.length,
+    introducedItems: introducedItemSet.size,
+    independentMasteredItems: independentItemSet.size,
+    totalObjectives: objectives.length,
+    masteredObjectives,
+    completedLessons,
+    totalLessons: lessons.length,
+    dueReviewsCount,
+    dueSoonReviewsCount
+  };
+  overviewCache.set(session, result);
+  return result;
 }

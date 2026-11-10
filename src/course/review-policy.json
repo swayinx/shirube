@@ -1,69 +1,19 @@
 {
-  "schema": "shirube.review-policy.v1",
-  "policyVersion": "observed-objective-fsrs-review-v3",
-  "dailyQueueLimit": 25,
-  "supportedDimensions": {
-    "kana-decoding": "reading",
-    "written-form-production": "writing",
-    "lexical-meaning-retrieval": "meaning",
-    "kana-structure-retrieval": "short-answer",
-    "written-structure-retrieval": "short-answer"
-  },
-  "supportedModalities": {
-    "kana-decoding": "reading",
-    "written-form-production": "written-production",
-    "lexical-meaning-retrieval": "reading",
-    "kana-structure-retrieval": "reading",
-    "written-structure-retrieval": "written-production"
-  },
-  "responseSpecs": {
-    "kana-decoding": {
-      "language": "ja",
-      "system": "romaji",
-      "input": "keyboard"
-    },
-    "written-form-production": {
-      "language": "ja",
-      "system": "hiragana",
-      "input": "keyboard"
-    },
-    "lexical-meaning-retrieval": {
-      "language": "es",
-      "system": "free-text",
-      "input": "keyboard"
-    },
-    "kana-structure-retrieval": {
-      "language": "es",
-      "system": "free-text",
-      "input": "keyboard"
-    },
-    "written-structure-retrieval": {
-      "language": "ja",
-      "system": "free-text",
-      "input": "keyboard"
-    }
-  },
-  "eligibleWhen": "objective-introduced-and-eligibilityForTask-allows",
-  "availableWhen": "eligible-without-unresolved-failure-and-without-an-elapsed-scheduler-deadline; future-scheduled-remains-voluntary",
-  "dueOutcomes": [
-    "wrong",
-    "omitted"
-  ],
-  "failureResolution": "a-later-independent-correct-attempt-for-the-same-objective-in-append-only-event-order",
-  "dueDateRule": "observed-unresolved-failure-priority-or-FSRS-deadline-from-first-independent-attempt-per-task-revision-round",
-  "redirectedOutcome": "not-a-failure-for-this-dimension; excluded-from-independent-recall-and-remains-voluntarily-available",
-  "supportedCorrectAttempt": "does-not-resolve-failure-or-create-independent-recall",
-  "legacyPresentation": "may-enable-through-explicit-legacy-sin-fecha-fact-without-date",
-  "unsupportedScheduling": [
-    "memory-confidence",
-    "retention-probability",
-    "mastery",
-    "latency-or-study-duration"
-  ],
-  "unsupportedReviewExemptions": [
-    "inferential-comprehension",
-    "register-production",
-    "listening-comprehension"
-  ],
-  "schedulerPolicy": "memory-policy.json"
+  "version": "shirube-review-policy-v4",
+  "fsrsRequestRetention": 0.9,
+  "maximumIntervalDays": 365,
+  "urgentWindowHours": 24,
+  "maxDailyRecommendedReviews": 12,
+  "sessionBatchSize": 8,
+  "maxWeakPointsPerBatch": 3,
+  "maxValidLatencyMs": 20000,
+  "easyLatencyMedianMultiplier": 0.6,
+  "easyLatencyWindowSize": 20,
+  "easyMinValidSamples": 5,
+  "weakPointRecentAttemptsWindow": 6,
+  "weakPointMinAgainCount": 3,
+  "weakPointMinConfusionCount": 2,
+  "againRequeueMinGapCards": 3,
+  "againRequeueMaxGapCards": 5,
+  "minItemsForLevelConfidence": 20
 }

@@ -1,0 +1,128 @@
+import React from 'react';
+import { type Lesson } from '../course/catalog';
+import { formatLocationWithinLevel } from '../course/frequency-coverage';
+import Jp from './Jp';
+
+export type ScreenId = 'hoy' | 'estudio' | 'mapa' | 'cobertura' | 'ajustes';
+
+export interface TopContextBarProps {
+  activeScreen: Exclude<ScreenId, 'estudio'>;
+  currentLesson: Lesson;
+  onNavigate: (screen: ScreenId) => void;
+  onPreload?: (screen: ScreenId) => void;
+}
+
+const NAV_DESTINATIONS: Array<{
+  id: Exclude<ScreenId, 'estudio'>;
+  labelEs: string;
+}> = [
+  { id: 'hoy', labelEs: 'Hoy' },
+  { id: 'mapa', labelEs: 'Mapa' },
+  { id: 'cobertura', labelEs: 'Cobertura' },
+  { id: 'ajustes', labelEs: 'Ajustes' }
+];
+
+/**
+ * Navegación visible con texto en Hoy, Mapa, Cobertura y Ajustes (NUNCA en Estudio):
+ * - Cuatro destinos con etiqueta de texto: Hoy · Mapa · Cobertura · Ajustes (Parte 5.1).
+ * - Escritorio (> 640px): barra superior con los cuatro destinos a tamaño de texto de cuerpo (1rem) y contraste >= 4.5:1.
+ * - Móvil (<= 640px): barra inferior fija con los mismos cuatro destinos y objetivos táctiles >= 44x44 px.
+ */
+export const TopContextBar: React.FC<TopContextBarProps> = ({
+  activeScreen,
+  currentLesson,
+  onNavigate,
+  onPreload
+}) => {
+  const locationLabel = formatLocationWithinLevel(currentLesson);
+
+  return (
+    <>
+      {/* Escritorio (> 640px): Barra superior visible con los 4 destinos con texto de cuerpo */}
+      <header
+        aria-label="Navegación principal escritorio"
+        className="hidden sm:block w-full border-b border-line bg-canvas text-ink"
+      >
+        <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('hoy')}
+              onMouseEnter={() => onPreload?.('hoy')}
+              onFocus={() => onPreload?.('hoy')}
+              aria-label="Marca Shirube — Ir a Hoy"
+              className="inline-flex items-center justify-center px-2 py-1 rounded-[var(--r-sm)] text-ink hover:text-brand cursor-pointer"
+            >
+              <Jp className="text-lg font-bold">標</Jp>
+            </button>
+
+            {activeScreen !== 'hoy' ? (
+              <span
+                aria-label="Ubicación actual en el nivel"
+                className="px-2.5 py-1 bg-paper border border-line rounded-[var(--r-sm)] text-xs text-ink font-semibold truncate"
+              >
+                {locationLabel}
+              </span>
+            ) : null}
+          </div>
+
+          <nav
+            aria-label="Destinos principales"
+            className="flex items-center gap-6 shrink-0"
+          >
+            {NAV_DESTINATIONS.map((dest) => {
+              const isActive = activeScreen === dest.id;
+              return (
+                <button
+                  key={dest.id}
+                  type="button"
+                  onClick={() => onNavigate(dest.id)}
+                  onMouseEnter={() => onPreload?.(dest.id)}
+                  onFocus={() => onPreload?.(dest.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`min-h-[44px] px-2 inline-flex items-center text-base cursor-pointer transition-colors ${
+                    isActive
+                      ? 'text-brand font-bold underline decoration-2 underline-offset-8'
+                      : 'text-ink hover:text-brand font-normal'
+                  }`}
+                >
+                  {dest.labelEs}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      {/* Móvil (<= 640px): Barra inferior fija con los 4 destinos con texto y objetivos >= 44x44 px */}
+      <nav
+        aria-label="Destinos principales móvil"
+        className="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-paper text-ink"
+      >
+        <div className="grid grid-cols-4 max-w-md mx-auto">
+          {NAV_DESTINATIONS.map((dest) => {
+            const isActive = activeScreen === dest.id;
+            return (
+              <button
+                key={dest.id}
+                type="button"
+                onClick={() => onNavigate(dest.id)}
+                onTouchStart={() => onPreload?.(dest.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`min-h-[48px] min-w-[48px] px-2 py-2 flex items-center justify-center text-sm cursor-pointer ${
+                  isActive
+                    ? 'text-brand font-bold border-t-2 border-brand bg-canvas'
+                    : 'text-ink hover:text-brand font-normal'
+                }`}
+              >
+                {dest.labelEs}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </>
+  );
+};
+
+export default TopContextBar;

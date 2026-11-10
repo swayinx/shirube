@@ -1,16 +1,27 @@
-// Fachada de compatibilidad para la UI aprobada; loadSession conserva solo la lectura legacy.
-import { freshSession, decodeSession, storageKey } from '../src/course/session';
-export * from '../src/course/catalog-runtime';
+export * from '../src/course/catalog';
 export * from '../src/course/session';
-export { storageKey };
 
-/** Lee el guardado local de la demo sin modificarlo ni escribirlo. */
-export function loadSession(): { session: import('../src/course/session').Session; warning: string } {
+import { decodeSession, freshSession, type Session } from '../src/course/session';
+import { loadProfileEnvelope, loadProfileRegistry } from '../src/learning/profile-store';
+
+export const storageKey = 'shirube.ui.beginner.v1';
+
+export function loadSession(): Session {
   try {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return { session: freshSession(), warning: '' };
-    return { session: decodeSession(JSON.parse(raw) as unknown), warning: '' };
+    const registry = loadProfileRegistry();
+    const envelope = loadProfileEnvelope(registry.activeProfileId);
+    return envelope.session;
   } catch {
-    return { session: freshSession(), warning: 'No pudimos recuperar el guardado del recorrido. El recorrido empieza desde cero.' };
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const raw = window.localStorage.getItem(storageKey);
+      if (raw) {
+        try {
+          return decodeSession(JSON.parse(raw));
+        } catch {
+          return freshSession();
+        }
+      }
+    }
+    return freshSession();
   }
 }
