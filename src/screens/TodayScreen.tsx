@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { type Lesson } from '../course/catalog';
 import {
   buildCoverageReport,
@@ -53,6 +53,13 @@ export default function TodayScreen({
   onPreloadScreen: (screen: ScreenId) => void;
 }) {
   const [showBatchPreview, setShowBatchPreview] = useState(false);
+  const continueBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!showBatchPreview) {
+      continueBtnRef.current?.focus();
+    }
+  }, [showBatchPreview]);
   const fullTitle = fullStepTitle(lesson);
   const subtitleText =
     lesson.subtitle && lesson.subtitle.trim() !== fullTitle
@@ -227,6 +234,7 @@ export default function TodayScreen({
           {/* 2. UN único botón principal grande "Continuar" + 3. "Ver qué veré hoy" / "Cambiar tema" */}
           <div className="space-y-3">
             <button
+              ref={continueBtnRef}
               type="button"
               onClick={onStartStudy}
               onMouseEnter={() => onPreloadScreen('estudio')}

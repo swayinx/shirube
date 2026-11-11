@@ -287,11 +287,26 @@ export default function StudyStageScreen({
     });
   }
 
-  // Atajos globales: Espacio reproduce audio cuando no se escribe; Escape cierra panel "Ver respuesta";
-  // Enter confirma "Entendido" en "Antes de seguir" o en primera exposición teaching
+  // Atajos globales y navegación por teclado:
+  // - En fin de tanda: Enter avanza a la siguiente tanda/paso, Escape sale
+  // - En contraste / primera exposición (teaching): Enter confirma "Entendido"
+  // - En práctica con respuesta ya evaluada: Enter avanza a la siguiente ficha
+  // - En práctica sin evaluar: Espacio reproduce audio si no se está escribiendo; Escape cierra panel "Ver respuesta"
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.isComposing) return;
+      if (batchFinished) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleStartAnotherBatch();
+          return;
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          handleExitClick();
+          return;
+        }
+      }
       if (showingPreStudyContrast && e.key === 'Enter' && activeCard) {
         e.preventDefault();
         handleAcknowledgeContrast();
@@ -300,6 +315,11 @@ export default function StudyStageScreen({
       if (isTeachingExposureCard && e.key === 'Enter' && activeCard) {
         e.preventDefault();
         handleAcknowledgeTeachingExposure();
+        return;
+      }
+      if (evaluated && e.key === 'Enter') {
+        e.preventDefault();
+        advanceToNextCard();
         return;
       }
       if (e.key === 'Escape' && revealOpen) {
@@ -324,7 +344,37 @@ export default function StudyStageScreen({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [revealOpen, activeCard, showingPreStudyContrast, isTeachingExposureCard]);
+  }, [
+    batchFinished,
+    showingPreStudyContrast,
+    isTeachingExposureCard,
+    evaluated,
+    revealOpen,
+    activeCard,
+    lesson,
+    activeLesson
+  ]);
+
+  // Enfocar automáticamente el control de acción principal visible según la fase activa
+  useEffect(() => {
+    if (batchFinished) {
+      finishActionBtnRef.current?.focus();
+    } else if (showingPreStudyContrast) {
+      contrastBtnRef.current?.focus();
+    } else if (isTeachingExposureCard) {
+      teachingBtnRef.current?.focus();
+    } else if (evaluated) {
+      nextCardBtnRef.current?.focus();
+    } else {
+      inputRef.current?.focus();
+    }
+  }, [
+    batchFinished,
+    showingPreStudyContrast,
+    isTeachingExposureCard,
+    evaluated,
+    cardIndex
+  ]);
 
   function handleInputChange(nextRaw: string) {
     if (firstKeyAtRef.current === null && nextRaw.length > 0) {
@@ -524,6 +574,7 @@ export default function StudyStageScreen({
 
           <div className="flex items-center justify-center gap-4 w-full max-w-sm">
             <button
+              ref={finishActionBtnRef}
               type="button"
               onClick={handleStartAnotherBatch}
               className="flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
@@ -700,6 +751,7 @@ export default function StudyStageScreen({
         {/* FILA 5 (56px): UNA SOLA ACCIÓN ("Entendido") */}
         <footer className="flex items-center justify-start gap-4 h-14">
           <button
+            ref={contrastBtnRef}
             type="button"
             onClick={handleAcknowledgeContrast}
             className="px-6 py-2.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer transition-colors"
@@ -890,6 +942,7 @@ export default function StudyStageScreen({
         {/* FILA 5 (56px): ÚNICO BOTÓN PRINCIPAL "Entendido" */}
         <footer className="flex items-center justify-start gap-4 h-14">
           <button
+            ref={teachingBtnRef}
             type="button"
             onClick={handleAcknowledgeTeachingExposure}
             className="px-6 py-2.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer transition-colors"
@@ -1101,6 +1154,7 @@ export default function StudyStageScreen({
       {/* FILA 5 (56px): BARRA DE ACCIÓN (UNA SOLA ACCIÓN PRINCIPAL + VER RESPUESTA) */}
       <footer className="flex items-center justify-between gap-4 h-14">
         <button
+          ref={nextCardBtnRef}
           type="button"
           onClick={() => handlePrimarySubmit()}
           className="px-6 py-2.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer transition-colors"
