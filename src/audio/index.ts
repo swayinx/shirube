@@ -110,11 +110,35 @@ export function unlockAudioOnUserGesture(): void {
   }
 }
 
+let activeAudioPlayer: HTMLAudioElement | null = null;
+
+export function stopAnyActiveAudio(): void {
+  if (typeof window === 'undefined') return;
+  if (activeAudioPlayer) {
+    try {
+      activeAudioPlayer.pause();
+      activeAudioPlayer.currentTime = 0;
+      activeAudioPlayer.src = '';
+    } catch {
+      // ignore
+    }
+    activeAudioPlayer = null;
+  }
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // ignore
+    }
+  }
+}
+
 export function playTeachingAudio(
   _japaneseText: string,
   audioAssetId?: string
 ): void {
   if (typeof window === 'undefined') return;
+  stopAnyActiveAudio();
   const assetUrl = resolveAudioUrl(audioAssetId);
   if (!assetUrl) {
     return;
@@ -122,6 +146,12 @@ export function playTeachingAudio(
 
   try {
     const player = new Audio(assetUrl);
+    activeAudioPlayer = player;
+    player.onended = () => {
+      if (activeAudioPlayer === player) {
+        activeAudioPlayer = null;
+      }
+    };
     void player.play().catch(() => {
       // Ignorar rechazo de autoplay del navegador sin romper el flujo
     });
@@ -169,14 +199,12 @@ export function canUseBrowserJapaneseTts(): boolean {
 export function speakJapaneseWithBrowserTts(japaneseReading: string): boolean {
   if (!canUseBrowserJapaneseTts()) return false;
   try {
+    stopAnyActiveAudio();
     const cleanText = japaneseReading.trim();
     if (!cleanText) return false;
 
     if (window.speechSynthesis.paused) {
       window.speechSynthesis.resume();
-    }
-    if (window.speechSynthesis.speaking) {
-      window.speechSynthesis.cancel();
     }
 
     const utterance = new window.SpeechSynthesisUtterance(cleanText);
@@ -193,6 +221,9 @@ export function speakJapaneseWithBrowserTts(japaneseReading: string): boolean {
   }
 }
 
+let lastPlayedAudioKey: string | null = null;
+let lastPlayedAudioTimestamp = 0;
+
 /**
  * Motor de audio unificado:
  * 1. Si existe un archivo WAV de locutor verificado ('revisado-fuente'), lo reproduce.
@@ -200,10 +231,23 @@ export function speakJapaneseWithBrowserTts(japaneseReading: string): boolean {
  * 3. Si Web Speech API no está disponible, cae de forma segura al WAV local.
  */
 export function playUnifiedItemAudio(
-  item: { reading?: string; jp: string; audioAssetId?: string | null },
-  _options?: { autoPlay?: boolean }
+  item: { id?: string; reading?: string; jp: string; audioAssetId?: string | null },
+  options?: { autoPlay?: boolean; force?: boolean }
 ): void {
   if (typeof window === 'undefined') return;
+
+  const now = Date.now();
+  const itemKey = item.id || item.audioAssetId || item.reading || item.jp;
+
+  // Evitar duplicados por doble mount en React StrictMode o re-render rápido (<400ms) salvo que sea un clic explícito (force)
+  if (!options?.force && itemKey === lastPlayedAudioKey && now - lastPlayedAudioTimestamp < 400) {
+    return;
+  }
+  lastPlayedAudioKey = itemKey;
+  lastPlayedAudioTimestamp = now;
+
+  stopAnyActiveAudio();
+
   const entry = getAudioManifestEntry(item.audioAssetId);
   const textToSpeak = item.reading || item.jp;
 

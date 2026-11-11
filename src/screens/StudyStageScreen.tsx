@@ -32,6 +32,7 @@ import {
   playTeachingAudio,
   playUnifiedItemAudio,
   speakJapaneseWithBrowserTts,
+  stopAnyActiveAudio,
   unlockAudioOnUserGesture
 } from '../audio';
 import Jp from '../ui/Jp';
@@ -212,6 +213,8 @@ export default function StudyStageScreen({
     return () => document.removeEventListener('visibilitychange', onVisibilityChange);
   }, []);
 
+  const lastPlayedCardKeyRef = useRef<string | null>(null);
+
   // Al cambiar de ficha o salir del paso "Antes de seguir", reiniciar mediciones y enfocar
   useEffect(() => {
     setRawInput('');
@@ -227,7 +230,10 @@ export default function StudyStageScreen({
       typeof document !== 'undefined' && document.visibilityState === 'hidden';
 
     if (activeCard && !batchFinished) {
-      playUnifiedItemAudio(activeCard.item);
+      if (lastPlayedCardKeyRef.current !== activeCard.key) {
+        lastPlayedCardKeyRef.current = activeCard.key;
+        playUnifiedItemAudio(activeCard.item);
+      }
       if (!showingPreStudyContrast && !isTeachingExposureCard) {
         inputRef.current?.focus();
       }
@@ -240,6 +246,13 @@ export default function StudyStageScreen({
     showingPreStudyContrast,
     isTeachingExposureCard
   ]);
+
+  // Limpiar cualquier reproducción activa al desmontar la pantalla de estudio
+  useEffect(() => {
+    return () => {
+      stopAnyActiveAudio();
+    };
+  }, []);
 
   function advanceToNextCard() {
     unlockAudioOnUserGesture();
@@ -370,7 +383,7 @@ export default function StudyStageScreen({
           target.tagName === 'SELECT');
       if (!inInput && e.key === ' ' && activeCard) {
         e.preventDefault();
-        playUnifiedItemAudio(activeCard.item);
+        playUnifiedItemAudio(activeCard.item, { force: true });
       }
     };
     window.addEventListener('keydown', onKeyDown);
