@@ -3,6 +3,7 @@ import { Volume2 } from 'lucide-react';
 import {
   canUseBrowserJapaneseTts,
   playTeachingAudio,
+  playUnifiedItemAudio,
   speakJapaneseWithBrowserTts
 } from '../audio';
 import {

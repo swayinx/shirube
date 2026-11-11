@@ -30,6 +30,7 @@ import {
 import {
   canUseBrowserJapaneseTts,
   playTeachingAudio,
+  playUnifiedItemAudio,
   speakJapaneseWithBrowserTts
 } from '../audio';
 import Jp from '../ui/Jp';
@@ -225,12 +226,7 @@ export default function StudyStageScreen({
       typeof document !== 'undefined' && document.visibilityState === 'hidden';
 
     if (activeCard && !batchFinished) {
-      if (isAudioAvailableForItem(activeCard.item)) {
-        playTeachingAudio(
-          activeCard.item.reading || activeCard.item.jp,
-          activeCard.item.audioAssetId
-        );
-      }
+      playUnifiedItemAudio(activeCard.item);
       if (!showingPreStudyContrast && !isTeachingExposureCard) {
         inputRef.current?.focus();
       }
@@ -368,12 +364,9 @@ export default function StudyStageScreen({
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT');
-      if (!inInput && e.key === ' ' && activeCard && isAudioAvailableForItem(activeCard.item)) {
+      if (!inInput && e.key === ' ' && activeCard) {
         e.preventDefault();
-        playTeachingAudio(
-          activeCard.item.reading || activeCard.item.jp,
-          activeCard.item.audioAssetId
-        );
+        playUnifiedItemAudio(activeCard.item);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -918,40 +911,19 @@ export default function StudyStageScreen({
                 Nueva pieza · {activeCard.badgeLabel}
               </span>
 
-              {isAudioAvailableForItem(activeCard.item) ? (
                 <button
                   type="button"
-                  onClick={() =>
-                    playTeachingAudio(
-                      activeCard.item.reading || activeCard.item.jp,
-                      activeCard.item.audioAssetId
-                    )
-                  }
+                  onClick={() => playUnifiedItemAudio(activeCard.item)}
                   className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
-                  aria-label="Escuchar audio"
+                  aria-label="Escuchar pronunciación"
                 >
                   <Volume2 className="w-4 h-4 text-brand" />
                   <span>
                     {isAudioVerifiedForItem(activeCard.item)
                       ? 'Audio (verificado)'
-                      : 'Audio (síntesis local)'}
+                      : 'Pronunciación (TTS ja-JP)'}
                   </span>
                 </button>
-              ) : canUseBrowserJapaneseTts() ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    speakJapaneseWithBrowserTts(
-                      activeCard.item.reading || activeCard.item.jp
-                    )
-                  }
-                  className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
-                  aria-label="Escuchar pronunciación de referencia"
-                >
-                  <Volume2 className="w-4 h-4 text-brand" />
-                  <span>Voz TTS</span>
-                </button>
-              ) : null}
             </div>
 
             <div className="my-auto py-2 text-center space-y-2">
@@ -1108,26 +1080,19 @@ export default function StudyStageScreen({
               {activeExercise?.badgeLabelEs ?? activeCard.badgeLabel}
             </span>
 
-            {isAudioAvailableForItem(activeCard.item) ? (
-              <button
-                type="button"
-                onClick={() =>
-                  playTeachingAudio(
-                    activeCard.item.reading || activeCard.item.jp,
-                    activeCard.item.audioAssetId
-                  )
-                }
-                className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
-                aria-label="Escuchar audio"
-              >
-                <Volume2 className="w-4 h-4 text-brand" />
-                <span>
-                  {isAudioVerifiedForItem(activeCard.item)
-                    ? 'Audio (verificado)'
-                    : 'Audio (síntesis local)'}
-                </span>
-              </button>
-            ) : null}
+            <button
+              type="button"
+              onClick={() => playUnifiedItemAudio(activeCard.item)}
+              className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
+              aria-label="Escuchar pronunciación"
+            >
+              <Volume2 className="w-4 h-4 text-brand" />
+              <span>
+                {isAudioVerifiedForItem(activeCard.item)
+                  ? 'Audio (verificado)'
+                  : 'Pronunciación (TTS ja-JP)'}
+              </span>
+            </button>
           </div>
 
           <div className="my-auto py-2 text-center space-y-2">

@@ -102,6 +102,27 @@ export function playTeachingAudio(
   }
 }
 
+let cachedJapaneseVoice: SpeechSynthesisVoice | null = null;
+
+function resolveJapaneseVoice(): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  if (cachedJapaneseVoice) return cachedJapaneseVoice;
+  const voices = window.speechSynthesis.getVoices?.() ?? [];
+  const jaVoice =
+    voices.find((v) => v.lang.replace('_', '-').toLowerCase() === 'ja-jp') ||
+    voices.find((v) => v.lang.toLowerCase().startsWith('ja'));
+  if (jaVoice) {
+    cachedJapaneseVoice = jaVoice;
+  }
+  return jaVoice ?? null;
+}
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => {
+    resolveJapaneseVoice();
+  };
+}
+
 /**
  * Comprueba si el navegador actual dispone de Web Speech API para pronunciación de referencia (ja-JP).
  * Nota: Nunca habilita ejercicios P2 de dictado; P2 exige siempre archivo WAV registrado en manifest.json.
@@ -110,25 +131,23 @@ export function canUseBrowserJapaneseTts(): boolean {
   return (
     typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
-    typeof window. SpeechSynthesisUtterance !== 'undefined'
+    typeof window.SpeechSynthesisUtterance !== 'undefined'
   );
 }
 
 /**
- * Reproduce una lectura japonesa mediante Web Speech API (ja-JP) únicamente cuando el usuario
- * pulsa explícitamente el botón de pronunciación de referencia en exposición o tras ver la respuesta.
+ * Reproduce una lectura japonesa mediante Web Speech API (ja-JP) con entonación natural y rate calibrado.
  */
 export function speakJapaneseWithBrowserTts(japaneseReading: string): boolean {
   if (!canUseBrowserJapaneseTts()) return false;
   try {
     window.speechSynthesis.cancel();
-    const utterance = new window.SpeechSynthesisUtterance(japaneseReading);
+    const cleanText = japaneseReading.trim();
+    if (!cleanText) return false;
+    const utterance = new window.SpeechSynthesisUtterance(cleanText);
     utterance.lang = 'ja-JP';
-    utterance.rate = 0.9;
-    const voices = window.speechSynthesis.getVoices?.() ?? [];
-    const jaVoice = voices.find((v) =>
-      v.lang.toLowerCase().startsWith('ja')
-    );
+    utterance.rate = 0.88;
+    const jaVoice = resolveJapaneseVoice();
     if (jaVoice) {
       utterance.voice = jaVoice;
     }
@@ -136,6 +155,34 @@ export function speakJapaneseWithBrowserTts(japaneseReading: string): boolean {
     return true;
   } catch {
     return false;
+  }
+}
+
+/**
+ * Motor de audio unificado:
+ * 1. Si existe un archivo WAV de locutor verificado ('revisado-fuente'), lo reproduce.
+ * 2. Si no es un audio verificado, sintetiza la pronunciación con Web Speech API en ja-JP nativo.
+ * 3. Si Web Speech API no está disponible, cae de forma segura al WAV local.
+ */
+export function playUnifiedItemAudio(
+  item: { reading?: string; jp: string; audioAssetId?: string | null },
+  _options?: { autoPlay?: boolean }
+): void {
+  if (typeof window === 'undefined') return;
+  const entry = getAudioManifestEntry(item.audioAssetId);
+  const textToSpeak = item.reading || item.jp;
+
+  // Si existe archivo verificado de locutor real, reproducirlo con prioridad
+  if (entry && entry.reviewStatus === 'revisado-fuente') {
+    playTeachingAudio(textToSpeak, item.audioAssetId ?? undefined);
+    return;
+  }
+
+  // De lo contrario, usar TTS japonés nativo del navegador de alta calidad
+  const ttsSuccess = speakJapaneseWithBrowserTts(textToSpeak);
+  if (!ttsSuccess && entry) {
+    // Fallback a WAV local si el navegador no tiene soporte de TTS activo
+    playTeachingAudio(textToSpeak, item.audioAssetId ?? undefined);
   }
 }
 
