@@ -1,4 +1,5 @@
 import React from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { type Lesson } from '../course/catalog';
 import { formatLocationWithinLevel } from '../course/frequency-coverage';
 import Jp from './Jp';
@@ -10,6 +11,8 @@ export interface TopContextBarProps {
   currentLesson: Lesson;
   onNavigate: (screen: ScreenId) => void;
   onPreload?: (screen: ScreenId) => void;
+  activeThemeId?: string;
+  onToggleTheme?: () => void;
 }
 
 const NAV_DESTINATIONS: Array<{
@@ -32,12 +35,40 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
   activeScreen,
   currentLesson,
   onNavigate,
-  onPreload
+  onPreload,
+  activeThemeId,
+  onToggleTheme
 }) => {
   const locationLabel = formatLocationWithinLevel(currentLesson);
+  const isDark = activeThemeId === 'sumi-oscuro';
 
   return (
     <>
+      {/* Móvil (<= 640px): Cabecera superior compacta con marca Shirube y botón de alternar tema */}
+      <div className="sm:hidden flex items-center justify-between px-4 h-12 border-b border-line bg-canvas text-ink">
+        <button
+          type="button"
+          onClick={() => onNavigate('hoy')}
+          onTouchStart={() => onPreload?.('hoy')}
+          aria-label="Marca Shirube — Ir a Hoy"
+          className="inline-flex items-center gap-1.5 text-ink hover:text-brand cursor-pointer"
+        >
+          <Jp className="text-lg font-bold">標</Jp>
+          <span className="text-xs font-bold tracking-wider uppercase text-muted">Shirube</span>
+        </button>
+
+        {onToggleTheme ? (
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+            className="p-2 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
+          >
+            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        ) : null}
+      </div>
+
       {/* Escritorio (> 640px): Barra superior visible con los 4 destinos con texto de cuerpo */}
       <header
         aria-label="Navegación principal escritorio"
@@ -90,6 +121,18 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
                 </button>
               );
             })}
+
+            {onToggleTheme ? (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={isDark ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+                className="min-h-[44px] px-2 inline-flex items-center text-muted hover:text-ink cursor-pointer transition-colors"
+                title={isDark ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+              >
+                {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+              </button>
+            ) : null}
           </nav>
         </div>
       </header>

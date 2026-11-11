@@ -79,6 +79,8 @@ export default function RouteTimelineScreen({
   currentLesson,
   fsrsCards,
   weakPoints,
+  activeThemeId,
+  onToggleTheme,
   onSelectLesson,
   onStartWeakPointsBatch,
   onNavigate,
@@ -88,6 +90,8 @@ export default function RouteTimelineScreen({
   currentLesson: Lesson;
   fsrsCards?: Record<string, ReplayedFsrsCardState>;
   weakPoints: WeakPointEntry[];
+  activeThemeId?: string;
+  onToggleTheme?: () => void;
   onSelectLesson: (lessonId: string) => void;
   onStartWeakPointsBatch: () => void;
   onNavigate: (screen: ScreenId) => void;
@@ -180,6 +184,8 @@ export default function RouteTimelineScreen({
         currentLesson={currentLesson}
         onNavigate={onNavigate}
         onPreload={onPreloadScreen}
+        activeThemeId={activeThemeId}
+        onToggleTheme={onToggleTheme}
       />
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-6 py-6 space-y-6">

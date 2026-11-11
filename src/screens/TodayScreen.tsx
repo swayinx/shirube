@@ -39,6 +39,8 @@ export default function TodayScreen({
   weakPoints,
   dueReviewsCount,
   exposedItemIds,
+  activeThemeId,
+  onToggleTheme,
   onStartStudy,
   onNavigate,
   onPreloadScreen
@@ -48,6 +50,8 @@ export default function TodayScreen({
   weakPoints: WeakPointEntry[];
   dueReviewsCount: number;
   exposedItemIds?: Record<string, boolean>;
+  activeThemeId?: string;
+  onToggleTheme?: () => void;
   onStartStudy: () => void;
   onNavigate: (screen: ScreenId) => void;
   onPreloadScreen: (screen: ScreenId) => void;
@@ -207,6 +211,8 @@ export default function TodayScreen({
         currentLesson={lesson}
         onNavigate={onNavigate}
         onPreload={onPreloadScreen}
+        activeThemeId={activeThemeId}
+        onToggleTheme={onToggleTheme}
       />
 
       {/* Jerarquía de Hoy:

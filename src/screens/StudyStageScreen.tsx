@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { AlertCircle, Check, Volume2, X } from 'lucide-react';
+import { AlertCircle, Check, Moon, Sun, Volume2, X } from 'lucide-react';
 import { itemFor, type Item, type Lesson } from '../course/catalog';
 import type { Session } from '../course/session';
 import {
@@ -46,6 +46,8 @@ export default function StudyStageScreen({
   weakPointsOnly = false,
   attemptCountsByItem,
   lastConfusedByItem,
+  activeThemeId,
+  onToggleTheme,
   onRecordExposureEvent,
   onRecordAttemptEvent,
   onSessionLifecycle,
@@ -61,6 +63,8 @@ export default function StudyStageScreen({
   weakPointsOnly?: boolean;
   attemptCountsByItem: Record<string, number>;
   lastConfusedByItem: Record<string, string>;
+  activeThemeId?: string;
+  onToggleTheme?: () => void;
   onRecordExposureEvent: (
     event: Omit<StudyExposureEvent, 'id' | 'schemaVersion' | 'profileId' | 'at'>
   ) => void;
@@ -587,12 +591,26 @@ export default function StudyStageScreen({
       lesson.id !== activeLesson.id;
 
     return (
-      <main className="study-viewport-grid max-w-xl mx-auto px-5">
-        <header className="flex items-center justify-between text-xs text-muted">
-          <span>{continuousReviewMode ? 'Repaso continuo' : 'Sesión completada'}</span>
-          <span>
-            {totalCards} de {totalCards} fichas
-          </span>
+      <main className="study-viewport-grid max-w-2xl mx-auto px-5">
+        <header className="flex items-center justify-between text-xs text-muted h-10">
+          <div className="flex items-center gap-3">
+            <span>{continuousReviewMode ? 'Repaso continuo' : 'Sesión completada'}</span>
+            <span>·</span>
+            <span>
+              {totalCards} de {totalCards} fichas
+            </span>
+          </div>
+          {onToggleTheme ? (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+              className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
+              title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+            >
+              {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          ) : null}
         </header>
 
         <section
@@ -668,7 +686,7 @@ export default function StudyStageScreen({
     const contrastLines = activeCard.weakPointInfo?.contrastLinesEs ?? [];
 
     return (
-      <main className="study-viewport-grid max-w-xl mx-auto px-4 sm:px-6">
+      <main className="study-viewport-grid max-w-2xl mx-auto px-4 sm:px-6">
         {/* FILA 1 (40px) */}
         <header className="flex items-center gap-4 h-10">
           <button
@@ -699,6 +717,18 @@ export default function StudyStageScreen({
           >
             Ficha {cardIndex + 1}/{totalCards}
           </span>
+
+          {onToggleTheme ? (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+              className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
+              title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+            >
+              {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          ) : null}
         </header>
 
         {/* FILA 2 (minmax(0, 1fr)): TARJETA DE CONTRASTE LADO A LADO */}
@@ -832,7 +862,7 @@ export default function StudyStageScreen({
       activeCard.item.contextSentence ?? activeCard.item.contextWithTarget;
 
     return (
-      <main className="study-viewport-grid max-w-xl mx-auto px-4 sm:px-6">
+      <main className="study-viewport-grid max-w-2xl mx-auto px-4 sm:px-6">
         {/* FILA 1 (40px) */}
         <header className="flex items-center gap-4 h-10">
           <button
@@ -863,6 +893,18 @@ export default function StudyStageScreen({
           >
             Ficha {cardIndex + 1}/{totalCards}
           </span>
+
+          {onToggleTheme ? (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+              className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
+              title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+            >
+              {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          ) : null}
         </header>
 
         {/* FILA 2 (minmax(0, 1fr)): TARJETA DE PRIMERA EXPOSICIÓN (SIN CAMPO DE ESCRITURA) */}
@@ -870,9 +912,9 @@ export default function StudyStageScreen({
           aria-label="Nueva pieza"
           className="flex items-center justify-center min-h-0 py-2"
         >
-          <article className="ficha-papel w-full max-w-md px-5 py-4 flex flex-col justify-between min-h-[168px] max-h-full overflow-y-auto space-y-2.5">
+          <article className="ficha-papel w-full max-w-xl px-7 py-6 sm:px-9 sm:py-8 flex flex-col justify-between min-h-[220px] max-h-full overflow-y-auto space-y-4 shadow-sm">
             <div className="flex items-center justify-between text-xs text-muted shrink-0">
-              <span className="font-bold text-brand">
+              <span className="font-bold text-brand uppercase tracking-wider text-[11px]">
                 Nueva pieza · {activeCard.badgeLabel}
               </span>
 
@@ -885,10 +927,10 @@ export default function StudyStageScreen({
                       activeCard.item.audioAssetId
                     )
                   }
-                  className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
                   aria-label="Escuchar audio"
                 >
-                  <Volume2 className="w-3.5 h-3.5 text-brand" />
+                  <Volume2 className="w-4 h-4 text-brand" />
                   <span>
                     {isAudioVerifiedForItem(activeCard.item)
                       ? 'Audio (verificado)'
@@ -903,26 +945,26 @@ export default function StudyStageScreen({
                       activeCard.item.reading || activeCard.item.jp
                     )
                   }
-                  className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
                   aria-label="Escuchar pronunciación de referencia"
                 >
-                  <Volume2 className="w-3.5 h-3.5 text-brand" />
+                  <Volume2 className="w-4 h-4 text-brand" />
                   <span>Voz TTS</span>
                 </button>
               ) : null}
             </div>
 
-            <div className="my-auto py-1 text-center space-y-1.5">
+            <div className="my-auto py-2 text-center space-y-2">
               {pieceType === 'kanji' && activeCard.item.kanjiExposure ? (
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <Jp
                     as="div"
-                    className="text-4xl sm:text-5xl font-bold text-ink select-all"
+                    className="text-7xl sm:text-8xl md:text-9xl font-bold text-ink select-all tracking-tight leading-none py-2"
                   >
                     {activeCard.item.kanjiExposure.char}
                   </Jp>
                   <div className="text-sm text-muted">
-                    <Jp className="font-bold text-ink mr-1.5">
+                    <Jp className="font-bold text-ink mr-2">
                       {activeCard.item.reading}
                     </Jp>
                     <span className="font-mono text-xs">
@@ -931,39 +973,39 @@ export default function StudyStageScreen({
                   </div>
                 </div>
               ) : (
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <Jp
                     as="div"
-                    className="text-4xl sm:text-5xl font-bold text-ink select-all"
+                    className="text-7xl sm:text-8xl md:text-9xl font-bold text-ink select-all tracking-tight leading-none py-2"
                   >
                     {activeCard.item.jp}
                   </Jp>
-                  <div className="text-xs text-muted">
+                  <div className="text-sm text-muted">
                     {activeCard.item.reading &&
                     activeCard.item.reading !== activeCard.item.jp ? (
-                      <Jp className="font-bold text-ink mr-1.5">
+                      <Jp className="font-bold text-ink mr-2">
                         {activeCard.item.reading}
                       </Jp>
                     ) : null}
-                    <span className="font-mono">/{activeCard.item.romaji}/</span>
+                    <span className="font-mono tracking-wider">/{activeCard.item.romaji}/</span>
                   </div>
                 </div>
               )}
 
-              <p className="text-base font-bold text-ink pt-0.5">
+              <p className="text-lg sm:text-xl font-bold text-ink pt-1">
                 {renderMixedJpText(meaningEs)}
               </p>
             </div>
 
             {teachingExplanation || contextSentence ? (
-              <div className="pt-2 border-t border-line space-y-1.5 text-left text-xs">
+              <div className="pt-3 border-t border-line space-y-2 text-left text-xs">
                 {teachingExplanation ? (
-                  <p className="text-muted leading-snug">
+                  <p className="text-muted leading-relaxed">
                     {renderMixedJpText(teachingExplanation.replace(/[«»]/g, ''))}
                   </p>
                 ) : null}
                 {contextSentence ? (
-                  <div className="p-2 bg-canvas border border-line rounded-[var(--r-sm)] space-y-0.5">
+                  <div className="p-3 bg-canvas border border-line rounded-[var(--r-sm)] space-y-1">
                     <Jp as="div" className="text-xs font-bold text-ink">
                       {contextSentence}
                     </Jp>
@@ -977,7 +1019,7 @@ export default function StudyStageScreen({
               </div>
             ) : null}
 
-            <div className="text-right text-xs text-muted shrink-0">
+            <div className="text-right text-[11px] text-muted shrink-0">
               Primera exposición (sin escritura)
             </div>
           </article>
@@ -1000,7 +1042,7 @@ export default function StudyStageScreen({
             ref={teachingBtnRef}
             type="button"
             onClick={handleAcknowledgeTeachingExposure}
-            className="px-6 py-2.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer transition-colors"
+            className="w-full sm:w-auto px-8 py-3 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-base rounded-[var(--r-sm)] cursor-pointer transition-colors shadow-sm"
           >
             Entendido
           </button>
@@ -1010,8 +1052,8 @@ export default function StudyStageScreen({
   }
 
   return (
-    <main className="study-viewport-grid max-w-xl mx-auto px-4 sm:px-6">
-      {/* FILA 1 (40px): Salir + línea fina + "3/8" con etiqueta accesible */}
+    <main className="study-viewport-grid max-w-2xl mx-auto px-4 sm:px-6">
+      {/* FILA 1 (40px): Salir + línea fina + "3/8" + botón de tema */}
       <header className="flex items-center gap-4 h-10">
         <button
           type="button"
@@ -1041,16 +1083,28 @@ export default function StudyStageScreen({
         >
           Ficha {cardIndex + 1}/{totalCards}
         </span>
+
+        {onToggleTheme ? (
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+            className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
+            title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+          >
+            {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+          </button>
+        ) : null}
       </header>
 
-      {/* FILA 2 (minmax(0, 1fr)): ESCENARIO CON LA ÚNICA TARJETA (.ficha-papel) QUE MUESTRA LA PISTA SIN LA RESPUESTA */}
+      {/* FILA 2 (minmax(0, 1fr)): ESCENARIO CON LA TARJETA (.ficha-papel) */}
       <section
         aria-label="Ficha de estudio"
         className="flex items-center justify-center min-h-0 py-2"
       >
-        <article className="ficha-papel w-full max-w-md px-6 py-5 flex flex-col justify-between min-h-[156px] max-h-full">
+        <article className="ficha-papel w-full max-w-xl px-7 py-6 sm:px-9 sm:py-8 flex flex-col justify-between min-h-[190px] max-h-full shadow-sm">
           <div className="flex items-center justify-between text-xs text-muted">
-            <span className="font-bold text-ink">
+            <span className="font-bold text-ink uppercase tracking-wider text-[11px]">
               {activeExercise?.badgeLabelEs ?? activeCard.badgeLabel}
             </span>
 
@@ -1063,10 +1117,10 @@ export default function StudyStageScreen({
                     activeCard.item.audioAssetId
                   )
                 }
-                className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
                 aria-label="Escuchar audio"
               >
-                <Volume2 className="w-3.5 h-3.5 text-brand" />
+                <Volume2 className="w-4 h-4 text-brand" />
                 <span>
                   {isAudioVerifiedForItem(activeCard.item)
                     ? 'Audio (verificado)'
@@ -1076,26 +1130,26 @@ export default function StudyStageScreen({
             ) : null}
           </div>
 
-          <div className="my-auto py-3 text-center space-y-2">
+          <div className="my-auto py-2 text-center space-y-2">
             {activeExercise?.cuePrimaryIsJp ? (
               <Jp
                 as="div"
                 className={
                   activeExercise.exerciseType === 'P5'
-                    ? 'text-xl sm:text-2xl font-bold text-ink select-all'
-                    : 'text-4xl sm:text-5xl font-bold text-ink select-all'
+                    ? 'text-2xl sm:text-3xl font-bold text-ink select-all'
+                    : 'text-6xl sm:text-7xl md:text-8xl font-bold text-ink select-all tracking-tight leading-none py-2'
                 }
               >
                 {activeExercise.cuePrimaryText}
               </Jp>
             ) : (
-              <div className="text-xl sm:text-2xl font-bold text-ink">
+              <div className="text-2xl sm:text-3xl font-bold text-ink">
                 {renderMixedJpText(activeExercise?.cuePrimaryText ?? '')}
               </div>
             )}
 
             {activeExercise?.cueSecondaryText ? (
-              <div className="text-xs text-muted">
+              <div className="text-sm text-muted">
                 {renderMixedJpText(activeExercise.cueSecondaryText)}
               </div>
             ) : null}
@@ -1111,7 +1165,7 @@ export default function StudyStageScreen({
 
       {/* FILA 3 (auto): CAMPO DE UNA LÍNEA SUBRAYADA ("Tu respuesta") */}
       <section aria-label="Respuesta escrita" className="py-1">
-        <form onSubmit={handlePrimarySubmit} className="space-y-1">
+        <form onSubmit={handlePrimarySubmit} className="space-y-1 max-w-xl mx-auto">
           <div className="flex items-baseline justify-between">
             <label
               htmlFor="shirube-line-input"
@@ -1139,16 +1193,16 @@ export default function StudyStageScreen({
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            className="respuesta-linea w-full text-lg font-bold"
+            className="respuesta-linea w-full text-xl sm:text-2xl font-bold py-1.5"
           />
         </form>
       </section>
 
-      {/* FILA 4 (min 52px): ZONA DE FEEDBACK RESERVADA (CERO LAYOUT SHIFT, ÁMBAR EN FALLO, SIN TRUNCAR) */}
+      {/* FILA 4 (min 52px): ZONA DE FEEDBACK RESERVADA */}
       <section
         aria-live="polite"
         aria-label="Resultado de la respuesta"
-        className={`feedback-slot px-3 py-1.5 flex items-center justify-between text-xs font-bold border ${
+        className={`feedback-slot max-w-xl mx-auto w-full px-4 py-2 flex items-center justify-between text-xs font-bold border ${
           !evaluated
             ? 'border-transparent bg-transparent'
             : evaluated.correct

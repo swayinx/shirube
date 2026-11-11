@@ -13,6 +13,8 @@ import { renderMixedJpText, type ScreenId } from './TodayScreen';
 export interface CoverageBarsScreenProps {
   session: Session;
   currentLesson: Lesson;
+  activeThemeId?: string;
+  onToggleTheme?: () => void;
   onNavigate: (screen: ScreenId) => void;
   onPreloadScreen?: (screen: ScreenId) => void;
 }
@@ -20,6 +22,8 @@ export interface CoverageBarsScreenProps {
 export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
   session,
   currentLesson,
+  activeThemeId,
+  onToggleTheme,
   onNavigate,
   onPreloadScreen
 }) => {
@@ -51,6 +55,8 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
         currentLesson={currentLesson}
         onNavigate={onNavigate}
         onPreload={onPreloadScreen}
+        activeThemeId={activeThemeId}
+        onToggleTheme={onToggleTheme}
       />
 
       <main className="flex-1 px-6 py-6">

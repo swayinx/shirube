@@ -329,6 +329,14 @@ export const OneThingShell: React.FC = () => {
     [themes]
   );
 
+  const handleToggleTheme = useCallback(() => {
+    const nextThemeId = activeTheme.id === 'washi-claro' ? 'sumi-oscuro' : 'washi-claro';
+    const next = themes.find((t) => t.id === nextThemeId);
+    if (next) {
+      setActiveTheme(next);
+    }
+  }, [activeTheme.id, themes]);
+
   const handleSwitchProfile = useCallback((nextProfileId: string) => {
     const { registry } = switchActiveProfile(nextProfileId);
     setProfileRegistry(registry);
@@ -359,6 +367,8 @@ export const OneThingShell: React.FC = () => {
             dueReviewsCount={dueReviewsCount}
             weakPoints={replayed.weakPoints}
             exposedItemIds={replayed.exposedItemIds}
+            activeThemeId={activeTheme.id}
+            onToggleTheme={handleToggleTheme}
             onStartStudy={() => {
               setWeakPointsOnlyMode(false);
               setScreen('estudio');
@@ -380,6 +390,8 @@ export const OneThingShell: React.FC = () => {
             weakPointsOnly={weakPointsOnlyMode}
             attemptCountsByItem={replayed.attemptCountsByItem}
             lastConfusedByItem={replayed.lastConfusedByItem}
+            activeThemeId={activeTheme.id}
+            onToggleTheme={handleToggleTheme}
             onRecordExposureEvent={handleRecordExposureEvent}
             onRecordAttemptEvent={handleRecordAttemptEvent}
             onSessionLifecycle={handleSessionLifecycle}
@@ -393,6 +405,8 @@ export const OneThingShell: React.FC = () => {
             currentLesson={currentLesson}
             fsrsCards={replayed.fsrsCards}
             weakPoints={replayed.weakPoints}
+            activeThemeId={activeTheme.id}
+            onToggleTheme={handleToggleTheme}
             onSelectLesson={handleSelectLessonFromMap}
             onStartWeakPointsBatch={handleStartWeakPointsBatch}
             onNavigate={handleNavigate}
@@ -404,6 +418,8 @@ export const OneThingShell: React.FC = () => {
           <LazyCoverageBarsScreen
             session={replayed.session}
             currentLesson={currentLesson}
+            activeThemeId={activeTheme.id}
+            onToggleTheme={handleToggleTheme}
             onNavigate={handleNavigate}
             onPreloadScreen={(target) => preloadScreen(target)}
           />
