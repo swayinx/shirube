@@ -293,6 +293,8 @@ export const OneThingShell: React.FC = () => {
 
   const handleSelectLessonFromMap = useCallback(
     (lessonId: string) => {
+      const targetLesson = lessons.find((l) => l.id === lessonId);
+      const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
       const ev: StudySessionLifecycleEvent = {
         id: `evt-sel-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         kind: 'session_lifecycle',
@@ -301,7 +303,7 @@ export const OneThingShell: React.FC = () => {
         lessonId,
         action: 'start',
         cardsCompleted: 0,
-        totalCardsPlanned: 8,
+        totalCardsPlanned: estCards,
         at: new Date().toISOString()
       };
       setEvents((prev) => [...prev, ev]);

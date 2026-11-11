@@ -591,10 +591,115 @@ export function requeueCardAfterAgain<
 }
 
 /**
- * Construye la tanda adaptativa de 8 fichas:
- * 1. Primero hasta 3 puntos débiles (`maxWeakPointsPerBatch = 3`).
- * 2. Luego repasos vencidos por FSRS (`dueNow`).
- * 3. Luego ítems nuevos del paso actual (primera exposición 'teaching' seguida de práctica 'practice' P1-P5).
+ * Generador PRNG reproducible para barajado de tandas.
+ */
+export function createBatchRng(seed?: number): () => number {
+  if (seed === undefined) {
+    return () => Math.random();
+  }
+  let s = Math.abs(Math.floor(seed)) % 2147483647;
+  if (s <= 0) s = 123456789;
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+}
+
+/**
+ * Baraja una lista de tarjetas de práctica o repaso aplicando restricciones pedagógicas anti-inercia:
+ * 1. Para listas de 2 o más ítems, el orden resultante nunca es idéntico al orden canónico ni a su inverso.
+ * 2. Si se proporciona forbiddenFirstItemId (ej. el último ítem visto en la fase teaching o ronda previa),
+ *    la primera tarjeta no puede ser de ese ítem (siempre que haya >= 2 ítems distintos).
+ * 3. Se minimizan adyacencias canónicas consecutivas (evitar 'a' seguido inmediatamente de 'i', etc.).
+ * 4. Si hay ítems repetidos, se evita que aparezcan consecutivamente.
+ */
+export function shufflePracticeCardsAntiSerial<T extends { item: Item }>(
+  cards: T[],
+  canonicalOrder: string[] = [],
+  forbiddenFirstItemId?: string | null,
+  rng: () => number = Math.random
+): T[] {
+  if (cards.length <= 1) return [...cards];
+
+  const distinctItemIds = new Set(cards.map((c) => c.item.id));
+  const hasMultipleItems = distinctItemIds.size > 1;
+  const canonicalStr = canonicalOrder.join(',');
+  const reverseCanonicalStr = [...canonicalOrder].reverse().join(',');
+
+  const canonicalIndexMap = new Map<string, number>();
+  canonicalOrder.forEach((id, idx) => canonicalIndexMap.set(id, idx));
+
+  let bestShuffle: T[] = [...cards];
+  let bestScore = -Infinity;
+
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const candidate = [...cards];
+    for (let i = candidate.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = candidate[i]!;
+      candidate[i] = candidate[j]!;
+      candidate[j] = tmp;
+    }
+
+    let score = 0;
+
+    // Restricción 1: Primera tarjeta no debe ser la prohibida
+    if (hasMultipleItems && forbiddenFirstItemId && candidate[0]!.item.id === forbiddenFirstItemId) {
+      score -= 500;
+    }
+
+    // Restricción 2: Evitar que dos tarjetas consecutivas tengan el mismo itemId
+    for (let i = 0; i < candidate.length - 1; i++) {
+      if (candidate[i]!.item.id === candidate[i + 1]!.item.id) {
+        score -= 1000;
+      }
+    }
+
+    // Restricción 3: No coincidir exactamente con el orden canónico ni con el inverso
+    const candidateItemIdsStr = candidate.map((c) => c.item.id).join(',');
+    if (distinctItemIds.size >= 3) {
+      if (candidateItemIdsStr === canonicalStr) {
+        score -= 2000;
+      } else if (candidateItemIdsStr === reverseCanonicalStr) {
+        score -= 1500;
+      }
+    }
+
+    // Restricción 4: Penalizar bigramas canónicos adyacentes (ej. a seguido de i, o i seguido de u)
+    for (let i = 0; i < candidate.length - 1; i++) {
+      const idxA = canonicalIndexMap.get(candidate[i]!.item.id);
+      const idxB = canonicalIndexMap.get(candidate[i + 1]!.item.id);
+      if (idxA !== undefined && idxB !== undefined) {
+        if (idxB === idxA + 1) {
+          score -= 100;
+        } else if (idxB === idxA - 1) {
+          score -= 50;
+        }
+      }
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestShuffle = candidate;
+      if (score === 0) {
+        break;
+      }
+    }
+  }
+
+  return bestShuffle;
+}
+
+/**
+ * Construye la tanda adaptativa por bloque completo (sin cortes artificiales):
+ * 1. Puntos débiles urgentes y repasos FSRS vencidos.
+ * 2. Si la lección contiene ítems no expuestos (teaching):
+ *    - Presentación en orden canónico exacto de lesson.itemIds (teaching, sin escribir).
+ *    - Ronda 1 de recuperación práctica (practice, slot 1) con los N ítems completos en orden aleatorio restringido.
+ *    - Ronda 2 de recuperación práctica (practice, slot 2) con los N ítems en un segundo orden aleatorio y modalidad alternada.
+ *    - Total de ítems del paso cubiertos íntegramente (100% de la fila / paso sin truncar).
+ * 3. Si todos los ítems ya fueron expuestos (modo repaso / práctica):
+ *    - Los N ítems se barajan en orden aleatorio restringido (nunca en orden canónico).
  */
 export function buildAdaptiveBatchDeck(
   session: Session,
@@ -603,11 +708,12 @@ export function buildAdaptiveBatchDeck(
   options?: {
     weakPointsOnly?: boolean;
     exposedItemIds?: Record<string, boolean>;
+    shuffleSeed?: number;
   }
 ): AdaptiveDeckCard[] {
-  const batchLimit = reviewPolicy.sessionBatchSize ?? 8;
-  const maxWeak = reviewPolicy.maxWeakPointsPerBatch ?? 3;
-  const deck: AdaptiveDeckCard[] = [];
+  const rng = createBatchRng(options?.shuffleSeed);
+  const maxWeak = reviewPolicy.maxWeakPointsPerBatch ?? 2;
+  const maxReviews = reviewPolicy.maxReviewsPerBatch ?? 4;
   const seenItemIds = new Set<string>();
   const practicedIds = new Set(session.attempts.map((a) => a.itemId));
   const exposedIds = new Set<string>(Object.keys(options?.exposedItemIds ?? {}));
@@ -621,14 +727,59 @@ export function buildAdaptiveBatchDeck(
     return 'Palabra';
   };
 
-  // 1. Puntos débiles (hasta 3 en tanda normal, o todos hasta 8 en modo "Reforzar ahora")
-  const weakLimit = options?.weakPointsOnly ? batchLimit : maxWeak;
-  for (const wp of weakPoints.slice(0, weakLimit)) {
-    if (deck.length >= batchLimit) break;
+  // Modo solo puntos débiles ("Reforzar ahora")
+  if (options?.weakPointsOnly) {
+    const weakDeck: AdaptiveDeckCard[] = [];
+    for (const wp of weakPoints) {
+      if (seenItemIds.has(wp.item.id)) continue;
+      seenItemIds.add(wp.item.id);
+      weakDeck.push({
+        key: `wp-${wp.item.id}`,
+        item: wp.item,
+        lessonId: wp.lessonId,
+        stage: wp.stage,
+        themeTitleEs: wp.themeTitleEs,
+        phase: 'review',
+        badgeLabel: toBadge(wp.item),
+        isUntaughtKanji: false,
+        reason: 'punto_debil',
+        reasonLabelEs: `Punto débil · ${wp.reasonLabelEs}`,
+        weakPointInfo: wp,
+        requiresPreStudyContrast: true,
+        requeuedCount: 0,
+        exerciseSlotNumber: 1
+      });
+
+      if (wp.confusedWithItem && !seenItemIds.has(wp.confusedWithItem.id)) {
+        seenItemIds.add(wp.confusedWithItem.id);
+        const pairLesson =
+          lessons.find((l) => l.itemIds.includes(wp.confusedWithItem!.id)) ?? lesson;
+        weakDeck.push({
+          key: `wp-pair-${wp.confusedWithItem.id}`,
+          item: wp.confusedWithItem,
+          lessonId: pairLesson.id,
+          stage: wp.confusedWithItem.stage ?? pairLesson.stage ?? 'Fundamentos',
+          themeTitleEs: pairLesson.title.replace(/\(.*?\)/g, '').trim(),
+          phase: 'review',
+          badgeLabel: toBadge(wp.confusedWithItem),
+          isUntaughtKanji: false,
+          reason: 'punto_debil',
+          reasonLabelEs: `Contraste directo con ${wp.item.jp}`,
+          requiresPreStudyContrast: false,
+          requeuedCount: 0,
+          exerciseSlotNumber: 1
+        });
+      }
+    }
+    return shufflePracticeCardsAntiSerial(weakDeck, lesson.itemIds, null, rng);
+  }
+
+  // 1. Puntos débiles urgentes (hasta maxWeak)
+  const weakCards: AdaptiveDeckCard[] = [];
+  for (const wp of weakPoints.slice(0, maxWeak)) {
     if (seenItemIds.has(wp.item.id)) continue;
     seenItemIds.add(wp.item.id);
-
-    deck.push({
+    weakCards.push({
       key: `wp-${wp.item.id}`,
       item: wp.item,
       lessonId: wp.lessonId,
@@ -645,11 +796,11 @@ export function buildAdaptiveBatchDeck(
       exerciseSlotNumber: 1
     });
 
-    if (wp.confusedWithItem && !seenItemIds.has(wp.confusedWithItem.id) && deck.length < batchLimit) {
+    if (wp.confusedWithItem && !seenItemIds.has(wp.confusedWithItem.id)) {
       seenItemIds.add(wp.confusedWithItem.id);
       const pairLesson =
         lessons.find((l) => l.itemIds.includes(wp.confusedWithItem!.id)) ?? lesson;
-      deck.push({
+      weakCards.push({
         key: `wp-pair-${wp.confusedWithItem.id}`,
         item: wp.confusedWithItem,
         lessonId: pairLesson.id,
@@ -667,14 +818,11 @@ export function buildAdaptiveBatchDeck(
     }
   }
 
-  if (options?.weakPointsOnly && deck.length > 0) {
-    return deck.slice(0, batchLimit);
-  }
-
-  // 2. Repasos vencidos FSRS
+  // 2. Repasos vencidos FSRS (hasta maxReviews)
   const reviewQueue = buildReviewQueue(session);
+  const dueReviewCards: AdaptiveDeckCard[] = [];
   for (const rev of reviewQueue.dueNow) {
-    if (deck.length >= batchLimit) break;
+    if (dueReviewCards.length >= maxReviews) break;
     const it = rev.item;
     if (!it || seenItemIds.has(it.id)) continue;
     seenItemIds.add(it.id);
@@ -682,7 +830,7 @@ export function buildAdaptiveBatchDeck(
       lessons.find((l) => l.id === rev.recommendedTask.lessonId) ??
       lessons.find((l) => l.itemIds.includes(it.id)) ??
       lesson;
-    deck.push({
+    dueReviewCards.push({
       key: `rev-${it.id}`,
       item: it,
       lessonId: revLesson.id,
@@ -698,24 +846,21 @@ export function buildAdaptiveBatchDeck(
     });
   }
 
-  // 3. Ítems del paso actual: si aún no han sido expuestos, primero 'teaching' (exposición sin escritura)
-  // y después su primer ejercicio escrito ('practice'). Si ya fueron expuestos, van directo a 'practice'.
+  // 3. Ítems del paso actual (lesson.itemIds)
   const cleanTitle = lesson.title.trim();
-  const newlyExposedInThisBatch: Item[] = [];
+  const unexposedIds = lesson.itemIds.filter((id) => !exposedIds.has(id));
+  const hasTeaching = unexposedIds.length > 0;
 
-  for (const itemId of lesson.itemIds) {
-    if (deck.length >= batchLimit) break;
-    const it = itemFor(itemId);
-    if (!it || seenItemIds.has(it.id)) continue;
-    seenItemIds.add(it.id);
+  const teachingCards: AdaptiveDeckCard[] = [];
+  let lastTeachingItemId: string | null = null;
 
-    const isAlreadyExposed = exposedIds.has(it.id);
-    const isPracticed = practicedIds.has(it.id);
-    const pType = classifyPieceType(it);
-
-    if (!isAlreadyExposed) {
-      newlyExposedInThisBatch.push(it);
-      deck.push({
+  if (hasTeaching) {
+    // Fase teaching: presentar los ítems en su orden canónico estricto (ej. a -> i -> u -> e -> o)
+    for (const itemId of unexposedIds) {
+      const it = itemFor(itemId);
+      if (!it) continue;
+      const pType = classifyPieceType(it);
+      teachingCards.push({
         key: `teach-${it.id}`,
         item: it,
         lessonId: lesson.id,
@@ -729,29 +874,18 @@ export function buildAdaptiveBatchDeck(
         requeuedCount: 0,
         exerciseSlotNumber: 0
       });
-    } else {
-      deck.push({
-        key: `cur-${it.id}`,
-        item: it,
-        lessonId: lesson.id,
-        stage: it.stage ?? lesson.stage ?? 'Fundamentos',
-        themeTitleEs: cleanTitle,
-        phase: 'practice',
-        badgeLabel: toBadge(it),
-        isUntaughtKanji: false,
-        reason: isPracticed ? 'repaso' : 'nuevo',
-        reasonLabelEs: isPracticed ? 'Práctica del paso actual' : 'Ejercicio de recuperación',
-        requeuedCount: 0,
-        exerciseSlotNumber: 1
-      });
     }
+    lastTeachingItemId = unexposedIds[unexposedIds.length - 1] ?? null;
   }
 
-  // 4. Añadir el primer ejercicio de recuperación escrita ('practice') para los ítems recién expuestos en esta tanda
-  for (const it of newlyExposedInThisBatch) {
-    if (deck.length >= batchLimit) break;
-    deck.push({
-      key: `prac1-${it.id}-${deck.length + 1}`,
+  // Ronda 1 de práctica: los N ítems completos del paso actual
+  const round1Cards: AdaptiveDeckCard[] = [];
+  for (const itemId of lesson.itemIds) {
+    const it = itemFor(itemId);
+    if (!it) continue;
+    const isPracticed = practicedIds.has(it.id);
+    round1Cards.push({
+      key: `prac1-${it.id}`,
       item: it,
       lessonId: lesson.id,
       stage: it.stage ?? lesson.stage ?? 'Fundamentos',
@@ -759,21 +893,20 @@ export function buildAdaptiveBatchDeck(
       phase: 'practice',
       badgeLabel: toBadge(it),
       isUntaughtKanji: false,
-      reason: 'nuevo',
-      reasonLabelEs: 'Recuperación escrita 1',
+      reason: isPracticed ? 'repaso' : 'nuevo',
+      reasonLabelEs: isPracticed ? 'Práctica del paso actual' : 'Recuperación escrita 1',
       requeuedCount: 0,
       exerciseSlotNumber: 1
     });
   }
 
-  // 5. Si aún quedan huecos hasta 8 fichas, completar con el segundo ejercicio escrito (exerciseSlotNumber = 2,
-  // que alterna automáticamente el tipo de ejercicio para no repetir el anterior)
+  // Ronda 2 de práctica: segunda vuelta con modalidad alternada (exerciseSlotNumber: 2)
+  const round2Cards: AdaptiveDeckCard[] = [];
   for (const itemId of lesson.itemIds) {
-    if (deck.length >= batchLimit) break;
     const it = itemFor(itemId);
     if (!it) continue;
-    deck.push({
-      key: `prac2-${it.id}-${deck.length + 1}`,
+    round2Cards.push({
+      key: `prac2-${it.id}`,
       item: it,
       lessonId: lesson.id,
       stage: it.stage ?? lesson.stage ?? 'Fundamentos',
@@ -788,7 +921,50 @@ export function buildAdaptiveBatchDeck(
     });
   }
 
-  return deck.slice(0, batchLimit);
+  // Barajar Ronda 1 evitando orden serial y sin que la primera coincida con el último ítem de teaching
+  const shuffledRound1 = shufflePracticeCardsAntiSerial(
+    round1Cards,
+    lesson.itemIds,
+    lastTeachingItemId,
+    rng
+  );
+
+  const round1LastItem =
+    shuffledRound1.length > 0 ? shuffledRound1[shuffledRound1.length - 1]!.item.id : null;
+
+  // Barajar Ronda 2 evitando orden serial y sin colisión inmediata con el último de Ronda 1
+  const shuffledRound2 = shufflePracticeCardsAntiSerial(
+    round2Cards,
+    lesson.itemIds,
+    round1LastItem,
+    rng
+  );
+
+  // Mezclar repasos vencidos y puntos débiles intercalados con la práctica
+  const extraCards = [...weakCards, ...dueReviewCards];
+  const shuffledExtra = shufflePracticeCardsAntiSerial(extraCards, lesson.itemIds, null, rng);
+
+  // Intercalar extras: insertar un extra cada 2-3 tarjetas de práctica
+  const combinedPractice: AdaptiveDeckCard[] = [];
+  const practiceCardsPool = [...shuffledRound1, ...shuffledRound2];
+  let extraIdx = 0;
+
+  for (let i = 0; i < practiceCardsPool.length; i++) {
+    combinedPractice.push(practiceCardsPool[i]!);
+    // Cada 3 tarjetas de práctica, si hay extras disponibles, insertar uno
+    if ((i + 1) % 3 === 0 && extraIdx < shuffledExtra.length) {
+      combinedPractice.push(shuffledExtra[extraIdx]!);
+      extraIdx++;
+    }
+  }
+  // Añadir cualquier extra restante al final
+  while (extraIdx < shuffledExtra.length) {
+    combinedPractice.push(shuffledExtra[extraIdx]!);
+    extraIdx++;
+  }
+
+  // Ensamblar mazo: primero presentación en orden canónico (teaching), luego práctica desordenada
+  return [...teachingCards, ...combinedPractice];
 }
 
 /**

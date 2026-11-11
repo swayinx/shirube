@@ -22,7 +22,7 @@ Este documento es la autoridad de diseño e ingeniería de interfaz de **Shirube
      - Jerarquía estricta de arriba abajo (un único botón principal, máximo **3 cifras**, **cero títulos ni descripciones cortadas a mitad de frase**):
        1. **Ubicación**: `"Fundamentos · Paso 1 de X"` + **título completo del paso actual** (con salto de línea limpio `text-balance`, sin truncar palabras ni cortar paréntesis explicativos) y subtítulo breve de objetivo.
        2. **UN botón principal `"Continuar"` (`Enter`)**, claramente el elemento más grande y dominante.
-       3. **Debajo, un botón de texto claro: `"Ver qué veré hoy"`** (abre la previsualización completa de la tanda de 8 fichas sin cortar glosas).
+       3. **Debajo, un botón de texto claro: `"Ver qué veré hoy"`** (abre la previsualización completa de la tanda adaptativa sin cortar glosas ni truncar pasos).
        4. **Una sola fila de tres cifras, sin tarjetas ni bordes**, cada una con su etiqueta y enlazada a su pantalla:
           - **`"Palabras: X de 993"`** $\rightarrow$ enlaza a **Cobertura**.
           - **`"Kanji: X de 2500"`** $\rightarrow$ enlaza a **Cobertura**.
@@ -33,6 +33,7 @@ Este documento es la autoridad de diseño e ingeniería de interfaz de **Shirube
    - **2. Estudio (`src/screens/StudyStageScreen.tsx`)**:
      - Sin barra superior ni barra inferior de navegación; sin cifras de cobertura. Mantiene `100dvh`, cero scroll, una sola ficha (`.ficha-papel`) y zona de feedback reservada (`min-height: 52px`, permitiendo hasta 2 líneas limpias sin truncar respuestas largas ni notas de contraste).
      - Separa estrictamente la **primera exposición (`teaching`)** de los **ejercicios de recuperación (`practice` y `review`, tipos `P1`–`P5`)** para erradicar los ejercicios de copia.
+     - **Tanda Dinámica y Aleatorización Restringida Anti-Inercia**: la tanda abarca la lección completa sin topes artificiales truncados (ej. las 5 vocales o la fila de kana íntegra en dos vueltas de práctica). La primera exposición (`teaching`) presenta las piezas en su orden canónico natural (ej. `あ → い → う → え → お`), pero toda la fase de recuperación práctica y repaso destruye el orden serial mediante un algoritmo de *derangement* anti-Gojūon (prohíbe el orden canónico y su inverso, evita bigramas adyacentes y separa al menos 3 posiciones las apariciones del mismo ítem).
    - **3. Mapa (`src/screens/RouteTimelineScreen.tsx`)**:
      - Encabezado de **Confianza por área** (`Hiragana`, `Katakana`, `Kanji`, `Vocabulario`, `Gramática`) calculada solo sobre intentos válidos de recuperación (`P1`–`P5`), acceso a **`"Puntos débiles"`**, filtro por categoría curricular (`Todos`, `Gramática y uso`, `Kana`, `Vocabulario`, `Kanji`) y secciones por nivel (`Fundamentos`, `N5`, `N4`, `N3`, `N2`, `N1`) con títulos y descripciones íntegras, sin recortar frases.
    - **4. Cobertura (`src/screens/CoverageBarsScreen.tsx`)**:

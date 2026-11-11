@@ -15,17 +15,34 @@ test('Flujo de estudio: tanda adaptativa, FSRS y reencolado Again', () => {
   const firstLesson = lessons[0];
   assert.ok(firstLesson, 'Debe existir la primera lección');
 
-  const deck = buildAdaptiveBatchDeck(session, firstLesson, []);
-  assert.equal(deck.length, 8, 'La tanda adaptativa contiene 8 fichas');
-  assert.equal(deck[0].phase, 'teaching', 'La primera ficha de un ítem no expuesto es teaching');
+  const deck = buildAdaptiveBatchDeck(session, firstLesson, [], { shuffleSeed: 42 });
+  // Para una lección nueva de 5 vocales: 5 teaching + 5 practice R1 + 5 practice R2 = 15 fichas
+  assert.equal(deck.length, 15, 'La tanda adaptativa completa contiene todas las fichas del paso sin truncar');
+
+  const teachingCards = deck.filter((c) => c.phase === 'teaching');
+  assert.equal(teachingCards.length, 5, 'Deben existir 5 tarjetas de primera exposición');
+  assert.deepEqual(
+    teachingCards.map((c) => c.item.id),
+    ['a', 'i', 'u', 'e', 'o'],
+    'La fase teaching mantiene estrictamente el orden canónico Gojūon (a -> i -> u -> e -> o)'
+  );
+
+  const practiceCards = deck.filter((c) => c.phase === 'practice');
+  assert.equal(practiceCards.length, 10, 'Deben existir 10 tarjetas de práctica (2 rondas completas de 5)');
+
+  // Comprobar que en la práctica NO se sigue el orden canónico ni su inverso (anti-inercia)
+  const round1 = practiceCards.slice(0, 5).map((c) => c.item.id);
+  assert.notDeepEqual(round1, ['a', 'i', 'u', 'e', 'o'], 'La práctica no debe seguir el orden canónico');
+  assert.notDeepEqual(round1, ['o', 'e', 'u', 'i', 'a'], 'La práctica no debe seguir el orden inverso');
+  assert.notEqual(round1[0], 'o', 'La primera tarjeta de práctica no debe repetir el último ítem de teaching');
 
   // Reencolar tras fallo Again entre +3 y +5 posiciones, máximo 1 vez
-  const requeued = requeueCardAfterAgain(deck, 0, 3, 5);
-  assert.equal(requeued.length, 9);
+  const requeued = requeueCardAfterAgain(deck, 5, 3, 5);
+  assert.equal(requeued.length, 16);
   const retryIdx = requeued.findIndex((c) => (c.requeuedCount ?? 0) >= 1);
-  assert.ok(retryIdx >= 4 && retryIdx <= 6, 'La ficha reencolada se inserta entre +3 y +5 posiciones');
+  assert.ok(retryIdx >= 8 && retryIdx <= 11, 'La ficha reencolada se inserta entre +3 y +5 posiciones');
   const requeuedAgain = requeueCardAfterAgain(requeued, retryIdx, 3, 5);
-  assert.equal(requeuedAgain.length, 9, 'Una misma ficha no se reencola más de 1 vez');
+  assert.equal(requeuedAgain.length, 16, 'Una misma ficha no se reencola más de 1 vez');
 });
 
 test('Cola FSRS incluye ítems de lecciones base y generadas sin duplicar vocales', () => {

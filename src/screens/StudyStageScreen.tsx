@@ -87,7 +87,8 @@ export default function StudyStageScreen({
   const [deck, setDeck] = useState<AdaptiveDeckCard[]>(() =>
     buildAdaptiveBatchDeck(session, lesson, weakPoints, {
       weakPointsOnly,
-      exposedItemIds
+      exposedItemIds,
+      shuffleSeed: Date.now()
     })
   );
   const [acknowledgedContrastKeys, setAcknowledgedContrastKeys] = useState<Set<string>>(
@@ -101,12 +102,13 @@ export default function StudyStageScreen({
     }
   }, [lesson, activeLesson.id]);
 
-  // Reconstruir mazo al iniciar otra tanda o cambiar de lección activa
+  // Reconstruir mazo al iniciar otra tanda o cambiar de lección activa con nueva semilla de barajado
   useEffect(() => {
     setDeck(
       buildAdaptiveBatchDeck(session, activeLesson, weakPoints, {
         weakPointsOnly,
-        exposedItemIds: localExposedIds
+        exposedItemIds: localExposedIds,
+        shuffleSeed: Date.now() + batchSeed * 1000
       })
     );
     setAcknowledgedContrastKeys(new Set());
