@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import {
   canUseBrowserJapaneseTts,
-  playTeachingAudio,
   playUnifiedItemAudio,
   speakJapaneseWithBrowserTts
 } from '../audio';
@@ -971,14 +970,11 @@ export default function RouteTimelineScreen({
                                                   /{it.romaji}/
                                                 </span>
                                               </div>
-                                              {hasWav ? (
+                                              {hasWav || hasTts ? (
                                                 <button
                                                   type="button"
                                                   onClick={() =>
-                                                    playTeachingAudio(
-                                                      it.reading || it.jp,
-                                                      it.audioAssetId
-                                                    )
+                                                    playUnifiedItemAudio(it, { force: true })
                                                   }
                                                   className="inline-flex items-center gap-1 text-xs text-brand hover:underline cursor-pointer shrink-0"
                                                   aria-label="Escuchar audio"
@@ -987,22 +983,8 @@ export default function RouteTimelineScreen({
                                                   <span>
                                                     {isWavVerified
                                                       ? 'Audio (verificado)'
-                                                      : 'Audio (síntesis local)'}
+                                                      : 'Pronunciación (TTS ja-JP)'}
                                                   </span>
-                                                </button>
-                                              ) : hasTts ? (
-                                                <button
-                                                  type="button"
-                                                  onClick={() =>
-                                                    speakJapaneseWithBrowserTts(
-                                                      it.reading || it.jp
-                                                    )
-                                                  }
-                                                  className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink cursor-pointer shrink-0"
-                                                  aria-label="Escuchar voz TTS"
-                                                >
-                                                  <Volume2 className="w-3 h-3" />
-                                                  <span>Voz TTS</span>
                                                 </button>
                                               ) : null}
                                             </div>

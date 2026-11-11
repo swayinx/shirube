@@ -28,10 +28,8 @@ import {
   type WeakPointEntry
 } from '../learning/study-event-log';
 import {
-  canUseBrowserJapaneseTts,
-  playTeachingAudio,
+  clearPendingAutoplay,
   playUnifiedItemAudio,
-  speakJapaneseWithBrowserTts,
   stopAnyActiveAudio,
   unlockAudioOnUserGesture
 } from '../audio';
@@ -215,7 +213,20 @@ export default function StudyStageScreen({
 
   const lastPlayedCardKeyRef = useRef<string | null>(null);
 
-  // Al cambiar de ficha o salir del paso "Antes de seguir", reiniciar mediciones y enfocar
+  // Desbloqueo global de audio ante cualquier interacción del usuario en la pantalla
+  useEffect(() => {
+    const handleGesture = () => {
+      unlockAudioOnUserGesture();
+    };
+    window.addEventListener('pointerdown', handleGesture, { passive: true });
+    window.addEventListener('keydown', handleGesture, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleGesture);
+      window.removeEventListener('keydown', handleGesture);
+    };
+  }, []);
+
+  // Al cambiar de ficha o salir del paso "Antes de seguir", reiniciar mediciones y reproducir audio
   useEffect(() => {
     setRawInput('');
     setDisplayInput('');
@@ -230,9 +241,11 @@ export default function StudyStageScreen({
       typeof document !== 'undefined' && document.visibilityState === 'hidden';
 
     if (activeCard && !batchFinished) {
-      if (lastPlayedCardKeyRef.current !== activeCard.key) {
-        lastPlayedCardKeyRef.current = activeCard.key;
-        playUnifiedItemAudio(activeCard.item);
+      // Clave unívoca de presentación por índice, ítem y estado de contraste para asegurar autoplay al presentar la ficha
+      const presentationKey = `${cardIndex}:${activeCard.key}:${showingPreStudyContrast ? 'contrast' : 'exercise'}`;
+      if (lastPlayedCardKeyRef.current !== presentationKey) {
+        lastPlayedCardKeyRef.current = presentationKey;
+        playUnifiedItemAudio(activeCard.item, { autoPlay: true });
       }
       if (!showingPreStudyContrast && !isTeachingExposureCard) {
         inputRef.current?.focus();
@@ -251,10 +264,13 @@ export default function StudyStageScreen({
   useEffect(() => {
     return () => {
       stopAnyActiveAudio();
+      clearPendingAutoplay();
     };
   }, []);
 
   function advanceToNextCard() {
+    stopAnyActiveAudio();
+    clearPendingAutoplay();
     unlockAudioOnUserGesture();
     if (pendingAttemptUpdateRef.current) {
       const { itemId, nextAttemptNum, exerciseType } = pendingAttemptUpdateRef.current;
@@ -303,6 +319,8 @@ export default function StudyStageScreen({
   }
 
   function handleAcknowledgeTeachingExposure() {
+    stopAnyActiveAudio();
+    clearPendingAutoplay();
     unlockAudioOnUserGesture();
     if (!activeCard) return;
     const item = activeCard.item;
@@ -326,6 +344,8 @@ export default function StudyStageScreen({
   }
 
   function handleAcknowledgeContrast() {
+    stopAnyActiveAudio();
+    clearPendingAutoplay();
     unlockAudioOnUserGesture();
     if (!activeCard) return;
     setAcknowledgedContrastKeys((prev) => {
@@ -559,6 +579,8 @@ export default function StudyStageScreen({
   }
 
   function handleExitClick() {
+    stopAnyActiveAudio();
+    clearPendingAutoplay();
     if (!batchFinishedRef.current) {
       onSessionLifecycle('exit_midway', cardsCompletedRef.current, totalCards);
       batchFinishedRef.current = true;
@@ -766,10 +788,7 @@ export default function StudyStageScreen({
                     <button
                       type="button"
                       onClick={() =>
-                        playTeachingAudio(
-                          activeCard.item.reading || activeCard.item.jp,
-                          activeCard.item.audioAssetId
-                        )
+                        playUnifiedItemAudio(activeCard.item, { force: true })
                       }
                       className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink cursor-pointer"
                       aria-label="Escuchar audio de la primera pieza"
@@ -797,10 +816,7 @@ export default function StudyStageScreen({
                       <button
                         type="button"
                         onClick={() =>
-                          playTeachingAudio(
-                            pairItem.reading || pairItem.jp,
-                            pairItem.audioAssetId
-                          )
+                          playUnifiedItemAudio(pairItem, { force: true })
                         }
                         className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink cursor-pointer"
                         aria-label="Escuchar audio de la segunda pieza"
@@ -930,7 +946,7 @@ export default function StudyStageScreen({
 
                 <button
                   type="button"
-                  onClick={() => playUnifiedItemAudio(activeCard.item)}
+                  onClick={() => playUnifiedItemAudio(activeCard.item, { force: true })}
                   className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
                   aria-label="Escuchar pronunciación"
                 >
@@ -1099,7 +1115,7 @@ export default function StudyStageScreen({
 
             <button
               type="button"
-              onClick={() => playUnifiedItemAudio(activeCard.item)}
+              onClick={() => playUnifiedItemAudio(activeCard.item, { force: true })}
               className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink cursor-pointer"
               aria-label="Escuchar pronunciación"
             >
@@ -1296,7 +1312,7 @@ export default function StudyStageScreen({
               </div>
               <button
                 type="button"
-                onClick={() => playUnifiedItemAudio(activeCard.item)}
+                onClick={() => playUnifiedItemAudio(activeCard.item, { force: true })}
                 className="inline-flex items-center gap-1 text-xs text-brand hover:underline cursor-pointer shrink-0"
                 aria-label="Escuchar pronunciación"
               >
