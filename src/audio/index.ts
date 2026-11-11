@@ -82,6 +82,34 @@ export function resolveAudioUrl(audioAssetId?: string | null): string | undefine
   return `/${entry.file}`;
 }
 
+let audioContextUnlocked = false;
+
+export function unlockAudioOnUserGesture(): void {
+  if (audioContextUnlocked || typeof window === 'undefined') return;
+  try {
+    const AudioContextClass =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (AudioContextClass) {
+      const ctx = new AudioContextClass();
+      if (ctx.state === 'suspended') {
+        void ctx.resume();
+      }
+      const buffer = ctx.createBuffer(1, 1, 22050);
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      source.start(0);
+      audioContextUnlocked = true;
+    }
+    if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+  } catch {
+    // Entorno sin audio activo
+  }
+}
+
 export function playTeachingAudio(
   _japaneseText: string,
   audioAssetId?: string
@@ -95,7 +123,7 @@ export function playTeachingAudio(
   try {
     const player = new Audio(assetUrl);
     void player.play().catch(() => {
-      // Ignorar rechazo de autoplay del navegador sin usar voz sintética no verificada
+      // Ignorar rechazo de autoplay del navegador sin romper el flujo
     });
   } catch {
     // Entorno sin constructor Audio activo
@@ -141,9 +169,16 @@ export function canUseBrowserJapaneseTts(): boolean {
 export function speakJapaneseWithBrowserTts(japaneseReading: string): boolean {
   if (!canUseBrowserJapaneseTts()) return false;
   try {
-    window.speechSynthesis.cancel();
     const cleanText = japaneseReading.trim();
     if (!cleanText) return false;
+
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (window.speechSynthesis.speaking) {
+      window.speechSynthesis.cancel();
+    }
+
     const utterance = new window.SpeechSynthesisUtterance(cleanText);
     utterance.lang = 'ja-JP';
     utterance.rate = 0.88;

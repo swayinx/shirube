@@ -31,7 +31,8 @@ import {
   canUseBrowserJapaneseTts,
   playTeachingAudio,
   playUnifiedItemAudio,
-  speakJapaneseWithBrowserTts
+  speakJapaneseWithBrowserTts,
+  unlockAudioOnUserGesture
 } from '../audio';
 import Jp from '../ui/Jp';
 import { renderMixedJpText } from './TodayScreen';
@@ -241,6 +242,7 @@ export default function StudyStageScreen({
   ]);
 
   function advanceToNextCard() {
+    unlockAudioOnUserGesture();
     if (pendingAttemptUpdateRef.current) {
       const { itemId, nextAttemptNum, exerciseType } = pendingAttemptUpdateRef.current;
       pendingAttemptUpdateRef.current = null;
@@ -288,6 +290,7 @@ export default function StudyStageScreen({
   }
 
   function handleAcknowledgeTeachingExposure() {
+    unlockAudioOnUserGesture();
     if (!activeCard) return;
     const item = activeCard.item;
     const pieceType = classifyPieceType(item);
@@ -310,6 +313,7 @@ export default function StudyStageScreen({
   }
 
   function handleAcknowledgeContrast() {
+    unlockAudioOnUserGesture();
     if (!activeCard) return;
     setAcknowledgedContrastKeys((prev) => {
       const next = new Set(prev);
@@ -1277,40 +1281,19 @@ export default function StudyStageScreen({
                   ({activeCard.item.romaji})
                 </span>
               </div>
-              {isAudioAvailableForItem(activeCard.item) ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    playTeachingAudio(
-                      activeCard.item.reading || activeCard.item.jp,
-                      activeCard.item.audioAssetId
-                    )
-                  }
-                  className="inline-flex items-center gap-1 text-xs text-brand hover:underline cursor-pointer shrink-0"
-                  aria-label="Escuchar pronunciación"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>
-                    {isAudioVerifiedForItem(activeCard.item)
-                      ? 'Audio (verificado)'
-                      : 'Audio (síntesis local)'}
-                  </span>
-                </button>
-              ) : canUseBrowserJapaneseTts() ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    speakJapaneseWithBrowserTts(
-                      activeCard.item.reading || activeCard.item.jp
-                    )
-                  }
-                  className="inline-flex items-center gap-1 text-xs text-brand hover:underline cursor-pointer shrink-0"
-                  aria-label="Escuchar pronunciación de referencia"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>Voz TTS</span>
-                </button>
-              ) : null}
+              <button
+                type="button"
+                onClick={() => playUnifiedItemAudio(activeCard.item)}
+                className="inline-flex items-center gap-1 text-xs text-brand hover:underline cursor-pointer shrink-0"
+                aria-label="Escuchar pronunciación"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>
+                  {isAudioVerifiedForItem(activeCard.item)
+                    ? 'Audio (verificado)'
+                    : 'Pronunciación (TTS ja-JP)'}
+                </span>
+              </button>
             </div>
             <p className="text-base font-bold text-ink leading-snug">
               {renderMixedJpText(
@@ -1352,7 +1335,7 @@ export default function StudyStageScreen({
             </div>
           ) : null}
 
-          {activeCard.item.kanjiExposure ? (
+          {activeCard.item.kanjiExposure && activeCard.item.stage !== 'Fundamentos' ? (
             <div className="pt-2 border-t border-line space-y-1 text-xs">
               <span className="font-bold text-brand">Kanji enseñado</span>
               <div>
