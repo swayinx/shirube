@@ -701,6 +701,106 @@ export function shufflePracticeCardsAntiSerial<T extends { item: Item }>(
  * 3. Si todos los ítems ya fueron expuestos (modo repaso / práctica):
  *    - Los N ítems se barajan en orden aleatorio restringido (nunca en orden canónico).
  */
+export interface BlockAssuranceSummary {
+  isBlockAssured: boolean;
+  assuredCount: number;
+  totalCount: number;
+  pendingItemIds: string[];
+  itemStats: Record<string, { independentCleanHits: number; lastCorrect: boolean }>;
+}
+
+/**
+ * Evalúa si todas las piezas de una lección están completamente aseguradas:
+ * - Cada pieza debe tener al menos 2 aciertos independientes limpios (sin pistas ni corrección inmediata).
+ * - El último intento de cada pieza debe ser correcto.
+ */
+export function evaluateBlockAssurance(
+  attempts: { itemId: string; correct: boolean; assisted?: boolean; correction?: boolean }[],
+  lessonItemIds: string[]
+): BlockAssuranceSummary {
+  const itemStats: Record<string, { independentCleanHits: number; lastCorrect: boolean }> = {};
+  for (const id of lessonItemIds) {
+    itemStats[id] = { independentCleanHits: 0, lastCorrect: false };
+  }
+
+  for (const att of attempts) {
+    if (!itemStats[att.itemId]) continue;
+    const isClean = att.correct && !att.assisted && !att.correction;
+    if (isClean) {
+      itemStats[att.itemId]!.independentCleanHits += 1;
+    }
+    itemStats[att.itemId]!.lastCorrect = att.correct;
+  }
+
+  const pendingItemIds: string[] = [];
+  let assuredCount = 0;
+
+  for (const id of lessonItemIds) {
+    const stat = itemStats[id]!;
+    if (stat.independentCleanHits >= 2 && stat.lastCorrect) {
+      assuredCount += 1;
+    } else {
+      pendingItemIds.push(id);
+    }
+  }
+
+  return {
+    isBlockAssured: pendingItemIds.length === 0,
+    assuredCount,
+    totalCount: lessonItemIds.length,
+    pendingItemIds,
+    itemStats
+  };
+}
+
+/**
+ * Genera una ronda de práctica adicional para repaso continuo o refuerzo de piezas pendientes:
+ * - Si quedan pocas piezas pendientes (1 o 2), añade piezas de contraste del mismo bloque para mantener variedad y evitar repeticiones consecutivas.
+ * - Baraja la ronda con el algoritmo anti-orden serial Gojūon evitando que la primera coincida con la última respondida.
+ */
+export function buildContinuationRoundCards(
+  lesson: Lesson,
+  targetItemIds: string[],
+  lastItemId: string | null = null,
+  rng: () => number = Math.random,
+  exerciseSlotNumber: number = 3
+): AdaptiveDeckCard[] {
+  const poolItemIds = [...targetItemIds];
+  if (poolItemIds.length < 4 && lesson.itemIds.length >= 4) {
+    const others = lesson.itemIds.filter((id) => !poolItemIds.includes(id));
+    for (const otherId of others) {
+      poolItemIds.push(otherId);
+      if (poolItemIds.length >= 4) break;
+    }
+  }
+
+  const roundCards: AdaptiveDeckCard[] = [];
+  for (const itemId of poolItemIds) {
+    const it = itemFor(itemId);
+    if (!it) continue;
+    const pType = classifyPieceType(it);
+    const badge: 'Kana' | 'Palabra' | 'Kanji' | 'Frase' =
+      pType === 'kana' ? 'Kana' : pType === 'kanji' ? 'Kanji' : pType === 'frase' ? 'Frase' : 'Palabra';
+
+    roundCards.push({
+      key: `cont-${it.id}-${exerciseSlotNumber}-${Math.random().toString(36).slice(2, 6)}`,
+      item: it,
+      lessonId: lesson.id,
+      stage: it.stage ?? lesson.stage ?? 'Fundamentos',
+      themeTitleEs: lesson.title.trim(),
+      phase: 'practice',
+      badgeLabel: badge,
+      isUntaughtKanji: false,
+      reason: 'repaso',
+      reasonLabelEs: `Refuerzo continuo · Vuelta ${exerciseSlotNumber}`,
+      requeuedCount: 0,
+      exerciseSlotNumber
+    });
+  }
+
+  return shufflePracticeCardsAntiSerial(roundCards, lesson.itemIds, lastItemId, rng);
+}
+
 export function buildAdaptiveBatchDeck(
   session: Session,
   lesson: Lesson,
@@ -1009,7 +1109,7 @@ export function replayStudyEventsToState(
 
     if (ev.kind === 'session_lifecycle') {
       session.currentLessonId = ev.lessonId;
-      if (ev.action === 'complete') {
+      if (ev.action === 'complete' || ev.action === 'exit_midway') {
         const targetLesson = lessons.find((l) => l.id === ev.lessonId);
         const lessonAttempts = session.attempts.filter(
           (a) => a.lessonId === ev.lessonId || targetLesson?.itemIds.includes(a.itemId)
@@ -1022,7 +1122,10 @@ export function replayStudyEventsToState(
         const requiredIndep = targetLesson
           ? Math.max(1, Math.ceil(targetLesson.itemIds.length * 0.8))
           : 1;
-        if (lessonAttempts.length === 0 || indepItems.size >= requiredIndep) {
+        if (
+          (ev.action === 'complete' && lessonAttempts.length === 0) ||
+          indepItems.size >= requiredIndep
+        ) {
           completedLessonsSet.add(ev.lessonId);
           const currentIdx = lessons.findIndex((l) => l.id === ev.lessonId);
           if (currentIdx >= 0 && currentIdx + 1 < lessons.length) {

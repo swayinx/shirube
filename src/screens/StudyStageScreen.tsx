@@ -13,9 +13,11 @@ import {
 } from '../learning/exercise-engine';
 import {
   buildAdaptiveBatchDeck,
+  buildContinuationRoundCards,
   CURRENT_POLICY_VERSION,
   deriveVersionedAttemptRating,
   detectConfusedItem,
+  evaluateBlockAssurance,
   latencyBucketKey,
   requeueCardAfterAgain,
   sanitizeAttemptLatencies,
@@ -131,8 +133,14 @@ export default function StudyStageScreen({
     confusedItem: Item | undefined;
   } | null>(null);
   const [batchFinished, setBatchFinished] = useState(false);
+  const [continuousReviewMode, setContinuousReviewMode] = useState(false);
+  const [continuationRoundsCount, setContinuationRoundsCount] = useState(0);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const finishActionBtnRef = useRef<HTMLButtonElement | null>(null);
+  const contrastBtnRef = useRef<HTMLButtonElement | null>(null);
+  const teachingBtnRef = useRef<HTMLButtonElement | null>(null);
+  const nextCardBtnRef = useRef<HTMLButtonElement | null>(null);
   const cardsCompletedRef = useRef(0);
   const batchFinishedRef = useRef(false);
   const pendingAttemptUpdateRef = useRef<{
@@ -248,6 +256,29 @@ export default function StudyStageScreen({
     const nextIdx = cardIndex + 1;
     cardsCompletedRef.current = nextIdx;
     if (nextIdx >= deck.length) {
+      // Evaluar si el bloque completo está 100% asegurado
+      const assurance = evaluateBlockAssurance(session.attempts, activeLesson.itemIds);
+
+      // Si aún faltan piezas por asegurar O el usuario activó modo de repaso continuo infinito:
+      if (!assurance.isBlockAssured || continuousReviewMode) {
+        const nextSlot = 3 + continuationRoundsCount;
+        setContinuationRoundsCount((c) => c + 1);
+        const lastPlayedItem = deck[deck.length - 1]?.item.id ?? null;
+        const targetIds = assurance.isBlockAssured
+          ? activeLesson.itemIds
+          : assurance.pendingItemIds;
+        const nextCards = buildContinuationRoundCards(
+          activeLesson,
+          targetIds,
+          lastPlayedItem,
+          Math.random,
+          nextSlot
+        );
+        setDeck((prev) => [...prev, ...nextCards]);
+        setCardIndex(nextIdx);
+        return;
+      }
+
       batchFinishedRef.current = true;
       setBatchFinished(true);
       onSessionLifecycle('complete', deck.length, deck.length);
@@ -529,11 +560,28 @@ export default function StudyStageScreen({
     setBatchSeed((s) => s + 1);
   }
 
+  function handleStartContinuousMode() {
+    setContinuousReviewMode(true);
+    setBatchFinished(false);
+    batchFinishedRef.current = false;
+    const nextSlot = 3 + continuationRoundsCount;
+    setContinuationRoundsCount((c) => c + 1);
+    const lastPlayedItem = deck[deck.length - 1]?.item.id ?? null;
+    const nextCards = buildContinuationRoundCards(
+      activeLesson,
+      activeLesson.itemIds,
+      lastPlayedItem,
+      Math.random,
+      nextSlot
+    );
+    setDeck((prev) => [...prev, ...nextCards]);
+    setCardIndex(deck.length);
+  }
+
   // Pantalla de cierre de tanda
   if (batchFinished) {
-    const consolidatedCount = activeLesson.itemIds.filter((id) =>
-      session.attempts.some((a) => a.itemId === id && a.correct && !a.assisted)
-    ).length;
+    const assurance = evaluateBlockAssurance(session.attempts, activeLesson.itemIds);
+    const consolidatedCount = assurance.assuredCount;
     const isStepCompleted =
       session.completedLessonIds.includes(activeLesson.id) ||
       lesson.id !== activeLesson.id;
@@ -541,7 +589,7 @@ export default function StudyStageScreen({
     return (
       <main className="study-viewport-grid max-w-xl mx-auto px-5">
         <header className="flex items-center justify-between text-xs text-muted">
-          <span>Sesión completada</span>
+          <span>{continuousReviewMode ? 'Repaso continuo' : 'Sesión completada'}</span>
           <span>
             {totalCards} de {totalCards} fichas
           </span>
@@ -553,7 +601,7 @@ export default function StudyStageScreen({
         >
           <div className="ficha-papel w-full max-w-sm p-6 space-y-2.5">
             <p className="text-xs font-bold uppercase tracking-wider text-ok">
-              {isStepCompleted ? 'Paso consolidado · Tanda terminada' : 'Tanda terminada'}
+              {isStepCompleted ? 'Paso consolidado · Bloque asegurado' : 'Tanda terminada'}
             </p>
             <h1 className="text-xl font-bold text-ink">
               {totalCards} de {totalCards} fichas completadas
@@ -563,7 +611,7 @@ export default function StudyStageScreen({
               <strong className="text-ink">
                 {consolidatedCount} de {activeLesson.itemIds.length}
               </strong>{' '}
-              piezas con recuerdo independiente.
+              piezas aseguradas sin pistas.
             </p>
             {lesson.id !== activeLesson.id ? (
               <p className="text-xs text-brand font-bold pt-1">
@@ -572,19 +620,26 @@ export default function StudyStageScreen({
             ) : null}
           </div>
 
-          <div className="flex items-center justify-center gap-4 w-full max-w-sm">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-sm">
             <button
               ref={finishActionBtnRef}
               type="button"
               onClick={handleStartAnotherBatch}
-              className="flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
+              className="w-full sm:flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
             >
               {lesson.id !== activeLesson.id ? 'Siguiente paso' : 'Otra tanda'}
             </button>
             <button
               type="button"
-              onClick={onExit}
-              className="py-3 px-4 border border-line text-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
+              onClick={handleStartContinuousMode}
+              className="w-full sm:flex-1 py-3 px-3 border border-brand text-brand hover:bg-brand hover:text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer transition-colors"
+            >
+              Seguir repasando
+            </button>
+            <button
+              type="button"
+              onClick={handleExitClick}
+              className="w-full sm:w-auto py-3 px-4 border border-line text-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
             >
               Salir
             </button>

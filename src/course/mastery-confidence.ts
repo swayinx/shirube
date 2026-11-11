@@ -114,6 +114,8 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
       : 0;
 
   const stabilityBonus = Math.min(12, Math.round(stabilityDays * 2));
+  const extraIndependentHits = Math.max(0, summary.independentHits - 2);
+  const continuousPracticeBonus = Math.min(10, Math.round(extraIndependentHits * 2.5));
 
   let rawPct = 35;
   if (summary.independentHits === 0) {
@@ -121,7 +123,9 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
   } else if (summary.independentHits === 1) {
     rawPct = Math.round(62 + accuracyRatio * 16 + stabilityBonus * 0.5);
   } else {
-    rawPct = Math.round(80 + accuracyRatio * 12 + stabilityBonus);
+    rawPct = Math.round(
+      80 + accuracyRatio * 12 + stabilityBonus + continuousPracticeBonus
+    );
   }
 
   const percentage = Math.max(10, Math.min(100, rawPct));

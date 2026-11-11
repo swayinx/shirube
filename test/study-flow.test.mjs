@@ -166,6 +166,184 @@ test('VITE_SHIRUBE_DEFAULT_PROFILE y VITE_SHIRUBE_SYNC_ENDPOINT: resolución coh
   assert.equal(offlineRes.mode, 'offline-fallback');
 });
 
+test('evaluateBlockAssurance y buildContinuationRoundCards soportan bucle continuo hasta asegurar bloque', async () => {
+  const { evaluateBlockAssurance, buildContinuationRoundCards } = await import(
+    '../src/learning/study-event-log.ts'
+  );
+  const firstLesson = lessons[0];
+  assert.ok(firstLesson);
+
+  // Intentos parciales: solo 2 ítems con aciertos
+  const partialAttempts = [
+    { itemId: 'a', correct: true, assisted: false, correction: false },
+    { itemId: 'a', correct: true, assisted: false, correction: false },
+    { itemId: 'i', correct: true, assisted: false, correction: false },
+    { itemId: 'u', correct: false, assisted: false, correction: false }
+  ];
+
+  const assurancePartial = evaluateBlockAssurance(partialAttempts, firstLesson.itemIds);
+  assert.equal(assurancePartial.isBlockAssured, false);
+  assert.equal(assurancePartial.assuredCount, 1); // solo 'a' tiene >= 2 aciertos limpios y último OK
+  assert.ok(assurancePartial.pendingItemIds.includes('i'));
+  assert.ok(assurancePartial.pendingItemIds.includes('u'));
+  assert.ok(assurancePartial.pendingItemIds.includes('e'));
+  assert.ok(assurancePartial.pendingItemIds.includes('o'));
+
+  // Construir ronda de continuación con las piezas pendientes
+  const contRound = buildContinuationRoundCards(
+    firstLesson,
+    assurancePartial.pendingItemIds,
+    'a',
+    () => 0.5,
+    3
+  );
+  assert.ok(contRound.length >= 4, 'La ronda de continuación mantiene al menos 4 fichas');
+  assert.notEqual(contRound[0]?.item.id, 'a', 'No colisiona con el último ítem jugado');
+
+  // Intentos completos: todas las 5 vocales aseguradas
+  const fullAttempts = [
+    ...partialAttempts,
+    { itemId: 'i', correct: true, assisted: false, correction: false },
+    { itemId: 'u', correct: true, assisted: false, correction: false },
+    { itemId: 'u', correct: true, assisted: false, correction: false },
+    { itemId: 'e', correct: true, assisted: false, correction: false },
+    { itemId: 'e', correct: true, assisted: false, correction: false },
+    { itemId: 'o', correct: true, assisted: false, correction: false },
+    { itemId: 'o', correct: true, assisted: false, correction: false }
+  ];
+
+  const assuranceFull = evaluateBlockAssurance(fullAttempts, firstLesson.itemIds);
+  assert.equal(assuranceFull.isBlockAssured, true);
+  assert.equal(assuranceFull.assuredCount, 5);
+  assert.equal(assuranceFull.pendingItemIds.length, 0);
+});
+
+test('Al pulsar Salir (exit_midway), si el bloque cumplió los requisitos se consolida y avanza paso', () => {
+  const exitMidwayEvents = [
+    {
+      id: 'att-m1',
+      kind: 'attempt',
+      at: '2026-11-10T10:01:00.000Z',
+      lessonId: 'lesson-f01-vocales',
+      itemId: 'a',
+      phase: 'practice',
+      pieceType: 'kana',
+      exerciseType: 'P4',
+      cueKind: 'kana_char',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      rawGiven: 'a',
+      normalizedGiven: 'a',
+      expected: 'a',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 400,
+      msEscritura: 200,
+      pestañaOcultaDurante: false,
+      versionPolitica: 2,
+      isSecondAttemptInCard: false
+    },
+    {
+      id: 'att-m2',
+      kind: 'attempt',
+      at: '2026-11-10T10:02:00.000Z',
+      lessonId: 'lesson-f01-vocales',
+      itemId: 'i',
+      phase: 'practice',
+      pieceType: 'kana',
+      exerciseType: 'P4',
+      cueKind: 'kana_char',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      rawGiven: 'i',
+      normalizedGiven: 'i',
+      expected: 'i',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 400,
+      msEscritura: 200,
+      pestañaOcultaDurante: false,
+      versionPolitica: 2,
+      isSecondAttemptInCard: false
+    },
+    {
+      id: 'att-m3',
+      kind: 'attempt',
+      at: '2026-11-10T10:03:00.000Z',
+      lessonId: 'lesson-f01-vocales',
+      itemId: 'u',
+      phase: 'practice',
+      pieceType: 'kana',
+      exerciseType: 'P4',
+      cueKind: 'kana_char',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      rawGiven: 'u',
+      normalizedGiven: 'u',
+      expected: 'u',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 400,
+      msEscritura: 200,
+      pestañaOcultaDurante: false,
+      versionPolitica: 2,
+      isSecondAttemptInCard: false
+    },
+    {
+      id: 'att-m4',
+      kind: 'attempt',
+      at: '2026-11-10T10:04:00.000Z',
+      lessonId: 'lesson-f01-vocales',
+      itemId: 'e',
+      phase: 'practice',
+      pieceType: 'kana',
+      exerciseType: 'P4',
+      cueKind: 'kana_char',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      rawGiven: 'e',
+      normalizedGiven: 'e',
+      expected: 'e',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 400,
+      msEscritura: 200,
+      pestañaOcultaDurante: false,
+      versionPolitica: 2,
+      isSecondAttemptInCard: false
+    },
+    {
+      id: 'life-exit',
+      kind: 'session_lifecycle',
+      at: '2026-11-10T10:05:00.000Z',
+      action: 'exit_midway',
+      lessonId: 'lesson-f01-vocales',
+      cardsCompleted: 4,
+      totalCardsPlanned: 15
+    }
+  ];
+
+  const state = replayStudyEventsToState(exitMidwayEvents);
+  assert.equal(
+    state.session.completedLessonIds.includes('lesson-f01-vocales'),
+    true,
+    'Al alcanzar >= 80% y pulsar Salir (exit_midway), el paso queda consolidado'
+  );
+  assert.equal(state.session.currentLessonId, 'lesson-f01-palabras');
+});
+
 test('Consolidación de paso: no salta al siguiente paso con <80% de ítems recordados y sí consolida al alcanzar >=80%', () => {
   const partialEvents = [
     {
