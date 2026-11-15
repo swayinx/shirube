@@ -1,15 +1,35 @@
 import { getAudioManifestEntry, hasAudioAsset } from '../audio/index';
 import { type Item } from '../course/catalog';
+import reviewPolicy from '../course/review-policy.json';
 import {
   convertRomajiIncremental,
   finalizeConvertedInput
 } from './input-conversion';
 
 export type StudyPieceType = 'kana' | 'palabra' | 'kanji' | 'frase';
-export type ExerciseType = 'P1' | 'P2' | 'P3' | 'P4' | 'P5';
+export type ExerciseType = 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
 export type LoggedExerciseType = ExerciseType | 'legacy-copy';
-export type CueKind = 'meaning' | 'audio' | 'kanji' | 'kana' | 'cloze';
-export type ExpectedScript = 'kana' | 'romaji';
+export type CueKind = 'meaning' | 'audio' | 'kanji' | 'kana' | 'cloze' | 'jp_meaning';
+export type ExpectedScript = 'kana' | 'romaji' | 'spanish';
+export type ScriptBadgeTone = 'brand' | 'info' | 'neutral';
+
+export interface ScriptBadgeSpec {
+  code: string;
+  labelEs: string;
+  tone: ScriptBadgeTone;
+}
+
+export interface ExerciseAudioPolicy {
+  allowAutoPlayOnShow: boolean;
+  allowManualAudioBeforeAnswer: boolean;
+  allowSpaceShortcutBeforeAnswer: boolean;
+  playFeedbackAudioAfterSubmit: boolean;
+}
+
+export interface OrthographyWarningSpec {
+  wrongCandidate: string;
+  messageEs: string;
+}
 
 export interface GeneratedExercise {
   itemId: string;
@@ -19,6 +39,7 @@ export interface GeneratedExercise {
   expectedScript: ExpectedScript;
   conversionOn: boolean;
   badgeLabelEs: string;
+  scriptBadgeEs: ScriptBadgeSpec;
   cuePrimaryText: string;
   cuePrimaryIsJp: boolean;
   cueSecondaryText: string | null;
@@ -26,6 +47,25 @@ export interface GeneratedExercise {
   placeholderEs: string;
   expectedAnswer: string;
   acceptedAnswers: string[];
+  audioPolicy: ExerciseAudioPolicy;
+  orthographyWarnings?: OrthographyWarningSpec[];
+}
+
+export function buildScriptBadge(
+  expectedScript: ExpectedScript,
+  conversionOn: boolean
+): ScriptBadgeSpec {
+  if (expectedScript === 'spanish') {
+    return { code: 'ES', labelEs: 'Español directo', tone: 'info' };
+  }
+  if (expectedScript === 'romaji') {
+    return { code: 'abc', labelEs: 'Romaji literal', tone: 'neutral' };
+  }
+  return {
+    code: 'あ',
+    labelEs: conversionOn ? 'Kana automático' : 'Kana',
+    tone: 'brand'
+  };
 }
 
 /**
@@ -66,6 +106,61 @@ export function normalizeForCopyCheck(text: string): string {
     .replace(/\s+/g, '')
     .replace(/ー/g, '')
     .trim();
+}
+
+/**
+ * Normalización estricta para evaluación de respuestas:
+ * NFKC, minúsculas, sin espacios en blanco, CONSERVANDO prolongador «ー» y sokuon «っ/ッ».
+ */
+export function normalizeForAnswerEvaluation(text: string): string {
+  return text
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .trim();
+}
+
+/**
+ * Normalización tolerante para respuestas en español (P6):
+ * elimina diacríticos (NFD), signos de puntuación y espacios múltiples.
+ */
+export function normalizeForSpanishEvaluation(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[¡!¿?.,;:«»"'()[\]]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function stripLeadingSpanishArticle(normalizedEs: string): string {
+  const stripped = normalizedEs.replace(/^(?:el|la|los|las|un|una|unos|unas)\s+/, '').trim();
+  return stripped.length >= 2 ? stripped : normalizedEs;
+}
+
+/**
+ * Política de reproducción de audio por tipo de ejercicio:
+ * Solo P2 (dictado) permite reproducción previa o atajo de Espacio antes de responder.
+ * P1, P3, P4, P5 y P6 bloquean audio previo para evitar atajos auditivos y reproducen al confirmar.
+ */
+export function buildAudioPolicyForExerciseType(
+  exerciseType: ExerciseType
+): ExerciseAudioPolicy {
+  if (exerciseType === 'P2') {
+    return {
+      allowAutoPlayOnShow: true,
+      allowManualAudioBeforeAnswer: true,
+      allowSpaceShortcutBeforeAnswer: true,
+      playFeedbackAudioAfterSubmit: false
+    };
+  }
+  return {
+    allowAutoPlayOnShow: false,
+    allowManualAudioBeforeAnswer: false,
+    allowSpaceShortcutBeforeAnswer: false,
+    playFeedbackAudioAfterSubmit: true
+  };
 }
 
 /**
@@ -118,6 +213,13 @@ export function isAudioVerifiedForItem(item: Item): boolean {
 }
 
 /**
+ * Limpia comillas angulares editoriales («») y espacios redundantes para mostrar español legible.
+ */
+export function cleanDisplayEs(raw: string | null | undefined): string {
+  return (raw ?? '').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/**
  * Construye la pista en español con matiz del catálogo para P1 (significado → japonés),
  * eliminando cualquier transcripción romaji o carácter japonés entre paréntesis para no filtrar la respuesta.
  */
@@ -140,13 +242,97 @@ export function buildSpanishMeaningCue(item: Item): string {
     return SpecificNuances[item.id]!;
   }
 
-  const base = (item.meaning ?? `sonido vocálico`).replace(/[«»]/g, '').trim();
+  const base = cleanDisplayEs(item.meaning ?? 'sonido vocálico');
   // Limpiar cualquier carácter japonés o romaji explícito entre paréntesis
   return base
     .replace(/\([^)]*[\u3040-\u30ff\u4e00-\u9faf][^)]*\)/g, '')
     .replace(/\(partícula\s+[a-z]+\)/gi, '(partícula)')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+const SPECIFIC_SPANISH_MEANINGS: Record<string, string[]> = {
+  ao: ['el color azul', 'color azul', 'azul'],
+  aoi: ['azul'],
+  'wa-particle': ['tema', 'marcador de tema', 'particula de tema', 'marcador de tema de la frase'],
+  'wo-particle': ['objeto directo', 'marcador de objeto directo', 'particula de objeto directo'],
+  'he-particle': ['hacia', 'direccion', 'a'],
+  'no-particle': ['de', 'posesion', 'conexion entre sustantivos'],
+  'desu-copula': ['es', 'soy', 'esta', 'ser', 'copula cortes']
+};
+
+/**
+ * Extrae respuestas válidas en español para P6 (japonés → español),
+ * limpiando transcripciones romaji/kanji entre paréntesis y admitiendo sinónimos declarados.
+ */
+export function buildAcceptedSpanishAnswers(item: Item): {
+  expectedAnswer: string;
+  acceptedAnswers: string[];
+} {
+  const cueNormJp = new Set(
+    [item.jp, item.reading]
+      .filter(Boolean)
+      .map((t) => normalizeForCopyCheck(t))
+      .filter((t) => t.length > 0)
+  );
+  const isSafeFromCopy = (cand: string): boolean => {
+    const norm = normalizeForCopyCheck(cand);
+    if (!norm) return false;
+    for (const jpNorm of cueNormJp) {
+      if (jpNorm === norm || jpNorm.includes(norm)) return false;
+    }
+    return true;
+  };
+
+  const candidates = new Set<string>();
+  const specificList = SPECIFIC_SPANISH_MEANINGS[item.id];
+  if (specificList) {
+    for (const entry of specificList) {
+      if (isSafeFromCopy(entry)) candidates.add(entry.trim());
+    }
+  }
+
+  for (const acc of item.acceptedMeanings ?? []) {
+    const cleaned = cleanDisplayEs(acc);
+    if (cleaned && isSafeFromCopy(cleaned)) {
+      candidates.add(cleaned);
+    }
+  }
+
+  const rawMeaning = cleanDisplayEs(item.meaning)
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (rawMeaning && isSafeFromCopy(rawMeaning)) {
+    candidates.add(rawMeaning);
+  }
+  for (const part of rawMeaning.split(/[;/,]/)) {
+    const cleanPart = part.trim();
+    if (cleanPart.length >= 2 && isSafeFromCopy(cleanPart)) {
+      candidates.add(cleanPart);
+    }
+  }
+
+  const cueFallback = buildSpanishMeaningCue(item)
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (cueFallback && isSafeFromCopy(cueFallback)) {
+    candidates.add(cueFallback);
+  }
+
+  const arr = Array.from(candidates);
+  const expectedAnswer =
+    item.acceptedMeanings?.[0]?.trim() ||
+    rawMeaning ||
+    arr[0] ||
+    'significado';
+
+  return {
+    expectedAnswer,
+    acceptedAnswers: arr.length > 0 ? arr : [expectedAnswer]
+  };
 }
 
 /**
@@ -157,6 +343,9 @@ export function buildAcceptedAnswers(
   exerciseType: ExerciseType,
   expectedScript: ExpectedScript
 ): { expectedAnswer: string; acceptedAnswers: string[] } {
+  if (expectedScript === 'spanish') {
+    return buildAcceptedSpanishAnswers(item);
+  }
   if (expectedScript === 'romaji') {
     const cleanRomaji = item.romaji.trim().toLowerCase();
     const romajiSet = new Set<string>([cleanRomaji]);
@@ -171,13 +360,23 @@ export function buildAcceptedAnswers(
 
   // Script esperado: kana
   const readingKana = (item.reading || item.jp).trim();
+  const forbiddenWrongCandidates = new Set(
+    (item.orthographyWarnings ?? []).map((w) => normalizeForAnswerEvaluation(w.wrongCandidate))
+  );
   const primaryKana =
-    exerciseType === 'P3' || /[\u4e00-\u9faf\u3400-\u4dbf]/.test(item.jp)
-      ? readingKana
-      : (item.jp || item.reading).trim();
+    forbiddenWrongCandidates.size > 0
+      ? item.jp.trim()
+      : exerciseType === 'P3' || /[\u4e00-\u9faf\u3400-\u4dbf]/.test(item.jp)
+        ? readingKana
+        : (item.jp || item.reading).trim();
   const candidates = new Set<string>();
 
-  if (readingKana) candidates.add(readingKana);
+  if (
+    readingKana &&
+    !forbiddenWrongCandidates.has(normalizeForAnswerEvaluation(readingKana))
+  ) {
+    candidates.add(readingKana);
+  }
   for (const k of item.acceptedKana ?? []) {
     if (k && k.trim()) {
       if (
@@ -199,16 +398,11 @@ export function buildAcceptedAnswers(
     candidates.add(item.jp.trim());
   }
 
-  // Partículas con ortografía histórica vs pronunciación
-  if (item.id === 'wa-particle') {
-    candidates.add('は');
-    candidates.add('わ');
-  } else if (item.id === 'wo-particle') {
-    candidates.add('を');
-    candidates.add('お');
-  } else if (item.id === 'he-particle') {
-    candidates.add('へ');
-    candidates.add('え');
+  // Partículas con ortografía histórica fija: eliminar cualquier forma fonética prohibida en orthographyWarnings
+  for (const cand of Array.from(candidates)) {
+    if (forbiddenWrongCandidates.has(normalizeForAnswerEvaluation(cand))) {
+      candidates.delete(cand);
+    }
   }
 
   // En P1 (significado → japonés) y P2 (dictado), para palabras con kanji se acepta la lectura en kana
@@ -284,13 +478,15 @@ export function buildClozeSentenceForItem(
 }
 
 /**
- * Elección determinista del tipo de ejercicio (Parte 1.4):
+ * Elección determinista del tipo de ejercicio:
  * Función pura de (itemId, attemptNumber, lastExerciseType, audioAvailable).
- * - Kanji usa P3 (kanji → lectura) y alterna con P1 (significado → lectura en kana).
- * - Kana usa P4 (kana → sonido en romaji) y P2 (dictado audio → kana).
- * - Frases usan P5 (frase con hueco) y alternan con P1 (significado → japonés).
- * - Palabras usan P1 (significado → japonés) y P2 (dictado audio → japonés; si no hay audio, cae a P1).
- * Nunca devuelve dos ejercicios consecutivos del mismo tipo cuando el pool tiene alternativa disponible.
+ * - Kanji usa P3 (kanji → lectura), P6 (japonés → español) y P1 (significado → lectura).
+ * - Kana usa P4 (kana → romaji) y P2 (dictado audio → kana).
+ * - Frases usan P6 (frase japonesa → español), P5 (frase con hueco) y P1 (significado → japonés).
+ * - Palabras con audio alternan según `reviewPolicy.wordExerciseSequence` (['P6','P1','P6','P2']):
+ *   primero reconocimiento receptivo (P6), luego producción (P1) y ~25% dictado (P2).
+ * - Palabras sin audio alternan P6 → P1 (o P3/P5 si tienen kanji u oración).
+ * Nunca devuelve dos ejercicios consecutivos del mismo tipo cuando existe alternativa.
  */
 export function chooseExerciseType(
   item: Item,
@@ -304,47 +500,58 @@ export function chooseExerciseType(
   const audioOk = options?.audioAvailable ?? isAudioAvailableForItem(item);
   const safeAttempt = Math.max(1, Math.floor(attemptNumber));
 
-  let pair: [ExerciseType, ExerciseType];
+  let seq: ExerciseType[];
   if (pieceType === 'kanji') {
-    pair = ['P3', 'P1'];
+    seq = ['P3', 'P6', 'P1'];
   } else if (pieceType === 'kana') {
-    pair = audioOk ? ['P4', 'P2'] : ['P4', 'P4'];
+    seq = audioOk ? ['P4', 'P2'] : ['P4', 'P4'];
   } else if (pieceType === 'frase') {
-    pair = ['P5', 'P1'];
+    seq = ['P6', 'P5', 'P1'];
   } else {
     // 'palabra'
     if (!audioOk) {
-      // Si no hay audio: usar P1 inicialmente y alternar con P3 (cuando tiene kanji) o P5 (cuando tiene frase)
-      if (item.kanjiExposure?.char) {
-        pair = ['P1', 'P3'];
-        if (!options?.lastExerciseType) {
-          return 'P1';
-        }
+      if (item.kanjiExposure?.char && item.stage !== 'Fundamentos') {
+        seq = ['P6', 'P3', 'P1'];
       } else if (item.contextSentence && item.sentenceOrigin !== 'ninguna') {
-        pair = ['P1', 'P5'];
-        if (!options?.lastExerciseType) {
-          return 'P1';
-        }
+        seq = ['P6', 'P1', 'P5'];
       } else {
-        pair = ['P1', 'P1'];
+        seq = ['P6', 'P1'];
       }
     } else {
-      pair = ['P1', 'P2'];
+      const configured = reviewPolicy.wordExerciseSequence as ExerciseType[] | undefined;
+      seq =
+        Array.isArray(configured) && configured.length > 0
+          ? configured
+          : ['P6', 'P1', 'P6', 'P2'];
     }
   }
 
-  const candidateIndex = (safeAttempt - 1) % 2;
-  let chosen = pair[candidateIndex]!;
+  const candidateIndex = (safeAttempt - 1) % seq.length;
+  let chosen = seq[candidateIndex]!;
 
   if (
     options?.lastExerciseType &&
     chosen === options.lastExerciseType &&
-    pair[0] !== pair[1]
+    new Set(seq).size > 1
   ) {
-    chosen = chosen === pair[0] ? pair[1] : pair[0];
+    const nextAlt = seq
+      .slice(candidateIndex + 1)
+      .concat(seq.slice(0, candidateIndex + 1))
+      .find((t) => t !== options.lastExerciseType);
+    if (nextAlt) {
+      chosen = nextAlt;
+    }
   }
 
   return chosen;
+}
+
+export interface BuildExerciseOptions {
+  lastExerciseType?: ExerciseType | null;
+  audioAvailable?: boolean;
+  forceExerciseType?: ExerciseType;
+  preferredType?: ExerciseType;
+  exerciseSlotNumber?: number;
 }
 
 /**
@@ -353,17 +560,24 @@ export function chooseExerciseType(
  */
 export function buildExerciseForItem(
   item: Item,
-  attemptNumber: number,
-  options?: {
-    lastExerciseType?: ExerciseType | null;
-    audioAvailable?: boolean;
-    forceExerciseType?: ExerciseType;
-  }
+  attemptNumberOrOptions: number | BuildExerciseOptions = 1,
+  optionsArg?: BuildExerciseOptions
 ): GeneratedExercise {
+  const attemptNumber =
+    typeof attemptNumberOrOptions === 'number'
+      ? attemptNumberOrOptions
+      : attemptNumberOrOptions.exerciseSlotNumber ?? 1;
+  const options =
+    typeof attemptNumberOrOptions === 'number'
+      ? optionsArg
+      : attemptNumberOrOptions;
   const pieceType = classifyPieceType(item);
   const exerciseType =
     options?.forceExerciseType ??
+    options?.preferredType ??
     chooseExerciseType(item, attemptNumber, options);
+  const audioPolicy = buildAudioPolicyForExerciseType(exerciseType);
+  const orthographyWarnings = item.orthographyWarnings;
 
   if (exerciseType === 'P4') {
     // P4: kana → sonido (romaji, conversión DESACTIVADA)
@@ -379,14 +593,17 @@ export function buildExerciseForItem(
       cueKind: 'kana',
       expectedScript: 'romaji',
       conversionOn: false,
-      badgeLabelEs: 'Kana → sonido (P4)',
+      badgeLabelEs: 'Reconocimiento · Kana → Sonido',
+      scriptBadgeEs: buildScriptBadge('romaji', false),
       cuePrimaryText: item.jp,
       cuePrimaryIsJp: true,
       cueSecondaryText: null,
       inputInstructionEs: 'Escribe el sonido en romaji (letras latinas)',
-      placeholderEs: 'Escribe en letras latinas (ej. a, ka)...',
+      placeholderEs: 'Tu respuesta',
       expectedAnswer,
-      acceptedAnswers
+      acceptedAnswers,
+      audioPolicy,
+      orthographyWarnings
     };
   }
 
@@ -405,14 +622,17 @@ export function buildExerciseForItem(
       cueKind: 'kanji',
       expectedScript: 'kana',
       conversionOn: true,
-      badgeLabelEs: 'Kanji → lectura (P3)',
+      badgeLabelEs: 'Lectura kanji · Kanji → Kana',
+      scriptBadgeEs: buildScriptBadge('kana', true),
       cuePrimaryText: kanjiCue,
       cuePrimaryIsJp: true,
       cueSecondaryText: null,
       inputInstructionEs: 'Escribe la lectura en hiragana (kana)',
-      placeholderEs: 'Escribe la lectura en kana...',
+      placeholderEs: 'Tu respuesta',
       expectedAnswer,
-      acceptedAnswers
+      acceptedAnswers,
+      audioPolicy,
+      orthographyWarnings
     };
   }
 
@@ -430,14 +650,46 @@ export function buildExerciseForItem(
       cueKind: 'audio',
       expectedScript: 'kana',
       conversionOn: true,
-      badgeLabelEs: 'Dictado → japonés (P2)',
+      badgeLabelEs: 'Dictado · Audio → Japonés',
+      scriptBadgeEs: buildScriptBadge('kana', true),
       cuePrimaryText: 'Escucha el audio y escribe en japonés',
       cuePrimaryIsJp: false,
       cueSecondaryText: null,
-      inputInstructionEs: 'Escribe lo que escuchas en hiragana (kana)',
-      placeholderEs: 'Escribe en japonés (kana)...',
+      inputInstructionEs: 'Escribe en hiragana',
+      placeholderEs: 'Tu respuesta',
       expectedAnswer,
-      acceptedAnswers
+      acceptedAnswers,
+      audioPolicy,
+      orthographyWarnings
+    };
+  }
+
+  if (exerciseType === 'P6') {
+    // P6: japonés → significado en español (lectura comprensiva, conversión DESACTIVADA, audio solo al confirmar)
+    const { expectedAnswer, acceptedAnswers } = buildAcceptedAnswers(
+      item,
+      'P6',
+      'spanish'
+    );
+    const cueJp = (item.jp || item.reading).trim();
+    return {
+      itemId: item.id,
+      pieceType,
+      exerciseType: 'P6',
+      cueKind: 'jp_meaning',
+      expectedScript: 'spanish',
+      conversionOn: false,
+      badgeLabelEs: 'Lectura · Japonés → Español',
+      scriptBadgeEs: buildScriptBadge('spanish', false),
+      cuePrimaryText: cueJp,
+      cuePrimaryIsJp: true,
+      cueSecondaryText: null,
+      inputInstructionEs: 'Escribe el significado en español',
+      placeholderEs: 'Tu respuesta',
+      expectedAnswer,
+      acceptedAnswers,
+      audioPolicy,
+      orthographyWarnings
     };
   }
 
@@ -459,14 +711,17 @@ export function buildExerciseForItem(
       cueKind: 'cloze',
       expectedScript: 'kana',
       conversionOn: true,
-      badgeLabelEs: 'Frase con hueco (P5)',
+      badgeLabelEs: 'Contexto · Frase con hueco',
+      scriptBadgeEs: buildScriptBadge('kana', true),
       cuePrimaryText: clozeJp,
       cuePrimaryIsJp: true,
       cueSecondaryText: translationEs,
       inputInstructionEs: 'Escribe la palabra que falta en hiragana (kana)',
-      placeholderEs: 'Completa el hueco en kana...',
+      placeholderEs: 'Tu respuesta',
       expectedAnswer,
-      acceptedAnswers
+      acceptedAnswers,
+      audioPolicy,
+      orthographyWarnings
     };
   }
 
@@ -484,15 +739,86 @@ export function buildExerciseForItem(
     cueKind: 'meaning',
     expectedScript: 'kana',
     conversionOn: true,
-    badgeLabelEs: 'Significado → japonés (P1)',
+    badgeLabelEs: 'Escritura · Español → Japonés',
+    scriptBadgeEs: buildScriptBadge('kana', true),
     cuePrimaryText: meaningCue,
     cuePrimaryIsJp: false,
     cueSecondaryText: null,
-    inputInstructionEs: 'Escribe en japonés (hiragana)',
-    placeholderEs: 'Escribe en japonés (kana)...',
+    inputInstructionEs: 'Escribe en hiragana',
+    placeholderEs: 'Tu respuesta',
     expectedAnswer,
-    acceptedAnswers
+    acceptedAnswers,
+    audioPolicy,
+    orthographyWarnings
   };
+}
+
+/**
+ * Extrae el significado limpio de un ítem sin comillas angulares editoriales.
+ */
+export function cleanItemMeaningEs(item: Pick<Item, 'meaning' | 'romaji'>): string {
+  return cleanDisplayEs(item.meaning ?? item.romaji);
+}
+
+/**
+ * Filtra y deduplica sinónimos en español (solo cuando el ejercicio espera español),
+ * colapsando variantes equivalentes sin tilde (ej. "oír" y "oir") y excluyendo la respuesta principal.
+ */
+export function filterDistinctSpanishSynonyms(
+  acceptedMeanings: readonly string[] | undefined,
+  expectedDisplay: string,
+  expectedScript: ExpectedScript
+): string[] {
+  if (expectedScript !== 'spanish' || !acceptedMeanings?.length) {
+    return [];
+  }
+  const seen = new Set<string>([normalizeForSpanishEvaluation(expectedDisplay)]);
+  const out: string[] = [];
+  for (const raw of acceptedMeanings) {
+    const cleaned = cleanDisplayEs(raw);
+    if (!cleaned) continue;
+    const key = normalizeForSpanishEvaluation(cleaned);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(cleaned);
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+/**
+ * Detecta en vivo (sin bloquear escritura ni comprobar aún) si el usuario está escribiendo
+ * en un idioma/sistema distinto al esperado por el ejercicio (ej. romaji literal o kana en P6 español).
+ */
+export function detectInputModeMismatchHint(
+  rawInput: string,
+  item: Item,
+  exercise: Pick<GeneratedExercise, 'expectedScript' | 'conversionOn'>
+): string | null {
+  const trimmed = rawInput.trim();
+  if (!trimmed) return null;
+
+  const hasJapaneseChars = /[\u3040-\u30ff\u4e00-\u9faf]/.test(trimmed);
+  if (hasJapaneseChars) {
+    if (exercise.expectedScript === 'spanish') {
+      return 'Aquí va el significado en español, no japonés.';
+    }
+    if (exercise.expectedScript === 'romaji') {
+      return `Aquí va el sonido en letras latinas (romaji), ej. ${item.romaji}.`;
+    }
+  }
+
+  if (exercise.expectedScript === 'spanish') {
+    const norm = trimmed.toLowerCase();
+    const romajiTargets = [item.romaji, ...(item.acceptedRomaji ?? [])]
+      .filter(Boolean)
+      .map((r) => r.trim().toLowerCase());
+    if (romajiTargets.includes(norm)) {
+      return `${trimmed} es la lectura en romaji; escribe su significado en español.`;
+    }
+  }
+
+  return null;
 }
 
 /**
@@ -503,7 +829,7 @@ export function applyExerciseInputConversion(
   rawInput: string,
   exercise: Pick<GeneratedExercise, 'expectedScript' | 'conversionOn'>
 ): string {
-  if (!exercise.conversionOn || exercise.expectedScript === 'romaji') {
+  if (!exercise.conversionOn || exercise.expectedScript !== 'kana') {
     return rawInput;
   }
   return convertRomajiIncremental(rawInput, 'hiragana').value;
@@ -518,7 +844,7 @@ export function finalizeExerciseInput(
 ): string {
   const trimmed = rawInput.trim();
   if (!trimmed) return '';
-  if (!exercise.conversionOn || exercise.expectedScript === 'romaji') {
+  if (!exercise.conversionOn || exercise.expectedScript !== 'kana') {
     return trimmed.toLowerCase();
   }
   return finalizeConvertedInput(trimmed, 'hiragana');
@@ -526,6 +852,7 @@ export function finalizeExerciseInput(
 
 /**
  * Evalúa si la respuesta escrita por el usuario es válida para el ejercicio generado.
+ * Conserva duración larga «ー» y sokuon «っ/ッ» en japonés; tolera tildes/artículos en español (P6).
  */
 export function evaluateExerciseResponse(
   rawInput: string,
@@ -534,9 +861,51 @@ export function evaluateExerciseResponse(
   correct: boolean;
   finalCandidate: string;
   expectedDisplay: string;
+  orthographyCorrectionEs?: string;
+  matchedVariantNoteEs?: string;
 } {
   const finalCandidate = finalizeExerciseInput(rawInput, exercise);
-  const normCandidate = normalizeForCopyCheck(finalCandidate);
+  if (exercise.expectedScript === 'spanish') {
+    const normEs = normalizeForSpanishEvaluation(finalCandidate);
+    if (!normEs) {
+      return {
+        correct: false,
+        finalCandidate: '',
+        expectedDisplay: exercise.expectedAnswer
+      };
+    }
+    const normEsNoArt = stripLeadingSpanishArticle(normEs);
+    const primaryEs = normalizeForSpanishEvaluation(exercise.expectedAnswer);
+
+    const matchedEs = exercise.acceptedAnswers.find((ans) => {
+      const target = normalizeForSpanishEvaluation(ans);
+      return (
+        target === normEs ||
+        stripLeadingSpanishArticle(target) === normEsNoArt
+      );
+    });
+
+    if (matchedEs) {
+      const matchedVariantNoteEs =
+        normEs !== primaryEs
+          ? `También válido como sinónimo aceptado (estándar: ${exercise.expectedAnswer}).`
+          : undefined;
+      return {
+        correct: true,
+        finalCandidate,
+        expectedDisplay: exercise.expectedAnswer,
+        matchedVariantNoteEs
+      };
+    }
+
+    return {
+      correct: false,
+      finalCandidate,
+      expectedDisplay: exercise.expectedAnswer
+    };
+  }
+
+  const normCandidate = normalizeForAnswerEvaluation(finalCandidate);
   if (!normCandidate) {
     return {
       correct: false,
@@ -545,12 +914,73 @@ export function evaluateExerciseResponse(
     };
   }
 
-  const isCorrect = exercise.acceptedAnswers.some(
-    (ans) => normalizeForCopyCheck(ans) === normCandidate
+  const matchedAnswer = exercise.acceptedAnswers.find(
+    (ans) => normalizeForAnswerEvaluation(ans) === normCandidate
   );
 
+  if (matchedAnswer) {
+    const primaryNorm = normalizeForAnswerEvaluation(exercise.expectedAnswer);
+    const matchedVariantNoteEs =
+      normCandidate !== primaryNorm
+        ? `También válido como variante aceptada (estándar: ${exercise.expectedAnswer}).`
+        : undefined;
+    return {
+      correct: true,
+      finalCandidate,
+      expectedDisplay: exercise.expectedAnswer,
+      matchedVariantNoteEs
+    };
+  }
+
+  // 1. Advertencia ortográfica declarada en catálogo (ej. partículas は vs わ)
+  const declaredWarning = exercise.orthographyWarnings?.find(
+    (w) => normalizeForAnswerEvaluation(w.wrongCandidate) === normCandidate
+  );
+  if (declaredWarning) {
+    return {
+      correct: false,
+      finalCandidate,
+      expectedDisplay: exercise.expectedAnswer,
+      orthographyCorrectionEs: declaredWarning.messageEs
+    };
+  }
+
+  // 2. Detectar omisión o exceso de prolongador vocálico «ー»
+  const candidateNoChoon = normalizeForCopyCheck(finalCandidate);
+  const hasChoonMismatch = exercise.acceptedAnswers.some(
+    (ans) =>
+      (ans.includes('ー') || finalCandidate.includes('ー')) &&
+      normalizeForCopyCheck(ans) === candidateNoChoon
+  );
+  if (hasChoonMismatch) {
+    return {
+      correct: false,
+      finalCandidate,
+      expectedDisplay: exercise.expectedAnswer,
+      orthographyCorrectionEs:
+        'Falta o sobra el prolongador de vocal larga ー (cambia la duración y el significado).'
+    };
+  }
+
+  // 3. Detectar confusión entre sokuon pequeño (っ/ッ) y grande (つ/ツ)
+  const normSokuon = (txt: string) =>
+    normalizeForAnswerEvaluation(txt).replace(/[つツっッ]/g, 'っ');
+  const candidateSokuon = normSokuon(finalCandidate);
+  const hasSokuonMismatch = exercise.acceptedAnswers.some(
+    (ans) => /[っッ]/.test(ans) && normSokuon(ans) === candidateSokuon
+  );
+  if (hasSokuonMismatch) {
+    return {
+      correct: false,
+      finalCandidate,
+      expectedDisplay: exercise.expectedAnswer,
+      orthographyCorrectionEs:
+        'Atención a la consonante doble: escribe っ / ッ pequeña (duplica la consonante siguiente en teclado, ej. tt o kk).'
+    };
+  }
+
   return {
-    correct: isCorrect,
+    correct: false,
     finalCandidate,
     expectedDisplay: exercise.expectedAnswer
   };

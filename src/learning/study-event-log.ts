@@ -11,6 +11,7 @@ import {
   buildSpanishMeaningCue,
   chooseExerciseType,
   classifyPieceType,
+  cleanDisplayEs,
   doesCueContainAnswer,
   evaluateExerciseResponse,
   finalizeExerciseInput,
@@ -35,6 +36,7 @@ export {
   buildSpanishMeaningCue,
   chooseExerciseType,
   classifyPieceType,
+  cleanDisplayEs,
   doesCueContainAnswer,
   evaluateExerciseResponse,
   finalizeExerciseInput,
@@ -56,7 +58,7 @@ const IDB_STORE_NAME = 'events';
 export type StudyPhaseKind = 'teaching' | 'practice' | 'review';
 export type DerivedFsrsRating = 'Again' | 'Hard' | 'Good' | 'Easy';
 
-const VALID_EXERCISE_TYPES = new Set<string>(['P1', 'P2', 'P3', 'P4', 'P5']);
+const VALID_EXERCISE_TYPES = new Set<string>(['P1', 'P2', 'P3', 'P4', 'P5', 'P6']);
 
 export interface StudyAttemptEvent {
   id: string;
@@ -145,6 +147,22 @@ export interface WeakPointEntry {
   confusionCount: number;
 }
 
+export type CardBadgeLabel = 'Kana' | 'Palabra' | 'Kanji' | 'Frase' | 'Partícula' | 'Conector';
+
+export function resolveCardBadgeLabel(item: Item): CardBadgeLabel {
+  if (item.kind === 'grammar') {
+    if (item.id.includes('particle') || item.id === 'desu-copula') {
+      return 'Partícula';
+    }
+    return 'Conector';
+  }
+  const pType = classifyPieceType(item);
+  if (pType === 'kana') return 'Kana';
+  if (pType === 'kanji') return 'Kanji';
+  if (pType === 'frase') return 'Frase';
+  return 'Palabra';
+}
+
 export interface AdaptiveDeckCard {
   key: string;
   item: Item;
@@ -152,7 +170,7 @@ export interface AdaptiveDeckCard {
   stage: StageId;
   themeTitleEs: string;
   phase: 'teaching' | 'practice' | 'review';
-  badgeLabel: 'Kana' | 'Palabra' | 'Kanji' | 'Frase';
+  badgeLabel: CardBadgeLabel;
   isUntaughtKanji: boolean;
   reason: 'punto_debil' | 'repaso' | 'nuevo';
   reasonLabelEs: string;
@@ -161,6 +179,8 @@ export interface AdaptiveDeckCard {
   requeuedCount?: number;
   /** Orden de ejercicio dentro de la tanda para alternar tipos sin repetir */
   exerciseSlotNumber?: number;
+  /** Etiqueta de micro-oleada progresiva (ej. "Ola 1/3") */
+  waveLabelEs?: string;
 }
 
 export interface ReplayedStudyState {
@@ -392,7 +412,7 @@ export function detectConfusedItem(
       targetItem.jp.toLowerCase(),
       targetItem.reading.toLowerCase(),
       targetItem.romaji.toLowerCase(),
-      (targetItem.meaning ?? '').replace(/[«»]/g, '').trim().toLowerCase(),
+      cleanDisplayEs(targetItem.meaning).toLowerCase(),
       ...(targetItem.acceptedKana ?? []).map((k) => k.toLowerCase()),
       ...(targetItem.acceptedRomaji ?? []).map((r) => r.toLowerCase())
     ].filter(Boolean);
@@ -407,7 +427,7 @@ export function detectConfusedItem(
       candidate.jp.toLowerCase(),
       candidate.reading.toLowerCase(),
       candidate.romaji.toLowerCase(),
-      (candidate.meaning ?? '').replace(/[«»]/g, '').trim().toLowerCase()
+      cleanDisplayEs(candidate.meaning).toLowerCase()
     ].filter(Boolean);
 
     if (forms.includes(clean)) {
@@ -419,7 +439,15 @@ export function detectConfusedItem(
 
 function extractContrastLinesFromCatalog(item: Item, confusedItem: Item | null): string[] {
   const lines: string[] = [];
-  if (item.comparison) {
+  const sideMatches = (sideText: string, target: Item) =>
+    sideText.includes(target.jp) || sideText.includes(target.reading);
+  const comparisonMatchesConfused = Boolean(
+    item.comparison &&
+      (!confusedItem ||
+        sideMatches(item.comparison.left.jp, confusedItem) ||
+        sideMatches(item.comparison.right.jp, confusedItem))
+  );
+  if (item.comparison && comparisonMatchesConfused) {
     lines.push(
       `${item.comparison.left.jp}: ${item.comparison.left.howToUseEs}`
     );
@@ -428,18 +456,31 @@ function extractContrastLinesFromCatalog(item: Item, confusedItem: Item | null):
     );
     return lines.slice(0, 2);
   }
+  const cleanMeaning = (it: Item) =>
+    cleanDisplayEs(it.meaning ?? it.romaji);
+  if (confusedItem) {
+    if (item.contrastNote && item.contrastNote.includes(confusedItem.jp)) {
+      lines.push(item.contrastNote);
+    } else {
+      lines.push(
+        item.phoneticTipEs
+          ? `${item.jp} (${item.romaji} · ${cleanMeaning(item)}): ${item.phoneticTipEs}`
+          : `${item.jp} (${item.romaji}) = ${cleanMeaning(item)}.`
+      );
+      lines.push(
+        confusedItem.phoneticTipEs
+          ? `${confusedItem.jp} (${confusedItem.romaji} · ${cleanMeaning(confusedItem)}): ${confusedItem.phoneticTipEs}`
+          : `${confusedItem.jp} (${confusedItem.romaji}) = ${cleanMeaning(confusedItem)}.`
+      );
+    }
+    return lines.slice(0, 2);
+  }
   if (item.contrastNote) {
     lines.push(item.contrastNote);
   } else if (item.grammarNote) {
     lines.push(item.grammarNote);
-  }
-  if (confusedItem && confusedItem.contrastNote && lines.length < 2) {
-    lines.push(confusedItem.contrastNote);
-  }
-  if (lines.length === 0) {
-    lines.push(
-      `${item.jp} (${item.romaji}): ${(item.meaning ?? item.romaji).replace(/[«»]/g, '')}.`
-    );
+  } else {
+    lines.push(`${item.jp} (${item.romaji}) = ${cleanMeaning(item)}.`);
   }
   return lines.slice(0, 2);
 }
@@ -701,35 +742,103 @@ export function shufflePracticeCardsAntiSerial<T extends { item: Item }>(
  * 3. Si todos los ítems ya fueron expuestos (modo repaso / práctica):
  *    - Los N ítems se barajan en orden aleatorio restringido (nunca en orden canónico).
  */
+export const REQUIRED_CLEAN_HITS_PER_ITEM = 3;
+
+export interface ItemAssuranceDetail {
+  independentCleanHits: number;
+  lastCorrect: boolean;
+  distinctExerciseTypes: string[];
+  requiredHits: number;
+  requiredModalities: number;
+  isAssured: boolean;
+  missingReasonsEs: string[];
+}
+
 export interface BlockAssuranceSummary {
   isBlockAssured: boolean;
   assuredCount: number;
   totalCount: number;
+  requiredHitsPerItem: number;
   pendingItemIds: string[];
-  itemStats: Record<string, { independentCleanHits: number; lastCorrect: boolean }>;
+  itemStats: Record<string, ItemAssuranceDetail>;
+}
+
+/**
+ * Calcula cuántas modalidades distintas admite un ítem según el motor de ejercicios
+ * (2 si alterna P4/P2, P1/P2, P3/P1 o P5/P1; 1 si solo dispone de un tipo).
+ */
+export function getRequiredModalitiesForItem(itemId: string): number {
+  const item = itemFor(itemId);
+  if (!item) return 1;
+  const firstType = chooseExerciseType(item, 1);
+  const secondType = chooseExerciseType(item, 2, { lastExerciseType: firstType });
+  return firstType !== secondType ? 2 : 1;
+}
+
+function resolveAttemptModalityKey(att: {
+  exerciseType?: string;
+  taskId?: string;
+  modality?: string;
+}): string | null {
+  if (att.exerciseType && VALID_EXERCISE_TYPES.has(att.exerciseType)) {
+    return att.exerciseType;
+  }
+  const suffixMatch = att.taskId?.match(/-(P[1-6])$/);
+  if (suffixMatch?.[1]) {
+    return suffixMatch[1];
+  }
+  if (att.modality) {
+    return att.modality;
+  }
+  return null;
 }
 
 /**
  * Evalúa si todas las piezas de una lección están completamente aseguradas:
- * - Cada pieza debe tener al menos 2 aciertos independientes limpios (sin pistas ni corrección inmediata).
- * - El último intento de cada pieza debe ser correcto.
+ * - Cada pieza debe acumular al menos 3 aciertos independientes limpios (sin pistas ni corrección).
+ * - Si la pieza admite múltiples modalidades (p. ej. lectura y dictado), exige >= 2 modalidades distintas.
+ * - El último intento registrado de cada pieza debe ser correcto.
  */
 export function evaluateBlockAssurance(
-  attempts: { itemId: string; correct: boolean; assisted?: boolean; correction?: boolean }[],
+  attempts: {
+    itemId: string;
+    correct: boolean;
+    assisted?: boolean;
+    correction?: boolean;
+    exerciseType?: string;
+    taskId?: string;
+    modality?: string;
+  }[],
   lessonItemIds: string[]
 ): BlockAssuranceSummary {
-  const itemStats: Record<string, { independentCleanHits: number; lastCorrect: boolean }> = {};
+  const modalitiesByItem: Record<string, Set<string>> = {};
+  const itemStats: Record<string, ItemAssuranceDetail> = {};
+
   for (const id of lessonItemIds) {
-    itemStats[id] = { independentCleanHits: 0, lastCorrect: false };
+    modalitiesByItem[id] = new Set();
+    itemStats[id] = {
+      independentCleanHits: 0,
+      lastCorrect: false,
+      distinctExerciseTypes: [],
+      requiredHits: REQUIRED_CLEAN_HITS_PER_ITEM,
+      requiredModalities: getRequiredModalitiesForItem(id),
+      isAssured: false,
+      missingReasonsEs: []
+    };
   }
 
   for (const att of attempts) {
-    if (!itemStats[att.itemId]) continue;
+    const stat = itemStats[att.itemId];
+    if (!stat) continue;
     const isClean = att.correct && !att.assisted && !att.correction;
     if (isClean) {
-      itemStats[att.itemId]!.independentCleanHits += 1;
+      stat.independentCleanHits += 1;
+      const modKey = resolveAttemptModalityKey(att);
+      if (modKey) {
+        modalitiesByItem[att.itemId]!.add(modKey);
+      }
     }
-    itemStats[att.itemId]!.lastCorrect = att.correct;
+    stat.lastCorrect = att.correct;
   }
 
   const pendingItemIds: string[] = [];
@@ -737,7 +846,28 @@ export function evaluateBlockAssurance(
 
   for (const id of lessonItemIds) {
     const stat = itemStats[id]!;
-    if (stat.independentCleanHits >= 2 && stat.lastCorrect) {
+    const modSet = modalitiesByItem[id]!;
+    stat.distinctExerciseTypes = Array.from(modSet);
+
+    const reasons: string[] = [];
+    if (stat.independentCleanHits < stat.requiredHits) {
+      reasons.push(
+        `${stat.independentCleanHits}/${stat.requiredHits} aciertos limpios`
+      );
+    }
+    if (stat.distinctExerciseTypes.length < stat.requiredModalities) {
+      reasons.push(
+        `falta variar modalidad (${stat.distinctExerciseTypes.length}/${stat.requiredModalities})`
+      );
+    }
+    if (!stat.lastCorrect) {
+      reasons.push('último intento pendiente o incorrecto');
+    }
+
+    stat.missingReasonsEs = reasons;
+    stat.isAssured = reasons.length === 0;
+
+    if (stat.isAssured) {
       assuredCount += 1;
     } else {
       pendingItemIds.push(id);
@@ -748,14 +878,109 @@ export function evaluateBlockAssurance(
     isBlockAssured: pendingItemIds.length === 0,
     assuredCount,
     totalCount: lessonItemIds.length,
+    requiredHitsPerItem: REQUIRED_CLEAN_HITS_PER_ITEM,
     pendingItemIds,
     itemStats
   };
 }
 
 /**
+ * Selecciona hasta `limit` ítems de lecciones previas ya expuestas o completadas
+ * para intercalarlos como puentes acumulativos, incluso cuando FSRS no tenga repasos vencidos.
+ */
+function selectSpiralBridgeItems(
+  session: Session,
+  currentLesson: Lesson,
+  exposedIds: Set<string>,
+  excludeIds: Set<string>,
+  rng: () => number,
+  limit = 3
+): Array<{ item: Item; lesson: Lesson; reasonLabelEs: string }> {
+  const currentLessonIdx = lessons.findIndex((l) => l.id === currentLesson.id);
+  const completedSet = new Set(session.completedLessonIds);
+  const currentSet = new Set(currentLesson.itemIds);
+
+  // Ítems con los que las piezas actuales declaran comparación explícita
+  const comparisonTargets = new Set<string>();
+  for (const id of currentLesson.itemIds) {
+    const it = itemFor(id);
+    if (it?.comparison?.right?.jp) {
+      comparisonTargets.add(it.comparison.right.jp);
+    }
+  }
+
+  const cleanHitsByItem: Record<string, number> = {};
+  for (const att of session.attempts) {
+    if (att.correct && !att.assisted && !att.correction) {
+      cleanHitsByItem[att.itemId] = (cleanHitsByItem[att.itemId] ?? 0) + 1;
+    }
+  }
+
+  const candidates: Array<{
+    item: Item;
+    lesson: Lesson;
+    score: number;
+    tieBreaker: number;
+    hasComparisonAffinity: boolean;
+  }> = [];
+
+  for (let lIdx = 0; lIdx < lessons.length; lIdx++) {
+    const prevLesson = lessons[lIdx]!;
+    if (prevLesson.id === currentLesson.id) continue;
+    const isPriorOrder = currentLessonIdx >= 0 ? lIdx < currentLessonIdx : false;
+    const isLessonCompleted = completedSet.has(prevLesson.id);
+    if (!isPriorOrder && !isLessonCompleted) continue;
+
+    for (const itemId of prevLesson.itemIds) {
+      if (currentSet.has(itemId) || excludeIds.has(itemId)) continue;
+      if (!isLessonCompleted && !exposedIds.has(itemId)) continue;
+
+      const it = itemFor(itemId);
+      if (!it) continue;
+
+      const hits = cleanHitsByItem[itemId] ?? 0;
+      const hasAffinity = comparisonTargets.has(it.jp);
+      // Menor hits = mayor urgencia; afinidad visual y proximidad de lección suman prioridad
+      const recencyBonus = Math.max(0, 5 - Math.abs((currentLessonIdx >= 0 ? currentLessonIdx : 1) - lIdx));
+      const score = (hasAffinity ? 100 : 0) + recencyBonus * 3 - hits * 4;
+
+      candidates.push({
+        item: it,
+        lesson: prevLesson,
+        score,
+        tieBreaker: rng(),
+        hasComparisonAffinity: hasAffinity
+      });
+    }
+  }
+
+  candidates.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return a.tieBreaker - b.tieBreaker;
+  });
+
+  const chosen: Array<{ item: Item; lesson: Lesson; reasonLabelEs: string }> = [];
+  const addedIds = new Set<string>();
+  for (const cand of candidates) {
+    if (addedIds.has(cand.item.id)) continue;
+    addedIds.add(cand.item.id);
+    chosen.push({
+      item: cand.item,
+      lesson: cand.lesson,
+      reasonLabelEs: cand.hasComparisonAffinity
+        ? 'Puente de contraste · bloque previo'
+        : 'Puente acumulativo · bloque previo'
+    });
+    if (chosen.length >= limit) break;
+  }
+
+  return chosen;
+}
+
+/**
  * Genera una ronda de práctica adicional para repaso continuo o refuerzo de piezas pendientes:
- * - Si quedan pocas piezas pendientes (1 o 2), añade piezas de contraste del mismo bloque para mantener variedad y evitar repeticiones consecutivas.
+ * - Si quedan pocas piezas pendientes (< 4), añade contraste del mismo bloque y puentes previos
+ *   si ya existen ítems expuestos anteriores para evitar memoria ecoica.
  * - Baraja la ronda con el algoritmo anti-orden serial Gojūon evitando que la primera coincida con la última respondida.
  */
 export function buildContinuationRoundCards(
@@ -763,36 +988,51 @@ export function buildContinuationRoundCards(
   targetItemIds: string[],
   lastItemId: string | null = null,
   rng: () => number = Math.random,
-  exerciseSlotNumber: number = 3
+  exerciseSlotNumber: number = 4,
+  bridgeItemIds: string[] = []
 ): AdaptiveDeckCard[] {
-  const poolItemIds = [...targetItemIds];
-  if (poolItemIds.length < 4 && lesson.itemIds.length >= 4) {
-    const others = lesson.itemIds.filter((id) => !poolItemIds.includes(id));
+  const poolEntries: Array<{ itemId: string; isBridge: boolean }> = targetItemIds.map(
+    (itemId) => ({ itemId, isBridge: false })
+  );
+  const includedIds = new Set(targetItemIds);
+
+  if (poolEntries.length < 4 && lesson.itemIds.length >= 4) {
+    const others = lesson.itemIds.filter((id) => !includedIds.has(id));
     for (const otherId of others) {
-      poolItemIds.push(otherId);
-      if (poolItemIds.length >= 4) break;
+      poolEntries.push({ itemId: otherId, isBridge: false });
+      includedIds.add(otherId);
+      if (poolEntries.length >= 4) break;
     }
   }
 
+  for (const bridgeId of bridgeItemIds) {
+    if (includedIds.has(bridgeId)) continue;
+    poolEntries.push({ itemId: bridgeId, isBridge: true });
+    includedIds.add(bridgeId);
+    if (poolEntries.length >= targetItemIds.length + 2) break;
+  }
+
   const roundCards: AdaptiveDeckCard[] = [];
-  for (const itemId of poolItemIds) {
-    const it = itemFor(itemId);
+  for (const entry of poolEntries) {
+    const it = itemFor(entry.itemId);
     if (!it) continue;
-    const pType = classifyPieceType(it);
-    const badge: 'Kana' | 'Palabra' | 'Kanji' | 'Frase' =
-      pType === 'kana' ? 'Kana' : pType === 'kanji' ? 'Kanji' : pType === 'frase' ? 'Frase' : 'Palabra';
+    const ownerLesson = entry.isBridge
+      ? (lessons.find((l) => l.itemIds.includes(it.id)) ?? lesson)
+      : lesson;
 
     roundCards.push({
-      key: `cont-${it.id}-${exerciseSlotNumber}-${Math.random().toString(36).slice(2, 6)}`,
+      key: `${entry.isBridge ? 'bridge-' : 'cont-'}${it.id}-${exerciseSlotNumber}-${Math.random().toString(36).slice(2, 6)}`,
       item: it,
-      lessonId: lesson.id,
-      stage: it.stage ?? lesson.stage ?? 'Fundamentos',
-      themeTitleEs: lesson.title.trim(),
-      phase: 'practice',
-      badgeLabel: badge,
+      lessonId: ownerLesson.id,
+      stage: it.stage ?? ownerLesson.stage ?? 'Fundamentos',
+      themeTitleEs: ownerLesson.title.trim(),
+      phase: entry.isBridge ? 'review' : 'practice',
+      badgeLabel: resolveCardBadgeLabel(it),
       isUntaughtKanji: false,
       reason: 'repaso',
-      reasonLabelEs: `Refuerzo continuo · Vuelta ${exerciseSlotNumber}`,
+      reasonLabelEs: entry.isBridge
+        ? 'Puente acumulativo · refuerzo continuo'
+        : `Refuerzo continuo · Vuelta ${exerciseSlotNumber}`,
       requeuedCount: 0,
       exerciseSlotNumber
     });
@@ -819,13 +1059,7 @@ export function buildAdaptiveBatchDeck(
   const exposedIds = new Set<string>(Object.keys(options?.exposedItemIds ?? {}));
   for (const id of practicedIds) exposedIds.add(id);
 
-  const toBadge = (it: Item): 'Kana' | 'Palabra' | 'Kanji' | 'Frase' => {
-    const pType = classifyPieceType(it);
-    if (pType === 'kana') return 'Kana';
-    if (pType === 'kanji') return 'Kanji';
-    if (pType === 'frase') return 'Frase';
-    return 'Palabra';
-  };
+  const toBadge = (it: Item): CardBadgeLabel => resolveCardBadgeLabel(it);
 
   // Modo solo puntos débiles ("Reforzar ahora")
   if (options?.weakPointsOnly) {
@@ -946,21 +1180,152 @@ export function buildAdaptiveBatchDeck(
     });
   }
 
-  // 3. Ítems del paso actual (lesson.itemIds)
+  // 3. Ítems del paso actual (lesson.itemIds) con dosificación por micro-oleadas progresivas
   const cleanTitle = lesson.title.trim();
   const unexposedIds = lesson.itemIds.filter((id) => !exposedIds.has(id));
+  const alreadyExposedIds = lesson.itemIds.filter((id) => exposedIds.has(id));
   const hasTeaching = unexposedIds.length > 0;
 
-  const teachingCards: AdaptiveDeckCard[] = [];
-  let lastTeachingItemId: string | null = null;
+  const makePracticeCard = (
+    it: Item,
+    slotNumber: number,
+    waveLabelEs?: string
+  ): AdaptiveDeckCard => {
+    const isPracticed = practicedIds.has(it.id);
+    return {
+      key: `prac${slotNumber}-${it.id}`,
+      item: it,
+      lessonId: lesson.id,
+      stage: it.stage ?? lesson.stage ?? 'Fundamentos',
+      themeTitleEs: cleanTitle,
+      phase: 'practice',
+      badgeLabel: toBadge(it),
+      isUntaughtKanji: false,
+      reason: isPracticed ? 'repaso' : 'nuevo',
+      reasonLabelEs:
+        slotNumber === 1
+          ? isPracticed
+            ? 'Práctica del paso actual'
+            : 'Recuperación escrita 1'
+          : slotNumber === 2
+            ? 'Recuperación escrita 2'
+            : 'Consolidación distribuida 3',
+      requeuedCount: 0,
+      exerciseSlotNumber: slotNumber,
+      waveLabelEs
+    };
+  };
 
-  if (hasTeaching) {
-    // Fase teaching: presentar los ítems en su orden canónico estricto (ej. a -> i -> u -> e -> o)
-    for (const itemId of unexposedIds) {
-      const it = itemFor(itemId);
-      if (!it) continue;
+  // Prioridad 3: Puentes acumulativos de lecciones previas ya vistas (siempre 2–3 cuando existen temas anteriores)
+  const bridgeSelection = selectSpiralBridgeItems(
+    session,
+    lesson,
+    exposedIds,
+    seenItemIds,
+    rng,
+    3
+  );
+  const spiralBridgeCards: AdaptiveDeckCard[] = bridgeSelection.map((entry, idx) => {
+    seenItemIds.add(entry.item.id);
+    return {
+      key: `bridge-${entry.item.id}`,
+      item: entry.item,
+      lessonId: entry.lesson.id,
+      stage: entry.item.stage ?? entry.lesson.stage ?? 'Fundamentos',
+      themeTitleEs: entry.lesson.title.trim(),
+      phase: 'review',
+      badgeLabel: toBadge(entry.item),
+      isUntaughtKanji: false,
+      reason: 'repaso',
+      reasonLabelEs: entry.reasonLabelEs,
+      requeuedCount: 0,
+      exerciseSlotNumber: (idx % 2) + 1
+    };
+  });
+
+  // Mezclar puntos débiles, repasos vencidos y puentes acumulativos para intercalar en la práctica
+  const extraCards = [...weakCards, ...dueReviewCards, ...spiralBridgeCards];
+  const shuffledExtra = shufflePracticeCardsAntiSerial(extraCards, lesson.itemIds, null, rng);
+  let extraIdx = 0;
+
+  // Cuando todos los ítems ya fueron expuestos, mantener modo repaso mixto de 3 rondas intercaladas
+  if (!hasTeaching) {
+    const buildRound = (slot: number) =>
+      lesson.itemIds
+        .map((id) => itemFor(id))
+        .filter((it): it is Item => Boolean(it))
+        .map((it) => makePracticeCard(it, slot));
+
+    const r1 = shufflePracticeCardsAntiSerial(buildRound(1), lesson.itemIds, null, rng);
+    const r2 = shufflePracticeCardsAntiSerial(
+      buildRound(2),
+      lesson.itemIds,
+      r1[r1.length - 1]?.item.id ?? null,
+      rng
+    );
+    const r3 = shufflePracticeCardsAntiSerial(
+      buildRound(3),
+      lesson.itemIds,
+      r2[r2.length - 1]?.item.id ?? null,
+      rng
+    );
+
+    const combinedPractice: AdaptiveDeckCard[] = [];
+    const practiceCardsPool = [...r1, ...r2, ...r3];
+    for (let i = 0; i < practiceCardsPool.length; i++) {
+      combinedPractice.push(practiceCardsPool[i]!);
+      if ((i + 1) % 2 === 0 && extraIdx < shuffledExtra.length) {
+        combinedPractice.push(shuffledExtra[extraIdx]!);
+        extraIdx++;
+      }
+    }
+    while (extraIdx < shuffledExtra.length) {
+      combinedPractice.push(shuffledExtra[extraIdx]!);
+      extraIdx++;
+    }
+    return combinedPractice;
+  }
+
+  // Modo aprendizaje progresivo por micro-oleadas (enseñar 2–3 ítems → practicarlos antes de avanzar)
+  const unexposedItems = unexposedIds
+    .map((id) => itemFor(id))
+    .filter((it): it is Item => Boolean(it));
+  const allUnexposedAreKana =
+    unexposedItems.length > 0 &&
+    unexposedItems.every((it) => classifyPieceType(it) === 'kana');
+  const waveSize = allUnexposedAreKana
+    ? Math.max(2, reviewPolicy.teachingWaveSizeKana ?? 3)
+    : Math.max(2, reviewPolicy.teachingWaveSizeWord ?? 2);
+
+  const waves: Item[][] = [];
+  for (let i = 0; i < unexposedItems.length; i += waveSize) {
+    waves.push(unexposedItems.slice(i, i + waveSize));
+  }
+
+  const deck: AdaptiveDeckCard[] = [];
+  const deferredPracticeCards: AdaptiveDeckCard[] = [];
+  let lastPracticeItemId: string | null = null;
+
+  const pushPracticeWithExtras = (cards: AdaptiveDeckCard[], interleaveEvery = 2) => {
+    for (let i = 0; i < cards.length; i++) {
+      deck.push(cards[i]!);
+      lastPracticeItemId = cards[i]!.item.id;
+      if ((i + 1) % interleaveEvery === 0 && extraIdx < shuffledExtra.length) {
+        deck.push(shuffledExtra[extraIdx]!);
+        lastPracticeItemId = shuffledExtra[extraIdx]!.item.id;
+        extraIdx++;
+      }
+    }
+  };
+
+  for (let wIdx = 0; wIdx < waves.length; wIdx++) {
+    const waveItems = waves[wIdx]!;
+    const waveLabel = waves.length > 1 ? `Ola ${wIdx + 1}/${waves.length}` : undefined;
+
+    // 3a. Exposición acotada de esta micro-oleada en orden canónico exacto
+    for (const it of waveItems) {
       const pType = classifyPieceType(it);
-      teachingCards.push({
+      deck.push({
         key: `teach-${it.id}`,
         item: it,
         lessonId: lesson.id,
@@ -970,101 +1335,76 @@ export function buildAdaptiveBatchDeck(
         badgeLabel: toBadge(it),
         isUntaughtKanji: pType === 'kanji',
         reason: 'nuevo',
-        reasonLabelEs: 'Primera exposición',
+        reasonLabelEs: waveLabel ? `Primera exposición · ${waveLabel}` : 'Primera exposición',
         requeuedCount: 0,
-        exerciseSlotNumber: 0
+        exerciseSlotNumber: 0,
+        waveLabelEs: waveLabel
       });
     }
-    lastTeachingItemId = unexposedIds[unexposedIds.length - 1] ?? null;
-  }
 
-  // Ronda 1 de práctica: los N ítems completos del paso actual
-  const round1Cards: AdaptiveDeckCard[] = [];
-  for (const itemId of lesson.itemIds) {
-    const it = itemFor(itemId);
-    if (!it) continue;
-    const isPracticed = practicedIds.has(it.id);
-    round1Cards.push({
-      key: `prac1-${it.id}`,
-      item: it,
-      lessonId: lesson.id,
-      stage: it.stage ?? lesson.stage ?? 'Fundamentos',
-      themeTitleEs: cleanTitle,
-      phase: 'practice',
-      badgeLabel: toBadge(it),
-      isUntaughtKanji: false,
-      reason: isPracticed ? 'repaso' : 'nuevo',
-      reasonLabelEs: isPracticed ? 'Práctica del paso actual' : 'Recuperación escrita 1',
-      requeuedCount: 0,
-      exerciseSlotNumber: 1
-    });
-  }
+    const lastTaughtInWave = waveItems[waveItems.length - 1]?.id ?? null;
+    const waveCanonOrder = waveItems.map((it) => it.id);
 
-  // Ronda 2 de práctica: segunda vuelta con modalidad alternada (exerciseSlotNumber: 2)
-  const round2Cards: AdaptiveDeckCard[] = [];
-  for (const itemId of lesson.itemIds) {
-    const it = itemFor(itemId);
-    if (!it) continue;
-    round2Cards.push({
-      key: `prac2-${it.id}`,
-      item: it,
-      lessonId: lesson.id,
-      stage: it.stage ?? lesson.stage ?? 'Fundamentos',
-      themeTitleEs: cleanTitle,
-      phase: 'practice',
-      badgeLabel: toBadge(it),
-      isUntaughtKanji: false,
-      reason: 'nuevo',
-      reasonLabelEs: 'Recuperación escrita 2',
-      requeuedCount: 0,
-      exerciseSlotNumber: 2
-    });
-  }
-
-  // Barajar Ronda 1 evitando orden serial y sin que la primera coincida con el último ítem de teaching
-  const shuffledRound1 = shufflePracticeCardsAntiSerial(
-    round1Cards,
-    lesson.itemIds,
-    lastTeachingItemId,
-    rng
-  );
-
-  const round1LastItem =
-    shuffledRound1.length > 0 ? shuffledRound1[shuffledRound1.length - 1]!.item.id : null;
-
-  // Barajar Ronda 2 evitando orden serial y sin colisión inmediata con el último de Ronda 1
-  const shuffledRound2 = shufflePracticeCardsAntiSerial(
-    round2Cards,
-    lesson.itemIds,
-    round1LastItem,
-    rng
-  );
-
-  // Mezclar repasos vencidos y puntos débiles intercalados con la práctica
-  const extraCards = [...weakCards, ...dueReviewCards];
-  const shuffledExtra = shufflePracticeCardsAntiSerial(extraCards, lesson.itemIds, null, rng);
-
-  // Intercalar extras: insertar un extra cada 2-3 tarjetas de práctica
-  const combinedPractice: AdaptiveDeckCard[] = [];
-  const practiceCardsPool = [...shuffledRound1, ...shuffledRound2];
-  let extraIdx = 0;
-
-  for (let i = 0; i < practiceCardsPool.length; i++) {
-    combinedPractice.push(practiceCardsPool[i]!);
-    // Cada 3 tarjetas de práctica, si hay extras disponibles, insertar uno
-    if ((i + 1) % 3 === 0 && extraIdx < shuffledExtra.length) {
-      combinedPractice.push(shuffledExtra[extraIdx]!);
-      extraIdx++;
+    if (waveItems.length >= 2) {
+      const waveR1 = shufflePracticeCardsAntiSerial(
+        waveItems.map((it) => makePracticeCard(it, 1, waveLabel)),
+        waveCanonOrder,
+        lastTaughtInWave,
+        rng
+      );
+      const waveR1Last = waveR1[waveR1.length - 1]?.item.id ?? null;
+      const waveR2 = shufflePracticeCardsAntiSerial(
+        waveItems.map((it) => makePracticeCard(it, 2, waveLabel)),
+        waveCanonOrder,
+        waveR1Last,
+        rng
+      );
+      pushPracticeWithExtras([...waveR1, ...waveR2], 3);
+    } else if (waveItems.length === 1) {
+      // Para ola final de 1 pieza: intercalar puente si hay disponible antes de pedir slot 1 y diferir slot 2 a consolidación final
+      if (extraIdx < shuffledExtra.length) {
+        deck.push(shuffledExtra[extraIdx]!);
+        lastPracticeItemId = shuffledExtra[extraIdx]!.item.id;
+        extraIdx++;
+      }
+      const single = waveItems[0]!;
+      const card1 = makePracticeCard(single, 1, waveLabel);
+      deck.push(card1);
+      lastPracticeItemId = single.id;
+      deferredPracticeCards.push(makePracticeCard(single, 2, waveLabel));
     }
   }
-  // Añadir cualquier extra restante al final
+
+  // Incluir rondas 1–2 de ítems ya expuestos previamente si se reanudó una lección a mitad
+  for (const id of alreadyExposedIds) {
+    const it = itemFor(id);
+    if (!it) continue;
+    deferredPracticeCards.push(makePracticeCard(it, 1));
+    deferredPracticeCards.push(makePracticeCard(it, 2));
+  }
+
+  // 3b. Consolidación mixta final (vuelta 3 de toda la lección + pendientes diferidos + puentes/repasos restantes)
+  const consolidationCards: AdaptiveDeckCard[] = [
+    ...deferredPracticeCards,
+    ...lesson.itemIds
+      .map((id) => itemFor(id))
+      .filter((it): it is Item => Boolean(it))
+      .map((it) => makePracticeCard(it, 3, waves.length > 1 ? 'Consolidación' : undefined))
+  ];
+  const shuffledConsolidation = shufflePracticeCardsAntiSerial(
+    consolidationCards,
+    lesson.itemIds,
+    lastPracticeItemId,
+    rng
+  );
+  pushPracticeWithExtras(shuffledConsolidation, 2);
+
   while (extraIdx < shuffledExtra.length) {
-    combinedPractice.push(shuffledExtra[extraIdx]!);
+    deck.push(shuffledExtra[extraIdx]!);
     extraIdx++;
   }
 
-  // Ensamblar mazo: primero presentación en orden canónico (teaching), luego práctica desordenada
-  return [...teachingCards, ...combinedPractice];
+  return deck;
 }
 
 /**
@@ -1217,9 +1557,11 @@ export function replayStudyEventsToState(
       kind:
         ev.expectedScript === 'romaji'
           ? 'romaji'
-          : ev.pieceType === 'frase'
-            ? 'sentence'
-            : 'kana',
+          : ev.expectedScript === 'spanish'
+            ? 'meaning'
+            : ev.pieceType === 'frase'
+              ? 'sentence'
+              : 'kana',
       modality: ev.cueKind === 'audio' ? 'listening' : 'keyboard',
       prompt: ev.expected,
       answer: ev.normalizedGiven,
@@ -1228,6 +1570,7 @@ export function replayStudyEventsToState(
       correct: ev.correct,
       assisted: ev.usedReveal || Boolean(ev.isSecondAttemptInCard),
       correction: Boolean(ev.isSecondAttemptInCard),
+      exerciseType: exType,
       rating: derivedRating,
       at: ev.at
     };

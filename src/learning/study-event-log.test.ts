@@ -7,18 +7,30 @@ import {
   getLevelHonestStatus,
   sampleOfficialSpanishGlossWords
 } from '../course/frequency-coverage';
-import { lessons } from '../course/catalog';
+import { AUDIO_MANIFEST } from '../audio';
+import { items, lessons } from '../course/catalog';
+import {
+  GRAMMAR_BLOCK_INTRO,
+  GRAMMAR_SCHEMAS,
+  getGrammarTeachingSchema,
+  resolveExampleAudioAssetIds
+} from '../course/grammar-schemas';
 import {
   applyExerciseInputConversion,
   buildExerciseForItem,
   chooseExerciseType,
   classifyPieceType,
+  cleanDisplayEs,
+  cleanItemMeaningEs,
+  detectInputModeMismatchHint,
   doesCueContainAnswer,
   evaluateExerciseResponse,
+  filterDistinctSpanishSynonyms,
   type ExerciseType
 } from './exercise-engine';
 import {
   appendStudyEvent,
+  buildAdaptiveBatchDeck,
   CURRENT_POLICY_VERSION,
   deriveDeterministicRating,
   deriveVersionedAttemptRating,
@@ -28,14 +40,15 @@ import {
   latencyBucketKey,
   replayStudyEventsToState,
   requeueCardAfterAgain,
+  resolveCardBadgeLabel,
   sanitizeAttemptLatencies,
   serializeStudyLogToJson,
   STUDY_LOG_SCHEMA_VERSION,
   type StudyLogEvent
 } from './study-event-log';
 
-test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (3,942 items across Lotes 1–7) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', () => {
-  assert.equal(items.length, 3942, 'El catálogo activo debe tener exactamente 3942 ítems tras Lotes 1–7');
+test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (3,993 items across Lotes 1–7) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', () => {
+  assert.equal(items.length, 3993, 'El catálogo activo debe tener exactamente 3993 ítems tras Lotes 1–7');
 
   for (const item of items) {
     let prevExType: ExerciseType | null = null;
@@ -65,10 +78,10 @@ test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (3,942 ite
       pieceType === 'kana'
         ? ['P4', 'P2']
         : pieceType === 'kanji'
-          ? ['P3', 'P1']
+          ? ['P3', 'P6', 'P1']
           : pieceType === 'frase'
-            ? ['P5', 'P1']
-            : ['P1', 'P2', 'P5'];
+            ? ['P6', 'P5', 'P1']
+            : ['P6', 'P1', 'P2', 'P5'];
 
     for (const forcedType of applicableTypes) {
       const ex = buildExerciseForItem(item, 1, {
@@ -107,6 +120,18 @@ test('PARTE 1.3 (P4) & 4.2: romaji->kana conversion is disabled when expectedScr
   assert.equal(exP2.conversionOn, true);
   assert.equal(applyExerciseInputConversion('a', exP2), 'あ');
   assert.equal(evaluateExerciseResponse('a', exP2).correct, true);
+
+  // En P6 (japonés → español) expectedScript === 'spanish' y la conversión romaji->kana está DESACTIVADA
+  const itemIe = items.find((it) => it.id === 'ie')!;
+  const exP6 = buildExerciseForItem(itemIe, 1, { forceExerciseType: 'P6' });
+  assert.equal(exP6.exerciseType, 'P6');
+  assert.equal(exP6.expectedScript, 'spanish');
+  assert.equal(exP6.conversionOn, false);
+  assert.equal(exP6.audioPolicy.allowAutoPlayOnShow, false);
+  assert.equal(exP6.audioPolicy.playFeedbackAudioAfterSubmit, true);
+  assert.equal(applyExerciseInputConversion('casa', exP6), 'casa');
+  assert.equal(evaluateExerciseResponse('casa', exP6).correct, true);
+  assert.equal(evaluateExerciseResponse('La casa!', exP6).correct, true);
 });
 
 test('PARTE 1.4 & 4.4: deterministic exercise selection never repeats consecutive exercise types and respects pieceType pools', () => {
@@ -145,24 +170,35 @@ test('PARTE 1.4 & 4.4: deterministic exercise selection never repeats consecutiv
     );
 
     if (pieceType === 'kanji') {
-      assert.ok(['P3', 'P1'].includes(first));
-      assert.ok(['P3', 'P1'].includes(second));
+      assert.ok(['P3', 'P6', 'P1'].includes(first));
+      assert.ok(['P3', 'P6', 'P1'].includes(second));
     } else if (pieceType === 'kana') {
       assert.ok(['P4', 'P2'].includes(first));
       assert.ok(['P4', 'P2'].includes(second));
     } else if (pieceType === 'frase') {
-      assert.ok(['P5', 'P1'].includes(first));
-      assert.ok(['P5', 'P1'].includes(second));
+      assert.ok(['P6', 'P5', 'P1'].includes(first));
+      assert.ok(['P6', 'P5', 'P1'].includes(second));
     } else {
-      assert.ok(['P1', 'P2'].includes(first));
-      assert.ok(['P1', 'P2'].includes(second));
+      assert.ok(['P6', 'P1', 'P2', 'P3', 'P5'].includes(first));
+      assert.ok(['P6', 'P1', 'P2', 'P3', 'P5'].includes(second));
     }
   }
 
-  // Si no hay audio disponible en una palabra, P2 no se ofrece y cae a P1
+  // En palabras con audio: secuencia ['P6','P1','P6','P2'] (50% P6, 25% P1, 25% dictado P2)
   const wordItem = items.find((it) => it.id === 'ai')!;
+  const w1 = chooseExerciseType(wordItem, 1, { audioAvailable: true });
+  const w2 = chooseExerciseType(wordItem, 2, { lastExerciseType: w1, audioAvailable: true });
+  const w3 = chooseExerciseType(wordItem, 3, { lastExerciseType: w2, audioAvailable: true });
+  const w4 = chooseExerciseType(wordItem, 4, { lastExerciseType: w3, audioAvailable: true });
+  assert.deepEqual([w1, w2, w3, w4], ['P6', 'P1', 'P6', 'P2']);
+
+  // Si no hay audio disponible en una palabra, alterna P6 → P1 (sin dictado P2)
   assert.equal(
-    chooseExerciseType(wordItem, 2, { audioAvailable: false }),
+    chooseExerciseType(wordItem, 1, { audioAvailable: false }),
+    'P6'
+  );
+  assert.equal(
+    chooseExerciseType(wordItem, 2, { lastExerciseType: 'P6', audioAvailable: false }),
     'P1'
   );
 });
@@ -408,6 +444,38 @@ test('detectConfusedItem and detectWeakPoints identify >= 3 Again in last 6 atte
   assert.ok(aoWeak, 'ao debe detectarse como punto débil por >= 3 Again en los últimos 6 intentos');
   assert.equal(aoWeak.reasonKind, 'repeated_again');
   assert.equal(aoWeak.againCountInWindow, 3);
+
+  // Regresión: si confundes あき (cuyo comparison es えき) dos veces con きく, las líneas de contraste no deben mostrar えき
+  const akiConfusionEvents: StudyLogEvent[] = [1, 2].map((idx) => ({
+    id: `wp-aki-kiku-${idx}`,
+    kind: 'attempt',
+    schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+    profileId: 'default',
+    itemId: 'aki',
+    pieceType: 'palabra',
+    lessonId: 'lesson-f04-palabras',
+    phase: 'practice',
+    exerciseType: 'P1',
+    cueKind: 'meaning',
+    expectedScript: 'kana',
+    conversionOn: true,
+    at: `2026-11-13T18:0${idx}:00.000Z`,
+    rawGiven: 'kiku',
+    normalizedGiven: 'きく',
+    expected: 'あき',
+    correct: false,
+    usedReveal: false,
+    attemptNumber: idx,
+    derivedRating: 'Again',
+    confusedWithItemId: 'kiku'
+  }));
+  const akiWeak = detectWeakPoints(akiConfusionEvents).find((w) => w.itemId === 'aki');
+  assert.ok(akiWeak);
+  assert.equal(akiWeak.confusedWithItemId, 'kiku');
+  assert.match(akiWeak.reasonLabelEs, /confundes あき con きく, 2 veces/);
+  const joinedLines = akiWeak.contrastLinesEs.join(' ');
+  assert.equal(joinedLines.includes('えき'), false);
+  assert.ok(joinedLines.includes('きく'));
 });
 
 test('requeueCardAfterAgain inserts failed card 3-5 positions later and prevents infinite requeue', () => {
@@ -605,7 +673,7 @@ test('replaying the append-only event log reconstructs FSRS 4-rating state, Easy
 });
 
 test('PARTE 3: honest level labels and 20 seeded Spanish glosses', () => {
-  assert.equal(formatLocationWithinLevel(lessons[0]!), 'Fundamentos · Paso 1 de 50');
+  assert.equal(formatLocationWithinLevel(lessons[0]!), 'Fundamentos · Paso 1 de 60');
 
   const n4Status = getLevelHonestStatus('N4', 0);
   assert.equal(n4Status.isInitialContent, false);
@@ -639,6 +707,138 @@ test('COMPLETITUD (Partes 1–3): 208 kana (104 Hiragana + 104 Katakana), 993 pa
   for (const l of lessons) {
     assert.notEqual(l.ready, false);
     assert.ok(l.itemIds.length >= 4 && l.itemIds.length <= 8);
+  }
+});
+
+test('UI-ESTUDIO-OPT-01: badgeLabelEs sin códigos internos (P1)-(P6), scriptBadgeEs y detectInputModeMismatchHint en vivo', () => {
+  const itemKaku = items.find((it) => it.id === 'kaku')!;
+  const exP6 = buildExerciseForItem(itemKaku, 1, { forceExerciseType: 'P6' });
+  const exP1 = buildExerciseForItem(itemKaku, 2, { forceExerciseType: 'P1' });
+  const exP2 = buildExerciseForItem(itemKaku, 4, { forceExerciseType: 'P2', audioAvailable: true });
+  const itemA = items.find((it) => it.id === 'a')!;
+  const exP4 = buildExerciseForItem(itemA, 1, { forceExerciseType: 'P4' });
+
+  for (const ex of [exP6, exP1, exP2, exP4]) {
+    assert.equal(/\((?:P[1-6])\)/.test(ex.badgeLabelEs), false);
+  }
+  assert.deepEqual(exP6.scriptBadgeEs, { code: 'ES', labelEs: 'Español directo', tone: 'info' });
+  assert.deepEqual(exP1.scriptBadgeEs, { code: 'あ', labelEs: 'Kana automático', tone: 'brand' });
+  assert.deepEqual(exP4.scriptBadgeEs, { code: 'abc', labelEs: 'Romaji literal', tone: 'neutral' });
+
+  assert.match(detectInputModeMismatchHint('kaku', itemKaku, exP6) ?? '', /romaji/i);
+  assert.match(detectInputModeMismatchHint('かく', itemKaku, exP6) ?? '', /español/i);
+  assert.equal(detectInputModeMismatchHint('escribir', itemKaku, exP6), null);
+  assert.match(detectInputModeMismatchHint('あ', itemA, exP4) ?? '', /letras latinas/i);
+  assert.equal(detectInputModeMismatchHint('a', itemA, exP4), null);
+
+  // En P1/P2 (kana) nunca se muestran sinónimos en español; en P6 sí se muestran deduplicando tildes
+  const itemKiku = items.find((it) => it.id === 'kiku')!;
+  assert.equal(cleanItemMeaningEs(itemKiku), 'escuchar');
+  assert.equal(cleanItemMeaningEs(itemKaku), 'escribir');
+  assert.deepEqual(
+    filterDistinctSpanishSynonyms(['escuchar', 'oír', 'oir'], 'きく', 'kana'),
+    []
+  );
+  assert.deepEqual(
+    filterDistinctSpanishSynonyms(['escuchar', 'oír', 'oir', 'atender'], 'escuchar', 'spanish'),
+    ['oír', 'atender']
+  );
+});
+
+test('GRAMMAR-UI-01: resolveCardBadgeLabel y esquemas Leipzig cubren los 15 ítems gramaticales sin clasificarlos como Palabra', () => {
+  const grammarItems = items.filter((it) => it.kind === 'grammar');
+  assert.equal(grammarItems.length, 15);
+  assert.equal(GRAMMAR_BLOCK_INTRO.disguises.length, 3);
+
+  for (const item of grammarItems) {
+    const badge = resolveCardBadgeLabel(item);
+    assert.ok(
+      badge === 'Partícula' || badge === 'Conector',
+      `Ítem gramatical ${item.id} recibió badge inválido: ${badge}`
+    );
+
+    const schema = getGrammarTeachingSchema(item);
+    assert.ok(schema, `Falta schema gramatical para ${item.id}`);
+    assert.ok(schema.formulaSegments.length >= 2);
+    assert.ok(schema.examples.length >= 1, `Faltan ejemplos interlineales para ${item.id}`);
+    for (const ex of schema.examples) {
+      assert.ok(ex.tokens.length >= 2);
+      assert.ok(ex.translationEs.length > 0);
+    }
+  }
+
+  const he = items.find((it) => it.id === 'he-particle')!;
+  const heSchema = getGrammarTeachingSchema(he)!;
+  assert.equal(heSchema.badgeTypeEs, 'Partícula');
+  assert.match(heSchema.pronunciationBadgeEs ?? '', /suena e/i);
+  assert.equal(heSchema.keyboardKeyHint, 'he');
+  assert.ok(heSchema.orthographyContrast);
+
+  const f03Lesson = lessons.find((l) => l.id === 'lesson-f03-particulas')!;
+  const emptySession = replayStudyEventsToState([]).session;
+  const f03Deck = buildAdaptiveBatchDeck(emptySession, f03Lesson, []);
+  const teachHe = f03Deck.find((c) => c.phase === 'teaching' && c.item.id === 'he-particle');
+  assert.equal(teachHe?.badgeLabel, 'Partícula');
+
+  assert.equal(cleanDisplayEs('«ejemplo» «limpio»'), 'ejemplo limpio');
+  const serializedGrammar = JSON.stringify({ GRAMMAR_BLOCK_INTRO, GRAMMAR_SCHEMAS });
+  assert.equal(/[«»]/.test(serializedGrammar), false, 'No deben quedar comillas angulares «» en esquemas gramaticales');
+  assert.equal(/\/[a-z]+\//i.test(serializedGrammar), false, 'No deben quedar barras fonéticas /.../ en esquemas gramaticales');
+
+  const heTextSections = [
+    ...heSchema.formulaSegments.map((seg) => seg.sampleJp ?? ''),
+    ...heSchema.examples.map((ex) => ex.tokens.map((t) => t.jp).join(' ')),
+    heSchema.orthographyContrast?.asConnector.tokens.map((t) => t.jp).join(' ') ?? ''
+  ];
+  const ekiHeIkuOccurrences = heTextSections.filter((t) => t.replace(/\s+/g, '') === 'えきへいく').length;
+  assert.equal(
+    ekiHeIkuOccurrences,
+    1,
+    `he-particle debe mostrar えきへいく una sola vez entre patrón, ejemplos y contraste (encontrado ${ekiHeIkuOccurrences})`
+  );
+
+  // Cada oración gramatical apunta a un único archivo WAV dedicado de oración completa (no a palabras concatenadas)
+  assert.ok(GRAMMAR_BLOCK_INTRO.demoExamples.length >= 4, 'Intro debe ofrecer al menos 4 ejemplos interactivos');
+  for (const demoEx of GRAMMAR_BLOCK_INTRO.demoExamples) {
+    assert.ok(
+      demoEx.sentenceAudioAssetId?.startsWith('gram-sent-'),
+      `El ejemplo "${demoEx.translationEs}" debe usar un audio dedicado gram-sent-*`
+    );
+    assert.ok(
+      AUDIO_MANIFEST.entries[demoEx.sentenceAudioAssetId],
+      `Audio de oración faltante en manifest: ${demoEx.sentenceAudioAssetId}`
+    );
+    const assetIds = resolveExampleAudioAssetIds(demoEx.tokens);
+    assert.equal(assetIds.length, demoEx.tokens.length);
+  }
+  for (const disguise of GRAMMAR_BLOCK_INTRO.disguises) {
+    assert.ok(AUDIO_MANIFEST.entries[disguise.particleAudioAssetId]);
+    assert.ok(
+      disguise.exampleAudioAssetId.startsWith('gram-sent-'),
+      `El disfraz ${disguise.jp} debe usar un audio único gram-sent-*`
+    );
+    assert.ok(AUDIO_MANIFEST.entries[disguise.exampleAudioAssetId]);
+  }
+  for (const schema of Object.values(GRAMMAR_SCHEMAS)) {
+    for (const ex of schema.examples) {
+      assert.ok(
+        ex.sentenceAudioAssetId?.startsWith('gram-sent-'),
+        `${schema.itemId} ("${ex.translationEs}") debe tener sentenceAudioAssetId dedicado`
+      );
+      assert.ok(AUDIO_MANIFEST.entries[ex.sentenceAudioAssetId]);
+    }
+    if (schema.orthographyContrast) {
+      const connId = schema.orthographyContrast.asConnector.audioAssetId;
+      assert.ok(
+        connId && (connId.startsWith('gram-sent-') || connId.startsWith('gram-frag-')),
+        `${schema.itemId} contraste debe tener audioAssetId único`
+      );
+      assert.ok(AUDIO_MANIFEST.entries[connId]);
+    }
+  }
+  for (const pid of ['wa-particle', 'wo-particle', 'he-particle', 'no-particle', 'desu-copula']) {
+    const sc = GRAMMAR_SCHEMAS[pid]!;
+    assert.ok(sc.examples.length >= 3, `${pid} debe tener al menos 3 ejemplos`);
   }
 });
 

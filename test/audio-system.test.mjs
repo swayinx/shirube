@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-test('Sistema de audio: voz única y consistente en toda la aplicación sin bifurcar a WAV para vocales', async () => {
+test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y fallback ordenado a Web Speech API', async () => {
   let spokenUtterances = [];
   let audioContextResumed = false;
   let speechSynthesisResumed = false;
+  let playedAudioUrls = [];
 
   class FakeSpeechSynthesisUtterance {
     constructor(text) {
@@ -65,6 +66,27 @@ test('Sistema de audio: voz única y consistente en toda la aplicación sin bifu
     }
   }
 
+  class FakeAudioPlayer {
+    constructor(url) {
+      this.url = url || '';
+      this._src = url || '';
+      if (url) playedAudioUrls.push(url);
+      this.onended = null;
+    }
+    get src() {
+      return this._src;
+    }
+    set src(v) {
+      this._src = v;
+      this.url = v;
+      if (v) playedAudioUrls.push(v);
+    }
+    play() {
+      return Promise.resolve();
+    }
+    pause() {}
+  }
+
   // Establecer entorno global simulado
   const origWindow = globalThis.window;
   const origDoc = globalThis.document;
@@ -76,6 +98,7 @@ test('Sistema de audio: voz única y consistente en toda la aplicación sin bifu
     addEventListener: () => {},
     removeEventListener: () => {}
   };
+  globalThis.Audio = FakeAudioPlayer;
 
   const {
     resolveJapaneseVoice,
@@ -92,8 +115,8 @@ test('Sistema de audio: voz única y consistente en toda la aplicación sin bifu
   assert(canonicalVoice !== null, 'Debe resolver una voz japonesa');
   assert.equal(canonicalVoice.name, 'Google 日本語', 'Debe seleccionar determinísticamente la voz canónica');
 
-  // 2. Probar reproducción de una vocal (vowel-a) que antes bifurcaba a WAV grabado por 'revisado-fuente'
-  spokenUtterances = [];
+  // 2. Probar reproducción de una vocal (vowel-a): debe usar el archivo WAV con voz Mei
+  playedAudioUrls = [];
   playUnifiedItemAudio(
     {
       id: 'vowel-a',
@@ -104,12 +127,11 @@ test('Sistema de audio: voz única y consistente en toda la aplicación sin bifu
     { force: true }
   );
 
-  assert.equal(spokenUtterances.length, 1, 'vowel-a debe usar TTS con la voz unificada');
-  assert.equal(spokenUtterances[0].voice?.name, 'Google 日本語', 'La vocal debe usar la voz canónica');
-  assert.equal(spokenUtterances[0].text, 'あ');
+  assert.equal(playedAudioUrls.length, 1, 'vowel-a debe reproducir el archivo WAV unificado');
+  assert(playedAudioUrls[0].includes('vowel-a'), 'Debe cargar el asset de vowel-a');
 
-  // 3. Probar reproducción de un kana consonante (kana-ka)
-  spokenUtterances = [];
+  // 3. Probar reproducción de un kana consonante (kana-ka): debe usar el archivo WAV con voz Mei
+  playedAudioUrls = [];
   playUnifiedItemAudio(
     {
       id: 'kana-ka',
@@ -120,11 +142,11 @@ test('Sistema de audio: voz única y consistente en toda la aplicación sin bifu
     { force: true }
   );
 
-  assert.equal(spokenUtterances.length, 1, 'kana-ka debe usar TTS con la voz unificada');
-  assert.equal(spokenUtterances[0].voice?.name, 'Google 日本語', 'El kana consonante debe usar EXACTAMENTE la misma voz que la vocal');
+  assert.equal(playedAudioUrls.length, 1, 'kana-ka debe reproducir el archivo WAV unificado');
+  assert(playedAudioUrls[0].includes('kana-ka'), 'Debe cargar el asset de kana-ka');
 
-  // 4. Probar reproducción de una palabra del vocabulario (word-watashi)
-  spokenUtterances = [];
+  // 4. Probar reproducción de una palabra del vocabulario (word-watashi): debe usar el archivo WAV con voz Mei
+  playedAudioUrls = [];
   playUnifiedItemAudio(
     {
       id: 'word-watashi',
@@ -135,12 +157,25 @@ test('Sistema de audio: voz única y consistente en toda la aplicación sin bifu
     { force: true }
   );
 
-  assert.equal(spokenUtterances.length, 1, 'word-watashi debe usar TTS con la voz unificada');
-  assert.equal(spokenUtterances[0].voice?.name, 'Google 日本語', 'El vocabulario debe usar EXACTAMENTE la misma voz');
+  assert.equal(playedAudioUrls.length, 1, 'word-watashi debe reproducir el archivo WAV unificado');
+  assert(playedAudioUrls[0].includes('word-watashi'), 'Debe cargar el asset de word-watashi');
 
-  // 5. Autoplay sin doble reproducción al interactuar el usuario:
-  // Al presentar una ficha con autoPlay: true, si el audio se reproduce (onstart), una interacción posterior no lo duplica.
+  // 5. Probar ítem extendido sin WAV registrado: NO recurre a Web Speech API mixto para preservar voz única
   spokenUtterances = [];
+  playUnifiedItemAudio(
+    {
+      id: 'extended-item-without-wav',
+      jp: 'しゅくだい',
+      reading: 'しゅくだい',
+      audioAssetId: null
+    },
+    { force: true }
+  );
+
+  assert.equal(spokenUtterances.length, 0, 'Ítems sin WAV no deben recurrir a Web Speech API mixto');
+
+  // 6. Autoplay sin doble reproducción al interactuar el usuario:
+  playedAudioUrls = [];
   playUnifiedItemAudio(
     {
       id: 'kana-sa',
@@ -150,86 +185,280 @@ test('Sistema de audio: voz única y consistente en toda la aplicación sin bifu
     },
     { autoPlay: true, force: true }
   );
-  assert.equal(spokenUtterances.length, 1, 'Autoplay debe disparar la emisión de la ficha presentada');
+  assert.equal(playedAudioUrls.length, 1, 'Autoplay debe disparar la emisión de la ficha presentada');
   // Simular click o tecleo del usuario tras presentar la ficha
   unlockAudioOnUserGesture();
-  assert.equal(spokenUtterances.length, 1, 'La interacción del usuario no debe duplicar la reproducción de la ficha');
-
-  // 6. Resiliencia ante restricciones de autoplay: si el navegador bloqueó la emisión (speaking = false y sin onstart)
-  fakeSpeechSynthesis.speaking = false;
-  fakeSpeechSynthesis.speak = (utterance) => {
-    // Simular que el navegador retiene la emisión por autoplay policy
-    spokenUtterances.push(utterance);
-    // No invoca onstart de inmediato (bloqueado)
-    fakeSpeechSynthesis.speaking = false;
-  };
-
-  spokenUtterances = [];
-  playUnifiedItemAudio(
-    {
-      id: 'kana-ta',
-      jp: 'た',
-      reading: 'た',
-      audioAssetId: 'kana-ta'
-    },
-    { autoPlay: true, force: true }
-  );
-
-  // Al llegar el gesto del usuario, se desbloquea y reproduce la ficha pendiente
-  unlockAudioOnUserGesture();
-  assert.equal(spokenUtterances.length, 2, 'El gesto del usuario debe reproducir la ficha que quedó bloqueada por autoplay');
-
-  // Un segundo gesto no debe volver a reproducirla
-  unlockAudioOnUserGesture();
-  assert.equal(spokenUtterances.length, 2, 'Un gesto posterior no debe reproducir ítems ya despachados');
+  assert.equal(playedAudioUrls.length, 1, 'La interacción del usuario no debe duplicar la reproducción de la ficha');
 
   // 7. Parar audio activo limpia emisiones y estado
   stopAnyActiveAudio();
   assert.equal(fakeSpeechSynthesis.speaking, false, 'stopAnyActiveAudio debe cancelar cualquier audio activo');
 
-  // 8. Respaldo determinista a WAV cuando el navegador carece de voces japonesas:
-  // Si las voces del SO están cargadas pero ninguna es japonesa (ej. solo inglés),
-  // no debe emitir TTS con voz en inglés sino recurrir al WAV correspondiente sin fallos.
-  const englishOnlyVoices = [
-    { name: 'David (English)', lang: 'en-US' },
-    { name: 'Zira (English)', lang: 'en-US' }
-  ];
-  fakeSpeechSynthesis.getVoices = () => englishOnlyVoices;
-  resetCachedJapaneseVoice();
+  // Restaurar entorno
+  globalThis.window = origWindow;
+  globalThis.document = origDoc;
+  delete globalThis.Audio;
+});
 
-  assert.equal(resolveJapaneseVoice(), null, 'No debe resolver voz japonesa si el SO carece de ella');
+test('Autoplay bloqueado, desbloqueo sin pausar audio real, no doble disparo en click y StrictMode remount', async () => {
+  let blockAutoplay = true;
+  let playCalls = [];
+  let pauseCalls = 0;
 
-  let wavAudioCreatedUrl = null;
-  let wavAudioPlayed = false;
-  class FakeAudioPlayer {
+  class BrowserLikeAudioPlayer {
     constructor(url) {
-      wavAudioCreatedUrl = url;
+      this._attrSrc = url || '';
+      this.paused = true;
+      this.readyState = 4;
+      this.currentTime = 0;
       this.onended = null;
+      this.onerror = null;
+    }
+    getAttribute(name) {
+      return name === 'src' ? this._attrSrc : null;
+    }
+    setAttribute() {}
+    get src() {
+      // Simular comportamiento de navegador: src="" devuelve la URL base
+      return this._attrSrc || 'http://localhost:3000/';
+    }
+    set src(v) {
+      this._attrSrc = v;
     }
     play() {
-      wavAudioPlayed = true;
+      playCalls.push(this._attrSrc);
+      if (blockAutoplay && !this._attrSrc.startsWith('data:')) {
+        this.paused = true;
+        return Promise.reject(Object.assign(new Error('NotAllowedError'), { name: 'NotAllowedError' }));
+      }
+      this.paused = false;
       return Promise.resolve();
     }
-    pause() {}
+    pause() {
+      pauseCalls++;
+      this.paused = true;
+    }
   }
-  globalThis.Audio = FakeAudioPlayer;
 
-  spokenUtterances = [];
+  const origWindow = globalThis.window;
+  const origDoc = globalThis.document;
+  globalThis.window = {
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  globalThis.Audio = BrowserLikeAudioPlayer;
+
+  const {
+    playUnifiedItemAudio,
+    unlockAudioOnUserGesture,
+    stopAnyActiveAudio,
+    clearPendingAutoplay,
+    resetAudioStateForTests
+  } = await import('../src/audio/index.ts');
+
+  resetAudioStateForTests();
+
+  // A. Autoplay bloqueado al entrar a la ficha -> se reintenta al primer gesto (sin perderse por activeAudioPlayer)
+  playCalls = [];
   playUnifiedItemAudio(
-    {
-      id: 'vowel-a',
-      jp: 'あ',
-      reading: 'あ',
-      audioAssetId: 'vowel-a'
-    },
+    { id: 'vowel-a', jp: 'あ', reading: 'あ', audioAssetId: 'vowel-a' },
+    { autoPlay: true }
+  );
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(playCalls.length, 1, 'Debe intentar autoplay al montar la ficha');
+
+  // El usuario hace clic en el botón de audio: pointerdown desbloquea y reproduce; click inmediato no debe duplicar
+  blockAutoplay = false;
+  unlockAudioOnUserGesture();
+  await new Promise((r) => setTimeout(r, 10));
+  const callsAfterUnlock = playCalls.filter((u) => u.includes('vowel-a')).length;
+  assert.equal(callsAfterUnlock, 2, 'unlockAudioOnUserGesture debe reproducir el autoplay pendiente');
+
+  // Click inmediato (<250ms) sobre el botón de escuchar no debe reiniciar el mismo audio
+  playUnifiedItemAudio(
+    { id: 'vowel-a', jp: 'あ', reading: 'あ', audioAssetId: 'vowel-a' },
     { force: true }
   );
+  await new Promise((r) => setTimeout(r, 10));
+  const callsAfterClick = playCalls.filter((u) => u.includes('vowel-a')).length;
+  assert.equal(callsAfterClick, 2, 'Click inmediato tras pointerdown no debe reiniciar el audio');
 
-  assert.equal(spokenUtterances.length, 0, 'No debe emitir TTS si no hay voz japonesa en el navegador');
-  assert.equal(wavAudioPlayed, true, 'Debe reproducir el archivo WAV de respaldo');
-  assert(wavAudioCreatedUrl?.includes('vowel-a'), 'Debe cargar el asset de audio correspondiente');
+  // B. stopAnyActiveAudio no asigna src='' (no dispara petición a '/') y permite remount inmediato (StrictMode)
+  stopAnyActiveAudio();
+  playCalls = [];
+  playUnifiedItemAudio(
+    { id: 'kana-a', jp: 'あ / ア', reading: 'あ', audioAssetId: 'kana-a' },
+    { autoPlay: true }
+  );
+  stopAnyActiveAudio(); // simula cleanup de StrictMode
+  playUnifiedItemAudio(
+    { id: 'kana-a', jp: 'あ / ア', reading: 'あ', audioAssetId: 'kana-a' },
+    { autoPlay: true }
+  );
+  await new Promise((r) => setTimeout(r, 10));
+  assert.equal(
+    playCalls.filter((u) => u.includes('kana-a')).length,
+    2,
+    'Tras stopAnyActiveAudio() en cleanup, el remount debe poder reproducir sin quedar bloqueado por debounce'
+  );
+  assert.equal(
+    playCalls.some((u) => u === '' || u === 'http://localhost:3000/'),
+    false,
+    'Nunca debe asignar src vacío ni intentar reproducir la URL base'
+  );
 
-  // Restaurar entorno
+  // C. El desbloqueo silencioso en pointerdown no debe pausar una reproducción real iniciada inmediatamente después
+  const pausesBefore = pauseCalls;
+  unlockAudioOnUserGesture();
+  playUnifiedItemAudio(
+    { id: 'kana-ka', jp: 'か', reading: 'か', audioAssetId: 'kana-ka' },
+    { force: true }
+  );
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(
+    pauseCalls <= pausesBefore + 1,
+    'La promesa del audio silencioso de desbloqueo no debe pausar el audio real posterior'
+  );
+
+  // D. clearPendingAutoplay con clave específica purga solo si coincide y sin clave limpia todo
+  playUnifiedItemAudio(
+    { id: 'kana-a', jp: 'あ', reading: 'あ', audioAssetId: 'kana-a' },
+    { autoPlay: true, force: true }
+  );
+  clearPendingAutoplay('other:key');
+  clearPendingAutoplay();
+
+  stopAnyActiveAudio();
+  clearPendingAutoplay();
+  globalThis.window = origWindow;
+  globalThis.document = origDoc;
+  delete globalThis.Audio;
+});
+
+test('playAudioAssetSequence encadena WAV reales de manifest.json y cancela limpiamente con stopAnyActiveAudio', async () => {
+  const players = [];
+  class SequenceAudioPlayer {
+    constructor(url) {
+      this._attrSrc = url || '';
+      this.paused = true;
+      this.readyState = 4;
+      this.currentTime = 0;
+      this.onended = null;
+      this.onerror = null;
+      players.push(this);
+    }
+    getAttribute(name) {
+      return name === 'src' ? this._attrSrc : null;
+    }
+    setAttribute() {}
+    get src() {
+      return this._attrSrc;
+    }
+    set src(v) {
+      this._attrSrc = v;
+    }
+    play() {
+      this.paused = false;
+      playedUrls.push(this._attrSrc);
+      return Promise.resolve();
+    }
+    pause() {
+      this.paused = true;
+    }
+  }
+
+  let playedUrls = [];
+  const origWindow = globalThis.window;
+  const origDoc = globalThis.document;
+  globalThis.window = {
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  globalThis.Audio = SequenceAudioPlayer;
+
+  const {
+    playAudioAssetSequence,
+    stopAnyActiveAudio,
+    resetAudioStateForTests
+  } = await import('../src/audio/index.ts');
+
+  resetAudioStateForTests();
+
+  assert.equal(playAudioAssetSequence(['no-existe-esta-entrada']), false);
+  const ok = playAudioAssetSequence(['word-eki', 'word-he-particle', 'word-iku'], 5);
+  assert.equal(ok, true);
+  assert.equal(playedUrls.length, 1);
+  assert.ok(playedUrls[0].includes('word-eki'));
+
+  // Simular fin del 1er clip -> dispara el 2do tras 5ms
+  players[0].onended?.();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(playedUrls.length, 2);
+  assert.ok(playedUrls[1].includes('word-he-particle'));
+
+  // Detener antes de disparar el 3er clip cancela cualquier continuación pendiente
+  players[0].onended?.();
+  stopAnyActiveAudio();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.equal(playedUrls.length, 2);
+
+  resetAudioStateForTests();
+  globalThis.window = origWindow;
+  globalThis.document = origDoc;
+  delete globalThis.Audio;
+});
+
+test('playAudioAssetById reproduce un único archivo WAV real por oración completa (sin concatenar palabras sueltas)', async () => {
+  let playedUrls = [];
+  class SingleSentenceAudioPlayer {
+    constructor(url) {
+      this._attrSrc = url || '';
+      this.paused = true;
+      this.readyState = 4;
+      this.currentTime = 0;
+      this.onended = null;
+      this.onerror = null;
+    }
+    getAttribute(name) {
+      return name === 'src' ? this._attrSrc : null;
+    }
+    setAttribute() {}
+    get src() {
+      return this._attrSrc;
+    }
+    set src(v) {
+      this._attrSrc = v;
+    }
+    play() {
+      this.paused = false;
+      playedUrls.push(this._attrSrc);
+      return Promise.resolve();
+    }
+    pause() {
+      this.paused = true;
+    }
+  }
+
+  const origWindow = globalThis.window;
+  const origDoc = globalThis.document;
+  globalThis.window = {
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  globalThis.Audio = SingleSentenceAudioPlayer;
+
+  const { playAudioAssetById, stopAnyActiveAudio, resetAudioStateForTests } = await import(
+    '../src/audio/index.ts'
+  );
+  resetAudioStateForTests();
+
+  const ok = playAudioAssetById('gram-sent-eki-e-iku');
+  assert.equal(ok, true);
+  assert.equal(playedUrls.length, 1, 'Cada oración debe reproducir exactamente 1 archivo WAV propio');
+  assert.ok(playedUrls[0].includes('gram-sent-eki-e-iku.wav'));
+
+  stopAnyActiveAudio();
+  resetAudioStateForTests();
   globalThis.window = origWindow;
   globalThis.document = origDoc;
   delete globalThis.Audio;

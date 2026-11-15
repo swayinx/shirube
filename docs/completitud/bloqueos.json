@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-10T16:58:06.369Z",
+  "generatedAt": "2026-11-13T01:08:46.811Z",
   "summary": {
     "closedBatchesInThisRun": [
       "Lote 1 (Kana 100 %: 104 Hiragana + 104 Katakana = 208 ítems con audio WAV)",
@@ -16,9 +16,9 @@
   "blockers": [
     {
       "id": "BLQ-01-GRAMATICA-N4-N1",
-      "area": "Capítulos gramaticales y discursivos N4–N1 y Transversal (203 de 258 capítulos editoriales sin lección dedicada)",
+      "area": "Capítulos gramaticales y discursivos N4–N1 y Transversal (197 de 258 capítulos editoriales sin lección dedicada)",
       "status": "BLOQUEADO",
-      "affectedChaptersCount": 203,
+      "affectedChaptersCount": 197,
       "reason": "El repositorio contiene el índice temático (docs/material/cobertura.json) pero no un corpus abierto CC con explicaciones gramaticales verificadas ni pares de ejemplo por subtema para los capítulos restantes de N4–N1. Por Regla 4 y 5, prohibido redactar gramática de memoria.",
       "requiredToUnblock": "Añadir docs/material/gramatica/jlpt-grammar-open.json con licencia CC BY / CC BY-SA verificada y atribución explícita."
     },
@@ -35,7 +35,7 @@
       "area": "Grabaciones humanas nativas verificadas palabra por palabra para las 988 palabras con kanji de nf01/nf02 y 2.501 kanji",
       "status": "BLOQUEADO_PARCIAL",
       "affectedItemsCount": 3489,
-      "reason": "Los 208 kana, los 60 ítems troncales, los 160 ítems de gramática/diálogos/casos y los 5 numerales sin kanji cuentan con archivo WAV en prototipo-ui/assets/audio/ (354 archivos WAV en disco = 354 IDs en src/audio/manifest.json: 5 grabaciones originales verificadas y 349 síntesis formánticas locales marcadas como \"sin revisar\"). Los 3.489 ítems con kanji de Lotes 3, 4, 5 y 7 no tienen archivo WAV individual; usan síntesis de voz japonesa del navegador (TTS) cuando está disponible.",
+      "reason": "Los 208 kana, los 60 ítems troncales, los 160 ítems de gramática/diálogos/casos y los 5 numerales sin kanji cuentan con archivo WAV en prototipo-ui/assets/audio/ (405 archivos WAV en disco = 405 IDs en src/audio/manifest.json: 5 grabaciones originales verificadas y 400 síntesis formánticas locales marcadas como \"sin revisar\"). Los 3.489 ítems con kanji de Lotes 3, 4, 5 y 7 no tienen archivo WAV individual; usan síntesis de voz japonesa del navegador (TTS) cuando está disponible.",
       "requiredToUnblock": "Incorporar grabaciones libres verificadas (ej. Lingua Libre CC BY-SA 4.0) o aprobar síntesis offline revisada para el vocabulario nf01/nf02."
     },
     {

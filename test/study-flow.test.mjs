@@ -10,14 +10,14 @@ import { itemFor, lessons } from '../src/course/catalog.ts';
 import { buildReviewQueue } from '../src/course/reviews.ts';
 import { freshSession } from '../src/course/session.ts';
 
-test('Flujo de estudio: tanda adaptativa, FSRS y reencolado Again', () => {
+test('Flujo de estudio: tanda adaptativa por micro-oleadas, FSRS y reencolado Again', () => {
   const session = freshSession();
   const firstLesson = lessons[0];
   assert.ok(firstLesson, 'Debe existir la primera lección');
 
   const deck = buildAdaptiveBatchDeck(session, firstLesson, [], { shuffleSeed: 42 });
-  // Para una lección nueva de 5 vocales: 5 teaching + 5 practice R1 + 5 practice R2 = 15 fichas
-  assert.equal(deck.length, 15, 'La tanda adaptativa completa contiene todas las fichas del paso sin truncar');
+  // Para una lección nueva de 5 vocales: 5 teaching + 15 practice (3 rondas de 5) = 20 fichas
+  assert.equal(deck.length, 20, 'La tanda adaptativa completa contiene las 3 rondas espaciadas del paso');
 
   const teachingCards = deck.filter((c) => c.phase === 'teaching');
   assert.equal(teachingCards.length, 5, 'Deben existir 5 tarjetas de primera exposición');
@@ -27,22 +27,45 @@ test('Flujo de estudio: tanda adaptativa, FSRS y reencolado Again', () => {
     'La fase teaching mantiene estrictamente el orden canónico Gojūon (a -> i -> u -> e -> o)'
   );
 
-  const practiceCards = deck.filter((c) => c.phase === 'practice');
-  assert.equal(practiceCards.length, 10, 'Deben existir 10 tarjetas de práctica (2 rondas completas de 5)');
+  // Micro-oleada 1 (máx. 3 kanas): teaching a,i,u se practican antes de enseñar e,o
+  const firstEIdx = deck.findIndex((c) => c.phase === 'teaching' && c.item.id === 'e');
+  const wave1Practice = deck.slice(0, firstEIdx).filter((c) => c.phase === 'practice');
+  assert.equal(wave1Practice.length, 6, 'Ola 1 practica sus 3 vocales (2 vueltas = 6 fichas) antes de mostrar e/o');
+  assert.notEqual(wave1Practice[0]?.item.id, 'u', 'La primera práctica de la ola no repite el último ítem enseñado');
 
-  // Comprobar que en la práctica NO se sigue el orden canónico ni su inverso (anti-inercia)
-  const round1 = practiceCards.slice(0, 5).map((c) => c.item.id);
-  assert.notDeepEqual(round1, ['a', 'i', 'u', 'e', 'o'], 'La práctica no debe seguir el orden canónico');
-  assert.notDeepEqual(round1, ['o', 'e', 'u', 'i', 'a'], 'La práctica no debe seguir el orden inverso');
-  assert.notEqual(round1[0], 'o', 'La primera tarjeta de práctica no debe repetir el último ítem de teaching');
+  const practiceCards = deck.filter((c) => c.phase === 'practice');
+  assert.equal(practiceCards.length, 15, 'Deben existir 15 tarjetas de práctica (3 rondas completas de 5)');
+
+  // En lección de palabras (lessons[1]), nunca hay > 2 tarjetas teaching consecutivas antes de practicar
+  const secondLesson = lessons[1];
+  assert.ok(secondLesson);
+  const wordDeck = buildAdaptiveBatchDeck(session, secondLesson, [], { shuffleSeed: 11 });
+  let consecutiveTeach = 0;
+  let maxConsecutiveTeach = 0;
+  for (const card of wordDeck) {
+    if (card.phase === 'teaching') {
+      consecutiveTeach += 1;
+      maxConsecutiveTeach = Math.max(maxConsecutiveTeach, consecutiveTeach);
+    } else {
+      consecutiveTeach = 0;
+    }
+  }
+  assert.ok(
+    maxConsecutiveTeach <= 2,
+    `Máximo 2 palabras nuevas enseñadas antes de practicar (obtuvo ${maxConsecutiveTeach})`
+  );
 
   // Reencolar tras fallo Again entre +3 y +5 posiciones, máximo 1 vez
-  const requeued = requeueCardAfterAgain(deck, 5, 3, 5);
-  assert.equal(requeued.length, 16);
+  const firstPracIdx = deck.findIndex((c) => c.phase === 'practice');
+  const requeued = requeueCardAfterAgain(deck, firstPracIdx, 3, 5);
+  assert.equal(requeued.length, 21);
   const retryIdx = requeued.findIndex((c) => (c.requeuedCount ?? 0) >= 1);
-  assert.ok(retryIdx >= 8 && retryIdx <= 11, 'La ficha reencolada se inserta entre +3 y +5 posiciones');
+  assert.ok(
+    retryIdx >= firstPracIdx + 3 && retryIdx <= firstPracIdx + 6,
+    'La ficha reencolada se inserta entre +3 y +5 posiciones'
+  );
   const requeuedAgain = requeueCardAfterAgain(requeued, retryIdx, 3, 5);
-  assert.equal(requeuedAgain.length, 16, 'Una misma ficha no se reencola más de 1 vez');
+  assert.equal(requeuedAgain.length, 21, 'Una misma ficha no se reencola más de 1 vez');
 });
 
 test('Cola FSRS incluye ítems de lecciones base y generadas sin duplicar vocales', () => {
@@ -173,17 +196,20 @@ test('evaluateBlockAssurance y buildContinuationRoundCards soportan bucle contin
   const firstLesson = lessons[0];
   assert.ok(firstLesson);
 
-  // Intentos parciales: solo 2 ítems con aciertos
+  // Intentos parciales: 'a' con 3 aciertos limpios y 2 modalidades; 'i' con 3 aciertos en UNA sola modalidad (no basta)
   const partialAttempts = [
-    { itemId: 'a', correct: true, assisted: false, correction: false },
-    { itemId: 'a', correct: true, assisted: false, correction: false },
-    { itemId: 'i', correct: true, assisted: false, correction: false },
-    { itemId: 'u', correct: false, assisted: false, correction: false }
+    { itemId: 'a', correct: true, assisted: false, correction: false, exerciseType: 'P4' },
+    { itemId: 'a', correct: true, assisted: false, correction: false, exerciseType: 'P2' },
+    { itemId: 'a', correct: true, assisted: false, correction: false, exerciseType: 'P4' },
+    { itemId: 'i', correct: true, assisted: false, correction: false, exerciseType: 'P4' },
+    { itemId: 'i', correct: true, assisted: false, correction: false, exerciseType: 'P4' },
+    { itemId: 'i', correct: true, assisted: false, correction: false, exerciseType: 'P4' },
+    { itemId: 'u', correct: false, assisted: false, correction: false, exerciseType: 'P4' }
   ];
 
   const assurancePartial = evaluateBlockAssurance(partialAttempts, firstLesson.itemIds);
   assert.equal(assurancePartial.isBlockAssured, false);
-  assert.equal(assurancePartial.assuredCount, 1); // solo 'a' tiene >= 2 aciertos limpios y último OK
+  assert.equal(assurancePartial.assuredCount, 1); // solo 'a' tiene >= 3 limpios y >= 2 modalidades
   assert.ok(assurancePartial.pendingItemIds.includes('i'));
   assert.ok(assurancePartial.pendingItemIds.includes('u'));
   assert.ok(assurancePartial.pendingItemIds.includes('e'));
@@ -200,22 +226,39 @@ test('evaluateBlockAssurance y buildContinuationRoundCards soportan bucle contin
   assert.ok(contRound.length >= 4, 'La ronda de continuación mantiene al menos 4 fichas');
   assert.notEqual(contRound[0]?.item.id, 'a', 'No colisiona con el último ítem jugado');
 
-  // Intentos completos: todas las 5 vocales aseguradas
-  const fullAttempts = [
-    ...partialAttempts,
-    { itemId: 'i', correct: true, assisted: false, correction: false },
-    { itemId: 'u', correct: true, assisted: false, correction: false },
-    { itemId: 'u', correct: true, assisted: false, correction: false },
-    { itemId: 'e', correct: true, assisted: false, correction: false },
-    { itemId: 'e', correct: true, assisted: false, correction: false },
-    { itemId: 'o', correct: true, assisted: false, correction: false },
-    { itemId: 'o', correct: true, assisted: false, correction: false }
-  ];
+  // Intentos completos: todas las 5 vocales aseguradas con 3 aciertos limpios y >= 2 modalidades
+  const fullAttempts = firstLesson.itemIds.flatMap((id) => [
+    { itemId: id, correct: true, assisted: false, correction: false, exerciseType: 'P4' },
+    { itemId: id, correct: true, assisted: false, correction: false, exerciseType: 'P2' },
+    { itemId: id, correct: true, assisted: false, correction: false, exerciseType: 'P4' }
+  ]);
 
   const assuranceFull = evaluateBlockAssurance(fullAttempts, firstLesson.itemIds);
   assert.equal(assuranceFull.isBlockAssured, true);
   assert.equal(assuranceFull.assuredCount, 5);
   assert.equal(assuranceFull.pendingItemIds.length, 0);
+});
+
+test('buildAdaptiveBatchDeck intercala puentes acumulativos de bloques previos sin depender de vencimientos FSRS', () => {
+  const baseSession = freshSession();
+  const secondLesson = lessons[1];
+  const firstLesson = lessons[0];
+  assert.ok(firstLesson && secondLesson);
+
+  const sessionWithPrior = {
+    ...baseSession,
+    completedLessonIds: [firstLesson.id]
+  };
+  const deck = buildAdaptiveBatchDeck(sessionWithPrior, secondLesson, [], {
+    exposedItemIds: Object.fromEntries(firstLesson.itemIds.map((id) => [id, true])),
+    shuffleSeed: 7
+  });
+
+  const bridgeCards = deck.filter((c) => c.phase === 'review' && c.lessonId === firstLesson.id);
+  assert.ok(
+    bridgeCards.length >= 2 && bridgeCards.length <= 3,
+    `Debe intercalar 2-3 tarjetas puente de la lección previa incluso sin repasos vencidos (obtuvo ${bridgeCards.length})`
+  );
 });
 
 test('Al pulsar Salir (exit_midway), si el bloque cumplió los requisitos se consolida y avanza paso', () => {

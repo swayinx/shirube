@@ -110,6 +110,8 @@ export interface Item {
   audioAssetId?: string;
   strokes?: string[];
   strokeHint?: string;
+  phoneticTipEs?: string;
+  orthographyWarnings?: Array<{ wrongCandidate: string; messageEs: string }>;
   // Metadatos de completitud y procedencia (Parte 1.2 y Parte 2.3)
   kanaCategory?: KanaCategory;
   acceptedRomaji?: string[];
@@ -844,6 +846,7 @@ export const vowels: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-1-sonidos-vocalicos',
+    phoneticTipEs: 'Vocal /a/ abierta, breve y limpia con la boca relajada, igual que la «a» de «ala» pero sin alargarla.',
     mnemonic: 'Trazo horizontal superior, eje vertical curvo y lazo amplio inferior que envuelve la base.',
     grammarNote: 'Primera vocal del silabario japonés. Sonido claro y abierto como en español.',
     contrastNote: 'No confundir con お (o): あ tiene el cruce separado del bucle; お une el trazo vertical con el lazo y lleva un punto a la derecha.',
@@ -863,6 +866,7 @@ export const vowels: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-1-sonidos-vocalicos',
+    phoneticTipEs: 'Vocal /i/ alta y tensa hacia adelante, breve y constante; si se duplica (いい) dura exactamente dos pulsos.',
     mnemonic: 'Dos trazos verticales paralelos: el izquierdo más largo con gancho, el derecho más corto.',
     grammarNote: 'Vocal «i» clara. Al final de palabras puede indicar un adjetivo descriptivo (como en あおい).',
     contrastNote: 'Si aparece duplicada (いい) dura el doble y cambia el significado: いえ (casa) frente a いいえ (no).',
@@ -882,6 +886,7 @@ export const vowels: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-1-sonidos-vocalicos',
+    phoneticTipEs: 'Vocal /ɯ/ cerrada pero con labios planos y relajados, sin redondear ni proyectar la boca hacia adelante.',
     mnemonic: 'Tilde superior inclinada y arco envolvente que desciende hacia la izquierda.',
     grammarNote: 'Vocal «u» relajada: pronúnciala suave sin redondear ni proyectar los labios hacia afuera.',
     contrastNote: 'Labios suaves y relajados, no fruncidos como en español.',
@@ -901,6 +906,7 @@ export const vowels: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-1-sonidos-vocalicos',
+    phoneticTipEs: 'Vocal /e/ media y nítida, similar a la «e» de «mesa», sin deslizar el sonido al terminar.',
     mnemonic: 'Tilde superior y un solo trazo continuo en zigzag suave que reposa en una base horizontal.',
     grammarNote: 'Vocal «e» nítida. Forma palabras esenciales como いえ (casa) y うえ (arriba).',
     contrastNote: 'Solo tiene 2 trazos: la tilde superior y toda la figura inferior de una sola vez sin levantar el lápiz.',
@@ -920,6 +926,7 @@ export const vowels: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-1-sonidos-vocalicos',
+    phoneticTipEs: 'Vocal /o/ limpia con labios suavemente redondeados desde el principio y timbre estable sin cerrarse en «u».',
     mnemonic: 'Cruz superior, descenso vertical que gira en un gran lazo continuo y tilde lateral a la derecha.',
     grammarNote: 'Vocal «o» redonda. Cierra las 5 vocales base (あ・い・う・え・お). Con ellas ya formas palabras completas.',
     contrastNote: 'Distingue お (o) de あ (a): お tiene un punto flotante a la derecha y su vertical no se separa del bucle.',
@@ -944,7 +951,9 @@ export const vowelWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-2-palabras-vocalicas',
+    phoneticTipEs: 'Dos moras claras a-o: mantén cada vocal con igual duración sin fundirlas en un diptongo apretado.',
     mnemonic: 'Une あ (a) + お (o) = あお (ao): sustantivo que nombra el color azul.',
+    strokeHint: 'Enlace horizontal: traza あ (3 trazos) seguido de お con su punto lateral a la derecha.',
     grammarNote: 'Sustantivo: nombra el color azul en sí mismo.',
     contrastNote: 'Contraste: あお es el sustantivo («el azul»). Para describir un objeto se usa el adjetivo あおい («azul», como en あおい いえ = casa azul).',
     moraBreakdown: 'あ (a) + お (o) = 2 sonidos · 100 % vocales ya vistas',
@@ -962,7 +971,9 @@ export const vowelWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-2-palabras-vocalicas',
+    phoneticTipEs: 'Tres moras a-o-i: articula la «i» final limpia y firme con tono descendente tras お.',
     mnemonic: 'Al sustantivo あお (ao) le añades -い al final para convertirlo en adjetivo: あおい (azul).',
+    strokeHint: 'Igual que あお añadiendo い al final (deja aire entre sus dos trazos).',
     grammarNote: 'Adjetivo en -い: se coloca directamente delante de un sustantivo para describirlo (ej. あおい いえ = casa azul).',
     contrastNote: 'Contraste directo: あお (sustantivo «el color azul») frente a あおい (adjetivo «azul» para describir algo, como あおい いえ).',
     moraBreakdown: 'あ (a) + お (o) + い (i) = 3 sonidos · 100 % vocales ya vistas',
@@ -980,7 +991,9 @@ export const vowelWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-2-palabras-vocalicas',
+    phoneticTipEs: 'Dos moras i-e: solo 1 pulso para la «i» inicial, seguida de «e» clara.',
     mnemonic: 'い (i) + え (e) = いえ (ie): casa o vivienda.',
+    strokeHint: 'Traza い con ambos trazos equilibrados y え con su tilde superior centrada.',
     grammarNote: 'Sustantivo: significa «casa» u «hogar». Puedes describirla colocando delante un adjetivo: あおい いえ (casa azul).',
     contrastNote: 'Duración de la «i»: con una sola es いえ (casa, corta); con dos es いいえ (no, larga).',
     moraBreakdown: 'い (i) + え (e) = 2 sonidos · 100 % vocales ya vistas',
@@ -998,7 +1011,9 @@ export const vowelWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-2-palabras-vocalicas',
+    phoneticTipEs: 'Tres moras i-i-e: sostén la «i» exactamente el doble de tiempo que en いえ antes de pasar a «e».',
     mnemonic: 'い (i) + い (i) + え (e) = いいえ (iie): «no» o respuesta cortés.',
+    strokeHint: 'Dos い completas e idénticas en altura antes de え.',
     grammarNote: 'Significa «no». La «i» se pronuncia con doble duración antes de «e».',
     contrastNote: 'Contraste claro: いえ (ie = casa) vs いいえ (i-i-e = no). En teclado escribe "iie".',
     moraBreakdown: 'い (i) + い (i) + え (e) = 3 sonidos (vocal larga)',
@@ -1016,7 +1031,9 @@ export const vowelWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-2-palabras-vocalicas',
+    phoneticTipEs: 'Dos moras u-e: labios planos en う pasando sin fricción hacia la «e» media.',
     mnemonic: 'う (u) + え (e) = うえ (ue): «arriba» o «encima».',
+    strokeHint: 'う primero (tilde + arco envolvente) seguido de え.',
     grammarNote: 'Sustantivo de ubicación: significa «la parte de arriba» o «encima».',
     contrastNote: 'Comienza con う: うえ (arriba) frente a いえ (casa).',
     moraBreakdown: 'う (u) + え (e) = 2 sonidos · 100 % vocales ya vistas',
@@ -1034,7 +1051,9 @@ export const vowelWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f01-vocales',
     subunitId: 'part-f01-2-palabras-vocalicas',
+    phoneticTipEs: 'Dos moras a-i con descenso tonal inicial (A-i) y un pulso por cada vocal.',
     mnemonic: 'Une las dos primeras vocales del japonés: あ (a) + い (i) = あい (ai, «amor / afecto»).',
+    strokeHint: 'Traza あ equilibrando su bucle y remata con los dos trazos curvos de い.',
     grammarNote: 'Sustantivo de 2 moras. Aunque suena parecido a un diptongo español, en japonés あ e い conservan cada una su pulso completo.',
     contrastNote: 'No confundir con あおい (aoi, 3 moras = «azul»): あい no lleva お en medio.',
     moraBreakdown: 'あ (a) + い (i) = 2 moras · 100 % vocales de F01·A',
@@ -1059,6 +1078,7 @@ export const kRow: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-1-sonidos-k',
+    phoneticTipEs: 'Consonante oclusiva sorda /k/ limpia más vocal abierta /a/: golpe seco de lengua atrás del paladar.',
     mnemonic: 'Ángulo firme con trazo vertical que cruza y tilde corta a la derecha.',
     grammarNote: 'Mora «ka». Además de formar palabras como かく (escribir), al final de una oración funciona como el signo de interrogación hablado del japonés (〜か).',
     contrastNote: 'Se parece a 力 (fuerza), pero en hiragana か siempre lleva el tercer trazo corto a la derecha.',
@@ -1077,6 +1097,7 @@ export const kRow: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-1-sonidos-k',
+    phoneticTipEs: 'Combina /k/ + /i/ manteniendo contacto suave en el paladar; no suena como «qui» aspirado.',
     mnemonic: 'Dos barras horizontales cruzadas por una diagonal y base curva como una llave («key»).',
     grammarNote: 'Aparece en sustantivos clave como えき (estación) y あき (otoño), en el verbo きく (escuchar) y en el adjetivo おおきい (grande).',
     contrastNote: 'En fuentes impresas la curva inferior a veces se une, pero al escribir a mano son 4 trazos con la base separada.',
@@ -1095,6 +1116,7 @@ export const kRow: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-1-sonidos-k',
+    phoneticTipEs: 'Combina /k/ + /ɯ/ con labios planos; entre consonantes sordas a veces la vocal queda muy susurrada.',
     mnemonic: 'Un único trazo en ángulo abierto hacia la derecha, como el pico de un ave que canta «ku».',
     grammarNote: 'Terminación de numerosos verbos en forma de diccionario: いく (ir), かく (escribir), きく (escuchar).',
     contrastNote: 'Es el carácter más rápido de trazar: un solo movimiento con vértice limpio a la izquierda.',
@@ -1113,6 +1135,7 @@ export const kRow: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-1-sonidos-k',
+    phoneticTipEs: 'Combina /k/ + /e/ limpia y constante, exactamente un pulso de duración.',
     mnemonic: 'Vertical izquierdo con gancho y cruz derecha que desciende curvándose hacia la izquierda.',
     grammarNote: 'Mora «ke», esencial en palabras cotidianas y expresiones de tiempo.',
     contrastNote: 'No confundir con い (i): け añade la barra horizontal que es cruzada por el tercer trazo.',
@@ -1131,6 +1154,7 @@ export const kRow: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-1-sonidos-k',
+    phoneticTipEs: 'Combina /k/ + /o/ breve y redondeada sin estirar la vocal final.',
     mnemonic: 'Dos trazos horizontales redondeados que enmarcan un espacio central.',
     grammarNote: 'Raíz de la serie demostrativa de cercanía («cerca de mí»): ここ (aquí) y これ (esto).',
     contrastNote: 'Mantén los dos trazos horizontales; si los inclinas verticalmente parecerá い (i).',
@@ -1154,7 +1178,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Dos moras e-ki con acento descendente inicial (E-ki): «k» limpia sin aspereza.',
     mnemonic: 'え (e, de F01) + き (ki, de F02) = えき (eki, «estación de tren»).',
+    strokeHint: 'Traza え en 2 movimientos y き con sus dos barras superiores más curva inferior.',
     grammarNote: 'Sustantivo de lugar de altísima frecuencia en Japón. Con lo que ya sabes puedes describirla: あおい えき («estación azul»).',
     contrastNote: 'No confundir えき (eki = «estación», empieza con え) con あき (aki = «otoño», empieza con あ).',
     moraBreakdown: 'え (e · F01) + き (ki · F02) = 2 moras',
@@ -1178,7 +1204,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Dos moras ko-ko breves y parejas, sin estirar la segunda «o».',
     mnemonic: 'Duplica こ (ko): ここ (koko = «aquí, este lugar donde estoy»).',
+    strokeHint: 'Dos こ horizontales equilibradas de igual anchura.',
     grammarNote: 'Demostrativo de lugar cercano al hablante (serie こ-).',
     contrastNote: 'En japonés la raíz こ- siempre indica cercanía a quien habla: ここ (aquí), これ (esto).',
     moraBreakdown: 'こ (ko · F02) + こ (ko · F02) = 2 moras',
@@ -1196,7 +1224,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Dos moras i-ku con «u» breve y labios planos al final.',
     mnemonic: 'い (i, de F01) + く (ku, de F02) = いく (iku, «ir»).',
+    strokeHint: 'Traza い con aire central y remata con un solo trazo angular en く.',
     grammarNote: 'Verbo en forma de diccionario (termina en sonido -u, en este caso く). En japonés el verbo SIEMPRE cierra la frase al final: ここ、いく («ir aquí»).',
     contrastNote: 'Trío verbal de la fila K: いく (iku = «ir»), かく (kaku = «escribir»), きく (kiku = «escuchar»).',
     moraBreakdown: 'い (i · F01) + く (ku · F02) = 2 moras',
@@ -1220,7 +1250,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Dos moras ka-ku claras y nítidas, sin aspirar en exceso la k.',
     mnemonic: 'か (ka) + く (ku) = かく (kaku, «escribir»).',
+    strokeHint: 'Equilibra los 3 trazos de か con el vértice izquierdo de く.',
     grammarNote: 'Verbo de acción en forma de diccionario (-く).',
     contrastNote: 'Compara かく (kaku = «escribir», empieza con か) con きく (kiku = «escuchar», empieza con き).',
     moraBreakdown: 'か (ka · F02) + く (ku · F02) = 2 moras',
@@ -1244,7 +1276,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Dos moras ki-ku con «i» breve entre dos consonantes sordas /k/.',
     mnemonic: 'き (ki) + く (ku) = きく (kiku, «escuchar / preguntar»).',
+    strokeHint: 'き completo (4 trazos manuscritos) seguido de く simple.',
     grammarNote: 'Verbo polivalente: significa tanto «escuchar» (p. ej. こえ、きく «escuchar una voz») como «preguntar».',
     contrastNote: 'No confundir きく (kiku = «escuchar») con かく (kaku = «escribir») ni いく (iku = «ir»).',
     moraBreakdown: 'き (ki · F02) + く (ku · F02) = 2 moras',
@@ -1268,7 +1302,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Dos moras ko-e con descenso suave en え (KO-e).',
     mnemonic: 'こ (ko, de F02) + え (e, de F01) = こえ (koe, «voz»).',
+    strokeHint: 'Dos arcos horizontales de こ y la forma en Z con base de え.',
     grammarNote: 'Sustantivo que designa la voz humana. Se combina naturalmente con el verbo きく (escuchar) y el adjetivo おおきい (grande/fuerte).',
     contrastNote: 'No confundir こえ (koe = «voz») con ここ (koko = «aquí»).',
     moraBreakdown: 'こ (ko · F02) + え (e · F01) = 2 moras',
@@ -1292,7 +1328,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Dos moras a-ki con acento alto inicial (A-ki).',
     mnemonic: 'あ (a, de F01) + き (ki, de F02) = あき (aki, «otoño»).',
+    strokeHint: 'あ amplio a la izquierda y き con sus barras cruzadas.',
     grammarNote: 'Sustantivo estacional de 2 moras.',
     contrastNote: 'Distingue la vocal inicial: あき (aki = «otoño») frente a えき (eki = «estación de tren»).',
     moraBreakdown: 'あ (a · F01) + き (ki · F02) = 2 moras',
@@ -1316,7 +1354,9 @@ export const kWords: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f02-fila-k',
     subunitId: 'part-f02-2-palabras-k',
+    phoneticTipEs: 'Cuatro moras o-o-ki-i: alarga la «o» inicial dos pulsos completos antes de subír a き y rematar en い.',
     mnemonic: 'おお (oo, vocal larga de 2 moras) + き (ki) + い (i, marca de adjetivo) = おおきい (ookii, «grande»).',
+    strokeHint: 'Escribe DOS お idénticas con su punto derecho, más き e い.',
     grammarNote: 'Segundo adjetivo en -い que aprendes (junto con あおい). Igual que あおい, se coloca directamente delante del sustantivo: おおきい いえ («casa grande»), おおきい えき («estación grande»), おおきい こえ («voz fuerte»).',
     contrastNote: 'Empieza con DOS お seguidas (おおきい, 4 moras en total). En teclado escribe "ookii".',
     moraBreakdown: 'お (o) + お (o) + き (ki) + い (i) = 4 moras · 100 % F01 + F02',
@@ -1343,10 +1383,19 @@ export const f03ParticleBridgeItems: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f03-particulas-y-puente',
     subunitId: 'part-f03-1-particulas-nucleares',
+    phoneticTipEs: 'Como partícula se pronuncia siempre «wa» suave (como わ), enlazada al sustantivo anterior sin pausa larga.',
     mnemonic: 'Se escribe con el kana は (ha), pero cuando funciona como partícula de tema SIEMPRE se pronuncia «wa».',
+    strokeHint: 'Igual que la sílaba は: poste izquierdo + barra + caída vertical con lazo cerrado.',
     grammarNote: 'Partícula de tema: señala de qué estás hablando («En cuanto a X...»). Ejemplo con palabras de F02: ここは えき («En cuanto a aquí, [es] la estación»).',
     contrastNote: 'Como sílaba dentro de una palabra suena «ha» (como en はい hai), pero como partícula pegada detrás de un sustantivo suena «wa». En teclado japonés siempre se escribe "ha".',
     moraBreakdown: 'は (escrito ha · pronunciado wa como partícula)',
+    orthographyWarnings: [
+      {
+        wrongCandidate: 'わ',
+        messageEs:
+          'Suena «wa», pero como partícula de tema se escribe siempre は (en teclado: "ha"). わ se reserva para palabras como わたし.'
+      }
+    ],
     contextSentence: 'ここは えき。',
     contextTranslation: 'Aquí [es] la estación.'
   },
@@ -1361,10 +1410,19 @@ export const f03ParticleBridgeItems: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f03-particulas-y-puente',
     subunitId: 'part-f03-1-particulas-nucleares',
+    phoneticTipEs: 'Se pronuncia prácticamente como una vocal «o» limpia tras el sustantivo; conserva 1 mora rítmica completa.',
     mnemonic: 'Carácter exclusivo para marcar el objeto directo sobre el que recae la acción del verbo.',
+    strokeHint: 'Barra horizontal superior, línea en «h» con caída y gran arco inferior envolvente (3 trazos).',
     grammarNote: 'Se coloca justo detrás de lo que escuchas o escribes, y antes del verbo: こえを きく («escuchar la voz»), あいを かく («escribir amor»).',
     contrastNote: 'Suena exactamente igual que la vocal お («o»), pero en el teclado se escribe "wo" para obtener を.',
     moraBreakdown: 'Sustantivo + を + Verbo (こえを きく)',
+    orthographyWarnings: [
+      {
+        wrongCandidate: 'お',
+        messageEs:
+          'Suena «o», pero como partícula de objeto directo se escribe siempre を (en teclado: "wo"). お es la vocal común.'
+      }
+    ],
     contextSentence: 'こえを きく。',
     contextTranslation: 'Escuchar la voz. (Une こえ + を + きく, ya aprendidos en F02).'
   },
@@ -1379,10 +1437,19 @@ export const f03ParticleBridgeItems: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f03-particulas-y-puente',
     subunitId: 'part-f03-1-particulas-nucleares',
+    phoneticTipEs: 'Como partícula de dirección se pronuncia siempre «e» pura (igual que え), aunque se escriba へ.',
     mnemonic: 'Un solo trazo en forma de flecha o colina que apunta hacia tu destino.',
+    strokeHint: '1 solo trazo inclinado ascendente breve y caída larga hacia la derecha.',
     grammarNote: 'Marca la dirección hacia donde vas con el verbo いく (ir): えきへ いく («ir hacia la estación»), いえへ いく («ir a casa»).',
     contrastNote: 'Como sílaba es «he», pero como partícula de dirección se pronuncia «e». En teclado escribe "he".',
     moraBreakdown: 'Destino + へ + いく (えきへ いく)',
+    orthographyWarnings: [
+      {
+        wrongCandidate: 'え',
+        messageEs:
+          'Suena «e», pero como partícula de dirección se escribe siempre へ (en teclado: "he"). え es la vocal común.'
+      }
+    ],
     contextSentence: 'えきへ いく。 いえへ いく。',
     contextTranslation: 'Ir a la estación. Ir a casa. (Conecta いえ y えき con いく mediante へ).'
   },
@@ -1397,7 +1464,9 @@ export const f03ParticleBridgeItems: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f03-particulas-y-puente',
     subunitId: 'part-f03-1-particulas-nucleares',
+    phoneticTipEs: 'Una mora /no/ breve y nasalizada suave, formando bloque rítmico con el sustantivo precedente.',
     mnemonic: 'Un lazo redondo continuo que enlaza dos sustantivos.',
+    strokeHint: '1 único trazo continuo que baja en diagonal y cierra en curva circular.',
     grammarNote: 'Conecta dos sustantivos (N1 の N2): いえの うえ («encima de la casa»), えきの ここ («aquí en la estación»). ¡Por eso el sustantivo あお necesita の (あおの いえ), mientras que el adjetivo あおい NO lleva の (あおい いえ)!',
     contrastNote: 'Regla de oro: Adjetivo -い + Sustantivo va SIN の (あおい いえ). Sustantivo + Sustantivo va CON の (いえの うえ).',
     moraBreakdown: 'Sustantivo 1 + の + Sustantivo 2 (いえの うえ)',
@@ -1415,7 +1484,9 @@ export const f03ParticleBridgeItems: Item[] = withForm([
     stage: 'Fundamentos',
     unitId: 'unit-f03-particulas-y-puente',
     subunitId: 'part-f03-1-particulas-nucleares',
+    phoneticTipEs: 'La «u» de す final suele ensordecerse en habla natural («des»), manteniendo el cierre suave.',
     mnemonic: 'で (de) + す (su) = です (desu, pronunciado «des» suave): cierra cualquier oración afirmativa con cortesía.',
+    strokeHint: 'で (trazo curvo único de て + dakuten) seguido de す con su bucle vertical.',
     grammarNote: 'Colocado al final de una oración nominal o de adjetivo en -い afirma con cortesía: ここは えきです («Aquí es la estación»), あおい いえです («Es una casa azul»).',
     contrastNote: 'Si añades か al final (ですか) conviertes la afirmación en pregunta cortés: ここは えきですか («¿Aquí es la estación?»).',
     moraBreakdown: 'A は B です (ここは えきです)',
@@ -3067,6 +3138,74 @@ export const baseCatalogLessons: Lesson[] = RAW_BASE_LESSONS.map((lesson) => ({
 
 const itemByIdForTasks = new Map<string, Item>(items.map((item) => [item.id, item]));
 
+const FUNDAMENTOS_LESSON_COVER_MAP: Record<string, string> = {
+  'lesson-f01-kana-hira-s-t': 'thematic.batch.hiragana.s-row',
+  'lesson-f01-kana-hira-t': 'thematic.batch.hiragana.t-row',
+  'lesson-f01-kana-hira-n': 'thematic.batch.hiragana.n-row',
+  'lesson-f01-kana-hira-h': 'thematic.batch.hiragana.h-row',
+  'lesson-f01-kana-hira-m': 'thematic.batch.hiragana.m-row',
+  'lesson-f01-kana-hira-r': 'thematic.batch.hiragana.r-row',
+  'lesson-f01-kana-hira-y-w-n': 'thematic.batch.hiragana.y-row',
+  'lesson-f03-kana-hira-g': 'thematic.batch.hiragana.g-row',
+  'lesson-f03-kana-hira-z': 'thematic.batch.hiragana.z-row',
+  'lesson-f03-kana-hira-d': 'thematic.batch.hiragana.d-row',
+  'lesson-f03-kana-hira-b': 'thematic.batch.hiragana.b-row',
+  'lesson-f03-kana-hira-p': 'thematic.batch.hiragana.p-row',
+  'lesson-f04-kana-hira-yoon-1': 'thematic.batch.yoon.f06-1',
+  'lesson-f04-kana-hira-yoon-2': 'thematic.batch.yoon.f06-2',
+  'lesson-f04-kana-hira-yoon-3': 'thematic.batch.yoon.f06-3',
+  'lesson-f04-kana-hira-yoon-4': 'thematic.batch.yoon.f06-4',
+  'lesson-f04-kana-hira-yoon-5': 'thematic.batch.yoon.f06-5',
+  'lesson-f04-kana-hira-yoon-6': 'thematic.batch.yoon.f06-6',
+  'lesson-f02-kana-kata-vocales': 'thematic.batch.katakana.vowels-row',
+  'lesson-f02-kana-kata-k': 'thematic.batch.katakana.k-row',
+  'lesson-f02-kana-kata-s': 'thematic.batch.katakana.s-row',
+  'lesson-f02-kana-kata-t': 'thematic.batch.katakana.t-row',
+  'lesson-f02-kana-kata-n': 'thematic.batch.katakana.n-row',
+  'lesson-f02-kana-kata-h': 'thematic.batch.katakana.h-row',
+  'lesson-f02-kana-kata-m': 'thematic.batch.katakana.m-row',
+  'lesson-f02-kana-kata-r': 'thematic.batch.katakana.r-row',
+  'lesson-f02-kana-kata-y-w-n': 'thematic.batch.katakana.w-n-row',
+  'lesson-f03-kana-kata-g': 'thematic.batch.katakana.k-application',
+  'lesson-f03-kana-kata-z': 'thematic.batch.katakana.z-row',
+  'lesson-f03-kana-kata-d': 'thematic.batch.katakana.t-application',
+  'lesson-f03-kana-kata-b': 'thematic.batch.katakana.h-application',
+  'lesson-f03-kana-kata-p': 'thematic.batch.katakana.y-row',
+  'lesson-f04-kana-kata-yoon-1': 'thematic.ud.fund.hiragana.yoon-f06-1',
+  'lesson-f04-kana-kata-yoon-2': 'thematic.ud.fund.hiragana.yoon-f06-2',
+  'lesson-f04-kana-kata-yoon-3': 'thematic.ud.fund.hiragana.yoon-f06-3',
+  'lesson-f04-kana-kata-yoon-4': 'thematic.ud.fund.hiragana.yoon-f06-4',
+  'lesson-f04-kana-kata-yoon-5': 'thematic.ud.fund.hiragana.yoon-f06-5',
+  'lesson-f04-kana-kata-yoon-6': 'thematic.ud.fund.hiragana.yoon-f06-6',
+  'lesson-f05-numeros-1-5': 'thematic.batch.fund.f05-numeros-1-5',
+  'lesson-f05-numeros-6-10': 'thematic.batch.fund.f05-numeros-6-10',
+  'lesson-f06-contadores-tsu': 'thematic.batch.fund.f06-contadores-tsu',
+  'lesson-f07-katakana-viaje': 'thematic.batch.fund.f07-katakana-viaje',
+  'lesson-f08-vocales-largas-sokuon': 'thematic.batch.fund.f08-vocales-largas-sokuon',
+  'lesson-f09-saludos-diarios': 'thematic.batch.fund.f09-saludos-diarios',
+  'lesson-f10-dialogos-casos-fundamentos': 'thematic.batch.fund.f10-dialogos-casos',
+  'lesson-f01-tres-escrituras': 'thematic.batch.fund.f01-tres-escrituras',
+  'lesson-f04-contraste-katakana': 'thematic.batch.fund.f04-contraste-katakana',
+  'lesson-f13-katakana-extendido': 'thematic.batch.fund.f13-katakana-extendido',
+  'lesson-f11-puntuacion-ortografia': 'thematic.batch.fund.f11-puntuacion',
+  'lesson-f12-homofonia-particulas': 'thematic.batch.fund.f12-homofonia',
+  'lesson-f15-kanji-estructura-rendaku': 'thematic.batch.fund.f15-kanji-estructura',
+  'lesson-f08-fonologia-ensordecimiento-r-n': 'thematic.batch.fund.f08-fonologia',
+  'lesson-f10-acento-tonal-pares': 'thematic.batch.fund.f10-acento-tonal',
+  'lesson-f14-romanizacion-ime': 'thematic.batch.fund.f14-romanizacion-ime',
+  'lesson-f18-orden-diccionario-busqueda': 'thematic.batch.fund.f18-orden-diccionario'
+};
+
+const GENERATED_UNIT_COVER_MAP: Record<string, string> = {
+  'Fundamentos:kana-hira-basico': 'thematic.ud.fund.hiragana.s',
+  'Fundamentos:kana-hira-dakuten-yoon': 'thematic.ud.fund.hiragana.yoon-f06-1',
+  'Fundamentos:kana-kata-basico': 'thematic.ud.fund.katakana.vowels',
+  'Fundamentos:kana-kata-dakuten-yoon': 'thematic.ud.fund.katakana.w-n',
+  'Fundamentos:lote-6-gramatica-y-uso': 'thematic.ud.fund.lote-6',
+  'Fundamentos:ortografia-fonologia-referencia': 'thematic.ud.fund.gramatica-avanzada',
+  'Fundamentos:dialogos-y-casos': 'thematic.ud.fund.dialogos-casos'
+};
+
 const GENERATED_BATCH_LESSONS: Lesson[] = (
   completenessBatchesData as unknown as {
     lessons: Array<{
@@ -3145,7 +3284,7 @@ const GENERATED_BATCH_LESSONS: Lesson[] = (
     goal: raw.summary,
     realUse: raw.summary,
     editorialRefs: [raw.chapterId],
-    coverId: 'thematic.demo.vowels',
+    coverId: FUNDAMENTOS_LESSON_COVER_MAP[raw.id] ?? 'thematic.demo.vowels',
     coverAlt: raw.title,
     coverCaption: raw.summary,
     coverTone: 'accent' as const,
@@ -3579,6 +3718,7 @@ const GENERATED_UNIT_TITLES: Record<string, string> = {
   'Fundamentos:kana-kata-basico': 'Silabario Katakana básico completo (46 moras gojūon de ア a ン)',
   'Fundamentos:kana-kata-dakuten-yoon': 'Katakana sonorizado (dakuten / handakuten) y combinaciones yōon',
   'Fundamentos:lote-6-gramatica-y-uso': 'Números (1–10), contadores (-tsu), préstamos en katakana, vocales largas/sokuon y saludos',
+  'Fundamentos:ortografia-fonologia-referencia': 'Tres escrituras, fonología, acento tonal, katakana extendido, IME y diccionarios (F.01–F.20)',
   'Fundamentos:dialogos-y-casos': 'Diálogos iniciales y casos de lectura contextual (Fundamentos)',
   'N5:lote-6-gramatica-y-uso': 'Gramática, partículas, existencia, adjetivos, conjugaciones (-masu/-te), tiempo y diálogos N5',
   'N5:dialogos-y-casos': 'Lectura comprensiva de avisos, horarios y casos cotidianos (N5)',
@@ -3613,6 +3753,24 @@ function classifyGeneratedUnitSubkey(lesson: Lesson): string {
     lesson.id === 'lesson-n1-05-lectura-sintesis-registro'
   ) {
     return `${lesson.stage}:dialogos-y-casos`;
+  }
+  if (
+    lesson.stage === 'Fundamentos' &&
+    lesson.batchId === 'lote-6-gramatica-y-uso' &&
+    [
+      'lesson-f01-tres-escrituras',
+      'lesson-f04-contraste-katakana',
+      'lesson-f13-katakana-extendido',
+      'lesson-f11-puntuacion-ortografia',
+      'lesson-f12-homofonia-particulas',
+      'lesson-f15-kanji-estructura-rendaku',
+      'lesson-f08-fonologia-ensordecimiento-r-n',
+      'lesson-f10-acento-tonal-pares',
+      'lesson-f14-romanizacion-ime',
+      'lesson-f18-orden-diccionario-busqueda'
+    ].includes(lesson.id)
+  ) {
+    return 'Fundamentos:ortografia-fonologia-referencia';
   }
   if (lesson.batchId === 'lote-1-kana') {
     if (lesson.id.includes('kana-hira-yoon') || lesson.id.includes('lesson-f03-kana-hira')) {
@@ -3664,7 +3822,7 @@ for (const [key, groupLessons] of groupedGeneratedLessons.entries()) {
     summary: `${groupLessons.length} pasos progresivos de ${first.stage} (${groupLessons.reduce((acc, l) => acc + l.itemIds.length, 0)} piezas curriculares) con práctica escrita verificada.`,
     realUseGoal: first.subtitle || first.goal || unitTitle,
     editorialRefs: Array.from(new Set(groupLessons.flatMap((l) => l.editorialRefs))),
-    coverId: 'thematic.demo.vowels',
+    coverId: GENERATED_UNIT_COVER_MAP[key] ?? groupLessons[0]?.coverId ?? 'thematic.demo.vowels',
     coverAlt: unitTitle,
     coverCaption: unitTitle,
     coverTone: 'accent',

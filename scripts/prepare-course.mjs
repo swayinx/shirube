@@ -452,6 +452,279 @@ const COVER_SPECS = [
       { jp: 'よぎなく', kvgChar: '余', sub: 'yoginaku sareru', note: '«verse forzado a» (prensa)' },
       { jp: 'きわまり', kvgChar: '極', sub: 'kiwamarinai · «extremo»', note: '«sumamente / sin límite»' }
     ]
+  },
+  {
+    id: 'thematic.ud.fund.lote-6',
+    badge: 'UNIDAD F·USO',
+    title: 'Números (1–10), contadores (-tsu), préstamos y saludos',
+    subtitle: 'Aplicación práctica de las 104 moras kana en horas, precios y trato diario',
+    footerRule: 'Consolida vocales largas, consonante doble sokuon (っ) y partículas en katakana.',
+    cards: [
+      { jp: '一二三', kvgChar: '一', sub: 'ichi · ni · san', note: 'Horas y numeración' },
+      { jp: '三つ', kvgChar: '三', sub: 'mittsu · -tsu', note: 'Contadores generales' },
+      { jp: 'ホテル', kvgChar: 'ホ', sub: 'hoteru · «hotel»', note: 'Préstamos en ciudad' },
+      { jp: 'きって', kvgChar: 'き', sub: 'kitte · sokuon', note: 'Pausa consonántica っ' }
+    ]
+  },
+  {
+    id: 'thematic.ud.fund.gramatica-avanzada',
+    badge: 'UNIDAD F·SISTEMA',
+    title: 'Escrituras, fonología, acento tonal, IME y diccionarios (F.01–F.20)',
+    subtitle: 'Arquitectura completa del sistema de escritura japonés, prosodia y búsqueda',
+    footerRule: 'Domina ensordecimiento, pares tonales, lectura on/kun, rendaku e introducción IME.',
+    cards: [
+      { jp: '漢字仮名', kvgChar: '漢', sub: 'Escritura mixta', note: 'Kanji + Hiragana + Katakana' },
+      { jp: '雨と飴', kvgChar: '雨', sub: 'Acento tonal', note: 'Contorno alto-bajo vs bajo-alto' },
+      { jp: '部首', kvgChar: '部', sub: 'Radical y orden', note: 'Búsqueda gojūon y trazos' },
+      { jp: '変換', kvgChar: '換', sub: 'IME digital', note: 'Conversión romaji → kana → kanji' }
+    ]
+  },
+  {
+    id: 'thematic.ud.fund.dialogos-casos',
+    badge: 'UNIDAD F·CASOS',
+    title: 'Diálogos iniciales y casos prácticos de Fundamentos',
+    subtitle: 'Interacciones corteses completas: mostrar, agradecer, pedir café y solicitar repetición',
+    footerRule: 'Todo diálogo usa exclusivamente vocabulario y cortesía introducidos en Fundamentos.',
+    cards: [
+      { jp: 'どうぞ', kvgChar: 'ど', sub: 'douzo · «aquí tiene»', note: 'Entrega cortés en mostrador' },
+      { jp: 'おはよう', kvgChar: 'お', sub: 'ohayou gozaimasu', note: 'Saludo matutino formal' },
+      { jp: 'もういちど', kvgChar: 'も', sub: 'mou ichido', note: 'Pedir repetición cortés' },
+      { jp: 'コーヒー', kvgChar: 'コ', sub: 'koohii o kudasai', note: 'Pedido con katakana' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f05-numeros-1-5',
+    badge: 'F.05 · 1–5',
+    title: 'Números y horas del 1 al 5 (一・二時・三時・四・五時)',
+    subtitle: 'Numeración inicial japonesa y sufijo horario 〜時 (ji)',
+    footerRule: 'Para las horas se pronuncia 二時 (niji), 四 (yon) y 五時 (goji).',
+    cards: [
+      { jp: '一', kvgChar: '一', sub: 'ichi · uno', note: '1 trazo horizontal' },
+      { jp: '二時', kvgChar: '二', sub: 'niji · 2:00', note: 'Hora en punto' },
+      { jp: '四', kvgChar: '四', sub: 'yon · cuatro', note: 'Prefiere yon a shi' },
+      { jp: '五時', kvgChar: '五', sub: 'goji · 5:00', note: 'g sonora (dakuten)' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f05-numeros-6-10',
+    badge: 'F.05 · 6–10',
+    title: 'Números y horas del 6 al 10 (六時・七・八時・九時・十時)',
+    subtitle: 'Excepción de las 9:00 (くじ) y alargamiento de las 10:00 (じゅうじ)',
+    footerRule: 'Distingue 九時 (kuji, corta) frente a 十時 (juuji, vocal larga う).',
+    cards: [
+      { jp: '六時', kvgChar: '六', sub: 'rokuji · 6:00', note: 'Vibrante simple en ro' },
+      { jp: '七', kvgChar: '七', sub: 'nana · siete', note: 'Lectura cotidiana clara' },
+      { jp: '九時', kvgChar: '九', sub: 'kuji · 9:00', note: 'Lectura obligatoria ku-ji' },
+      { jp: '十時', kvgChar: '十', sub: 'juuji · 10:00', note: 'Vocal larga ju-u-ji' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f06-contadores-tsu',
+    badge: 'F.06 · -TSU',
+    title: 'Contadores generales (-つ), cantidad (いくつ) y precio (いくら)',
+    subtitle: 'Serie nativa para objetos generales y preguntas en tienda',
+    footerRule: 'Contrasta いくつ («¿cuántos?») con いくら («¿cuánto cuesta?»).',
+    cards: [
+      { jp: 'いくつ', kvgChar: 'い', sub: 'ikutsu · cantidad', note: 'Pregunta de unidades' },
+      { jp: '三つ', kvgChar: '三', sub: 'mittsu · tres', note: 'Pausa sokuon っ' },
+      { jp: '四つ', kvgChar: '四', sub: 'yottsu · cuatro', note: 'Sokuon antes de つ' },
+      { jp: 'いくら', kvgChar: 'い', sub: 'ikura · precio', note: 'Cuánto cuesta en yenes' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f07-katakana-viaje',
+    badge: 'F.07 · VIAJE',
+    title: 'Katakana en viaje y ciudad (コーヒー・ホテル・バス・トイレ)',
+    subtitle: 'Préstamos frecuentes en estaciones, cafeterías y señalética urbana',
+    footerRule: 'El signo chōonpu (ー) duplica el tiempo de la vocal previa.',
+    cards: [
+      { jp: 'コーヒー', kvgChar: 'コ', sub: 'koohii · café', note: 'Doble prolongación ー' },
+      { jp: 'ホテル', kvgChar: 'ホ', sub: 'hoteru · hotel', note: 'Alojamiento urbano' },
+      { jp: 'バス', kvgChar: 'バ', sub: 'basu · autobús', note: 'Transporte público' },
+      { jp: 'カード', kvgChar: 'カ', sub: 'kaado · tarjeta', note: 'Pago electrónico' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f08-vocales-largas-sokuon',
+    badge: 'F.08 · DURACIÓN',
+    title: 'Vocales largas (おばあさん) y consonante doble っ (きって・がっこう)',
+    subtitle: 'Cómo la duración exacta de cada mora cambia el significado en japonés',
+    footerRule: 'おばさん (tía) ≠ おばあさん (abuela) · きて (ven) ≠ きって (sello postal).',
+    cards: [
+      { jp: 'おばあ', kvgChar: 'あ', sub: 'obaasan · abuela', note: 'Vocal doble aa (5 moras)' },
+      { jp: 'きって', kvgChar: 'き', sub: 'kitte · sello postal', note: 'Silencio っ antes de て' },
+      { jp: 'ざっし', kvgChar: 'し', sub: 'zasshi · revista', note: 'Doble s en teclado' },
+      { jp: 'がっこう', kvgChar: '学', sub: 'gakkou · escuela', note: 'Sokuon っ + larga おう' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f09-saludos-diarios',
+    badge: 'F.09 · SALUDOS',
+    title: 'Saludos diarios según la hora del día y despedidas',
+    subtitle: 'Mañana (おはよう), día (こんにちは) y noche (こんばんは / おやすみなさい)',
+    footerRule: 'こんにちは y こんばんは mantienen el carácter histórico は pronunciado «wa».',
+    cards: [
+      { jp: 'おはよう', kvgChar: 'お', sub: 'ohayou · mañana', note: 'Vocal larga よう' },
+      { jp: 'こんにち', kvgChar: 'こ', sub: 'konnichiwa · día', note: 'Se escribe con は final' },
+      { jp: 'こんばん', kvgChar: 'こ', sub: 'konbanwa · noche', note: 'Saludo al llegar' },
+      { jp: 'おやすみ', kvgChar: 'お', sub: 'oyasuminasai', note: 'Al ir a descansar' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f10-dialogos-casos',
+    badge: 'F.10 · CASOS',
+    title: 'Diálogos y casos prácticos Fundamentos',
+    subtitle: 'Mostrador, saludo formal con ございます y solicitud de repetición',
+    footerRule: 'Integra cortesía verbal con pedidos reales en cafetería y aula.',
+    cards: [
+      { jp: 'どうぞ', kvgChar: 'ど', sub: 'douzo · «aquí tiene»', note: 'Ofrecimiento cortés' },
+      { jp: 'ありがと', kvgChar: 'あ', sub: 'arigatou gozaimasu', note: 'Agradecimiento completo' },
+      { jp: 'もういち', kvgChar: 'も', sub: 'mou ichido onegai', note: 'Pedir que repitan' },
+      { jp: 'コーヒー', kvgChar: 'コ', sub: 'koohii o kudasai', note: 'Pedido mixto real' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f01-tres-escrituras',
+    badge: 'F.01 · ESCRITURA',
+    title: 'Las tres escrituras japonesas, escritura mixta, furigana y okurigana',
+    subtitle: 'Convivencia funcional de hiragana, katakana y kanji en una misma frase',
+    footerRule: 'Los kanji marcan la raíz léxica; el okurigana y partículas en hiragana articulan la frase.',
+    cards: [
+      { jp: 'ひらがな', kvgChar: 'ひ', sub: 'Hiragana', note: 'Cursivo nativo y gramática' },
+      { jp: 'カタカナ', kvgChar: 'カ', sub: 'Katakana', note: 'Angular para préstamos' },
+      { jp: '漢字', kvgChar: '漢', sub: 'Kanji', note: 'Núcleo semántico mixto' },
+      { jp: '振り仮名', kvgChar: '振', sub: 'Furigana / Okurigana', note: 'Guía y flexión' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f04-contraste-katakana',
+    badge: 'F.04 · CONTRASTE',
+    title: 'Contrastes visuales de katakana (シ/ツ · ソ/ン · ク/ケ · ワ/ウ) y を',
+    subtitle: 'Dirección de trazos en pares visualmente próximos del katakana',
+    footerRule: 'シ y ン suben desde abajo; ツ y ソ caen desde arriba a la derecha.',
+    cards: [
+      { jp: 'シーツ', kvgChar: 'シ', sub: 'シ (sube) vs ツ (cae)', note: 'Sábana · shiitsu' },
+      { jp: 'マラソン', kvgChar: 'ン', sub: 'ソ (cae) vs ン (sube)', note: 'Maratón · marason' },
+      { jp: 'ワイン', kvgChar: 'ワ', sub: 'ワ (sin tilde) vs ウ', note: 'Vino · wain' },
+      { jp: '本を読む', kvgChar: '読', sub: 'Partícula を exclusiva', note: 'hon o yomu' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f13-katakana-extendido',
+    badge: 'F.13 · EXTENDIDO',
+    title: 'Katakana extendido y transcripción de préstamos modernos',
+    subtitle: 'Combinaciones modernas con vocales pequeñas: ティ・ディ・ファ・ウェ・チェ・ヴァ',
+    footerRule: 'Permite aproximar sonidos extranjeros que no existen en el gojūon clásico.',
+    cards: [
+      { jp: 'パーティ', kvgChar: 'テ', sub: 'ティ = /ti/', note: 'paatii (fiesta)' },
+      { jp: 'ファイル', kvgChar: 'フ', sub: 'ファ = /fa/', note: 'fairu (archivo)' },
+      { jp: 'チェック', kvgChar: 'チ', sub: 'チェ = /che/', note: 'chekku (revisión)' },
+      { jp: 'ヴァイオ', kvgChar: 'ウ', sub: 'ヴァ = /va/', note: 'vaiorin (violín)' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f11-puntuacion',
+    badge: 'F.11 · SIGNOS',
+    title: 'Puntuación japonesa (。 、 「」 々) y disposición del texto (F.11 · F.19)',
+    subtitle: 'Signos tipográficos japoneses, comillas angulares y escritura vertical vs horizontal',
+    footerRule: 'Punto final «。», coma «、», comillas «「」» y marcador de repetición «々».',
+    cards: [
+      { jp: '句点', kvgChar: '句', sub: 'kuten · punto 。', note: 'Cierra oración sin espacio' },
+      { jp: '読点', kvgChar: '読', sub: 'touten · coma 、', note: 'Pausa sintáctica interna' },
+      { jp: '鉤括弧', kvgChar: '括', sub: 'kagikakko · 「」', note: 'Comillas de diálogo/cita' },
+      { jp: '縦書き', kvgChar: '縦', sub: 'tategaki · vertical', note: 'De arriba abajo y der. a izq.' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f12-homofonia',
+    badge: 'F.12 · HOMOFONÍA',
+    title: 'Partículas frente a kana interno (は/へ) y homófonos cotidianos',
+    subtitle: 'Diferenciar lectura gramatical vs interna y desambiguar palabras homófonas por kanji',
+    footerRule: 'はな / へや usan lectura base (ha / he); 橋 (puente) y 箸 (palillos) difieren en kanji y acento.',
+    cards: [
+      { jp: 'はな', kvgChar: '花', sub: 'は = «ha» en palabra', note: 'hana (flor / nariz)' },
+      { jp: 'へや', kvgChar: '部', sub: 'へ = «he» en palabra', note: 'heya (habitación)' },
+      { jp: '橋', kvgChar: '橋', sub: '橋 · bajo-ALTO', note: 'hashi (puente)' },
+      { jp: '箸', kvgChar: '箸', sub: '箸 · ALTO-bajo', note: 'hashi (palillos)' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f15-kanji-estructura',
+    badge: 'F.15–F.20 · KANJI',
+    title: 'Estructura del kanji, lecturas on/kun, rendaku y acento tonal',
+    subtitle: 'Radicales clasificadores (部首), lectura sinojaponesa/nativa y sonorización en compuestos',
+    footerRule: 'Los compuestos unen kanji con lecturas on y aplican rendaku (ej. やまがわ).',
+    cards: [
+      { jp: '部首', kvgChar: '部', sub: 'bushu · radical', note: 'Clave de diccionario' },
+      { jp: '音読み', kvgChar: '音', sub: 'onyomi · lectura on', note: 'Frecuente en compuestos' },
+      { jp: '訓読み', kvgChar: '訓', sub: 'kunyomi · lectura kun', note: 'Palabra nativa + okurigana' },
+      { jp: '連濁', kvgChar: '濁', sub: 'rendaku · sonorización', note: 'k/s/t/h → g/z/d/b' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f08-fonologia',
+    badge: 'F.08–F.09 · VOZ',
+    title: 'Fonología: ensordecimiento de i/u, variantes de ん y vibrante simple',
+    subtitle: 'Realización natural del japonés hablado sin perder el pulso rítmico de cada mora',
+    footerRule: 'ん adopta [m/n/ŋ] según la consonante que sigue; la fila r siempre es un toque suave.',
+    cards: [
+      { jp: '学生です', kvgChar: '生', sub: 'Ensordecimiento u', note: 'gakusei desu' },
+      { jp: '靴下', kvgChar: '靴', sub: 'Doble ensordecimiento', note: 'kutsushita (4 moras)' },
+      { jp: '散歩', kvgChar: '歩', sub: 'ん → [m] ante p/b/m', note: 'sanpo (paseo)' },
+      { jp: 'りんご', kvgChar: 'り', sub: 'Vibrante simple r', note: 'ringo (toque suave)' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f10-acento-tonal',
+    badge: 'F.10 · TONO',
+    title: 'Acento tonal japonés en pares mínimos (雨 vs 飴 · 牡蠣 vs 柿)',
+    subtitle: 'Contorno de tono alto y bajo (atamadaka vs heiban) entre moras y partículas',
+    footerRule: 'El japonés no usa fuerza sino altura musical: 雨 (A-me cae) vs 飴 (a-ME sube).',
+    cards: [
+      { jp: '飴', kvgChar: '飴', sub: 'a-ME (heiban 0)', note: 'Caramelo · sin caída' },
+      { jp: '雨が降る', kvgChar: '雨', sub: 'A-me (atamadaka 1)', note: 'Lluvia · cae en 1.ª mora' },
+      { jp: '牡蠣', kvgChar: '牡', sub: 'KA-ki · ostra', note: 'Contorno alto-bajo' },
+      { jp: '柿の木', kvgChar: '柿', sub: 'ka-KI · caqui', note: 'Contorno plano ascendente' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f14-romanizacion-ime',
+    badge: 'F.14 · IME',
+    title: 'Romanización (Hepburn vs Kunrei-shiki) y mecanografía IME',
+    subtitle: 'Conversión de teclado latino a kana, pequeños kana con «x» y ajuste de cláusulas',
+    footerRule: 'F7 convierte directo a katakana; «nn» fija ん ante vocales; «x» genera letras pequeñas.',
+    cards: [
+      { jp: 'ローマ字', kvgChar: '字', sub: 'Hepburn vs Kunrei', note: 'shi / si → し' },
+      { jp: '変換', kvgChar: '換', sub: 'Espacio = henkan', note: 'Kana → Kanji' },
+      { jp: '入力', kvgChar: '入', sub: 'nyuuryoku · entrada', note: 'Doble n ante vocal' },
+      { jp: '小文字', kvgChar: '小', sub: 'komoji · «x»/«l»', note: 'xtsu → っ · xa → ぁ' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f18-orden-diccionario',
+    badge: 'F.18 · DICCIONARIO',
+    title: 'Orden gojūon, estructura de diccionarios y búsqueda de kanji',
+    subtitle: 'Consultar palabras por gojūon y localizar kanji por radical, trazos o trazo manual',
+    footerRule: 'Los verbos se buscan siempre por su forma de diccionario (-u/-ru); respeta el orden de trazos.',
+    cards: [
+      { jp: '五十音', kvgChar: '五', sub: 'Orden gojūon', note: 'a-ka-sa-ta-na-ha-ma-ya-ra-wa' },
+      { jp: '辞書', kvgChar: '辞', sub: 'jisho · diccionario', note: 'Buscar en forma simple' },
+      { jp: '画数', kvgChar: '画', sub: 'kakusuu · trazos', note: 'Conteo por ángulos limpios' },
+      { jp: '手書き', kvgChar: '手', sub: 'Búsqueda manual', note: 'El orden correcto decide' }
+    ]
+  },
+  {
+    id: 'thematic.batch.katakana.z-row',
+    badge: 'F.03 · KATAKANA Z',
+    title: 'Katakana fila Z: ザ ジ ズ ゼ ゾ',
+    subtitle: 'Dakuten sobre fila S y contraste auditivo entre ジ (ji) y ズ (zu)',
+    footerRule: 'Mismos trazos base que サ シ ス セ ソ con dakuten superior derecho.',
+    cards: [
+      { jp: 'ザ', kvgChar: 'サ', sub: 'za (de サ + ゛)', note: 'Base サ: horizontal + doble corte' },
+      { jp: 'ジ', kvgChar: 'シ', sub: 'ji (de シ + ゛)', note: 'Subida inferior-a-superior frente a ツ' },
+      { jp: 'ズ', kvgChar: 'ス', sub: 'zu (de ス + ゛)', note: 'Cruza diagonal desde la barra derecha' },
+      { jp: 'ゾ', kvgChar: 'ソ', sub: 'zo (de ソ + ゛)', note: 'Bajada superior frente a ン' }
+    ]
   }
 ];
 

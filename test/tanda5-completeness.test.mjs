@@ -14,19 +14,19 @@ import {
   lessons
 } from '../src/course/catalog.ts';
 
-test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (3.942 ítems, 588 pasos, 38 unidades, 354 WAV únicos)', () => {
+test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (3.993 ítems, 598 pasos, 39 unidades, 432 WAV únicos)', () => {
   assert.equal(AUDIO_MANIFEST.apiCallsCount, 0, 'Cero llamadas a APIs externas');
   assert.equal(
     AUDIO_MANIFEST.filesGeneratedCount,
-    354,
-    '354 archivos WAV generados localmente'
+    432,
+    '432 archivos WAV generados localmente (405 base + 27 oraciones gramaticales)'
   );
   assert.equal(
     AUDIO_MANIFEST.entriesCount,
-    354,
-    '354 IDs en src/audio/manifest.json (correspondencia 1 a 1 con WAV)'
+    432,
+    '432 IDs en src/audio/manifest.json (correspondencia 1 a 1 con WAV)'
   );
-  const audioDir = path.resolve('prototipo-ui/assets/audio');
+  const audioDir = path.resolve('public/audio');
   const wavFilesOnDisk = fs
     .readdirSync(audioDir)
     .filter((f) => f.endsWith('.wav'));
@@ -52,13 +52,13 @@ test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (3.9
 
   assert.equal(
     didacticUnits.length,
-    38,
-    'Debe haber 38 unidades temáticas estructuradas (Fundamentos a N1)'
+    39,
+    'Debe haber 39 unidades temáticas estructuradas (Fundamentos a N1)'
   );
   assert.equal(baseCatalogItems.length, 70, '70 ítems en el catálogo base');
   assert.equal(baseCatalogLessons.length, 14, '14 pasos en el catálogo base');
-  assert.equal(lessons.length, 588, 'Debe haber 588 pasos ready en el catálogo');
-  assert.equal(items.length, 3942, 'Debe haber 3.942 ítems verificados en el catálogo');
+  assert.equal(lessons.length, 598, 'Debe haber 598 pasos ready en el catálogo');
+  assert.equal(items.length, 3993, 'Debe haber 3.993 ítems verificados en el catálogo');
   assert.equal(
     COURSE_DIALOGUES.length,
     12,

@@ -15,6 +15,7 @@ import {
   type Lesson,
   type StageId
 } from '../course/catalog';
+import { resolveCoverUrl } from '../course/covers';
 import { evaluateLessonEligibility } from '../course/eligibility';
 import {
   computeAreaConfidenceSummaries,
@@ -24,6 +25,7 @@ import {
 } from '../course/frequency-coverage';
 import type { Session } from '../course/session';
 import {
+  cleanDisplayEs,
   isAudioAvailableForItem,
   isAudioVerifiedForItem
 } from '../learning/exercise-engine';
@@ -258,7 +260,7 @@ export default function RouteTimelineScreen({
               </p>
               <p>
                 Los niveles con menos de {MIN_ITEMS_FOR_LEVEL_CONFIDENCE} ítems
-                con lección activa se etiquetan como «Contenido inicial: X ítems»
+                con lección activa se etiquetan como Contenido inicial: X ítems
                 y no muestran porcentaje de confianza de nivel.
               </p>
             </div>
@@ -307,10 +309,7 @@ export default function RouteTimelineScreen({
                           {wp.item.jp}
                         </Jp>
                         <span className="text-ink font-bold">
-                          {(wp.item.meaning ?? wp.item.romaji).replace(
-                            /[«»]/g,
-                            ''
-                          )}
+                          {cleanDisplayEs(wp.item.meaning ?? wp.item.romaji)}
                         </span>
                         <span className="text-muted">
                           · {wp.stage} · {renderMixedJpText(wp.themeTitleEs)}
@@ -567,6 +566,7 @@ export default function RouteTimelineScreen({
                         <div className="flex flex-wrap gap-1.5">
                           {stageUnits.map((unit) => {
                             const isUnitSelected = selectedUnitId === unit.id;
+                            const unitCoverUrl = resolveCoverUrl(unit.coverId);
                             return (
                               <button
                                 key={unit.id}
@@ -576,12 +576,19 @@ export default function RouteTimelineScreen({
                                     prev === unit.id ? null : unit.id
                                   )
                                 }
-                                className={`px-2.5 py-1 text-xs border rounded-[var(--r-sm)] text-left cursor-pointer transition-colors ${
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border rounded-[var(--r-sm)] text-left cursor-pointer transition-colors ${
                                   isUnitSelected
                                     ? 'border-brand bg-brand-soft text-brand font-bold'
                                     : 'border-line bg-canvas text-ink hover:border-brand'
                                 }`}
                               >
+                                {unitCoverUrl ? (
+                                  <img
+                                    src={unitCoverUrl}
+                                    alt={unit.coverAlt ?? unit.title}
+                                    className="w-5 h-5 rounded-[var(--r-sm)] border border-line bg-paper object-contain shrink-0"
+                                  />
+                                ) : null}
                                 <span>{unit.code}: </span>
                                 <span className="font-bold">
                                   {renderMixedJpText(unit.title)}
@@ -925,16 +932,27 @@ export default function RouteTimelineScreen({
 
                                 {isExpanded ? (
                                   <div className="pt-1 pb-2 space-y-2.5 text-xs text-muted">
-                                    {subtitleText ? (
-                                      <p className="text-ink leading-relaxed">
-                                        {renderMixedJpText(subtitleText)}
-                                      </p>
-                                    ) : null}
-
-                                    <div>
-                                      {lesson.itemIds.length} piezas en este paso ·{' '}
-                                      {planCount} exposiciones y{' '}
-                                      {lesson.tasks.length} ejercicios escritos
+                                    <div className="flex items-start gap-3">
+                                      {resolveCoverUrl(lesson.coverId) ? (
+                                        <img
+                                          src={resolveCoverUrl(lesson.coverId) ?? undefined}
+                                          alt={lesson.coverAlt ?? lesson.title}
+                                          title={lesson.coverCaption ?? lesson.title}
+                                          className="w-14 h-14 rounded-[var(--r-sm)] border border-line bg-canvas object-contain shrink-0"
+                                        />
+                                      ) : null}
+                                      <div className="space-y-1 min-w-0">
+                                        {subtitleText ? (
+                                          <p className="text-ink leading-relaxed">
+                                            {renderMixedJpText(subtitleText)}
+                                          </p>
+                                        ) : null}
+                                        <div>
+                                          {lesson.itemIds.length} piezas en este paso ·{' '}
+                                          {planCount} exposiciones y{' '}
+                                          {lesson.tasks.length} ejercicios escritos
+                                        </div>
+                                      </div>
                                     </div>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
@@ -983,23 +1001,21 @@ export default function RouteTimelineScreen({
                                                   <span>
                                                     {isWavVerified
                                                       ? 'Audio (verificado)'
-                                                      : 'Pronunciación (TTS ja-JP)'}
+                                                      : hasWav
+                                                        ? 'Audio (archivo)'
+                                                        : 'Pronunciación (TTS ja-JP)'}
                                                   </span>
                                                 </button>
                                               ) : null}
                                             </div>
                                             <div className="font-bold text-ink">
                                               {renderMixedJpText(
-                                                (
-                                                  it.meaning ?? it.romaji
-                                                ).replace(/[«»]/g, '')
+                                                cleanDisplayEs(it.meaning ?? it.romaji)
                                               )}
                                             </div>
                                             {noteText ? (
                                               <p className="text-muted leading-snug">
-                                                {renderMixedJpText(
-                                                  noteText.replace(/[«»]/g, '')
-                                                )}
+                                                {renderMixedJpText(cleanDisplayEs(noteText))}
                                               </p>
                                             ) : null}
                                             {exSentence ? (
@@ -1009,10 +1025,7 @@ export default function RouteTimelineScreen({
                                                 </Jp>
                                                 {it.contextTranslation ? (
                                                   <span>
-                                                    {it.contextTranslation.replace(
-                                                      /[«»]/g,
-                                                      ''
-                                                    )}
+                                                    {cleanDisplayEs(it.contextTranslation)}
                                                   </span>
                                                 ) : null}
                                               </div>

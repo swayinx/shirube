@@ -90,7 +90,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
       anchor.click();
       document.body.removeChild(anchor);
       URL.revokeObjectURL(url);
-      setStatusMessage(`Registro de «${activeProfileId}» exportado en JSON (esquema v1).`);
+      setStatusMessage(`Registro de ${activeProfileId} exportado en JSON (esquema v1).`);
     } catch (error) {
       setStatusMessage(
         error instanceof Error ? error.message : 'No se pudo exportar el registro.'
@@ -105,7 +105,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
       const text = await file.text();
       const updatedEvents = await importStudyLogFromJson(text, activeProfileId);
       onEventsImported(updatedEvents);
-      setStatusMessage(`Registro actualizado (${updatedEvents.length} eventos en «${activeProfileId}»).`);
+      setStatusMessage(`Registro actualizado (${updatedEvents.length} eventos en ${activeProfileId}).`);
     } catch (error) {
       setStatusMessage(
         error instanceof Error ? error.message : 'Archivo JSON inválido.'
@@ -133,7 +133,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
     const cleared = await clearAllStudyEvents(activeProfileId);
     onEventsImported(cleared);
     setConfirmingReset(false);
-    setStatusMessage(`Progreso local de «${activeProfileId}» reiniciado correctamente.`);
+    setStatusMessage(`Progreso local de ${activeProfileId} reiniciado correctamente.`);
   };
 
   const handleAddProfile = (e: React.FormEvent) => {

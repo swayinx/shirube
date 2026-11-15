@@ -38,6 +38,19 @@
   --color-ok-soft: var(--successSoft);
   --color-warn: var(--warning);
   --color-warn-soft: var(--warningSoft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--dangerSoft);
+  --color-info: var(--info);
+  --color-info-soft: var(--infoSoft);
+
+  --color-syntax-noun: var(--syntaxNoun);
+  --color-syntax-noun-soft: var(--syntaxNounSoft);
+  --color-syntax-connector: var(--syntaxConnector);
+  --color-syntax-connector-soft: var(--syntaxConnectorSoft);
+  --color-syntax-verb: var(--syntaxVerb);
+  --color-syntax-verb-soft: var(--syntaxVerbSoft);
+  --color-syntax-modifier: var(--syntaxModifier);
+  --color-syntax-modifier-soft: var(--syntaxModifierSoft);
 }
 
 @layer base {
@@ -95,13 +108,96 @@
   }
 }
 
-/* Cuadrícula fija 100dvh sin scroll para la pantalla de Estudio (A3) */
+/* Cuadrícula centrada 100dvh para la pantalla de Estudio */
 .study-viewport-grid {
+  min-height: 100dvh;
   height: 100dvh;
   max-height: 100dvh;
-  overflow: hidden;
+  overflow-y: auto;
   display: grid;
-  grid-template-rows: 40px minmax(0, 1fr) auto 52px 56px;
+  grid-template-rows: 40px minmax(0, 1fr);
+}
+
+/* Pulso luminoso perimetral visible y efímero según el resultado de la respuesta */
+@keyframes study-pulse-ok {
+  0% {
+    opacity: 0;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  18% {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 110px 14px color-mix(in srgb, var(--success) 78%, transparent),
+      inset 0 0 36px 4px color-mix(in srgb, var(--success) 58%, transparent);
+  }
+  45% {
+    opacity: 0.85;
+    box-shadow:
+      inset 0 0 88px 8px color-mix(in srgb, var(--success) 55%, transparent),
+      inset 0 0 26px 2px color-mix(in srgb, var(--success) 38%, transparent);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+@keyframes study-pulse-warn {
+  0% {
+    opacity: 0;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  18% {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 110px 14px color-mix(in srgb, var(--warning) 82%, transparent),
+      inset 0 0 36px 4px color-mix(in srgb, var(--warning) 60%, transparent);
+  }
+  45% {
+    opacity: 0.85;
+    box-shadow:
+      inset 0 0 88px 8px color-mix(in srgb, var(--warning) 58%, transparent),
+      inset 0 0 26px 2px color-mix(in srgb, var(--warning) 40%, transparent);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+@keyframes study-pulse-err {
+  0% {
+    opacity: 0;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  18% {
+    opacity: 1;
+    box-shadow:
+      inset 0 0 115px 14px color-mix(in srgb, var(--accent) 84%, transparent),
+      inset 0 0 38px 4px color-mix(in srgb, var(--accent) 62%, transparent);
+  }
+  45% {
+    opacity: 0.85;
+    box-shadow:
+      inset 0 0 92px 8px color-mix(in srgb, var(--accent) 60%, transparent),
+      inset 0 0 28px 2px color-mix(in srgb, var(--accent) 42%, transparent);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+.study-page-glow-ok {
+  animation: study-pulse-ok 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.study-page-glow-warn {
+  animation: study-pulse-warn 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.study-page-glow-err {
+  animation: study-pulse-err 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Único objeto con forma de tarjeta en toda la aplicación: la ficha de estudio */
@@ -126,6 +222,19 @@
 .respuesta-linea:focus {
   outline: none;
   border-bottom-color: var(--accent);
+}
+
+.respuesta-linea::placeholder {
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  opacity: 0.45;
+  transition: opacity 120ms ease;
+}
+
+.respuesta-linea:focus::placeholder {
+  opacity: 0.28;
 }
 
 /* Zona reservada de feedback de altura mínima (52px) para cero layout shift y sin truncar */

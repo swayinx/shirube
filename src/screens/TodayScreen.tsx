@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { type Lesson } from '../course/catalog';
+import { resolveCoverUrl } from '../course/covers';
 import {
   buildCoverageReport,
   formatLocationWithinLevel
 } from '../course/frequency-coverage';
 import type { Session } from '../course/session';
+import { cleanDisplayEs } from '../learning/exercise-engine';
 import {
   buildAdaptiveBatchDeck,
   type AdaptiveDeckCard,
@@ -156,7 +158,7 @@ export default function TodayScreen({
                           {card.item.jp}
                         </Jp>
                         <span className="text-muted text-xs leading-relaxed">
-                          ({(card.item.meaning ?? card.item.romaji).replace(/[«»]/g, '')})
+                          ({cleanDisplayEs(card.item.meaning ?? card.item.romaji)})
                         </span>
                       </div>
                       <span
@@ -222,19 +224,29 @@ export default function TodayScreen({
           4. Fila de tres cifras enlazadas a su pantalla */}
       <main className="flex-1 flex flex-col justify-center max-w-xl w-full mx-auto px-6 py-6">
         <section aria-label="Paso de hoy" className="space-y-6">
-          {/* 1. Ubicación honesta dentro del nivel actual + título completo + descripción completa */}
-          <div className="space-y-2 text-center sm:text-left">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand">
-              {locationWithinLevel}
-            </p>
-            <h1 className="text-xl sm:text-2xl font-bold text-ink leading-snug text-balance">
-              {renderMixedJpText(fullTitle)}
-            </h1>
-            {subtitleText && (
-              <p className="text-sm text-muted leading-relaxed">
-                {renderMixedJpText(subtitleText)}
+          {/* 1. Ubicación honesta dentro del nivel actual + título completo + descripción completa + portada D8 */}
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
+            {resolveCoverUrl(lesson.coverId) ? (
+              <img
+                src={resolveCoverUrl(lesson.coverId) ?? undefined}
+                alt={lesson.coverAlt ?? fullTitle}
+                title={lesson.coverCaption ?? fullTitle}
+                className="w-20 h-20 sm:w-24 sm:h-24 border border-line bg-paper rounded-[var(--r-sm)] object-contain shrink-0"
+              />
+            ) : null}
+            <div className="space-y-2 min-w-0">
+              <p className="text-xs font-bold uppercase tracking-wider text-brand">
+                {locationWithinLevel}
               </p>
-            )}
+              <h1 className="text-xl sm:text-2xl font-bold text-ink leading-snug text-balance">
+                {renderMixedJpText(fullTitle)}
+              </h1>
+              {subtitleText && (
+                <p className="text-sm text-muted leading-relaxed">
+                  {renderMixedJpText(subtitleText)}
+                </p>
+              )}
+            </div>
           </div>
 
           {/* 2. UN único botón principal grande "Continuar" + 3. "Ver qué veré hoy" / "Cambiar tema" */}

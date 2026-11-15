@@ -284,7 +284,7 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
               <div className="border-t border-line pt-4 space-y-4 text-meta text-muted">
                 <div className="space-y-1.5">
                   <p className="text-ink font-semibold">
-                    Criterio unificado de «Aprendida» (Hoy y Cobertura)
+                    Criterio unificado de Aprendida (Hoy y Cobertura)
                   </p>
                   <p>
                     Una palabra, kanji o frase se contabiliza como aprendida en

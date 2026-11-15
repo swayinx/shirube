@@ -2324,19 +2324,317 @@ function main() {
   // --------------------------------------------------------------------------
   // 1. Generar los 198 ítems de Lote 1 (Kana completo) y sus lecciones
   // --------------------------------------------------------------------------
+  const KANA_VOICED_PAIRS = {
+    ga: 'か', gi: 'き', gu: 'く', ge: 'け', go: 'こ',
+    za: 'さ', ji: 'し', zu: 'す', ze: 'せ', zo: 'そ',
+    da: 'た', di: 'ち', du: 'つ', de: 'て', do: 'と',
+    ba: 'は', bi: 'ひ', bu: 'ふ', be: 'へ', bo: 'ほ',
+    pa: 'は', pi: 'ひ', pu: 'ふ', pe: 'へ', po: 'ほ'
+  };
+
+  const KANA_STROKE_HINTS = {
+    a: { kata: 'Katakana ア (2 trazos): horizontal superior que quiebra en gancho derecho y diagonal descendente.' },
+    i: { kata: 'Katakana イ (2 trazos): diagonal superior descendente y vertical recto desde el centro.' },
+    u: { kata: 'Katakana ウ (3 trazos): tilde vertical superior, asta izquierda y ángulo que desciende en curva.' },
+    e: { kata: 'Katakana エ (3 trazos): horizontal arriba, vertical centrado y base horizontal más ancha.' },
+    o: { kata: 'Katakana オ (3 trazos): horizontal, vertical con gancho y diagonal izquierda partiendo del cruce.' },
+    ka: { kata: 'Katakana カ (2 trazos): horizontal que quiebra en ángulo curvo con gancho + diagonal izquierda (sin tilde extra como か).' },
+    ki: { kata: 'Katakana キ (3 trazos): dos barras paralelas ligeramente inclinadas y diagonal larga cruzándolas.' },
+    ku: { kata: 'Katakana ク (2 trazos): trazo diagonal superior corto y brazo lateral que baja en curva amplia.' },
+    ke: { kata: 'Katakana ケ (3 trazos): diagonal corta arriba, barra horizontal desde el centro y caída izquierda final.' },
+    ko: { kata: 'Katakana コ (2 trazos): esquina superior derecha en ángulo recto y barra inferior cerrando hacia la derecha.' },
+    sa: { kata: 'Katakana サ (3 trazos): horizontal larga, vertical izquierdo corto y vertical derecho descendente.' },
+    su: { kata: 'Katakana ス (2 trazos): horizontal que quiebra en diagonal larga y pata inclinada derecha desde la mitad.' },
+    se: { kata: 'Katakana セ (2 trazos): horizontal que sube en leve gancho derecho + asta en L redondeada.' },
+    ta: { kata: 'Katakana タ (3 trazos): caída diagonal + techo abierto con gancho + tilde corta atravesando el centro.' },
+    chi: { kata: 'Katakana チ (3 trazos): techo inclinado hacia la izquierda, barra horizontal y vertical que cae curvándose.' },
+    te: { kata: 'Katakana テ (3 trazos): horizontal corta arriba, horizontal larga abajo y caída curva desde el centro.' },
+    to: { kata: 'Katakana ト (2 trazos): vertical recto primero y trazo diagonal descendente desde la mitad.' },
+    na: { kata: 'Katakana ナ (2 trazos): horizontal ancha y vertical curvado levemente a la izquierda.' },
+    ni: { kata: 'Katakana ニ (2 trazos): barra corta arriba y barra paralela más larga debajo.' },
+    nu: { kata: 'Katakana ヌ (2 trazos): trazo superior angular curvo y diagonal que lo cruza sin cerrar bucle.' },
+    ne: { kata: 'Katakana ネ (4 trazos): coma superior, ángulo en Z, vertical abajo y trazo derecho corto.' },
+    no: { kata: 'Katakana ノ (1 trazo): un único trazo diagonal fluido de arriba derecha hacia abajo izquierda.' },
+    ha: { kata: 'Katakana ハ (2 trazos): trazo izquierdo descendente y trazo derecho separado en techo abierto.' },
+    hi: { kata: 'Katakana ヒ (2 trazos): barra horizontal hacia la izquierda y ángulo en L de esquinas limpias.' },
+    fu: { kata: 'Katakana フ (1 trazo): un solo trazo horizontal que quiebra en curva hacia abajo izquierda.' },
+    ho: { kata: 'Katakana ホ (4 trazos): horizontal, vertical con gancho y dos patas inclinadas simétricas a los lados.' },
+    ma: { kata: 'Katakana マ (2 trazos): horizontal superior que baja en ángulo agudo y tilde corta debajo tocando la punta.' },
+    mi: { kata: 'Katakana ミ (3 trazos): tres líneas oblicuas descendentes paralelas; la inferior más larga.' },
+    mu: { kata: 'Katakana ム (2 trazos): diagonal larga + base horizontal que remata con tilde inclinada en el extremo.' },
+    me: { kata: 'Katakana メ (2 trazos): diagonal larga descendente y corte diagonal perpendicular cruzando el centro.' },
+    mo: { kata: 'Katakana モ (3 trazos): dos barras horizontales y trazo vertical en L que las atraviesa sin sobresalir arriba.' },
+    ra: { kata: 'Katakana ラ (2 trazos): barra horizontal corta arriba y ángulo amplio descendente debajo.' },
+    ri: { kata: 'Katakana リ (2 trazos): vertical izquierdo recto (sin gancho) y trazo derecho más largo en curva.' },
+    ru: { kata: 'Katakana ル (2 trazos): vertical izquierdo ligeramente curvo hacia fuera y derecho que gira en gancho arriba.' },
+    re: { kata: 'Katakana レ (1 trazo): vertical recto que quiebra en diagonal ascendente a la derecha.' },
+    ro: { kata: 'Katakana ロ (3 trazos): rectángulo limpio (vertical izquierdo, techo+pared derecha y cierre inferior).' },
+    ya: { kata: 'Katakana ヤ (2 trazos): horizontal que gira arriba en gancho agudo + diagonal recta atravesando.' },
+    yu: { kata: 'Katakana ユ (2 trazos): ángulo recto derecho corto y base larga horizontal sobresaliente por ambos lados.' },
+    yo: { kata: 'Katakana ヨ (3 trazos): esquina superior derecha en L invertida, barra media y cierre horizontal inferior.' },
+    wa: { kata: 'Katakana ワ (2 trazos): vertical izquierdo corto arriba y ángulo derecho descendiendo en arco amplio.' },
+    wo: { kata: 'Katakana ヲ (3 trazos): dos paralelas horizontales conectadas por curva descendente en un arco izquierdo.' }
+  };
+
+  const KANA_BASE_PHONETICS = {
+    a: { phoneticTipEs: 'Vocal /a/ abierta y breve, sin diptongar ni estirar al final.', mnemonic: 'En katakana ア recuerda a un brazo en ángulo abierto con pierna diagonal.' },
+    i: { phoneticTipEs: 'Vocal /i/ alta y tensa, pronunciada en exactamente 1 mora.', mnemonic: 'En katakana イ parece un caballete de dos trazos rectos.' },
+    u: { phoneticTipEs: 'Vocal /ɯ/ cerrada con labios planos y relajados, sin redondearlos.', mnemonic: 'En katakana ウ comparte la estructura angular de ワ con una tilde vertical encima.' },
+    e: { phoneticTipEs: 'Vocal /e/ media y nítida, similar a la «e» de «mesa».', mnemonic: 'En katakana エ forma la letra I mayúscula con barra superior e inferior.' },
+    o: { phoneticTipEs: 'Vocal /o/ limpia con labios suavemente redondeados desde el inicio.', mnemonic: 'En katakana オ dibuja una cruz con brazo diagonal a la izquierda.' },
+    ka: { phoneticTipEs: 'Consonante oclusiva sorda /k/ limpia más /a/ abierta.', mnemonic: 'En katakana カ es casi idéntico a か pero con 2 trazos angulosos sin coma derecha.' },
+    ki: { phoneticTipEs: 'Consonante /k/ más /i/ breve y constante.', mnemonic: 'En katakana キ conserva las dos barras horizontales de き con un único eje cruzado.' },
+    ku: { phoneticTipEs: 'Consonante /k/ más /ɯ/ de labios planos.', mnemonic: 'En katakana ク parece un pico ancho con dos trazos; no confundir con ケ o タ.' },
+    ke: { phoneticTipEs: 'Consonante /k/ más /e/ limpia.', mnemonic: 'En katakana ケ recuerda a una letra K inclinada con barra media.' },
+    ko: { phoneticTipEs: 'Consonante /k/ más /o/ breve.', mnemonic: 'En katakana コ forma una esquina cuadrada abierta a la izquierda.' }
+  };
+
+  const KANA_PHONETIC_NOTES = {
+    sa: { phoneticTipEs: 'Consonante «s» suave seguida de «a» breve y abierta; sin aspereza.', mnemonic: 'En hiragana parece una antena doblada o una cara guiñando; en katakana es una antena con dos patas desiguales.', strokeHint: 'Hiragana さ: barra horizontal, trazo diagonal descendente y curva inferior abierta (3 trazos).' },
+    shi: { phoneticTipEs: 'Sonido «sh» suave (como en «show»), elevando el dorso de la lengua hacia el paladar.', mnemonic: 'En hiragana es un anzuelo simple hacia la derecha; en katakana los dos trazos cortos miran a la derecha y el largo sube.', strokeHint: 'Hiragana し: 1 solo trazo continuo hacia abajo que gira a la derecha. Katakana シ: dos trazos casi horizontales y trazo largo ascendente desde abajo.' },
+    su: { phoneticTipEs: '«s» más «u» japonesa breve, casi sin redondear los labios.', mnemonic: 'En hiragana traza un nudo en espiral que cae vertical; en katakana dibuja una percha angular.', strokeHint: 'Hiragana す: trazo horizontal arriba, línea vertical con lazo cerrado al centro que continúa abajo.' },
+    se: { phoneticTipEs: '«s» + «e» media y nítida, como en «seda».', mnemonic: 'Una boca de perfil o un asiento doble con gancho lateral.', strokeHint: 'Hiragana せ: barra horizontal larga, trazo corto derecho y trazo izquierdo con base curva.' },
+    so: { phoneticTipEs: '«s» + «o» corta y cerrada, sin diptongo.', mnemonic: 'En hiragana parece una costura en zig-zag vertical; en katakana los trazos caen desde arriba.', strokeHint: 'Hiragana そ: trazo continuo superior en Z suave rematado en curva. Katakana ソ: trazo corto inclinado arriba + trazo largo descendente desde arriba a la derecha.' },
+    ta: { phoneticTipEs: '«t» dental limpia (detrás de los dientes superiores, sin aspiración fuerte) + «a».', mnemonic: 'En hiragana recuerda literalmente a las letras «t» y «a» juntas; en katakana parece un boleto doblado.', strokeHint: 'Hiragana た: cruz inicial «十» seguida de dos pequeñas barras paralelas «こ» a la derecha.' },
+    chi: { phoneticTipEs: 'Sonido africado «ch» (como en «chico») seguido de «i» breve. Nunca se pronuncia *ti.', mnemonic: 'En hiragana parece un número 5; en katakana recuerda a un mástil con brazo lateral.', strokeHint: 'Hiragana ち: barra corta horizontal y trazo curvo que baja y gira en gran panza derecha (2 trazos).' },
+    tsu: { phoneticTipEs: 'Africada alveolar «ts» (como al final de «cats») + «u» plana. Nunca omitas la «t» inicial.', mnemonic: 'En hiragana es una ola que rompe a la izquierda; en katakana los dos trazos cortos caen verticalmente.', strokeHint: 'Hiragana つ: 1 único trazo fluido en arco amplio. Katakana ツ: dos trazos cortos casi verticales arriba y trazo largo descendente.' },
+    te: { phoneticTipEs: '«t» dental limpia + «e» breve.', mnemonic: 'En hiragana es un gancho curvo continuo; en katakana parece una mesa en T invertida.', strokeHint: 'Hiragana て: 1 trazo horizontal que desciende en gran arco curvo sin levantar el lápiz.' },
+    to: { phoneticTipEs: '«t» dental limpia + «o» redondeada suave.', mnemonic: 'Una astilla clavada en un dedo del pie.', strokeHint: 'Hiragana と: pequeño trazo diagonal arriba + curva semicircular hacia la derecha.' },
+    na: { phoneticTipEs: 'Nasal «n» + «a» abierta.', mnemonic: 'Una cruz con un nudo al lado; en katakana una cruz asimétrica muy simple.', strokeHint: 'Hiragana な: cruz a la izquierda + coma flotante y lazo inferior derecho.' },
+    ni: { phoneticTipEs: '«n» + «i» clara (NO suena ñi, aunque en yōon にゃ sí forma «nya»).', mnemonic: 'En hiragana es la rodilla «knee» vista de lado; en katakana son literalmente dos rayas horizontales (como el número 2).', strokeHint: 'Hiragana に: línea vertical izquierda con ligero gancho + dos barras cortas a la derecha.' },
+    nu: { phoneticTipEs: 'Nasal «n» + «u» con labios relajados.', mnemonic: 'Parece unos fideos («noodles») enredados con un rizo final que ぬ SÍ tiene y め NO.', strokeHint: 'Hiragana ぬ: trazo curvo que baja y segundo trazo en bucle doble con rizo pequeño al final.' },
+    ne: { phoneticTipEs: 'Nasal «n» + «e» media.', mnemonic: 'Un palo vertical cruzado que termina en rizo cerrado (a diferencia de れ abierto o わ redondo).', strokeHint: 'Hiragana ね: poste vertical izquierdo + gran trazo en Z que remata en nudo cerrado a la derecha.' },
+    no: { phoneticTipEs: 'Nasal «n» + «o» corta; muy frecuente también como partícula posesiva «de».', mnemonic: 'Un único trazo en espiral o señal de prohibido («no»).', strokeHint: 'Hiragana の: 1 trazo que baja en diagonal y dibuja un círculo envolvente.' },
+    ha: { phoneticTipEs: 'Aspiración suave de «h» (como en inglés «house», menos fuerte que la «j» española) + «a». Como partícula se lee «wa».', mnemonic: 'En hiragana parece la letra H con un lazo derecho; en katakana son dos trazos que forman techo abierto.', strokeHint: 'Hiragana は: barra vertical izquierda + línea horizontal derecha que baja y cierra en un solo lazo (sin punto extra arriba).' },
+    hi: { phoneticTipEs: 'Fricativa palatal suave delante de «i» (algo más cercana a una «h» soplada entre dientes).', mnemonic: 'En hiragana dibuja una sonrisa amplia; en katakana recuerda una silla de perfil.', strokeHint: 'Hiragana ひ: 1 trazo continuo en U ancha que entra desde la izquierda y sale en gancho.' },
+    fu: { phoneticTipEs: 'Fricativa BILABIAL sorda: sopla aire suavemente entre ambos labios sin morder el labio inferior (a medio camino entre «fu» y «hu»).', mnemonic: 'En hiragana parece el monte Fuji con sus laderas; en katakana es una esquina superior simple.', strokeHint: 'Hiragana ふ: tilde superior, gancho curvo central y dos comas laterales (4 trazos).' },
+    he: { phoneticTipEs: 'Aspiración suave + «e». Como partícula direccional se pronuncia «e».', mnemonic: 'Idénticos en hiragana へ y katakana ヘ: una montaña o flecha que apunta hacia tu destino.', strokeHint: 'Hiragana/Katakana へ・ヘ: 1 trazo corto ascendente que quiebra en caída larga hacia la derecha.' },
+    ho: { phoneticTipEs: 'Aspiración suave + «o».', mnemonic: 'Igual que は pero con DOS barras horizontales arriba y un lazo cerrado abajo.', strokeHint: 'Hiragana ほ: vertical izquierda + DOS barras horizontales arriba + vertical con lazo abajo (sin sobresalir por arriba).' },
+    ma: { phoneticTipEs: 'Bilabial nasal «m» + «a» clara.', mnemonic: 'Dos barras horizontales cruzadas con un rizo inferior.', strokeHint: 'Hiragana ま: dos barras horizontales + vertical central que cierra en lazo pequeño abajo.' },
+    mi: { phoneticTipEs: 'Bilabial nasal «m» + «i».', mnemonic: 'En hiragana parece un «21» cursivo; en katakana son tres rasguños inclinados.', strokeHint: 'Hiragana み: trazo continuo tipo 2 con lazo y último corte diagonal derecho.' },
+    mu: { phoneticTipEs: 'Bilabial nasal «m» + «u» sin redondear labios.', mnemonic: 'En hiragana recuerda a la cara de una vaca («muuu») con un punto lateral.', strokeHint: 'Hiragana む: barra horizontal, vertical que forma bucle a la izquierda y sale largo + punto derecho.' },
+    me: { phoneticTipEs: 'Bilabial nasal «m» + «e».', mnemonic: 'Igual que ぬ pero abierto al final, sin el último nudo circular.', strokeHint: 'Hiragana め: trazo curvo descendente + gran lazo ovalado que termina limpio en punta.' },
+    mo: { phoneticTipEs: 'Bilabial nasal «m» + «o». También actúa como partícula «también».', mnemonic: 'Un anzuelo pescado con dos rayitas de cebo.', strokeHint: 'Hiragana も: anzuelo vertical primero y dos trazos horizontales que lo cruzan.' },
+    ra: { phoneticTipEs: 'Vibrante SIMPLE española (como la «r» suave de «caro», nunca «rr» fuerte ni «l» inglesa) + «a».', mnemonic: 'Una gorra pequeña o un número 5 sin ángulo agudo.', strokeHint: 'Hiragana ら: tilde inclinada arriba + trazo vertical que abre en panza hacia la derecha.' },
+    ri: { phoneticTipEs: 'Vibrante simple «r» suave + «i».', mnemonic: 'Dos juncos verticales paralelos («river»). En katakana el izquierdo es recto sin gancho.', strokeHint: 'Hiragana り: dos trazos verticales cercanos; el derecho desciende más largo en curva suave.' },
+    ru: { phoneticTipEs: 'Vibrante simple «r» suave + «u».', mnemonic: 'Igual que ろ pero termina enrollado en un rizo cerrado abajo («ru» lleva rizo).', strokeHint: 'Hiragana る: 1 trazo continuo en Z que remata en bucle pequeño inferior.' },
+    re: { phoneticTipEs: 'Vibrante simple «r» suave + «e».', mnemonic: 'Poste vertical cruzado que en lugar de cerrarse como ね o わ, patea hacia afuera a la derecha.', strokeHint: 'Hiragana れ: poste vertical izquierdo + trazo en Z que sube y sale abierto a la derecha.' },
+    ro: { phoneticTipEs: 'Vibrante simple «r» suave + «o».', mnemonic: 'En hiragana es como un número 3 sin rizo; en katakana es literalmente un cuadrado (como boca).', strokeHint: 'Hiragana ろ: 1 trazo en 3 que queda abierto. Katakana ロ: 3 trazos formando un rectángulo cerrado.' },
+    ya: { phoneticTipEs: 'Semivocal palatal «y» suave (como «ya» en español suave, sin rehilamiento fuerte) + «a».', mnemonic: 'Cabeza de yak con dos trazos y un corte diagonal.', strokeHint: 'Hiragana や: arco ancho hacia la derecha, coma superior y diagonal que cruza abajo.' },
+    yu: { phoneticTipEs: 'Semivocal «y» suave + «u» relajada.', mnemonic: 'Un pez nadando en círculo dentro de su pecera.', strokeHint: 'Hiragana ゆ: línea vertical que hace un lazo amplio y se cruza con un trazo vertical derecho.' },
+    yo: { phoneticTipEs: 'Semivocal «y» suave + «o».', mnemonic: 'Una pequeña rama horizontal arriba y un eje vertical que gira en lazo inferior.', strokeHint: 'Hiragana よ: pequeño brazo horizontal derecho arriba y línea vertical con bucle en la base.' },
+    wa: { phoneticTipEs: 'Semivocal labiovelar muy breve «w» (como «hu» rápido en «huevo») + «a».', mnemonic: 'Poste vertical cruzado cuyo lado derecho cae formando un arco limpio redondeado (sin rizo).', strokeHint: 'Hiragana わ: poste izquierdo + trazo en Z que remata en arco suave hacia abajo.' },
+    wo: { phoneticTipEs: 'En el japonés moderno se pronuncia prácticamente «o» (igual que お), pero en teclado se escribe "wo" y se usa SOLO como partícula de objeto directo.', mnemonic: 'Un acrobata caminando o alguien sentado en la parte baja de una «c».', strokeHint: 'Hiragana を: barra superior, línea en forma de «h» curvada y arco inferior que cierra el trazo.' },
+    n: { phoneticTipEs: 'Nasal moraica autónoma: dura 1 tiempo rítmico completo y adapta su punto de articulación a la consonante que sigue (ej. m antes de p/b). En teclado escribe "nn" si le sigue vocal.', mnemonic: 'En hiragana es una letra «n» cursiva inclinada; en katakana un punto corto + trazo largo ascendente.', strokeHint: 'Hiragana ん: 1 trazo continuo en «h» cursiva. Katakana ン: 1 coma inclinada arriba + 1 trazo largo que sube desde la base.' },
+    ga: { phoneticTipEs: 'Oclusiva velar sonora «g» (como en «gato» cuando empieza frase; algo más suave entre vocales) + «a».', mnemonic: 'Es la base «ka» con dos comillas de sonorización (dakuten ゛).' },
+    gi: { phoneticTipEs: '«g» suave + «i» (siempre suena /gui/, nunca como j española).', mnemonic: 'Es «ki» con dakuten ゛ para sonorizar la k en g.' },
+    gu: { phoneticTipEs: '«g» suave + «u» sin redondear labios.', mnemonic: 'Es «ku» con dakuten ゛.' },
+    ge: { phoneticTipEs: '«g» suave + «e» (siempre suena /gue/, nunca /je/).', mnemonic: 'Es «ke» con dakuten ゛.' },
+    go: { phoneticTipEs: '«g» suave + «o».', mnemonic: 'Es «ko» con dakuten ゛.' },
+    za: { phoneticTipEs: 'Fricativa sonora «z» (vibrando cuerdas vocales, como un zumbido de abeja; nunca como la z de España) + «a».', mnemonic: 'Es «sa» con dakuten ゛.' },
+    ji: { phoneticTipEs: 'Sonido palatal sonoro similar a «y»/«j» suave inglesa (como en «jeans»).', mnemonic: 'Es «shi» con dakuten ゛.' },
+    zu: { phoneticTipEs: 'Fricativa/africada sonora «z» vibrada + «u».', mnemonic: 'Es «su» con dakuten ゛.' },
+    ze: { phoneticTipEs: '«z» sonora vibrada + «e».', mnemonic: 'Es «se» con dakuten ゛.' },
+    zo: { phoneticTipEs: '«z» sonora vibrada + «o».', mnemonic: 'Es «so» con dakuten ゛.' },
+    da: { phoneticTipEs: 'Oclusiva dental sonora «d» + «a».', mnemonic: 'Es «ta» con dakuten ゛.' },
+    di: { phoneticTipEs: 'En japonés estándar suena igual que じ / ジ («ji»); grafía poco común (ej. derivados) escrita "di" o "ji" en teclado.', mnemonic: 'Es «chi» con dakuten ゛.' },
+    du: { phoneticTipEs: 'En japonés estándar suena igual que ず / ズ («zu»); aparece en compuestos por rendaku (ej. つづく) y en teclado se escribe "du" o "zu".', mnemonic: 'Es «tsu» con dakuten ゛.' },
+    de: { phoneticTipEs: '«d» sonora + «e». Muy usado también como partícula de lugar de acción o medio.', mnemonic: 'Es «te» con dakuten ゛.' },
+    do: { phoneticTipEs: '«d» sonora + «o».', mnemonic: 'Es «to» con dakuten ゛.' },
+    ba: { phoneticTipEs: 'Oclusiva bilabial sonora «b» + «a».', mnemonic: 'Es «ha» con dakuten ゛ (no confundir con el circulito de ぱ/パ).' },
+    bi: { phoneticTipEs: '«b» + «i».', mnemonic: 'Es «hi» con dakuten ゛.' },
+    bu: { phoneticTipEs: '«b» + «u».', mnemonic: 'Es «fu» con dakuten ゛.' },
+    be: { phoneticTipEs: '«b» + «e».', mnemonic: 'Es «he» con dakuten ゛.' },
+    bo: { phoneticTipEs: '«b» + «o».', mnemonic: 'Es «ho» con dakuten ゛.' },
+    pa: { phoneticTipEs: 'Bilabial sorda explosiva «p» + «a».', mnemonic: 'Es «ha» con handakuten (circulito ゜, sonido seco «p»).' },
+    pi: { phoneticTipEs: '«p» + «i».', mnemonic: 'Es «hi» con handakuten ゜.' },
+    pu: { phoneticTipEs: '«p» + «u».', mnemonic: 'Es «fu» con handakuten ゜.' },
+    pe: { phoneticTipEs: '«p» + «e».', mnemonic: 'Es «he» con handakuten ゜.' },
+    po: { phoneticTipEs: '«p» + «o».', mnemonic: 'Es «ho» con handakuten ゜.' }
+  };
+
+  const KANA_VISUAL_COMPARISONS = {
+    'hira-sa': {
+      title: 'Cómo distinguir さ (sa) de き (ki)',
+      left: { jp: 'さ', reading: 'sa', roleLabel: 'UNA BARRA HORIZONTAL', meaningEs: 'Sílaba sa', howToUseEs: 'Solo lleva UNA raya horizontal cruzando el trazo diagonal.' },
+      right: { jp: 'き', reading: 'ki', roleLabel: 'DOS BARRAS HORIZONTALES', meaningEs: 'Sílaba ki', howToUseEs: 'Tiene DOS rayas horizontales paralelas arriba antes de curvarse.' },
+      learnNowEs: 'Cuenta las barras superiores al instante: 1 barra = さ (sa), 2 barras = き (ki).'
+    },
+    'hira-nu': {
+      title: 'Cómo distinguir ぬ (nu) de め (me)',
+      left: { jp: 'ぬ', reading: 'nu', roleLabel: 'TERMINA EN RIZO CERRADO', meaningEs: 'Sílaba nu', howToUseEs: 'El segundo trazo termina con un bucle pequeño cerrado al final derecho.' },
+      right: { jp: 'め', reading: 'me', roleLabel: 'TERMINA ABIERTO SIN RIZO', meaningEs: 'Sílaba me', howToUseEs: 'Baja abierto en curva limpia sin rizo final.' },
+      learnNowEs: '«Nu» lleva «nu-do» al final (ぬ); «me» queda abierto y liso (め).'
+    },
+    'hira-me': {
+      title: 'Cómo distinguir め (me) de ぬ (nu)',
+      left: { jp: 'め', reading: 'me', roleLabel: 'TRAZO FINAL ABIERTO', meaningEs: 'Sílaba me', howToUseEs: 'Desciende limpio en arco sin cerrar otro bucle.' },
+      right: { jp: 'ぬ', reading: 'nu', roleLabel: 'CON NUDO FINAL', meaningEs: 'Sílaba nu', howToUseEs: 'Cierra un rizo pequeño al terminar el trazo derecho.' },
+      learnNowEs: 'Mira siempre la esquina inferior derecha: si está abierta es め; si tiene un nudo es ぬ.'
+    },
+    'hira-ne': {
+      title: 'Cómo distinguir ね (ne), れ (re) y わ (wa)',
+      left: { jp: 'ね', reading: 'ne', roleLabel: 'TERMINA EN NUDO CERRADO', meaningEs: 'Sílaba ne', howToUseEs: 'El trazo derecho gira hacia adentro formando un bucle cerrado.' },
+      right: { jp: 'れ / わ', reading: 're / wa', roleLabel: 'TERMINAN ABIERTOS', meaningEs: 'れ sale a la derecha · わ cae curvo', howToUseEs: 'れ patea afuera a la derecha; わ hace una panza redonda sin rizo.' },
+      learnNowEs: 'Los tres comparten el poste vertical izquierdo: rizo = ね, patada = れ, curva redonda = わ.'
+    },
+    'hira-re': {
+      title: 'Cómo distinguir れ (re) de ね (ne) y わ (wa)',
+      left: { jp: 'れ', reading: 're', roleLabel: 'PATEA HACIA AFUERA', meaningEs: 'Sílaba re', howToUseEs: 'Sale hacia la derecha con punta abierta, nunca se enrosca.' },
+      right: { jp: 'ね / わ', reading: 'ne / wa', roleLabel: 'RIZO (ね) O CURVA HACIA ADENTRO (わ)', meaningEs: 'ね tiene nudo · わ cae redondo', howToUseEs: 'ね cierra un rizo al final y わ cae en arco redondo hacia abajo.' },
+      learnNowEs: 'Cuando veas la cola escapando hacia la derecha arriba, es れ (re).'
+    },
+    'hira-wa': {
+      title: 'Cómo distinguir わ (wa) de れ (re) y ね (ne)',
+      left: { jp: 'わ', reading: 'wa', roleLabel: 'CURVA LIMPIA HACIA ABAJO', meaningEs: 'Sílaba wa', howToUseEs: 'Forma una «C» invertida amplia sin bucle ni cola hacia afuera.' },
+      right: { jp: 'ね / れ', reading: 'ne / re', roleLabel: 'CON NUDO O PATADA', meaningEs: 'ね hace nudo · れ sale afuera', howToUseEs: 'Si hay rizo es ね y si apunta hacia afuera es れ.' },
+      learnNowEs: 'わ es la más redonda y simple de las tres letras gemelas de poste izquierdo.'
+    },
+    'hira-ha': {
+      title: 'Cómo distinguir は (ha) de ほ (ho)',
+      left: { jp: 'は', reading: 'ha', roleLabel: '1 BARRA HORIZONTAL', meaningEs: 'Sílaba ha (partícula wa)', howToUseEs: 'Solo tiene UNA barra cruzando la parte derecha y termina en un lazo.' },
+      right: { jp: 'ほ', reading: 'ho', roleLabel: '2 BARRAS HORIZONTALES', meaningEs: 'Sílaba ho', howToUseEs: 'Lleva DOS barras paralelas arriba sin que el trazo vertical sobresalga.' },
+      learnNowEs: 'Igual que さ vs き: 1 raya horizontal = は (ha); 2 rayas = ほ (ho).'
+    },
+    'hira-ho': {
+      title: 'Cómo distinguir ほ (ho) de は (ha) y ま (ma)',
+      left: { jp: 'ほ', reading: 'ho', roleLabel: 'CON POSTE IZQUIERDO + 2 RAYAS', meaningEs: 'Sílaba ho', howToUseEs: 'Conserva el trazo vertical izquierdo y sus dos barras arriba quedan al ras.' },
+      right: { jp: 'は / ま', reading: 'ha / ma', roleLabel: '1 RAYA (は) O SIN POSTE (ま)', meaningEs: 'は = 1 raya · ま = cruz sin poste', howToUseEs: 'は solo tiene 1 barra superior y ま no tiene poste vertical izquierdo.' },
+      learnNowEs: 'Poste izquierdo + 2 barras arriba = ほ (ho).'
+    },
+    'hira-ru': {
+      title: 'Cómo distinguir る (ru) de ろ (ro)',
+      left: { jp: 'る', reading: 'ru', roleLabel: 'CON BUCLE EN LA BASE', meaningEs: 'Sílaba ru', howToUseEs: 'El final se enrosca cerrando un círculo pequeño.' },
+      right: { jp: 'ろ', reading: 'ro', roleLabel: 'SIN BUCLE (ABIERTO)', meaningEs: 'Sílaba ro', howToUseEs: 'Termina abierto igual que un número 3.' },
+      learnNowEs: 'Regla nemotécnica rápida: «ru» lleva un «ru-lo» (る); «ro» NO lleva nada (ろ).'
+    },
+    'hira-ro': {
+      title: 'Cómo distinguir ろ (ro) de る (ru)',
+      left: { jp: 'ろ', reading: 'ro', roleLabel: 'ABIERTO COMO UN 3', meaningEs: 'Sílaba ro', howToUseEs: 'No cierra ningún rizo al final del trazo.' },
+      right: { jp: 'る', reading: 'ru', roleLabel: 'CERRADO CON RIZO', meaningEs: 'Sílaba ru', howToUseEs: 'Termina con un lazo circular cerrado abajo.' },
+      learnNowEs: 'Piensa que ろ quedó sin anillo («rO» es abierto), mientras る sí cierra su bucle.'
+    },
+    'kata-shi': {
+      title: 'Cómo distinguir シ (shi) de ツ (tsu)',
+      left: { jp: 'シ', reading: 'shi', roleLabel: 'TRAZOS CASI HORIZONTALES + SUBE', meaningEs: 'Katakana shi', howToUseEs: 'Los dos trazos cortos apuntan a la derecha y el largo sube desde abajo hacia arriba.' },
+      right: { jp: 'ツ', reading: 'tsu', roleLabel: 'TRAZOS VERTICALES + CAE', meaningEs: 'Katakana tsu', howToUseEs: 'Los dos trazos cortos caen de arriba abajo y el largo desciende desde arriba.' },
+      learnNowEs: 'Imagina que シ te mira desde la izquierda (trazo largo de abajo a arriba) y ツ cae desde el techo.'
+    },
+    'kata-tsu': {
+      title: 'Cómo distinguir ツ (tsu) de シ (shi)',
+      left: { jp: 'ツ', reading: 'tsu', roleLabel: 'LLUVIA QUE CAE DE ARRIBA', meaningEs: 'Katakana tsu', howToUseEs: 'Dos rayitas verticales arriba y trazo largo descendente de arriba a abajo.' },
+      right: { jp: 'シ', reading: 'shi', roleLabel: 'TRAZOS DESDE LA IZQUIERDA', meaningEs: 'Katakana shi', howToUseEs: 'Dos rayitas horizontales escalonadas y trazo largo que sube hacia la derecha.' },
+      learnNowEs: 'Compara el ángulo de los dos puntos: verticales = ツ (tsu); horizontales = シ (shi).'
+    },
+    'kata-so': {
+      title: 'Cómo distinguir ソ (so) de ン (n)',
+      left: { jp: 'ソ', reading: 'so', roleLabel: '1 TRAZO VERTICAL + CAE DESDE ARRIBA', meaningEs: 'Katakana so', howToUseEs: 'El punto superior está en pie vertical y el trazo largo baja desde lo alto hacia la izquierda.' },
+      right: { jp: 'ン', reading: 'n', roleLabel: '1 TRAZO HORIZONTAL + SUBE DESDE ABAJO', meaningEs: 'Katakana n', howToUseEs: 'El punto apunta más horizontal y el trazo largo barre hacia arriba.' },
+      learnNowEs: 'Misma regla de oro que ツ/シ con un punto menos: cae de arriba = ソ (so); sube desde abajo = ン (n).'
+    },
+    'kata-n': {
+      title: 'Cómo distinguir ン (n) de ソ (so)',
+      left: { jp: 'ン', reading: 'n', roleLabel: 'EL TRAZO LARGO SUBE', meaningEs: 'Katakana n', howToUseEs: 'Comienza abajo a la izquierda y sube diagonalmente a la derecha.' },
+      right: { jp: 'ソ', reading: 'so', roleLabel: 'EL TRAZO LARGO BAJA', meaningEs: 'Katakana so', howToUseEs: 'Comienza arriba a la derecha y cae hacia abajo a la izquierda.' },
+      learnNowEs: 'ン comparte inclinación horizontal con シ (shi); ソ comparte caída vertical con ツ (tsu).'
+    },
+    'kata-wa': {
+      title: 'Cómo distinguir ワ (wa) de ウ (u)',
+      left: { jp: 'ワ', reading: 'wa', roleLabel: 'SIN ANTENA SUPERIOR', meaningEs: 'Katakana wa', howToUseEs: 'Parte directamente de un trazo vertical corto izquierdo sin palito centrado arriba.' },
+      right: { jp: 'ウ', reading: 'u', roleLabel: 'CON ANTENA VERTICAL CENTRADA', meaningEs: 'Katakana u', howToUseEs: 'Lleva un trazo vertical centrado encima de la línea horizontal.' },
+      learnNowEs: 'Techo plano sin antena = ワ (wa); techo con antena central = ウ (u).'
+    },
+    'kata-u': {
+      title: 'Cómo distinguir ウ (u) de ワ (wa) y ク (ku)',
+      left: { jp: 'ウ', reading: 'u', roleLabel: 'TIENE ANTENA CENTRAL ARRIBA', meaningEs: 'Katakana u', howToUseEs: 'El trazo corto superior corona justo el centro de la barra.' },
+      right: { jp: 'ワ', reading: 'wa', roleLabel: 'BORDE PLANO SIN ANTENA', meaningEs: 'Katakana wa', howToUseEs: 'Esquina izquierda + caída derecha sin tilde encima.' },
+      learnNowEs: 'Mira siempre arriba: con tilde superior = ウ (u); sin ella = ワ (wa).'
+    },
+    'kata-ku': {
+      title: 'Cómo distinguir ク (ku) de ケ (ke) y タ (ta)',
+      left: { jp: 'ク', reading: 'ku', roleLabel: 'SIN BARRA INTERIOR NI SALIDA', meaningEs: 'Katakana ku', howToUseEs: 'Dos trazos abiertos sin barra central atravesada.' },
+      right: { jp: 'タ / ケ', reading: 'ta / ke', roleLabel: 'タ CRUZA CON COMA · ケ CRUZA CON BARRA', meaningEs: 'タ tiene raya corta dentro · ケ sale con barra derecha', howToUseEs: 'タ añada un punto transversal en el interior; ケ añade una línea vertical más.' },
+      learnNowEs: 'ク es el más limpio: sin raya dentro (eso sería タ) y sin segundo brazo derecho (eso sería ケ).'
+    },
+    'kata-ke': {
+      title: 'Cómo distinguir ケ (ke) de ク (ku)',
+      left: { jp: 'ケ', reading: 'ke', roleLabel: 'CON BARRA HORIZONTAL + TERCER TRAZO', meaningEs: 'Katakana ke', howToUseEs: 'Lleva una línea horizontal media que se cruza con la caída derecha.' },
+      right: { jp: 'ク', reading: 'ku', roleLabel: 'SOLO 2 TRAZOS ABIERTOS', meaningEs: 'Katakana ku', howToUseEs: 'No tiene barra media ni tercer trazo derecho.' },
+      learnNowEs: 'ケ parece la mitad derecha de la K mayúscula inclinada.'
+    }
+  };
+
   const allKanaGroups = [...HIRAGANA_GROUPS, ...KATAKANA_GROUPS];
   let prevKanaLessonId = 'lesson-f02-fila-k';
 
   for (const group of allKanaGroups) {
     const groupItemIds = [];
     for (const entry of group.items) {
-      const meaningText = `${entry.label}`;
-      usedSpanishCues.add(meaningText.toLowerCase());
-      const acceptedRomaji = getRomajiVariants(entry.romaji);
-      const acceptedKana = Array.from(new Set([entry.jp, entry.reading]));
-
       const isKatakana = entry.id.startsWith('kata-');
       const scriptName = isKatakana ? 'Katakana' : 'Hiragana';
+      const usageScope = isKatakana
+        ? 'préstamos extranjeros y énfasis'
+        : 'silabario nativo y gramática';
+      const categoryTag = group.kanaCategory.includes('yoon')
+        ? 'combinación yōon'
+        : group.kanaCategory.includes('dakuten')
+          ? entry.romaji.startsWith('p')
+            ? 'handakuten'
+            : 'dakuten'
+          : 'básico';
+
+      let meaningText = `${scriptName} «${entry.romaji}» — ${categoryTag} (${usageScope})`;
+      if (usedSpanishCues.has(meaningText.toLowerCase())) {
+        const extraTag = entry.id.includes('-di') || entry.id.includes('-du')
+          ? `variante de fila D (${entry.romaji})`
+          : entry.id.replace(/^(hira|kata)-/, '');
+        meaningText = `${scriptName} «${entry.romaji}» — ${extraTag} (${usageScope})`;
+      }
+      usedSpanishCues.add(meaningText.toLowerCase());
+
+      const acceptedRomaji = getRomajiVariants(entry.romaji);
+      const acceptedKana = Array.from(new Set([entry.jp, entry.reading]));
+      const phoneticMeta = KANA_PHONETIC_NOTES[entry.romaji] || KANA_BASE_PHONETICS[entry.romaji];
+      const visualComparison = KANA_VISUAL_COMPARISONS[entry.id];
+
+      const phoneticTipEs =
+        phoneticMeta?.phoneticTipEs ??
+        (group.kanaCategory.includes('yoon')
+          ? `Combina la consonante palatalizada y «ゃ/ゅ/ょ» en 1 sola mora rítmica (un único golpe de voz para «${entry.romaji}», no dos vocales separadas).`
+          : `Mora «${entry.romaji}» de 1 pulso temporal exacto.`);
+
+      const mnemonic =
+        phoneticMeta?.mnemonic ??
+        (group.kanaCategory.includes('yoon')
+          ? `Fija el primer signo de columna -i en tamaño completo más el segundo signo en tamaño pequeño (approx. 50 %) para articular «${entry.romaji}» de una sola vez.`
+          : `${scriptName} «${entry.romaji}».`);
+
+      const derivedStrokeHint = (() => {
+        if (isKatakana && KANA_STROKE_HINTS[entry.romaji]?.kata) {
+          return KANA_STROKE_HINTS[entry.romaji].kata;
+        }
+        if (phoneticMeta?.strokeHint) {
+          if (isKatakana && phoneticMeta.strokeHint.includes('Katakana')) {
+            return phoneticMeta.strokeHint;
+          }
+          if (!isKatakana) {
+            return phoneticMeta.strokeHint;
+          }
+        }
+        if (group.kanaCategory.includes('yoon')) {
+          return isKatakana
+            ? `Escribe primero el katakana grande (${entry.jp[0]}) y añade ${entry.jp.slice(1)} a mitad de altura a la derecha sin dejar hueco de dos palabras.`
+            : `Traza primero el hiragana base (${entry.jp[0]}) y coloca ${entry.jp.slice(1)} en tamaño reducido abajo a la derecha formando una sola sílaba.`;
+        }
+        if (group.kanaCategory.includes('dakuten')) {
+          const isHandakuten = entry.romaji.startsWith('p');
+          return isHandakuten
+            ? `Traza la base correspondiente de fila H y cierra arriba a la derecha con el circulito handakuten (゜).`
+            : `Traza la base sorda equivalente en su orden natural y añade al final las dos comillas dakuten (゛) arriba a la derecha.`;
+        }
+        return `Sigue la secuencia KanjiVG de arriba abajo y de izquierda a derecha cuidando las proporciones de ${entry.jp}.`;
+      })();
+
       const categoryExplanation =
         group.kanaCategory.includes('yoon')
           ? `${scriptName} contraído (yōon): combina una consonante palatalizada con ゃ/ゅ/ょ (ャ/ュ/ョ) en un único pulso rítmico.`
@@ -2348,6 +2646,25 @@ function main() {
           ? `Variantes aceptadas en teclado: ${acceptedRomaji.join(' / ')}.`
           : `Escritura en teclado latino: "${entry.romaji}".`;
 
+      const contrastNote = visualComparison
+        ? visualComparison.learnNowEs
+        : entry.id.endsWith('-di')
+          ? 'En habla actual suena igual que じ / ジ (ji); se conserva en compuestos por sonorización (rendaku).'
+          : entry.id.endsWith('-du')
+            ? 'En habla actual suena igual que ず / ズ (zu); aparece en compuestos por sonorización como つづく.'
+            : entry.id.endsWith('-wo')
+              ? 'En japonés actual se pronuncia «o» y se reserva exclusivamente para la partícula de objeto directo.'
+              : group.kanaCategory.includes('yoon')
+                ? `Distingue 1 mora contraída «${entry.romaji}» (${entry.jp}) frente a 2 moras separadas cuando la segunda letra va en tamaño grande.`
+                : KANA_VOICED_PAIRS[entry.romaji]
+                  ? `Deriva de la base «${KANA_VOICED_PAIRS[entry.romaji]}» modificando la sonoridad de la consonante inicial.`
+                  : `Mantén diferenciados sus trazos frente a signos vecinos y recuerda que cada mora «${entry.romaji}» dura exactamente un pulso.`;
+
+      const counterpartsIdx = ['hira', 'kata'];
+      const counterpartNote = isKatakana
+        ? `Equivalente katakana de la sílaba «${entry.romaji}».`
+        : `Signo hiragana de la sílaba «${entry.romaji}».`;
+
       generatedItems.push({
         id: entry.id,
         jp: entry.jp,
@@ -2358,13 +2675,20 @@ function main() {
         stage: 'Fundamentos',
         audioAssetId: entry.audio,
         kanaCategory: group.kanaCategory,
+        phoneticTipEs,
+        mnemonic,
+        strokeHint: derivedStrokeHint,
+        contrastNote,
+        comparison: visualComparison,
         grammarNote: `${categoryExplanation} ${romajiNote}`,
         moraBreakdown: `${entry.jp} (${entry.romaji} · 1 mora)`,
+        contextSentence: `${entry.jp}（${scriptName === 'Katakana' ? 'カタカナ' : 'ひらがな'}）`,
+        contextTranslation: `${counterpartNote} (${categoryTag}).`,
         acceptedRomaji,
         acceptedKana,
         glossOrigin: 'redactado',
         glossReviewStatus: 'revisado-fuente',
-        sentenceOrigin: 'ninguna',
+        sentenceOrigin: 'redactada',
         sentenceReviewStatus: 'revisado-fuente',
         audioOrigin: 'archivo',
         audioReviewStatus: 'sin revisar',
@@ -2977,11 +3301,11 @@ function main() {
       summary: 'Contar del 1 al 5 y decir la hora en punto (〜時) con lectura en hiragana, trazo básico en kanji y reconocimiento auditivo.',
       prerequisites: ['lesson-f03-particulas'],
       items: [
-        { id: 'num-ichi', jp: '一', reading: 'いち', romaji: 'ichi', meaning: 'uno (número 1)', kind: 'word', audioAssetId: 'word-ichi', kanjiExposure: { char: '一', meaningEs: 'uno', readingUsed: 'いち' }, contextWithTarget: '一つ、一（いち）から。', contextTranslation: 'Uno, empezando desde el uno.' },
-        { id: 'num-ni', jp: '二時', reading: 'にじ', romaji: 'niji', meaning: 'las dos en punto (2:00)', kind: 'word', audioAssetId: 'word-ni-num', kanjiExposure: { char: '二', meaningEs: 'dos', readingUsed: 'に' }, contextWithTarget: '二時（にじ）にいきます。', contextTranslation: 'Voy a las dos.' },
-        { id: 'num-san', jp: '三時', reading: 'さんじ', romaji: 'sanji', meaning: 'las tres en punto (3:00)', kind: 'word', audioAssetId: 'word-san', kanjiExposure: { char: '三', meaningEs: 'tres', readingUsed: 'さん' }, contextWithTarget: '三時（さんじ）にあいます。', contextTranslation: 'Quedamos a las tres.' },
-        { id: 'num-yon', jp: '四', reading: 'よん', romaji: 'yon', meaning: 'cuatro (número 4)', kind: 'word', audioAssetId: 'word-yon', kanjiExposure: { char: '四', meaningEs: 'cuatro', readingUsed: 'よん' }, acceptedKana: ['よん', 'し'], contextWithTarget: '四（よん）かいへいきます。', contextTranslation: 'Voy al cuarto piso.' },
-        { id: 'num-go', jp: '五時', reading: 'ごじ', romaji: 'goji', meaning: 'las cinco en punto (5:00)', kind: 'word', audioAssetId: 'word-go-num', kanjiExposure: { char: '五', meaningEs: 'cinco', readingUsed: 'ご' }, contextWithTarget: '五時（ごじ）までです。', contextTranslation: 'Es hasta las cinco.' }
+        { id: 'num-ichi', jp: '一', reading: 'いち', romaji: 'ichi', meaning: 'uno (número 1)', kind: 'word', audioAssetId: 'word-ichi', kanjiExposure: { char: '一', meaningEs: 'uno', readingUsed: 'いち' }, phoneticTipEs: 'Dos moras i-chi con «ch» suave y la i final ligeramente breve.', mnemonic: 'Una sola línea horizontal representa la unidad (1).', strokeHint: 'Un trazo horizontal firme de izquierda a derecha con leve inclinación ascendente.', contrastNote: 'En contadores como 一つ se lee ひと(つ); como numeral aislado siempre es いち.', contextWithTarget: '一つ、一（いち）から。', contextTranslation: 'Uno, empezando desde el uno.' },
+        { id: 'num-ni', jp: '二時', reading: 'にじ', romaji: 'niji', meaning: 'las dos en punto (2:00)', kind: 'word', audioAssetId: 'word-ni-num', kanjiExposure: { char: '二', meaningEs: 'dos', readingUsed: 'に' }, phoneticTipEs: 'Articula ni-ji en 2 moras parejas, sin acentuar como «niji» arrastrado.', mnemonic: 'Dos líneas horizontales representan el 2; 時 añade el sentido de hora.', strokeHint: 'En 二 traza primero la barra superior corta y luego la inferior más larga.', contrastNote: '二 (ni) indica «dos»; 時 (ji) es el sufijo de hora en punto.', contextWithTarget: '二時（にじ）にいきます。', contextTranslation: 'Voy a las dos.' },
+        { id: 'num-san', jp: '三時', reading: 'さんじ', romaji: 'sanji', meaning: 'las tres en punto (3:00)', kind: 'word', audioAssetId: 'word-san', kanjiExposure: { char: '三', meaningEs: 'tres', readingUsed: 'さん' }, phoneticTipEs: 'Tres moras sa-n-ji: la ん central resuena nasal ante j antes de cerrar la sílaba.', mnemonic: 'Tres barras horizontales apiladas forman 三 (3).', strokeHint: 'Traza arriba mediano, centro corto y base larga y firme.', contrastNote: 'Mantén la mora nasal ん audible antes de じ.', contextWithTarget: '三時（さんじ）にあいます。', contextTranslation: 'Quedamos a las tres.' },
+        { id: 'num-yon', jp: '四', reading: 'よん', romaji: 'yon', meaning: 'cuatro (número 4)', kind: 'word', audioAssetId: 'word-yon', kanjiExposure: { char: '四', meaningEs: 'cuatro', readingUsed: 'よん' }, acceptedKana: ['よん', 'し'], phoneticTipEs: 'Dos moras yo-n con ん nasal final de un pulso completo.', mnemonic: 'Caja cuadrada con dos trazos colgando dentro representa cuatro lados cerrados.', strokeHint: 'Traza marco exterior izquierdo, techo+pared derecha, curvas internas y cierra la base al final.', contrastNote: 'Con personas, minutos o lectura general se prefiere よん frente a し (homófono de muerte); en las 4:00 es よじ.', contextWithTarget: '四（よん）かいへいきます。', contextTranslation: 'Voy al cuarto piso.' },
+        { id: 'num-go', jp: '五時', reading: 'ごじ', romaji: 'goji', meaning: 'las cinco en punto (5:00)', kind: 'word', audioAssetId: 'word-go-num', kanjiExposure: { char: '五', meaningEs: 'cinco', readingUsed: 'ご' }, phoneticTipEs: 'Dos moras go-ji con g sonora suave (de la fila が) + ji palatal.', mnemonic: '五 dibuja cinco segmentos articulados entre barras horizontales.', strokeHint: 'Horizontal superior, diagonal descendente central, ángulo y barra base.', contrastNote: 'Sonido inicial go (con dakuten ゛), no ko.', contextWithTarget: '五時（ごじ）までです。', contextTranslation: 'Es hasta las cinco.' }
       ]
     },
     {
@@ -2992,11 +3316,11 @@ function main() {
       summary: 'Contar del 6 al 10 y expresar horarios habituales de mañana y tarde.',
       prerequisites: ['lesson-f05-numeros-1-5'],
       items: [
-        { id: 'num-roku', jp: '六時', reading: 'ろくじ', romaji: 'rokuji', meaning: 'las seis en punto (6:00)', kind: 'word', audioAssetId: 'word-roku', kanjiExposure: { char: '六', meaningEs: 'seis', readingUsed: 'ろく' }, contextWithTarget: '六時（ろくじ）におきます。', contextTranslation: 'Me levanto a las seis.' },
-        { id: 'num-nana', jp: '七', reading: 'なな', romaji: 'nana', meaning: 'siete (número 7)', kind: 'word', audioAssetId: 'word-nana', kanjiExposure: { char: '七', meaningEs: 'siete', readingUsed: 'なな' }, acceptedKana: ['なな', 'しち'], contextWithTarget: '七（なな）じにいきます。', contextTranslation: 'Voy a las siete.' },
-        { id: 'num-hachi', jp: '八時', reading: 'はちじ', romaji: 'hachiji', meaning: 'las ocho en punto (8:00)', kind: 'word', audioAssetId: 'word-hachi', kanjiExposure: { char: '八', meaningEs: 'ocho', readingUsed: 'はち' }, contextWithTarget: '八時（はちじ）からはじまります。', contextTranslation: 'Empieza a las ocho.' },
-        { id: 'num-kyuu', jp: '九時', reading: 'くじ', romaji: 'kuji', meaning: 'las nueve en punto (9:00)', kind: 'word', audioAssetId: 'word-kyuu', kanjiExposure: { char: '九', meaningEs: 'nueve', readingUsed: 'く' }, acceptedKana: ['くじ', 'きゅうじ', '九時'], contrastNote: 'Para las 9:00 se usa la lectura くじ (no きゅうじ).', contextWithTarget: '九時（くじ）までです。', contextTranslation: 'Es hasta las nueve.' },
-        { id: 'num-juu', jp: '十時', reading: 'じゅうじ', romaji: 'juuji', meaning: 'las diez en punto (10:00)', kind: 'word', audioAssetId: 'word-juu', kanjiExposure: { char: '十', meaningEs: 'diez', readingUsed: 'じゅう' }, contextWithTarget: '十時（じゅうじ）にでます。', contextTranslation: 'Salgo a las diez.' }
+        { id: 'num-roku', jp: '六時', reading: 'ろくじ', romaji: 'rokuji', meaning: 'las seis en punto (6:00)', kind: 'word', audioAssetId: 'word-roku', kanjiExposure: { char: '六', meaningEs: 'seis', readingUsed: 'ろく' }, phoneticTipEs: 'Tres moras ro-ku-ji con «r» vibrante simple española (nunca «rr» fuerte) y la u de く breve.', mnemonic: 'Techo con sombrero arriba y dos patas abiertas abajo forma 六.', strokeHint: 'Tilde superior, horizontal ancha, pata diagonal izquierda y pata derecha.', contrastNote: 'Ante contadores con p/k suele contraerse (ej. ろっぷん «6 minutos»).', contextWithTarget: '六時（ろくじ）におきます。', contextTranslation: 'Me levanto a las seis.' },
+        { id: 'num-nana', jp: '七', reading: 'なな', romaji: 'nana', meaning: 'siete (número 7)', kind: 'word', audioAssetId: 'word-nana', kanjiExposure: { char: '七', meaningEs: 'siete', readingUsed: 'なな' }, acceptedKana: ['なな', 'しち'], phoneticTipEs: 'Dos moras claras na-na con descenso suave en el acento estándar.', mnemonic: '七 recuerda a un 7 invertido cruzado por una barra.', strokeHint: 'Traza primero la línea horizontal inclinada y luego la curva en L redondeada.', contrastNote: 'Al contar en voz alta se prefiere なな para no confundirlo con いち; para las 7:00 es しちじ.', contextWithTarget: '七（なな）じにいきます。', contextTranslation: 'Voy a las siete.' },
+        { id: 'num-hachi', jp: '八時', reading: 'はちじ', romaji: 'hachiji', meaning: 'las ocho en punto (8:00)', kind: 'word', audioAssetId: 'word-hachi', kanjiExposure: { char: '八', meaningEs: 'ocho', readingUsed: 'はち' }, phoneticTipEs: 'Tres moras ha-chi-ji: aspiración suave en は y africada «ch» en ち.', mnemonic: 'Dos trazos separados que se abren hacia abajo como un 8 abierto.', strokeHint: 'Comienza con el trazo corto izquierdo y cierra con el derecho más alto y largo.', contrastNote: 'La lectura はち cambia a はっ antes de ciertos contadores (はっぷん «8 minutos»).', contextWithTarget: '八時（はちじ）からはじまります。', contextTranslation: 'Empieza a las ocho.' },
+        { id: 'num-kyuu', jp: '九時', reading: 'くじ', romaji: 'kuji', meaning: 'las nueve en punto (9:00)', kind: 'word', audioAssetId: 'word-kyuu', kanjiExposure: { char: '九', meaningEs: 'nueve', readingUsed: 'く' }, acceptedKana: ['くじ', 'きゅうじ', '九時'], phoneticTipEs: 'Dos moras ku-ji: nunca estires la «u» en la hora (se dice くじ, no *きゅうじ).', mnemonic: '九 es una mano encorvada que cuenta 9.', strokeHint: 'Diagonal descendente izquierda primero y luego ángulo en gancho amplio hacia arriba.', contrastNote: 'Para las 9:00 se usa la lectura くじ (no きゅうじ).', contextWithTarget: '九時（くじ）までです。', contextTranslation: 'Es hasta las nueve.' },
+        { id: 'num-juu', jp: '十時', reading: 'じゅうじ', romaji: 'juuji', meaning: 'las diez en punto (10:00)', kind: 'word', audioAssetId: 'word-juu', kanjiExposure: { char: '十', meaningEs: 'diez', readingUsed: 'じゅう' }, phoneticTipEs: 'Tres moras ju-u-ji: じゅ lleva vocal larga con う (doble duración de «u» respecto a 9:00).', mnemonic: 'Una cruz simétrica 十 representa la decena completa.', strokeHint: 'Trazo horizontal primero y trazo vertical centrando el cruce después.', contrastNote: 'Distingue じゅう (10, vocal larga) de くじ (9:00, corta).', contextWithTarget: '十時（じゅうじ）にでます。', contextTranslation: 'Salgo a las diez.' }
       ]
     },
     {
@@ -3007,12 +3331,12 @@ function main() {
       summary: 'Pedir unidades en cafeterías o tiendas con la serie nativa -つ, preguntar cuántas unidades (いくつ) y el precio (いくら).',
       prerequisites: ['lesson-f05-numeros-6-10'],
       items: [
-        { id: 'cnt-hitotsu', jp: 'いくつ', reading: 'いくつ', romaji: 'ikutsu', meaning: 'cuántas unidades / cuántos (interrogativo de cantidad)', kind: 'word', audioAssetId: 'word-hitotsu', contextWithTarget: 'りんごをいくつかりますか。', contextTranslation: '¿Cuántas manzanas va a llevar?' },
-        { id: 'cnt-futatsu', jp: '六つ', reading: 'むっつ', romaji: 'muttsu', meaning: 'seis unidades (contador general 6)', kind: 'word', audioAssetId: 'word-futatsu', kanjiExposure: { char: '六', meaningEs: 'seis', readingUsed: 'むっ' }, contextWithTarget: 'いすが六つあります。', contextTranslation: 'Hay seis sillas.' },
-        { id: 'cnt-mittsu', jp: '三つ', reading: 'みっつ', romaji: 'mittsu', meaning: 'tres unidades (contador general 3)', kind: 'word', audioAssetId: 'word-mittsu', kanjiExposure: { char: '三', meaningEs: 'tres', readingUsed: 'みっ' }, contextWithTarget: 'これを三つください。', contextTranslation: 'Deme tres de estos, por favor.' },
-        { id: 'cnt-yottsu', jp: '四つ', reading: 'よっつ', romaji: 'yottsu', meaning: 'cuatro unidades (contador general 4)', kind: 'word', audioAssetId: 'word-yottsu', kanjiExposure: { char: '四', meaningEs: 'cuatro', readingUsed: 'よっ' }, contextWithTarget: 'いすが四つあります。', contextTranslation: 'Hay cuatro sillas.' },
-        { id: 'cnt-itsutsu', jp: '五つ', reading: 'いつつ', romaji: 'itsutsu', meaning: 'cinco unidades (contador general 5)', kind: 'word', audioAssetId: 'word-itsutsu', kanjiExposure: { char: '五', meaningEs: 'cinco', readingUsed: 'いつ' }, contextWithTarget: 'りんごを五つかいます。', contextTranslation: 'Compro cinco manzanas.' },
-        { id: 'cnt-ikura', jp: 'いくら', reading: 'いくら', romaji: 'ikura', meaning: 'cuánto cuesta (precio)', kind: 'word', audioAssetId: 'word-ikura', contextWithTarget: 'すみません、これはいくらですか。', contextTranslation: 'Disculpe, ¿cuánto cuesta esto?' }
+        { id: 'cnt-hitotsu', jp: 'いくつ', reading: 'いくつ', romaji: 'ikutsu', meaning: 'cuántas unidades / cuántos (interrogativo de cantidad)', kind: 'word', audioAssetId: 'word-hitotsu', phoneticTipEs: 'Tres moras i-ku-tsu: mantiene clara la africada «ts» en つ y la «u» breve de く.', mnemonic: 'Pregunta universal para cualquier objeto contable con la serie -つ (también pregunta edad en niños).', strokeHint: 'Escribe い + く + つ equilibrando el arco amplio final de つ.', contrastNote: 'A diferencia de いくら (precio o cantidad no contable), いくつ pregunta número de unidades.', contextWithTarget: 'りんごをいくつかりますか。', contextTranslation: '¿Cuántas manzanas va a llevar?' },
+        { id: 'cnt-futatsu', jp: '六つ', reading: 'むっつ', romaji: 'muttsu', meaning: 'seis unidades (contador general 6)', kind: 'word', audioAssetId: 'word-futatsu', kanjiExposure: { char: '六', meaningEs: 'seis', readingUsed: 'むっ' }, phoneticTipEs: 'Tres moras mu-t-tsu: el sokuon っ marca una breve pausa tensa antes de soltar «tsu».', mnemonic: 'Número 6 en lectura nativa japonesa (mu) + sokuon + つ.', strokeHint: 'Asegúrate de trazar つ en tamaño normal, precedido del sokuon (en teclado: "muttsu").', contrastNote: 'Sexto valor de la serie nativa (ひと・ふた・み・よ・いつ・むっつ), muy distinta a ろく.', contextWithTarget: 'いすが六つあります。', contextTranslation: 'Hay seis sillas.' },
+        { id: 'cnt-mittsu', jp: '三つ', reading: 'みっつ', romaji: 'mittsu', meaning: 'tres unidades (contador general 3)', kind: 'word', audioAssetId: 'word-mittsu', kanjiExposure: { char: '三', meaningEs: 'tres', readingUsed: 'みっ' }, phoneticTipEs: 'Tres moras mi-t-tsu: pausa sorda nítida en el sokuon っ.', mnemonic: 'Raíz nativa mi (tres) con consonante doblada antes de つ.', strokeHint: 'En teclado escribe "mittsu" para generar el pequeño っ automático.', contrastNote: 'No confundir みっつ (3 objetos) con み (cuerpo) ni さん (número 3 abstracto).', contextWithTarget: 'これを三つください。', contextTranslation: 'Deme tres de estos, por favor.' },
+        { id: 'cnt-yottsu', jp: '四つ', reading: 'よっつ', romaji: 'yottsu', meaning: 'cuatro unidades (contador general 4)', kind: 'word', audioAssetId: 'word-yottsu', kanjiExposure: { char: '四', meaningEs: 'cuatro', readingUsed: 'よっ' }, phoneticTipEs: 'Tres moras yo-t-tsu: la pausa glotal/oclusiva dura exactamente 1 pulso antes de つ.', mnemonic: 'Raíz nativa yo (cuatro) + っ + つ.', strokeHint: 'Traza 四 con sus cuatro lados y acompaña つ más bajo en okurigana.', contrastNote: 'Nunca se usa *よんつ ni *しつ para contar objetos generales.', contextWithTarget: 'いすが四つあります。', contextTranslation: 'Hay cuatro sillas.' },
+        { id: 'cnt-itsutsu', jp: '五つ', reading: 'いつつ', romaji: 'itsutsu', meaning: 'cinco unidades (contador general 5)', kind: 'word', audioAssetId: 'word-itsutsu', kanjiExposure: { char: '五', meaningEs: 'cinco', readingUsed: 'いつ' }, phoneticTipEs: 'Tres moras i-tsu-tsu sin sokuon intermedio (no lleva っ pequeño, sino dos つ grandes).', mnemonic: 'Frente a 3, 4 y 6, cinco unidades (いつつ) NO lleva pausa っ.', strokeHint: 'Los dos つ tienen el mismo tamaño completo en い・つ・つ.', contrastNote: 'Cuida no confundirlo al oído con いくつ («cuántos»): solo cambia la segunda mora (く vs つ).', contextWithTarget: 'りんごを五つかいます。', contextTranslation: 'Compro cinco manzanas.' },
+        { id: 'cnt-ikura', jp: 'いくら', reading: 'いくら', romaji: 'ikura', meaning: 'cuánto cuesta (precio)', kind: 'word', audioAssetId: 'word-ikura', phoneticTipEs: 'Tres moras i-ku-ra con vibración simple suave en ら.', mnemonic: 'Empieza como いくつ pero termina en ら para preguntar precio en dinero.', strokeHint: 'い + く + ら en trazos ligeros.', contrastNote: 'いくつ = cuántas unidades · いくら = cuánto cuesta (dinero).', contextWithTarget: 'すみません、これはいくらですか。', contextTranslation: 'Disculpe, ¿cuánto cuesta esto?' }
       ]
     },
     {
@@ -3023,12 +3347,12 @@ function main() {
       summary: 'Leer y escribir préstamos esenciales en katakana con vocal larga (ー) en carteles, cafeterías y transporte.',
       prerequisites: ['lesson-f04-kana-kata-yoon-6'],
       items: [
-        { id: 'kata-word-koohii', jp: 'コーヒー', reading: 'こーひー', romaji: 'koohii', meaning: 'café (bebida, en katakana)', kind: 'word', audioAssetId: 'word-koohii', acceptedKana: ['コーヒー', 'こーひー', 'こうひい'], contextWithTarget: 'コーヒーをください。', contextTranslation: 'Un café, por favor.' },
-        { id: 'kata-word-hoteru', jp: 'ホテル', reading: 'ほてる', romaji: 'hoteru', meaning: 'hotel (alojamiento, en katakana)', kind: 'word', audioAssetId: 'word-hoteru', acceptedKana: ['ホテル', 'ほてる'], contextWithTarget: 'ホテルはどこですか。', contextTranslation: '¿Dónde está el hotel?' },
-        { id: 'kata-word-basu', jp: 'バス', reading: 'ばす', romaji: 'basu', meaning: 'autobús (transporte, en katakana)', kind: 'word', audioAssetId: 'word-basu', acceptedKana: ['バス', 'ばす'], contextWithTarget: 'バスでえきへいきます。', contextTranslation: 'Voy a la estación en autobús.' },
-        { id: 'kata-word-toire', jp: 'トイレ', reading: 'といれ', romaji: 'toire', meaning: 'baño / aseo (en katakana)', kind: 'word', audioAssetId: 'word-toire', acceptedKana: ['トイレ', 'といれ'], contextWithTarget: 'すみません、トイレはどこですか。', contextTranslation: 'Disculpe, ¿dónde está el baño?' },
-        { id: 'kata-word-menyuu', jp: 'メニュー', reading: 'めにゅー', romaji: 'menyuu', meaning: 'menú / carta del restaurante', kind: 'word', audioAssetId: 'word-menyuu', acceptedKana: ['メニュー', 'めにゅー', 'めにゅう'], contextWithTarget: 'メニューをおねがいします。', contextTranslation: 'El menú, por favor.' },
-        { id: 'kata-word-kaado', jp: 'カード', reading: 'かーど', romaji: 'kaado', meaning: 'tarjeta (bancaria o de transporte)', kind: 'word', audioAssetId: 'word-kaado', acceptedKana: ['カード', 'かーど', 'かあど'], contextWithTarget: 'カードでいいですか。', contextTranslation: '¿Está bien pagar con tarjeta?' }
+        { id: 'kata-word-koohii', jp: 'コーヒー', reading: 'こーひー', romaji: 'koohii', meaning: 'café (bebida, en katakana)', kind: 'word', audioAssetId: 'word-koohii', acceptedKana: ['コーヒー', 'こーひー', 'こうひい'], phoneticTipEs: 'Cuatro moras ko-o-hi-i: ambos chōonpu (ー) doblan la duración exacta de la vocal anterior.', mnemonic: '«Coffee» adaptado a dos sílabas largas en katakana.', strokeHint: 'En escritura horizontal el signo de vocal larga ー es una raya horizontal recta (vertical en textos verticales).', contrastNote: 'El trazo ー sustituye a las vocales adicionales que en hiragana serían う o い.', contextWithTarget: 'コーヒーをください。', contextTranslation: 'Un café, por favor.' },
+        { id: 'kata-word-hoteru', jp: 'ホテル', reading: 'ほてる', romaji: 'hoteru', meaning: 'hotel (alojamiento, en katakana)', kind: 'word', audioAssetId: 'word-hoteru', acceptedKana: ['ホテル', 'ほてる'], phoneticTipEs: 'Tres moras ho-te-ru: la sílaba final «ru» añade una vocal de apoyo tras la «l» inglesa.', mnemonic: '«Hotel» convertido a tres moras limpias.', strokeHint: 'Recuerda cerrar las dos patas inferiores de ホ y diferenciar ル de レ.', contrastNote: 'En japonés ninguna palabra termina en consonante suelta (salvo ん), por eso «hotel» pasa a ホテル.', contextWithTarget: 'ホテルはどこですか。', contextTranslation: '¿Dónde está el hotel?' },
+        { id: 'kata-word-basu', jp: 'バス', reading: 'ばす', romaji: 'basu', meaning: 'autobús (transporte, en katakana)', kind: 'word', audioAssetId: 'word-basu', acceptedKana: ['バス', 'ばす'], phoneticTipEs: 'Dos moras ba-su: «u» final muy breve y relajada tras la «s».', mnemonic: '«Bus» adaptado con b (ハ + dakuten ゛) y ス.', strokeHint: 'No olvides el dakuten en バ ni dejes abierto el pico izquierdo de ス.', contrastNote: 'Contrasta con パス (pasu, «pase / contraseña», con circulito handakuten ゜).', contextWithTarget: 'バスでえきへいきます。', contextTranslation: 'Voy a la estación en autobús.' },
+        { id: 'kata-word-toire', jp: 'トイレ', reading: 'といれ', romaji: 'toire', meaning: 'baño / aseo (en katakana)', kind: 'word', audioAssetId: 'word-toire', acceptedKana: ['トイレ', 'といれ'], phoneticTipEs: 'Tres moras to-i-re: vocales «o» e «i» conservan su pulso independiente, más «re» vibrante simple.', mnemonic: 'Forma abreviada del préstamo «toilet» en Japón.', strokeHint: 'Diferencia レ (un solo trazo en gancho abierto a la derecha) de ル.', contrastNote: 'En señalización pública japonesa トイレ es la palabra habitual para los aseos.', contextWithTarget: 'すみません、トイレはどこですか。', contextTranslation: 'Disculpe, ¿dónde está el baño?' },
+        { id: 'kata-word-menyuu', jp: 'メニュー', reading: 'めにゅー', romaji: 'menyuu', meaning: 'menú / carta del restaurante', kind: 'word', audioAssetId: 'word-menyuu', acceptedKana: ['メニュー', 'めにゅー', 'めにゅう'], phoneticTipEs: 'Tres moras me-nyu-u: ニュ forma una única mora palatalizada seguida de prolongación ー.', mnemonic: '«Menu» adaptado con combinación palatalizada ニュ pequeña y raya larga ー.', strokeHint: 'Escribe ユ pequeño (aprox. mitad de tamaño de ニ) antes del chōonpu ー.', contrastNote: 'Cuidado con escribir ユ grande (*メニユー): la yōon exige ュ reducido.', contextWithTarget: 'メニューをおねがいします。', contextTranslation: 'El menú, por favor.' },
+        { id: 'kata-word-kaado', jp: 'カード', reading: 'かーど', romaji: 'kaado', meaning: 'tarjeta (bancaria o de transporte)', kind: 'word', audioAssetId: 'word-kaado', acceptedKana: ['カード', 'かーど', 'かあど'], phoneticTipEs: 'Tres moras ka-a-do: duplica claramente la duración de «ka» gracias al guion ー.', mnemonic: '«Card» transpuesto a カ + larga ー + ド.', strokeHint: 'Verifica que カ no tenga la tilde extra de か (hiragana).', contrastNote: 'Sin alargamiento (*カド) pierde la equivalencia fonética de la vocal inglesa.', contextWithTarget: 'カードでいいですか。', contextTranslation: '¿Está bien pagar con tarjeta?' }
       ]
     },
     {
@@ -3222,11 +3546,11 @@ function main() {
       summary: 'Dominar la diferencia de duración vocálica (おばあさん, おじいさん, がっこう) y el silencio consonántico っ (きって, ざっし).',
       prerequisites: ['lesson-f07-katakana-viaje'],
       items: [
-        { id: 'phon-f08-obaasan', jp: 'おばあさん', reading: 'おばあさん', romaji: 'obaasan', meaning: 'abuela / señora mayor (con vocal larga aa)', kind: 'word', audioAssetId: 'word-obaasan', contrastNote: 'Con una sola あ (おばさん) significa «tía»; al alargar con あ extra (おばあさん) significa «abuela».', contextWithTarget: 'おばあさんのいえへいきます。', contextTranslation: 'Voy a la casa de la abuela.' },
-        { id: 'phon-f08-ojiisan', jp: 'おじいさん', reading: 'おじいさん', romaji: 'ojiisan', meaning: 'abuelo / señor mayor (con vocal larga ii)', kind: 'word', audioAssetId: 'word-ojiisan', contrastNote: 'Con una sola い (おじさん) significa «tío»; con doble い (おじいさん) significa «abuelo».', contextWithTarget: 'おじいさんとはなします。', contextTranslation: 'Hablo con el abuelo.' },
-        { id: 'phon-f08-kitte', jp: 'きって', reading: 'きって', romaji: 'kitte', meaning: 'sello postal / estampilla (con consonante doble tte)', kind: 'word', audioAssetId: 'word-kitte', contrastNote: 'El っ pequeño sostiene una pausa de 1 mora antes de て (en teclado se escribe doblando la consonante: "kitte").', contextWithTarget: 'きってをひとつください。', contextTranslation: 'Deme un sello postal, por favor.' },
-        { id: 'phon-f08-zasshi', jp: 'ざっし', reading: 'ざっし', romaji: 'zasshi', meaning: 'revista (publicación impresa, con doble sshi)', kind: 'word', audioAssetId: 'word-zasshi', contrastNote: 'Se escribe doblando la s en teclado ("zasshi"): ざ + っ + し.', contextWithTarget: 'にほんごのざっしをよみます。', contextTranslation: 'Leo una revista en japonés.' },
-        { id: 'phon-f08-gakkou', jp: 'がっこう', reading: 'がっこう', romaji: 'gakkou', meaning: 'escuela / colegio (con consonante doble y vocal larga)', kind: 'word', audioAssetId: 'word-gakkou', kanjiExposure: { char: '学', meaningEs: 'estudio / escuela', readingUsed: 'がっ' }, contextWithTarget: 'バスでがっこうへいきます。', contextTranslation: 'Voy a la escuela en autobús.' }
+        { id: 'phon-f08-obaasan', jp: 'おばあさん', reading: 'おばあさん', romaji: 'obaasan', meaning: 'abuela / señora mayor (con vocal larga aa)', kind: 'word', audioAssetId: 'word-obaasan', phoneticTipEs: 'Cinco moras o-ba-a-sa-n: sostén la «a» exactamente dos pulsos de metrónomo antes de pasar a さ.', mnemonic: 'A diferencia de おばさん (tía, 4 moras), duplicar la vocal con あ crea «abuela» (5 moras).', strokeHint: 'Cuida no omitir la segunda あ al escribir rápido.', contrastNote: 'Con una sola あ (おばさん) significa «tía»; al alargar con あ extra (おばあさん) significa «abuela».', contextWithTarget: 'おばあさんのいえへいきます。', contextTranslation: 'Voy a la casa de la abuela.' },
+        { id: 'phon-f08-ojiisan', jp: 'おじいさん', reading: 'おじいさん', romaji: 'ojiisan', meaning: 'abuelo / señor mayor (con vocal larga ii)', kind: 'word', audioAssetId: 'word-ojiisan', phoneticTipEs: 'Cinco moras o-ji-i-sa-n: prolonga «i» de forma uniforme sin cambiar el timbre vocal.', mnemonic: 'Igual que con abuela, la vocal doblada い alarga じ en おじいさん («abuelo»).', strokeHint: 'Escribe じ con su dakuten ゛ y la い adicional separada.', contrastNote: 'Con una sola い (おじさん) significa «tío»; con doble い (おじいさん) significa «abuelo».', contextWithTarget: 'おじいさんとはなします。', contextTranslation: 'Hablo con el abuelo.' },
+        { id: 'phon-f08-kitte', jp: 'きって', reading: 'きって', romaji: 'kitte', meaning: 'sello postal / estampilla (con consonante doble tte)', kind: 'word', audioAssetId: 'word-kitte', phoneticTipEs: 'Tres moras ki-t-te: corta abruptamente き, retén el aire 1 mora en silencio y suelta て con fuerza limpia.', mnemonic: 'Contrasta directamente con きて (kite, «ven»), que no tiene esa pausa っ.', strokeHint: 'Traza el sokuon っ pequeño en el cuadrante inferior izquierdo antes de て.', contrastNote: 'El っ pequeño sostiene una pausa de 1 mora antes de て (en teclado se escribe doblando la consonante: "kitte").', contextWithTarget: 'きってをひとつください。', contextTranslation: 'Deme un sello postal, por favor.' },
+        { id: 'phon-f08-zasshi', jp: 'ざっし', reading: 'ざっし', romaji: 'zasshi', meaning: 'revista (publicación impresa, con doble sshi)', kind: 'word', audioAssetId: 'word-zasshi', phoneticTipEs: 'Tres moras za-s-shi: tras ざ fricativa, mantén una «sh» sibilante continua durante el segundo pulso antes de liberar し.', mnemonic: '«Zasshi» dobla la s antes de sh para introducir っ.', strokeHint: 'ざ (con dakuten) + っ pequeño + し continuo.', contrastNote: 'Se escribe doblando la s en teclado ("zasshi"): ざ + っ + し.', contextWithTarget: 'にほんごのざっしをよみます。', contextTranslation: 'Leo una revista en japonés.' },
+        { id: 'phon-f08-gakkou', jp: 'がっこう', reading: 'がっこう', romaji: 'gakkou', meaning: 'escuela / colegio (con consonante doble y vocal larga)', kind: 'word', audioAssetId: 'word-gakkou', kanjiExposure: { char: '学', meaningEs: 'estudio / escuela', readingUsed: 'がっ' }, phoneticTipEs: 'Cuatro moras ga-k-ko-o: combina pausa glotal sorda っ antes de こ y alargamiento de «o» escrito con う.', mnemonic: 'Reúne los dos fenómenos clave de F.07/F.08 en una misma palabra diaria: っ + おう.', strokeHint: 'En hiragana la larga «kō» de escuela siempre termina con う (こう, nunca こお).', contrastNote: 'Recuerda escribir "gakkou" completo para no omitir ni el sokuon っ ni la う final.', contextWithTarget: 'バスでがっこうへいきます。', contextTranslation: 'Voy a la escuela en autobús.' }
       ]
     },
     {
@@ -3237,11 +3561,11 @@ function main() {
       summary: 'Saludar por la mañana, tarde y noche, y despedirse con naturalidad en la vida diaria.',
       prerequisites: ['lesson-f08-vocales-largas-sokuon'],
       items: [
-        { id: 'greet-f09-ohayou', jp: 'おはよう', reading: 'おはよう', romaji: 'ohayou', meaning: 'buenos días (saludo matutino)', kind: 'phrase', audioAssetId: 'word-ohayou', contrastNote: 'Entre amigos o familia es おはよう; con profesores o desconocidos se añade ございます (おはようございます).', contextWithTarget: 'おはようございます、せんせい。', contextTranslation: 'Buenos días, profesor.' },
-        { id: 'greet-f09-konnichiwa', jp: 'こんにちは', reading: 'こんにちは', romaji: 'konnichiwa', meaning: 'hola / buenas tardes (saludo diurno)', kind: 'phrase', audioAssetId: 'word-konnichiwa', contrastNote: 'Aunque se pronuncia «wa» al final, se escribe con la partícula histórica は (en teclado: "konnichiha").', contextWithTarget: 'こんにちは。いいおてんきですね。', contextTranslation: 'Buenas tardes. Hace buen tiempo, ¿verdad?' },
-        { id: 'greet-f09-konbanwa', jp: 'こんばんは', reading: 'こんばんは', romaji: 'konbanwa', meaning: 'buenas noches (al llegar o saludar de noche)', kind: 'phrase', audioAssetId: 'word-konbanwa', contrastNote: 'Igual que こんにちは, termina con el carácter は leído «wa» ("konbanha").', contextWithTarget: 'こんばんは。よろしくおねがいします。', contextTranslation: 'Buenas noches. Encantado / cuento con usted.' },
-        { id: 'greet-f09-sayounara', jp: 'さようなら', reading: 'さようなら', romaji: 'sayounara', meaning: 'adiós / hasta luego (despedida formal)', kind: 'phrase', audioAssetId: 'word-sayounara', contextWithTarget: 'せんせい、さようなら。', contextTranslation: 'Profesor, hasta luego.' },
-        { id: 'greet-f09-oyasuminasai', jp: 'おやすみなさい', reading: 'おやすみなさい', romaji: 'oyasuminasai', meaning: 'buenas noches (al irse a dormir o despedirse tarde)', kind: 'phrase', audioAssetId: 'word-oyasuminasai', contrastNote: 'こんばんは es para saludar al encontrarse de noche; おやすみなさい es para despedirse o ir a descansar.', contextWithTarget: 'またあした。おやすみなさい。', contextTranslation: 'Hasta mañana. Que descanses.' }
+        { id: 'greet-f09-ohayou', jp: 'おはよう', reading: 'おはよう', romaji: 'ohayou', meaning: 'buenos días (saludo matutino)', kind: 'phrase', audioAssetId: 'word-ohayou', phoneticTipEs: 'Cuatro moras o-ha-yo-u: la combinación よう suena «yō» larga (dos tiempos de «o»).', mnemonic: 'Saludo matutino derivado históricamente de はやい («temprano»).', strokeHint: 'Termina en う para marcar el alargamiento de よ.', contrastNote: 'Entre amigos o familia es おはよう; con profesores o desconocidos se añade ございます (おはようございます).', contextWithTarget: 'おはようございます、せんせい。', contextTranslation: 'Buenos días, profesor.' },
+        { id: 'greet-f09-konnichiwa', jp: 'こんにちは', reading: 'こんにちは', romaji: 'konnichiwa', meaning: 'hola / buenas tardes (saludo diurno)', kind: 'phrase', audioAssetId: 'word-konnichiwa', phoneticTipEs: 'Cinco moras ko-n-ni-chi-wa: nota cómo la primera nasal ん + に suenan geminadas («kon-ni-chi»).', mnemonic: 'Significa literalmente «en cuanto al día de hoy...», de ahí que acabe con la partícula は.', strokeHint: 'Nunca sustituyas el último signo por わ: es obligatoriamente は ("konnichiha").', contrastNote: 'Aunque se pronuncia «wa» al final, se escribe con la partícula histórica は (en teclado: "konnichiha").', contextWithTarget: 'こんにちは。いいおてんきですね。', contextTranslation: 'Buenas tardes. Hace buen tiempo, ¿verdad?' },
+        { id: 'greet-f09-konbanwa', jp: 'こんばんは', reading: 'こんばんは', romaji: 'konbanwa', meaning: 'buenas noches (al llegar o saludar de noche)', kind: 'phrase', audioAssetId: 'word-konbanwa', phoneticTipEs: 'Cinco moras ko-n-ba-n-wa: la ん ante ば cierra los labios en [m] («kom-ba-n-wa»).', mnemonic: 'Literalmente «en cuanto a esta noche (今晩は)...».', strokeHint: 'Igual que こんにちは, cierra siempre con は ("konbanha").', contrastNote: 'Igual que こんにちは, termina con el carácter は leído «wa» ("konbanha").', contextWithTarget: 'こんばんは。よろしくおねがいします。', contextTranslation: 'Buenas noches. Encantado / cuento con usted.' },
+        { id: 'greet-f09-sayounara', jp: 'さようなら', reading: 'さようなら', romaji: 'sayounara', meaning: 'adiós / hasta luego (despedida formal)', kind: 'phrase', audioAssetId: 'word-sayounara', phoneticTipEs: 'Cinco moras sa-yo-u-na-ra: alarga よう dos tiempos antes de pronunciar la r suave de ら.', mnemonic: 'Equivale a decir «siendo así, nos despedimos por un tiempo».', strokeHint: 'Respeta la vocal larga よう (no la reduzcas a *さよなら salvo registro coloquial).', contrastNote: 'Se usa más en contextos escolares o despedidas prolongadas que entre compañeros cotidianos.', contextWithTarget: 'せんせい、さようなら。', contextTranslation: 'Profesor, hasta luego.' },
+        { id: 'greet-f09-oyasuminasai', jp: 'おやすみなさい', reading: 'おやすみなさい', romaji: 'oyasuminasai', meaning: 'buenas noches (al irse a dormir o despedirse tarde)', kind: 'phrase', audioAssetId: 'word-oyasuminasai', phoneticTipEs: 'Siete moras fluidas o-ya-su-mi-na-sa-i: mantiene ritmo uniforme sin precipitar la sílaba す.', mnemonic: 'Cortesía formada sobre el verbo やすむ («descansar»).', strokeHint: 'Siete kanas limpios sin vocales largas ni pausas.', contrastNote: 'こんばんは es para saludar al encontrarse de noche; おやすみなさい es para despedirse o ir a descansar.', contextWithTarget: 'またあした。おやすみなさい。', contextTranslation: 'Hasta mañana. Que descanses.' }
       ]
     },
     {
@@ -3417,11 +3741,162 @@ function main() {
       summary: 'Comprender y producir en kana los microdiálogos y casos de docs/material/dialogos.json y casos.json (caso.F.01, caso.F.02, caso.F.03).',
       prerequisites: ['lesson-f09-saludos-diarios'],
       items: [
-        { id: 'dlg-f10-douzo', jp: 'どうぞ', reading: 'どうぞ', romaji: 'douzo', meaning: 'aquí tiene / adelante (al ofrecer o entregar algo)', kind: 'phrase', audioAssetId: 'word-douzo', contrastNote: 'Acompaña la entrega de un objeto o invita cortésmente a pasar.', contextWithTarget: 'はい、どうぞ。ありがとうございます。', contextTranslation: 'Sí, aquí tiene. Muchas gracias.' },
-        { id: 'dlg-f10-ohayougozaimasu', jp: 'おはようございます', reading: 'おはようございます', romaji: 'ohayougozaimasu', meaning: 'buenos días (saludo matutino cortés)', kind: 'phrase', audioAssetId: 'word-ohayougozaimasu', contrastNote: 'Forma cortés completa con ございます para profesores, trabajo o recepción.', contextWithTarget: 'おはようございます。せんせい、おはようございます。', contextTranslation: 'Buenos días. Profesor, buenos días.' },
-        { id: 'dlg-f10-arigatougozaimasu', jp: 'ありがとうございます', reading: 'ありがとうございます', romaji: 'arigatougozaimasu', meaning: 'muchas gracias (agradecimiento cortés presente)', kind: 'phrase', audioAssetId: 'word-arigatougozaimasu', contextWithTarget: 'はい、どうぞ。ありがとうございます。', contextTranslation: 'Sí, aquí tiene. Muchas gracias.' },
-        { id: 'dlg-f10-mouichidoonegai', jp: 'もういちどおねがいします', reading: 'もういちどおねがいします', romaji: 'mouichidoonegaishimasu', meaning: 'otra vez, por favor (pedir que repitan lo dicho)', kind: 'phrase', audioAssetId: 'word-mouichidoonegai', acceptedKana: ['もういちどおねがいします', 'もう一度お願いします'], contextWithTarget: 'すみません、もういちどおねがいします。', contextTranslation: 'Disculpe, ¿puede repetirlo otra vez, por favor?' },
-        { id: 'dlg-f10-koohiikudasai', jp: 'コーヒーをください', reading: 'こーひーをください', romaji: 'koohiiwokudasai', meaning: 'deme un café, por favor (pedido directo con katakana)', kind: 'phrase', audioAssetId: 'word-koohiikudasai', acceptedKana: ['コーヒーをください', 'こーひーをください'], contextWithTarget: 'すみません、コーヒーをください。', contextTranslation: 'Disculpe, deme un café, por favor.' }
+        { id: 'dlg-f10-douzo', jp: 'どうぞ', reading: 'どうぞ', romaji: 'douzo', meaning: 'aquí tiene / adelante (al ofrecer o entregar algo)', kind: 'phrase', audioAssetId: 'word-douzo', phoneticTipEs: 'Tres moras do-o-zo: alarga la «o» dos pulsos con う antes de pronuncar ぞ sonora.', mnemonic: 'Expresión de cortesía indispensable cuando alguien te pasa un objeto o te invita a entrar.', strokeHint: 'Acompaña ど con dakuten (゛) + う larga + ぞ.', contrastNote: 'Acompaña la entrega de un objeto o invita cortésmente a pasar.', contextWithTarget: 'はい、どうぞ。ありがとうございます。', contextTranslation: 'Sí, aquí tiene. Muchas gracias.' },
+        { id: 'dlg-f10-ohayougozaimasu', jp: 'おはようございます', reading: 'おはようございます', romaji: 'ohayougozaimasu', meaning: 'buenos días (saludo matutino cortés)', kind: 'phrase', audioAssetId: 'word-ohayougozaimasu', phoneticTipEs: 'Nueve moras fluidas; la «u» final de ます suele ensordecerse suavemente en habla natural («gozaimas»).', mnemonic: 'Versión formal de おはよう añadiendo ございます.', strokeHint: 'Escribe ございます completo incluyendo la す final aunque suene breve.', contrastNote: 'Forma cortés completa con ございます para profesores, trabajo o recepción.', contextWithTarget: 'おはようございます。せんせい、おはようございます。', contextTranslation: 'Buenos días. Profesor, buenos días.' },
+        { id: 'dlg-f10-arigatougozaimasu', jp: 'ありがとうございます', reading: 'ありがとうございます', romaji: 'arigatougozaimasu', meaning: 'muchas gracias (agradecimiento cortés presente)', kind: 'phrase', audioAssetId: 'word-arigatougozaimasu', phoneticTipEs: 'Diez moras con vocal larga とう («tō») y sonorización limpia en が/ご.', mnemonic: 'Une ありがとう (gracias) + ございます (registro cortés).', strokeHint: 'No acortes とう ni sustituyas う por お.', contrastNote: 'Forma estándar de agradecimiento hacia adultos, profesores y en comercios.', contextWithTarget: 'はい、どうぞ。ありがとうございます。', contextTranslation: 'Sí, aquí tiene. Muchas gracias.' },
+        { id: 'dlg-f10-mouichidoonegai', jp: 'もういちどおねがいします', reading: 'もういちどおねがいします', romaji: 'mouichidoonegaishimasu', meaning: 'otra vez, por favor (pedir que repitan lo dicho)', kind: 'phrase', audioAssetId: 'word-mouichidoonegai', acceptedKana: ['もういちどおねがいします', 'もう一度お願いします'], phoneticTipEs: 'Once moras con alargamiento en もう («mō») y «chi» suave en いちど.', mnemonic: 'Fórmula de supervivencia conversacional: もう (más) + いちど (1 vez) + おねがいします (por favor).', strokeHint: 'Escribe いちど con ど sonoro al final.', contrastNote: 'Úsala siempre que no captes una palabra japonesa al primer intento.', contextWithTarget: 'すみません、もういちどおねがいします。', contextTranslation: 'Disculpe, ¿puede repetirlo otra vez, por favor?' },
+        { id: 'dlg-f10-koohiikudasai', jp: 'コーヒーをください', reading: 'こーひーをください', romaji: 'koohiiwokudasai', meaning: 'deme un café, por favor (pedido directo con katakana)', kind: 'phrase', audioAssetId: 'word-koohiikudasai', acceptedKana: ['コーヒーをください', 'こーひーをください'], phoneticTipEs: 'Combina katakana de doble vocal larga (こーひー) con la partícula を («o») + ください.', mnemonic: 'Primera oración mixta katakana + hiragana lista para pedir en cualquier cafetería de Japón.', strokeHint: 'Respeta los dos chōonpu ー y la partícula を escrita "wo" en teclado.', contrastNote: 'Recuerda usar を (no お) para marcar el objeto pedido.', contextWithTarget: 'すみません、コーヒーをください。', contextTranslation: 'Disculpe, deme un café, por favor.' }
+      ]
+    },
+    {
+      id: 'lesson-f01-tres-escrituras',
+      title: 'Las tres escrituras japonesas, escritura mixta y rúbricas (F.01)',
+      stage: 'Fundamentos',
+      chapterId: 'F01',
+      summary: 'Distinguir las funciones de hiragana, katakana, kanji, escritura mixta, furigana y okurigana.',
+      prerequisites: ['lesson-f10-dialogos-casos-fundamentos'],
+      items: [
+        { id: 'fund-f01-hiragana', jp: 'ひらがな', reading: 'ひらがな', romaji: 'hiragana', meaning: 'silabario cursivo para gramática y palabras nativas', kind: 'word', audioAssetId: 'fund-f01-hiragana', phoneticTipEs: 'Cuatro moras hi-ra-ga-na: palatización suave en ひ y vibración simple en ら.', mnemonic: 'Trazo cursivo nacido de la simplificación caligráfica de kanji enteros.', strokeHint: 'Observa las curvas continuas de ひ, ら, が, な frente a los ángulos del katakana.', contrastNote: 'Se usa para partículas, terminaciones verbales y palabras sin kanji habitual.', contextWithTarget: 'ひらがなで書きます。', contextTranslation: 'Lo escribo en hiragana.' },
+        { id: 'fund-f01-katakana', jp: 'カタカナ', reading: 'かたかな', romaji: 'katakana', meaning: 'silabario angular para préstamos, énfasis y onomatopeyas', kind: 'word', audioAssetId: 'fund-f01-katakana', acceptedKana: ['カタカナ', 'かたかな'], phoneticTipEs: 'Cuatro moras idénticas en sonido a かたかな (el cambio es solo gráfico, nunca fonético).', mnemonic: 'Tomado de fragmentos parciales de kanji para anotar lecturas en los márgenes.', strokeHint: 'Trazos rectos, esquinas firmes y cortes diagonales.', contrastNote: 'Representa exactamente las mismas moras que el hiragana, pero con trazo recto y angular.', contextWithTarget: 'カタカナはがいらいごに使います。', contextTranslation: 'El katakana se usa para préstamos extranjeros.' },
+        { id: 'fund-f01-mixta', jp: '漢字仮名交じり', reading: 'かんじかなまじり', romaji: 'kanjikanamajiri', meaning: 'escritura mixta que combina kanji y kana en una misma frase', kind: 'word', audioAssetId: 'fund-f01-mixta', audioOrigin: 'archivo', kanjiExposure: { char: '漢', meaningEs: 'chino / kanji', readingUsed: 'かん' }, phoneticTipEs: 'Siete moras regulares sin pausas dobles.', mnemonic: 'Modelo estándar japonés: los kanji aportan el núcleo léxico y los kana articulan la gramática.', strokeHint: 'Los kanji marcan la raíz semántica; el hiragana conecta partículas y terminaciones.', contrastNote: 'No es caótico: esta alternancia visual permite leer sin espacios entre palabras.', contextWithTarget: '日本語は漢字仮名交じりで書きます。', contextTranslation: 'El japonés se escribe combinando kanji y kana.' },
+        { id: 'fund-f01-furigana', jp: '振り仮名', reading: 'ふりがな', romaji: 'furigana', meaning: 'rúbrica en kana pequeño que indica la lectura de un kanji', kind: 'word', audioAssetId: 'fund-f01-furigana', kanjiExposure: { char: '振', meaningEs: 'agitar / asignar', readingUsed: 'ふ' }, phoneticTipEs: 'Cuatro moras fu-ri-ga-na: «fu» bilabial suave sin morder el labio y «r» simple.', mnemonic: 'También llamado «rubi»: ayuda fonética encima (texto horizontal) o a la derecha (vertical) de kanji raros.', strokeHint: 'En texto impreso se coloca alineado en cuerpo menor exactamente sobre el kanji.', contrastNote: 'Furigana solo muestra la lectura por fuera; okurigana es parte obligatoria de la palabra.', contextWithTarget: 'かんじに振り仮名をつけます。', contextTranslation: 'Se añade furigana sobre el kanji.' },
+        { id: 'fund-f01-okurigana', jp: '送り仮名', reading: 'おくりがな', romaji: 'okurigana', meaning: 'kana que sigue a un kanji para marcar su flexión gramatical', kind: 'word', audioAssetId: 'fund-f01-okurigana', kanjiExposure: { char: '送', meaningEs: 'enviar / acompañar', readingUsed: 'おく' }, phoneticTipEs: 'Cinco moras o-ku-ri-ga-na con ritmo estable.', mnemonic: '«Kana que acompaña» al kanji (por ejemplo べる en 食べる o い en 青い).', strokeHint: 'El okurigana se escribe siempre al mismo tamaño del texto principal después del kanji.', contrastNote: 'A diferencia del furigana (glosa auxiliar), el okurigana SÍ forma parte de la ortografía obligatoria.', contextWithTarget: 'たべるの「べる」は送り仮名です。', contextTranslation: 'La parte «beru» de taberu es okurigana.' }
+      ]
+    },
+    {
+      id: 'lesson-f04-contraste-katakana',
+      title: 'Contrastes visuales de katakana y uso residual de を (F.03.7 · F.04.7)',
+      stage: 'Fundamentos',
+      chapterId: 'F04',
+      summary: 'Diferenciar caracteres katakana de forma próxima (シ/ツ, ソ/ン, ク/ケ, ワ/ウ) y fijar el uso único de を.',
+      prerequisites: ['lesson-f01-tres-escrituras'],
+      items: [
+        { id: 'fund-f04-shi-tsu', jp: 'シーツ', reading: 'しーつ', romaji: 'shiitsu', meaning: 'sábana (contraste visual shi frente a tsu en katakana)', kind: 'word', audioAssetId: 'fund-f04-shi-tsu', acceptedKana: ['シーツ', 'しーつ'], phoneticTipEs: 'Tres moras shi-i-tsu: vocal larga en しい con africana «ts» en ツ.', mnemonic: 'Reúne los dos gemelos más confundidos del katakana en una sola palabra real.', strokeHint: 'シ: 2 puntos horizontales + trazo largo ascendente desde abajo. ツ: 2 puntos verticales + trazo largo descendente desde arriba.', contrastNote: 'En シ los trazos cortos miran a la derecha y el largo sube; en ツ caen desde arriba hacia abajo.', contextWithTarget: 'しろいシーツをかえます。', contextTranslation: 'Cambio la sábana blanca.' },
+        { id: 'fund-f04-so-n', jp: 'マラソン', reading: 'まらそん', romaji: 'marason', meaning: 'maratón (contraste visual so frente a n en katakana)', kind: 'word', audioAssetId: 'fund-f04-so-n', acceptedKana: ['マラソン', 'まらそん'], phoneticTipEs: 'Cuatro moras ma-ra-so-n con «r» simple y nasal ん moraica final.', mnemonic: 'Cierra con ソ («so») y ン («n») juntos para compararlos en línea.', strokeHint: 'ソ: punto vertical + trazo que cae desde arriba. ン: punto horizontal + trazo que sube desde abajo.', contrastNote: 'ソ parte desde arriba hacia abajo; ン tiene el trazo largo ascendente desde la base.', contextWithTarget: 'あしたマラソンを見ます。', contextTranslation: 'Mañana veo el maratón.' },
+        { id: 'fund-f04-ku-ke', jp: 'ジャケット', reading: 'じゃけっと', romaji: 'jaketto', meaning: 'chaqueta (contraste de katakana ke y sokuon)', kind: 'word', audioAssetId: 'fund-f04-ku-ke', acceptedKana: ['ジャケット', 'じゃけっと'], phoneticTipEs: 'Cuatro moras ja-ke-t-to: comienza con yōon じゃ y hace pausa sokuon en ッ antes de ト.', mnemonic: '«Jacket» adaptado con ケ (tiene barra central horizontal) vs ク (sin barra).', strokeHint: 'Traza primero ッ reducido después de ケ antes de escribir ト.', contrastNote: 'ケ tiene trazo horizontal cruzado y salida derecha; ク carece de barra central horizontal.', contextWithTarget: 'あたらしいジャケットをかいます。', contextTranslation: 'Compro una chaqueta nueva.' },
+        { id: 'fund-f04-wa-u', jp: 'ワイン', reading: 'わいん', romaji: 'wain', meaning: 'vino (contraste visual wa frente a u en katakana)', kind: 'word', audioAssetId: 'fund-f04-wa-u', acceptedKana: ['ワイン', 'わいん'], phoneticTipEs: 'Tres moras wa-i-n con labiovelar breve en ワ.', mnemonic: 'Contrasta ワ («wa») con ウ («u»): «wa» tiene la cabeza despejada y plana.', strokeHint: 'ワ = solo 2 trazos sin la tilde superior; ウ = 3 trazos con tilde arriba.', contrastNote: 'ワ no lleva trazo vertical superior; ウ sí lleva una tilde vertical centrada arriba.', contextWithTarget: 'ワインをのみますか。', contextTranslation: '¿Bebe vino?' },
+        { id: 'fund-f03-wo-residual', jp: '本を読む', reading: 'ほんをよむ', romaji: 'honwoyomu', meaning: 'leer un libro (uso exclusivo de wo como partícula de objeto)', kind: 'phrase', audioAssetId: 'fund-f03-wo-residual', kanjiExposure: { char: '読', meaningEs: 'leer', readingUsed: 'よ' }, phoneticTipEs: 'Cinco moras ho-n-o-yo-mu: pronuncia la partícula を suavemente como «o» tras la nasal ん.', mnemonic: 'Demuestra en frase real el único empleo contemporáneo vivo de を.', strokeHint: 'En teclado escribe "wo" para obtener を; si escribes "o" obtendrás お.', contrastNote: 'En japonés moderno を se reserva únicamente para la partícula de objeto directo, nunca dentro de palabras.', contextWithTarget: 'いえで本を読むのがすきです。', contextTranslation: 'Me gusta leer libros en casa.' }
+      ]
+    },
+    {
+      id: 'lesson-f13-katakana-extendido',
+      title: 'Katakana extendido y transcripción de préstamos modernos (F.05.10 · F.13)',
+      stage: 'Fundamentos',
+      chapterId: 'F13',
+      summary: 'Leer y escribir combinaciones modernas con vocal pequeña (ティ・ディ・ファ・ウェ・チェ) y ヴ en préstamos.',
+      prerequisites: ['lesson-f04-contraste-katakana'],
+      items: [
+        { id: 'fund-f13-party', jp: 'パーティー', reading: 'ぱーてぃー', romaji: 'paatii', meaning: 'fiesta / reunión social (combinación extendida ti)', kind: 'word', audioAssetId: 'fund-f13-party', acceptedKana: ['パーティー', 'ぱーてぃー'], phoneticTipEs: 'Cuatro moras pa-a-ti-i: テ + ィ pequeño crea el sonido /ti/ que el gojūon clásico no tenía (チ es /chi/).', mnemonic: 'En lugar de *パーチー, el japonés moderno combina テ + ィ para mantener la «t» de «party».', strokeHint: 'En IME puedes escribir "thi" o "teli" para producir ティ.', contrastNote: 'No confundas チ (chi) con ティ (ti): el katakana extendido rescata sílabas ausentes en el silabario tradicional.', contextWithTarget: 'どようびにパーティーがあります。', contextTranslation: 'El sábado hay una fiesta.' },
+        { id: 'fund-f13-building', jp: 'ビルディング', reading: 'びるでぃんぐ', romaji: 'birudingu', meaning: 'edificio moderno (combinación extendida di)', kind: 'word', audioAssetId: 'fund-f13-building', acceptedKana: ['ビルディング', 'びるでぃんぐ'], phoneticTipEs: 'Cinco moras bi-ru-di-n-gu: デ + ィ pequeño logra el sonido /di/ diferente de ヂ/ジ (/ji/).', mnemonic: 'Extensión exacta de で/デ con ィ pequeña para sonidos /d+i/ de préstamo.', strokeHint: 'En IME escribe "dhi" (o "deli") para obtener ディ.', contrastNote: 'Observa el tamaño reducido de ィ frente a イ normal (びるでいんぐ sería distinto).', contextWithTarget: 'たかいビルディングが見えます。', contextTranslation: 'Se ve un edificio alto.' },
+        { id: 'fund-f13-file', jp: 'ファイル', reading: 'ふぁいる', romaji: 'fairu', meaning: 'archivo / carpeta (combinación extendida fa)', kind: 'word', audioAssetId: 'fund-f13-file', acceptedKana: ['ファイル', 'ふぁいる'], phoneticTipEs: 'Tres moras fa-i-ru: フ + ァ pequeño forma /fa/ soplado bilabial suave.', mnemonic: 'フ + vocal pequeña (ァ/ィ/ェ/ォ) permite transcribir fa, fi, fe, fo.', strokeHint: 'En teclado escribe "fa" directamente para obtener ふぁ/ファ.', contrastNote: 'La combinación completa de 3 moras separa ァ pequeña (de ア) dentro de una única mora フ+ァ.', contextWithTarget: 'このファイルをひらきます。', contextTranslation: 'Abro este archivo.' },
+        { id: 'fund-f13-website', jp: 'ウェブサイト', reading: 'うぇぶさいと', romaji: 'webusaito', meaning: 'sitio web (combinación extendida we)', kind: 'word', audioAssetId: 'fund-f13-website', acceptedKana: ['ウェブサイト', 'うぇぶさいと'], phoneticTipEs: 'Cinco moras we-bu-sa-i-to: ウ + ェ pequeño produce /we/.', mnemonic: 'Como ya no existe una letra moderna activa para /we/, el japonés usa ウ + ェ.', strokeHint: 'En teclado escribe "we" para generar ウェ (y luego convierte con F7 o espacio).', contrastNote: 'Diferencia ウ + ェ (1 mora /we/) de ウ + エ (2 moras /u-e/).', contextWithTarget: 'ウェブサイトでしらべます。', contextTranslation: 'Lo busco en el sitio web.' },
+        { id: 'fund-f13-check', jp: 'チェック', reading: 'ちぇっく', romaji: 'chekku', meaning: 'revisión / verificación (combinación extendida che)', kind: 'word', audioAssetId: 'fund-f13-check', acceptedKana: ['チェック', 'ちぇっく'], phoneticTipEs: 'Tres moras che-k-ku: チ + ェ pequeño produce /che/ seguido de pausa ッ antes de ク.', mnemonic: 'Combina palatalización moderna con ェ pequeño y sokuon ッ.', strokeHint: 'En IME escribe "che" (para チェ) + "kku" (para ック).', contrastNote: 'Sin ェ pequeña sonaría «chikku» y cambiaría totalmente la palabra.', contextWithTarget: 'なまえをチェックします。', contextTranslation: 'Reviso el nombre.' },
+        { id: 'fund-f13-violin', jp: 'ヴァイオリン', reading: 'ゔぁいおりん', romaji: 'vaiorin', meaning: 'violín (grafía contemporánea con vu + a pequeña)', kind: 'word', audioAssetId: 'fund-f13-violin', acceptedKana: ['ヴァイオリン', 'バイオリン', 'ゔぁいおりん', 'ばいおりん'], phoneticTipEs: 'Cinco moras va-i-o-ri-n: ウ con dakuten ゛ (ヴ) representa la labial sonora /v/, aunque muchos hablantes la realizan como /b/.', mnemonic: 'Único caso donde ウ lleva dakuten ゛ para aproximar sonidos con «v».', strokeHint: 'En teclado escribe "va" o "vu"+"xa" para generar ヴァ.', contrastNote: 'Alterna en el uso actual con バイオリン.', contextWithTarget: 'ヴァイオリンをききます。', contextTranslation: 'Escucho el violín.' }
+      ]
+    },
+    {
+      id: 'lesson-f11-puntuacion-ortografia',
+      title: 'Puntuación japonesa, signos y disposición del texto (F.11 · F.19)',
+      stage: 'Fundamentos',
+      chapterId: 'F11',
+      summary: 'Reconocer los signos japoneses (。 、 「」 々) y la distinción entre escritura horizontal y vertical.',
+      prerequisites: ['lesson-f13-katakana-extendido'],
+      items: [
+        { id: 'fund-f11-kuten', jp: '句点', reading: 'くてん', romaji: 'kuten', meaning: 'punto final japonés en forma de círculo pequeño', kind: 'word', audioAssetId: 'fund-f11-kuten', kanjiExposure: { char: '句', meaningEs: 'frase / cláusula', readingUsed: 'く' }, phoneticTipEs: 'Tres moras ku-te-n: «ku» breve + «te» nítida + nasal «n».', mnemonic: 'El círculo pequeño «。» cierra cada oración en japonés sin espacio detrás.', strokeHint: 'Se traza en sentido horario en la esquina inferior izquierda de la celda (texto horizontal).', contrastNote: 'No se coloca un punto relleno «.» ni espacio posterior como en español.', contextWithTarget: 'ぶんのおわりに句点「。」を書きます。', contextTranslation: 'Al final de la oración se escribe el punto final.' },
+        { id: 'fund-f11-touten', jp: '読点', reading: 'とうてん', romaji: 'touten', meaning: 'coma japonesa inclinada para pausas internas', kind: 'word', audioAssetId: 'fund-f11-touten', kanjiExposure: { char: '読', meaningEs: 'lectura / pausa', readingUsed: 'とう' }, phoneticTipEs: 'Cuatro moras to-u-te-n: vocal larga «tō» escrita とう.', mnemonic: '«、» marca respiraciones sintácticas (normalmente después del tema は).', strokeHint: 'Pequeño trazo diagonal descendente hacia la derecha.', contrastNote: 'Nunca confundir con el punto intermedio de separación «・» (nakaguro).', contextWithTarget: 'きょうは、いえにいます。', contextTranslation: 'Hoy, estoy en casa.' },
+        { id: 'fund-f11-kagikakko', jp: '鉤括弧', reading: 'かぎかっこ', romaji: 'kagikakko', meaning: 'comillas japonesas en ángulo recto para citas y diálogos', kind: 'word', audioAssetId: 'fund-f11-kagikakko', kanjiExposure: { char: '括', meaningEs: 'agrupar / encerrar', readingUsed: 'かっ' }, phoneticTipEs: 'Cinco moras ka-gi-ka-k-ko con pausa sokuon clara antes de こ.', mnemonic: '«「」» funcionan como nuestras comillas « » y delimitan citas o títulos.', strokeHint: 'Ángulos rectos de 90 grados: esquina superior izquierda para abrir, inferior derecha para cerrar.', contrastNote: 'Las dobles «『』» se usan para citas dentro de citas o títulos de obras.', contextWithTarget: '「はい」とこたえます。', contextTranslation: 'Responde «sí».' },
+        { id: 'fund-f11-odoriji', jp: '踊り字', reading: 'おどりじ', romaji: 'odoriji', meaning: 'signo de repetición de carácter como el marcador de kanji repetido', kind: 'word', audioAssetId: 'fund-f11-odoriji', kanjiExposure: { char: '踊', meaningEs: 'saltar / repetir', readingUsed: 'おど' }, phoneticTipEs: 'Cuatro moras o-do-ri-ji con ど y じ sonoros.', mnemonic: 'Signo iterativo «々» que evita escribir dos veces el mismo kanji (人々, 時々).', strokeHint: 'En teclado se genera escribiendo la palabra completa (ej. hitobito → 人々) o "onaji".', contrastNote: 'No se pronuncia por sí mismo: adopta (a veces sonorizada por rendaku) la lectura del kanji previo.', contextWithTarget: '人々や時々に踊り字を使います。', contextTranslation: 'Se usa el signo de repetición en hitobito o tokidoki.' },
+        { id: 'fund-f11-tategaki', jp: '縦書き', reading: 'たてがき', romaji: 'tategaki', meaning: 'escritura vertical tradicional leída de arriba abajo y derecha a izquierda', kind: 'word', audioAssetId: 'fund-f11-tategaki', kanjiExposure: { char: '縦', meaningEs: 'vertical', readingUsed: 'たて' }, phoneticTipEs: 'Cuatro moras ta-te-ga-ki con rendaku en が (de かく «escribir»).', mnemonic: 'Disposición clásica de novelas, periódicos y manga japonés (opuesta a 横書き yokogaki).', strokeHint: 'En verticalidad el signo ー de katakana y las comillas 「」 giran 90 grados.', contrastNote: 'Los libros impresos en tategaki se abren por la izquierda leyendo columnas de derecha a izquierda.', contextWithTarget: 'しょうせつは縦書きが多いです。', contextTranslation: 'Las novelas suelen ir en escritura vertical.' }
+      ]
+    },
+    {
+      id: 'lesson-f12-homofonia-particulas',
+      title: 'Partículas frente a kana interno y homófonos cotidianos (F.12.4–F.12.6)',
+      stage: 'Fundamentos',
+      chapterId: 'F12',
+      summary: 'Distinguir は/へ como partícula frente a su lectura dentro de palabras y desambiguar homófonos por contexto y kanji.',
+      prerequisites: ['lesson-f11-puntuacion-ortografia'],
+      items: [
+        { id: 'fund-f12-hana-kana', jp: 'はな', reading: 'はな', romaji: 'hana', meaning: 'flor o nariz (el kana inicial suena ha dentro de palabra)', kind: 'word', audioAssetId: 'fund-f12-hana-kana', phoneticTipEs: 'Dos moras ha-na: pronunciación fija con /h/ aspirada suave; el acento tonal distingue flor (ascendente con caída en la partícula) de nariz (plano).', mnemonic: 'Mismo sonido para 花 (flor) y 鼻 (nariz): el kanji y el acento las separan.', strokeHint: 'は inicial conserva su lectura normal «ha» cuando forma parte del sustantivo.', contrastNote: 'Dentro de una palabra は se pronuncia ha; solo como partícula de tema se lee wa.', contextWithTarget: 'しろいはながきれいです。', contextTranslation: 'La flor blanca es bonita.' },
+        { id: 'fund-f12-heya-kana', jp: 'へや', reading: 'へや', romaji: 'heya', meaning: 'habitación o cuarto (el kana inicial suena he dentro de palabra)', kind: 'word', audioAssetId: 'fund-f12-heya-kana', phoneticTipEs: 'Dos moras he-ya con aspiración suave inicial en へ.', mnemonic: 'En へやへ («hacia la habitación») el primer へ suena «he» y el segundo (partícula) suena «e».', strokeHint: 'へ mantiene el mismo trazo angular sencillo en ambos lugares.', contrastNote: 'Dentro de una palabra へ se pronuncia he; solo como partícula direccional se lee e.', contextWithTarget: 'へやへいきます。', contextTranslation: 'Voy hacia la habitación.' },
+        { id: 'fund-f12-hashi-puente', jp: '橋', reading: 'はし', romaji: 'hashi', meaning: 'puente (homófono de palillos, distinguido por kanji y acento)', kind: 'word', audioAssetId: 'fund-f12-hashi-puente', kanjiExposure: { char: '橋', meaningEs: 'puente', readingUsed: 'はし' }, phoneticTipEs: 'En japonés de Tokio はし («puente») empieza BAJO en は y sube en し (bajo-ALTO).', mnemonic: 'El kanji 橋 lleva radical de madera (木) a la izquierda.', strokeHint: 'Observa el radical 木 a la izquierda antes del componente fonético.', contrastNote: 'No confundir con 箸 (palillos, ALTO-bajo) ni 端 (borde, plano).', contextWithTarget: '大きい橋をわたります。', contextTranslation: 'Cruzo el puente grande.' },
+        { id: 'fund-f12-hashi-palillos', jp: '箸', reading: 'はし', romaji: 'hashi', meaning: 'palillos para comer (homófono de puente, con caída tonal inicial)', kind: 'word', audioAssetId: 'fund-f12-hashi-palillos', kanjiExposure: { char: '箸', meaningEs: 'palillos', readingUsed: 'はし' }, phoneticTipEs: 'En japonés de Tokio 箸 («palillos») empieza ALTO en は y cae enseguida en し (ALTO-bajo).', mnemonic: 'El kanji 箸 lleva arriba el radical de bambú (竹), material tradicional de los palillos.', strokeHint: 'Traza primero el radical superior 竹 de bambú.', contrastNote: 'El contexto («con arroz» / «cruzar») y el acento tonal desambiguan al oído.', contextWithTarget: '箸でごはんを食べます。', contextTranslation: 'Como arroz con palillos.' },
+        { id: 'fund-f12-kami-papel', jp: '紙', reading: 'かみ', romaji: 'kami', meaning: 'papel (homófono frecuente frente a cabello)', kind: 'word', audioAssetId: 'fund-f12-kami-papel', kanjiExposure: { char: '紙', meaningEs: 'papel', readingUsed: 'かみ' }, phoneticTipEs: 'En Tokio 紙 («papel») sigue patrón bajo-ALTO (como puente), mientras 髪 («cabello») cae ALTO-bajo.', mnemonic: 'El kanji 紙 lleva a la izquierda el radical de hilo/seda (糸).', strokeHint: 'Traza el radical 糸 completo en el lado izquierdo antes de 氏.', contrastNote: 'Suena igual al aislado que 髪 (cabello) y 神 (deidad): el kanji decide al instante al leer.', contextWithTarget: '白い紙に書きます。', contextTranslation: 'Escribo en papel blanco.' }
+      ]
+    },
+    {
+      id: 'lesson-f15-kanji-estructura-rendaku',
+      title: 'Estructura del kanji, lecturas on/kun, rendaku y acento tonal (F.15–F.17 · F.20)',
+      stage: 'Fundamentos',
+      chapterId: 'F15',
+      summary: 'Comprender radicales, lectura sinojaponesa y nativa, sonorización en compuestos (rendaku) y acento tonal.',
+      prerequisites: ['lesson-f12-homofonia-particulas'],
+      items: [
+        { id: 'fund-f15-bushu', jp: '部首', reading: 'ぶしゅ', romaji: 'bushu', meaning: 'radical clasificador que organiza los kanji en diccionarios', kind: 'word', audioAssetId: 'fund-f15-bushu', kanjiExposure: { char: '部', meaningEs: 'sección / parte', readingUsed: 'ぶ' }, phoneticTipEs: 'Dos moras bu-shu: «bu» bilabial sonoro + mora palatalizada yōon «shu» en un tiempo.', mnemonic: 'Elemento estructural repetido (ej. 水/氵 agua, 木 madera, 口 boca) que da pista de significado.', strokeHint: 'Identifica primero si el radical va a la izquierda (hen), derecha (tsukuri) o arriba (kanmuri).', contrastNote: 'El radical no siempre indica la lectura, pero agrupa familias semánticas claras.', contextWithTarget: 'かんじを部首でさがします。', contextTranslation: 'Busco el kanji por su radical.' },
+        { id: 'fund-f16-onyomi', jp: '音読み', reading: 'おんよみ', romaji: 'onyomi', meaning: 'lectura sinojaponesa de un kanji frecuente en compuestos', kind: 'word', audioAssetId: 'fund-f16-onyomi', kanjiExposure: { char: '音', meaningEs: 'sonido', readingUsed: 'おん' }, phoneticTipEs: 'Cuatro moras o-n-yo-mi: combina nasal ん seguida de «yo».', mnemonic: 'Lectura adaptada de la pronunciación china histórica; suele aparecer cuando se unen 2 o más kanji (ej. 日本語).', strokeHint: 'En diccionarios suele mostrarse escrita en KATAKANA.', contrastNote: 'Contrasta con kunyomi (lectura nativa japonesa para el kanji suelto o con okurigana).', contextWithTarget: 'にほんごの「ご」は音読みです。', contextTranslation: 'El «go» de nihongo es lectura onyomi.' },
+        { id: 'fund-f16-kunyomi', jp: '訓読み', reading: 'くんよみ', romaji: 'kunyomi', meaning: 'lectura nativa japonesa asociada a palabras simples y okurigana', kind: 'word', audioAssetId: 'fund-f16-kunyomi', kanjiExposure: { char: '訓', meaningEs: 'instrucción / lectura nativa', readingUsed: 'くん' }, phoneticTipEs: 'Cuatro moras ku-n-yo-mi con ritmo parejo.', mnemonic: 'Palabra nativa japonesa preexistente asignada al significado del kanji (やま = 山, たべる = 食べる).', strokeHint: 'En diccionarios se indica en hiragana separando el okurigana con un punto.', contrastNote: 'Cuando un verbo lleva okurigana casi siempre emplea su lectura kunyomi.', contextWithTarget: 'やま・かわは訓読みです。', contextTranslation: 'Yama y kawa son lecturas kunyomi.' },
+        { id: 'fund-f17-rendaku', jp: '連濁', reading: 'れんだく', romaji: 'rendaku', meaning: 'sonorización de la consonante inicial del segundo elemento en compuestos', kind: 'word', audioAssetId: 'fund-f17-rendaku', kanjiExposure: { char: '濁', meaningEs: 'sonoro / turbio', readingUsed: 'だく' }, phoneticTipEs: 'Cuatro moras re-n-da-ku: «r» simple + nasal ん + dakuten ゛ en だ.', mnemonic: 'Fenómeno por el cual k/s/t/h pasan a g/z/d/b al unirse detrás de otra palabra (hitobito, yamagawa, tegami).', strokeHint: 'Añade dakuten al segundo bloque cuando ocurra rendaku en lectura kana.', contrastNote: 'Ejemplo clásico: やま + かじ pasa a やまかじ o やま + かわ a やまがわ.', contextWithTarget: 'やまがわで連濁がおきます。', contextTranslation: 'En yamagawa ocurre sonorización rendaku.' },
+        { id: 'fund-f20-pitch', jp: '高低アクセント', reading: 'こうていあくせんと', romaji: 'kouteiakusento', meaning: 'acento tonal basado en altura alta o baja entre moras', kind: 'word', audioAssetId: 'fund-f20-pitch', kanjiExposure: { char: '低', meaningEs: 'bajo', readingUsed: 'てい' }, phoneticTipEs: 'Nueve moras repartidas en dos bloques rítmicos: kō-tei (altura baja-alta) + akusento.', mnemonic: 'A diferencia del acento de intensidad del español, el japonés sube y baja el tono musical entre moras.', strokeHint: 'Separa los kanas reales de la parte katakana (あくせんと o アクセント).', contrastNote: 'La primera y segunda mora de una palabra siempre difieren en altura en japonés estándar.', contextWithTarget: '日本語は高低アクセントの言語です。', contextTranslation: 'El japonés es una lengua de acento tonal.' }
+      ]
+    },
+    {
+      id: 'lesson-f08-fonologia-ensordecimiento-r-n',
+      title: 'Fonología aplicada: ensordecimiento de i/u, nasal ん y vibrante simple (F.08–F.09)',
+      stage: 'Fundamentos',
+      chapterId: 'F08',
+      summary: 'Pronunciar con naturalidad el ensordecimiento vocálico entre consonantes sordas, las variantes de la nasal moraica ん y la r suave japonesa.',
+      prerequisites: ['lesson-f15-kanji-estructura-rendaku'],
+      items: [
+        { id: 'fund-f08-gakusei-devoice', jp: '学生です', reading: 'がくせいです', romaji: 'gakuseidesu', meaning: 'ser estudiante (ensordecimiento vocálico en ku y desu final)', kind: 'phrase', audioAssetId: 'fund-f08-gakusei-devoice', kanjiExposure: { char: '生', meaningEs: 'vida / alumno', readingUsed: 'せい' }, phoneticTipEs: 'Entre dos consonantes sordas (k-s) la u de く queda casi susurrada («gakseides»), e igual ocurre con la u final de です.', mnemonic: 'Las vocales i y u pierden vibración vocal entre consonantes sordas (k, s, t, p, h) o al final de frases corteses.', strokeHint: 'En escritura NUNCA omitas く ni す aunque apenas suenen al hablar.', contrastNote: 'Aunque no se oiga fuerte la u, sigue contando como 1 mora en el ritmo y es obligatoria al teclear.', contextWithTarget: 'わたしは学生です。', contextTranslation: 'Yo soy estudiante.' },
+        { id: 'fund-f08-kutsushita', jp: '靴下', reading: 'くつした', romaji: 'kutsushita', meaning: 'calcetines (ensordecimiento vocálico entre consonantes sordas)', kind: 'word', audioAssetId: 'fund-f08-kutsushita', kanjiExposure: { char: '靴', meaningEs: 'zapato / calzado', readingUsed: 'くつ' }, phoneticTipEs: 'Tanto la u de く (entre k y ts) como la i de し (entre sh y t) se ensordecen: suena cercano a «kts-sh-ta», conservando sus 4 tiempos.', mnemonic: 'Ejemplo clásico de manual fonético japonés con doble ensordecimiento en una palabra cotidiana.', strokeHint: 'Escribe siempre los 4 signos く・つ・し・た completos en kana.', contrastNote: 'Ensordecer NO significa acelerar ni fusionar moras: くつした conserva 4 moras completas.', contextWithTarget: 'あたらしい靴下をはきます。', contextTranslation: 'Me pongo unos calcetines nuevos.' },
+        { id: 'fund-f08-sanpo-m', jp: '散歩', reading: 'さんぽ', romaji: 'sanpo', meaning: 'paseo a pie (asimilación de la nasal moraica ante p)', kind: 'word', audioAssetId: 'fund-f08-sanpo-m', kanjiExposure: { char: '歩', meaningEs: 'caminar / paso', readingUsed: 'ぽ' }, phoneticTipEs: 'Ante consonantes bilabiales (p, b, m) la nasal moraica ん cierra automáticamente los labios como [m] («sampo»), aunque se escriba siempre ん ("sanpo").', mnemonic: 'Igual que pasa con senpai o shinbun, tu propia boca cierra los labios antes de decir «po».', strokeHint: 'En teclado escribe "sanpo" (n), NUNCA "sampo".', contrastNote: 'Al oído suena «m», pero en ortografía kana y teclado IME japonés sigue siendo siempre ん.', contextWithTarget: 'あさ、こうえんで散歩します。', contextTranslation: 'Por la mañana doy un paseo en el parque.' },
+        { id: 'fund-f08-ringo-r', jp: 'りんご', reading: 'りんご', romaji: 'ringo', meaning: 'manzana (vibrante simple inicial y nasal velar)', kind: 'word', audioAssetId: 'fund-f08-ringo-r', phoneticTipEs: 'La «r» japonesa de la fila ら es un único toque suave de la punta de la lengua tras los dientes (como la «r» de «caro», jamás «rr» múltiple ni «l» lateral inglesa).', mnemonic: 'Practica el arranque limpio de r suave inicial sin vibración doble ni cierre de ele.', strokeHint: 'り・ん・ご en tres moras limpias.', contrastNote: 'La «r» japonesa nunca suena doble como en español «roca», ni siquiera al comienzo de palabra.', contextWithTarget: 'あかいりんごをたべます。', contextTranslation: 'Como una manzana roja.' },
+        { id: 'fund-f08-shinkansen', jp: '新幹線', reading: 'しんかんせん', romaji: 'shinkansen', meaning: 'tren bala (triple timbre de la nasal moraica según consonante siguiente)', kind: 'word', audioAssetId: 'fund-f08-shinkansen', kanjiExposure: { char: '線', meaningEs: 'línea / vía', readingUsed: 'せん' }, phoneticTipEs: 'Seis moras (shi-n-ka-n-se-n): cada ん adapta su timbre al sonido siguiente (velar antes de k, alveolar antes de s, uvular abierta al final).', mnemonic: 'Fíjate en la duración: cada ん ocupa exactamente el mismo tiempo rítmico que una sílaba completa.', strokeHint: 'Tres kanji frecuentes seguidos; cada lectura contiene la nasal ん.', contrastNote: 'La lengua japonesa trata ん como una sílaba rítmica independiente más, nunca como un cierre corto.', contextWithTarget: '新幹線でとうきょうへいきます。', contextTranslation: 'Voy a Tokio en tren bala.' }
+      ]
+    },
+    {
+      id: 'lesson-f10-acento-tonal-pares',
+      title: 'Acento tonal japonés en pares mínimos cotidianos (F.10 · F.20)',
+      stage: 'Fundamentos',
+      chapterId: 'F10',
+      summary: 'Reconocer los patrones de tono alto y bajo (atamadaka, odaka y heiban) en palabras homófonas que cambian de significado según el contorno tonal.',
+      prerequisites: ['lesson-f08-fonologia-ensordecimiento-r-n'],
+      items: [
+        { id: 'fund-f10-ame-caramelo', jp: '飴', reading: 'あめ', romaji: 'ame', meaning: 'caramelo / dulce (patrón tonal ascendente bajo-alto sin caída)', kind: 'word', audioAssetId: 'fund-f10-ame-caramelo', kanjiExposure: { char: '飴', meaningEs: 'caramelo', readingUsed: 'あめ' }, phoneticTipEs: 'Patrón plano (heiban, 0): empieza bajo en あ y sube en め manteniéndose alto incluso en la partícula siguiente (a-ME-ga).', mnemonic: 'Distingue «caramelo» (sube: a-ME) de «lluvia» (cae: A-me).', strokeHint: 'Radical de comida (食) a la izquierda del kanji 飴.', contrastNote: 'Al añadir una partícula como が, el tono sigue arriba en 飴が.', contextWithTarget: 'こどもに飴をひとつあげます。', contextTranslation: 'Le doy un caramelo al niño.' },
+        { id: 'fund-f10-ame-lluvia', jp: '雨が降る', reading: 'あめがふる', romaji: 'amegafuru', meaning: 'llover (frase con descenso tonal inicial en lluvia)', kind: 'phrase', audioAssetId: 'fund-f10-ame-lluvia', kanjiExposure: { char: '雨', meaningEs: 'lluvia', readingUsed: 'あめ' }, phoneticTipEs: 'En 雨 («lluvia», patrón 1 atamadaka) el tono cae como gotas desde lo alto en あ hacia abajo en め (A-me-ga).', mnemonic: 'Truco auditivo universal: la lluvia CAE de arriba a abajo (A-me), igual que el agua del cielo.', strokeHint: 'El kanji 雨 recuerda una ventana bajo las gotas de lluvia.', contrastNote: 'Contraste directo con 飴 (caramelo), que sube (a-ME).', contextWithTarget: 'きょうは雨が降るかもしれません。', contextTranslation: 'Puede que hoy llueva.' },
+        { id: 'fund-f10-kaki-ostra', jp: '牡蠣', reading: 'かき', romaji: 'kaki', meaning: 'ostra (patrón tonal alto-bajo con caída en la primera mora)', kind: 'word', audioAssetId: 'fund-f10-kaki-ostra', kanjiExposure: { char: '牡', meaningEs: 'macho / ostra', readingUsed: 'か' }, phoneticTipEs: 'Patrón atamadaka (1): ataque alto en か y caída inmediata en き (KA-ki-wa).', mnemonic: 'En japonés de Tokio distingue claramente un marisco (ostra, KA-ki) de la fruta de otoño (caqui, ka-KI).', strokeHint: 'En texto cotidiano suele escribirse en katakana (カキ) o hiragana por su complejidad.', contrastNote: 'No confundir en audio ni con 柿 (caqui, plano) ni con 垣 (cerca/seto, con caída tras き).', contextWithTarget: 'ふゆに牡蠣をたべます。', contextTranslation: 'En invierno como ostras.' },
+        { id: 'fund-f10-kaki-fruta', jp: '柿の木', reading: 'かきのき', romaji: 'kakinoki', meaning: 'árbol de caqui (patrón tonal plano ascendente sin caída en caqui)', kind: 'word', audioAssetId: 'fund-f10-kaki-fruta', kanjiExposure: { char: '柿', meaningEs: 'caqui', readingUsed: 'かき' }, phoneticTipEs: 'En 柿 («caqui», patrón heiban 0) か empieza bajo y き sube continuando alto en la partícula の (ka-KI-no).', mnemonic: 'El árbol lleva siempre caída cero al enlazar el sustantivo principal de caqui.', strokeHint: 'Lleva el radical de árbol 木 a la izquierda de 柿.', contrastNote: 'Al escucharlo junto a una partícula revela de inmediato si es fruta (no cae) o marisco (cae tras か).', contextWithTarget: 'にわに柿の木があります。', contextTranslation: 'En el jardín hay un árbol de caqui.' },
+        { id: 'fund-f10-ima-salon', jp: '居間', reading: 'いま', romaji: 'ima', meaning: 'sala de estar / salón (contraste tonal descendente frente a ahora)', kind: 'word', audioAssetId: 'fund-f10-ima-salon', kanjiExposure: { char: '居', meaningEs: 'residir / estar', readingUsed: 'い' }, phoneticTipEs: 'En Tokio 今 («ahora») cae enseguida tras い (I-ma, patrón 1), mientras que 居間 («salón») suele oírse con subida hacia ま (i-MA, patrón 2 odaka).', mnemonic: 'Dos palabras con idéntica lectura いま se distinguen por dónde cae el tono y sus kanji (居 «estar» + 間 «espacio»).', strokeHint: 'Compara los dos kanji en compuestos domésticos: 居 + 間.', contrastNote: 'Además del acento, la presencia del verbo y lugar (に います) confirma si hablamos de una habitación o del presente.', contextWithTarget: 'かぞくは居間にいます。', contextTranslation: 'La familia está en la sala de estar.' }
+      ]
+    },
+    {
+      id: 'lesson-f14-romanizacion-ime',
+      title: 'Romanización (Hepburn vs Kunrei-shiki) y mecanografía IME (F.14)',
+      stage: 'Fundamentos',
+      chapterId: 'F14',
+      summary: 'Entender las diferencias entre Hepburn y Kunrei-shiki y dominar el flujo técnico de entrada en teclado IME japonés.',
+      prerequisites: ['lesson-f10-acento-tonal-pares'],
+      items: [
+        { id: 'fund-f14-romaji-hepburn', jp: 'ローマ字', reading: 'ろーまじ', romaji: 'roomaji', meaning: 'romanización alfabética (sistemas Hepburn y Kunrei-shiki)', kind: 'word', audioAssetId: 'fund-f14-romaji-hepburn', acceptedKana: ['ローマ字', 'ろーまじ'], kanjiExposure: { char: '字', meaningEs: 'carácter / letra', readingUsed: 'じ' }, phoneticTipEs: 'Cuatro moras ro-o-ma-ji: la «o» larga suele indicarse en Hepburn como ō o en IME como "oo"/"ou" según la palabra.', mnemonic: 'Hepburn prioriza la fonética inglesa (shi, chi, tsu, fu); Kunrei-shiki regulariza la tabla (si, ti, tu, hu).', strokeHint: 'En teclado IME español/latino normalmente funcionan ambos (si o shi generan し).', contrastNote: 'Kunrei aparece en pasaportes o señales oficiales antiguas; Hepburn domina en carteles modernos y aprendizaje.', contextWithTarget: '駅の名前をローマ字で書きます。', contextTranslation: 'El nombre de la estación se escribe en romaji.' },
+        { id: 'fund-f14-henkan-ime', jp: '変換', reading: 'へんかん', romaji: 'henkan', meaning: 'conversión del editor IME de kana a kanji o katakana', kind: 'word', audioAssetId: 'fund-f14-henkan-ime', kanjiExposure: { char: '換', meaningEs: 'convertir / intercambiar', readingUsed: 'かん' }, phoneticTipEs: 'Cuatro moras he-n-ka-n: mantén las dos nasales ん completas antes de k y al final.', mnemonic: 'Al pulsar la barra espaciadora en un IME japonés ejecutas 変換 (convertir kana subrayado en kanji).', strokeHint: 'No confirmes con Enter hasta comprobar que el kanji elegido coincide con el significado.', contrastNote: 'Con la tecla F7 puedes convertir directamente la cadena previa en KATAKANA sin pasar por kanji.', contextWithTarget: 'ひらがなをかんじに変換します。', contextTranslation: 'Convierto el hiragana en kanji.' },
+        { id: 'fund-f14-nyuuryoku', jp: '入力', reading: 'にゅうりょく', romaji: 'nyuuryoku', meaning: 'introducción de texto en teclado mediante sílabas romaji', kind: 'word', audioAssetId: 'fund-f14-nyuuryoku', kanjiExposure: { char: '入', meaningEs: 'entrar / introducir', readingUsed: 'にゅう' }, phoneticTipEs: 'Cinco moras nyu-u-ryo-ku: combina dos yōon consecutivas (にゅ larga + りょ vibrante).', mnemonic: 'Término que aparece en todos los formularios digitales de Japón («campo de entrada»).', strokeHint: 'En teclado romano escribe "nyuuryoku" respetando la doble u larga.', contrastNote: 'Recuerda escribir "nn" doble para ん cuando a continuación venga una vocal (ej. かんい → "kanni").', contextWithTarget: 'ここに名前を入力してください。', contextTranslation: 'Por favor, introduzca su nombre aquí.' },
+        { id: 'fund-f14-komoji-x', jp: '小文字', reading: 'こもじ', romaji: 'komoji', meaning: 'carácter pequeño obtenido en IME anteponiendo x o l', kind: 'word', audioAssetId: 'fund-f14-komoji-x', kanjiExposure: { char: '小', meaningEs: 'pequeño', readingUsed: 'こ' }, phoneticTipEs: 'Tres moras ko-mo-ji sin alargamientos ni vocales largas.', mnemonic: 'Cuando necesites aislar un kana pequeño (ぁ ぃ ぅ ぇ ぉ っ ゃ ゅ ょ), antepón «x» o «l» (ej. xtsu → っ).', strokeHint: 'Útil sobre todo en katakana extendido raro o símbolos estilísticos.', contrastNote: 'Para combinaciones comunes basta escribir la sílaba junta ("fa", "ti", "kya", "kitte").', contextWithTarget: '「x」をつけると小文字になります。', contextTranslation: 'Si añades «x» se convierte en letra pequeña.' },
+        { id: 'fund-f14-bunsetsu', jp: '文節', reading: 'ぶんせつ', romaji: 'bunsetsu', meaning: 'unidad fraseológica que el IME selecciona al convertir con barra espaciadora', kind: 'word', audioAssetId: 'fund-f14-bunsetsu', kanjiExposure: { char: '節', meaningEs: 'sección / nodo', readingUsed: 'せつ' }, phoneticTipEs: 'Cuatro moras bu-n-se-tsu: nasal alveolar antes de s y africada «ts» final.', mnemonic: 'Si el IME corta mal una frase larga al convertir, Shift + Flechas ajusta los límites de cada 文節.', strokeHint: 'Escribir frases completas agrupando por cláusulas mejora mucho el acierto contextual del IME.', contrastNote: 'El IME japonés divide internamente palabra + partícula en cada文節.', contextWithTarget: 'IMEは文節ごとに変換します。', contextTranslation: 'El editor IME convierte fragmento por fragmento.' }
+      ]
+    },
+    {
+      id: 'lesson-f18-orden-diccionario-busqueda',
+      title: 'Orden gojūon, estructura de diccionarios y búsqueda de kanji (F.18)',
+      stage: 'Fundamentos',
+      chapterId: 'F18',
+      summary: 'Navegar entradas ordenadas por la tabla gojūon y localizar kanji desconocidos por radical, número de trazos o escritura manuscrita.',
+      prerequisites: ['lesson-f14-romanizacion-ime'],
+      items: [
+        { id: 'fund-f18-gojuuon', jp: '五十音', reading: 'ごじゅうおん', romaji: 'gojuuon', meaning: 'orden alfabético japonés de cincuenta sonidos para indexar entradas', kind: 'word', audioAssetId: 'fund-f18-gojuuon', kanjiExposure: { char: '五', meaningEs: 'cinco', readingUsed: 'ご' }, phoneticTipEs: 'Cinco moras go-ju-u-o-n: la じゅ larga va seguida por un hiato limpio hacia お y ん.', mnemonic: 'Equivale al «A-B-C» español: fila あ (a-i-u-e-o), fila か, さ, た, な, は, ま, や, ら, わ, ん.', strokeHint: 'En índices y listados las formas con dakuten (が) se intercalan junto a su base sorda (か).', contrastNote: 'Sirve tanto para ordenar diccionarios de papel como listas telefónicas o carpetas escolares.', contextWithTarget: '辞書は五十音じゅんにならんでいます。', contextTranslation: 'El diccionario está ordenado según la tabla gojuon.' },
+        { id: 'fund-f18-jisho', jp: '辞書', reading: 'じしょ', romaji: 'jisho', meaning: 'diccionario bilingüe o monolingüe organizado por orden gojuon', kind: 'word', audioAssetId: 'fund-f18-jisho', kanjiExposure: { char: '辞', meaningEs: 'palabra / dimitir', readingUsed: 'じ' }, phoneticTipEs: 'Dos moras ji-sho: yōon final «sho» en un solo pulso rítmico tras «ji».', mnemonic: 'En un diccionario japonés los verbos aparecen siempre por su forma simple de diccionario (ej. いく, たべる), nunca en -ます.', strokeHint: 'Cuidado con la ortografía じしょ (no *じしょう).', contrastNote: 'Conocer la raíz simple (-u / -ru) es requisito previo para buscar cualquier verbo.', contextWithTarget: 'わからないことばを辞書でしらべます。', contextTranslation: 'Busco en el diccionario las palabras que no sé.' },
+        { id: 'fund-f18-kakusuu', jp: '画数', reading: 'かくすう', romaji: 'kakusuu', meaning: 'número total de trazos para localizar un kanji en diccionario', kind: 'word', audioAssetId: 'fund-f18-kakusuu', kanjiExposure: { char: '画', meaningEs: 'trazo / dibujo', readingUsed: 'かく' }, phoneticTipEs: 'Cuatro moras ka-ku-su-u con alargamiento final en すう.', mnemonic: 'Segundo método clásico de búsqueda cuando no sabes pronunciar el kanji: contar sus trazos totales o residuales.', strokeHint: 'Un trazo es todo movimiento continuo desde que apoyas el lápiz hasta que lo levantas (un ángulo en L cuenta como 1 trazo).', contrastNote: 'Aprender los ángulos estándar evita contar 1 trazo de más y fallar la búsqueda.', contextWithTarget: 'このかんじの画数は六かくです。', contextTranslation: 'El número de trazos de este kanji es seis.' },
+        { id: 'fund-f18-sakuin', jp: '索引', reading: 'さくいん', romaji: 'sakuin', meaning: 'índice alfabético o por radicales para consulta rápida', kind: 'word', audioAssetId: 'fund-f18-sakuin', kanjiExposure: { char: '索', meaningEs: 'buscar / cuerda', readingUsed: 'さく' }, phoneticTipEs: 'Cuatro moras sa-ku-i-n sin diptongar く + い + ん.', mnemonic: 'Los diccionarios de kanji (漢和辞典) incluyen tres índices: radical (部首), lectura (音訓) y número de trazos (総画).', strokeHint: 'Pronuncia cada mora nítida separando く e い.', contrastNote: 'Distingue 目次 (mokuji, tabla de capítulos al inicio) de 索引 (sakuin, índice alfabético al final).', contextWithTarget: 'ほんのおわりの索引を見ます。', contextTranslation: 'Miro el índice al final del libro.' },
+        { id: 'fund-f18-tegaki-kensaku', jp: '手書き検索', reading: 'てがきけんさく', romaji: 'tegakikensaku', meaning: 'búsqueda manuscrita dibujando los trazos en orden estándar', kind: 'word', audioAssetId: 'fund-f18-tegaki-kensaku', kanjiExposure: { char: '手', meaningEs: 'mano', readingUsed: 'て' }, phoneticTipEs: 'Siete moras te-ga-ki-ke-n-sa-ku combinando 手 (mano) + 書き (escritura) + 検索 (búsqueda).', mnemonic: 'La ventaja real de respetar el orden canónico de trazos: los reconocedores digitales identifican tu letra al instante.', strokeHint: 'Respeta siempre izquierda→derecha y arriba→abajo al dibujar sobre la pantalla.', contrastNote: 'Incluso en apps modernas, un orden de trazos invertido dispara falsos candidatos.', contextWithTarget: 'よめないかんじは手書き検索でしらべます。', contextTranslation: 'Los kanji que no sé leer los busco dibujándolos a mano.' }
       ]
     },
     {
@@ -3528,10 +4003,15 @@ function main() {
         reading: itemSpec.reading,
         romaji: itemSpec.romaji,
         meaning: uniqueMeaning,
+        acceptedMeanings: itemSpec.acceptedMeanings,
         kind: itemSpec.kind,
         stage: lessonSpec.stage,
         audioAssetId: itemSpec.audioAssetId,
         kanjiExposure: itemSpec.kanjiExposure,
+        phoneticTipEs: itemSpec.phoneticTipEs,
+        mnemonic: itemSpec.mnemonic,
+        strokeHint: itemSpec.strokeHint,
+        strokes: itemSpec.strokes,
         grammarNote: itemGrammarNote,
         contrastNote: itemSpec.contrastNote,
         moraBreakdown: `${itemSpec.reading} (${itemSpec.romaji})`,
@@ -3544,8 +4024,8 @@ function main() {
         glossReviewStatus: 'revisado-fuente',
         sentenceOrigin: itemSpec.contextWithTarget ? 'redactada' : 'ninguna',
         sentenceReviewStatus: 'revisado-fuente',
-        audioOrigin: 'archivo',
-        audioReviewStatus: 'sin revisar',
+        audioOrigin: itemSpec.audioAssetId ? 'archivo' : 'ninguno',
+        audioReviewStatus: itemSpec.audioAssetId ? 'revisado-fuente' : 'sin revisar',
         batchId: 'lote-6-gramatica-y-uso'
       });
       lessonItemIds.push(itemSpec.id);

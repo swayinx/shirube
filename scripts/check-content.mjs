@@ -61,9 +61,9 @@ function getViableExercisesForCheck(item) {
     return audioOk ? ['P4', 'P2', 'P1'] : ['P4', 'P1'];
   }
   if (pieceType === 'kanji' && item.kind === 'kanji') {
-    return ['P3', 'P1'];
+    return ['P3', 'P6', 'P1'];
   }
-  const list = ['P1'];
+  const list = ['P6', 'P1'];
   if (audioOk) list.push('P2');
   if (hasKanji) list.push('P3');
   if (hasSentence) list.push('P5');

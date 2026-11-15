@@ -82,6 +82,7 @@ por bloque.
   y móvil, con progreso sincronizado y recuperación ante cortes de red.
   Teclado, mouse y tacto son vías completas según dispositivo.
 - Priorizar respuestas escritas. No usar opción múltiple como evidencia principal.
+- Diseño TDAH y carga cognitiva mínima en estudio: mantener un único foco cognitivo por pantalla (máximo 3 jerarquías tipográficas visibles), sin volcar múltiples variantes, leyendas de colores ni tablas comparativas simultáneas. Presentar conectores y piezas nuevas de uno en uno: primero símbolo aislado en grande (qué es y cómo suena) y después sus ejemplos exclusivos. Mostrar lecturas fonéticas y romaji limpias sin barras `/.../` ni marcas crudas.
 - No producir todo el contenido multimedia antes de validar el flujo completo.
 - Una portada vectorial visualmente distinta por unidad y subunidad didáctica
   real (ampliación expresa del usuario, 2026-10-15); ninguna comparte una imagen
@@ -103,6 +104,7 @@ por bloque.
 - Ofrecer usos reales en cuanto sus requisitos por modalidad estén disponibles;
   no esperar a cerrar capítulos. Priorizar utilidad y frecuencia documentadas.
 - No mostrar minutos estimados ni cuenta regresiva. La velocidad solo puede subir una calificación (Good → Easy), nunca bajarla ni mostrarse. Decisión de Christian, 2026-11-07.
+- Voz fija definitiva del curso (decisión expresa de Christian, 2026-11-13 — no cambiar): **VOICEVOX `九州そら` (Kyushu Sora · Normal, `speaker_id=16`) — Perfil Estudio Cálida**: `speed_scale=1.05`, `pitch_scale=0.0`, `intonation_scale=0.95` (mora única) / `1.08` (palabras/oraciones), `pre_phoneme_length=0.10`, `post_phoneme_length=0.14`, moras únicas con `consonant_length>=0.048s` y `vowel_length>=0.175s`, `kana-ha`/`kana-he` forzados a `'h'`, filtro `highpass=75Hz + EQ +1.2dB@280Hz + EQ -1.5dB@6.8kHz + soxr 48kHz`, fade 6ms/20ms y normalizado a `-3.0 dBFS` en `public/audio/` (`scripts/rebuild-audio-from-scratch.py`).
 - No presentar cantidades/listas editoriales de kanji como requisitos oficiales
   JLPT; contar cobertura real deduplicada y registrar fuentes.
 
