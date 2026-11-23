@@ -11,7 +11,6 @@ import {
   didacticUnits,
   itemFor,
   lessons,
-  teachingForLesson,
   type Lesson,
   type StageId
 } from '../course/catalog';
@@ -26,8 +25,7 @@ import {
 import type { Session } from '../course/session';
 import {
   cleanDisplayEs,
-  isAudioAvailableForItem,
-  isAudioVerifiedForItem
+  isAudioAvailableForItem
 } from '../learning/exercise-engine';
 import type {
   ReplayedFsrsCardState,
@@ -162,6 +160,60 @@ export default function RouteTimelineScreen({
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const allStagesExpanded = ORDERED_STAGES.every((st) => Boolean(expandedStages[st]));
 
+  const stageViews = useMemo(() => {
+    return ORDERED_STAGES.map((stageId) => {
+      const allStageLessons = lessons.filter(
+        (l) => (l.stage ?? 'Fundamentos') === stageId
+      );
+      const stageUnits = didacticUnits.filter((u) => u.stage === stageId);
+      const activeUnitInStage = stageUnits.find((u) => u.id === selectedUnitId);
+
+      const filteredStageLessons = allStageLessons.filter((l) => {
+        if (
+          activeUnitInStage &&
+          !activeUnitInStage.parts.some((p) => p.lessonId === l.id)
+        ) {
+          return false;
+        }
+        if (
+          categoryFilter !== 'todos' &&
+          classifyLessonCategory(l) !== categoryFilter
+        ) {
+          return false;
+        }
+        if (normalizedQuery) {
+          const haystack = `${l.title} ${l.subtitle ?? ''} ${l.goal ?? ''}`.toLowerCase();
+          if (haystack.includes(normalizedQuery)) return true;
+          return l.itemIds.some((id) => {
+            const it = itemFor(id);
+            if (!it) return false;
+            return (
+              it.jp.toLowerCase().includes(normalizedQuery) ||
+              it.reading.toLowerCase().includes(normalizedQuery) ||
+              it.romaji.toLowerCase().includes(normalizedQuery) ||
+              (it.meaning ?? '').toLowerCase().includes(normalizedQuery) ||
+              (it.grammarNote ?? '').toLowerCase().includes(normalizedQuery)
+            );
+          });
+        }
+        return true;
+      });
+
+      return {
+        stageId,
+        allStageLessons,
+        stageUnits,
+        activeUnitInStage,
+        filteredStageLessons
+      };
+    });
+  }, [categoryFilter, normalizedQuery, selectedUnitId]);
+
+  const totalMatchingLessons = stageViews.reduce(
+    (sum, s) => sum + s.filteredStageLessons.length,
+    0
+  );
+
   function toggleStage(stageId: StageId) {
     setExpandedStages((prev) => ({
       ...prev,
@@ -191,21 +243,20 @@ export default function RouteTimelineScreen({
       />
 
       <main className="flex-1 max-w-3xl w-full mx-auto px-6 py-6 space-y-6">
-        {/* Cabecera: Confianza por área */}
+        {/* Cabecera: Progreso por área */}
         <section
-          aria-label="Confianza por área"
-          className="border border-line bg-paper p-4 space-y-3"
+          aria-label="Progreso por área"
+          className="border border-line bg-paper rounded-[var(--r-sm)] p-4 space-y-3"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h1 className="text-sm font-bold text-ink">
-                Confianza por área y mapa curricular completo
+              <h1 className="text-base sm:text-lg font-bold text-ink">
+                Ruta de aprendizaje
               </h1>
               <p className="text-xs text-muted mt-0.5">
-                Recorrido completo:{' '}
-                <strong className="text-ink">{totalCourseUnits} unidades temáticas</strong>,{' '}
-                <strong className="text-ink">{totalCourseLessons} pasos</strong> y{' '}
-                <strong className="text-ink">{totalCourseItems} ítems verificados</strong> en 6 niveles (Fundamentos a N1).
+                <strong className="text-ink">{totalCourseUnits} unidades</strong> ·{' '}
+                <strong className="text-ink">{totalCourseLessons} pasos</strong> ·{' '}
+                <strong className="text-ink">{totalCourseItems} piezas</strong> (Fundamentos a N1).
               </p>
             </div>
             <div className="flex items-center gap-4 text-xs">
@@ -250,18 +301,12 @@ export default function RouteTimelineScreen({
           {showAreaFormula ? (
             <div className="pt-2 border-t border-line text-xs text-muted space-y-1">
               <p>
-                La confianza de cada área es el promedio de la probabilidad de
-                recuperación FSRS{' '}
-                <span className="font-mono text-ink">
-                  R(t, S) = (1 + (19/81) · (t / S))^-0.5
-                </span>{' '}
-                sobre los ítems ya practicados de esa área, junto con el conteo
-                de ítems vistos frente al total con lección activa.
+                Cada porcentaje estima qué tan firme tienes lo practicado en esa área
+                según tus aciertos y el tiempo transcurrido desde el último repaso.
               </p>
               <p>
-                Los niveles con menos de {MIN_ITEMS_FOR_LEVEL_CONFIDENCE} ítems
-                con lección activa se etiquetan como Contenido inicial: X ítems
-                y no muestran porcentaje de confianza de nivel.
+                Los niveles con menos de {MIN_ITEMS_FOR_LEVEL_CONFIDENCE} piezas aún en
+                desarrollo no muestran porcentaje global.
               </p>
             </div>
           ) : null}
@@ -271,14 +316,13 @@ export default function RouteTimelineScreen({
         {showWeakPoints ? (
           <section
             aria-label="Puntos débiles"
-            className="border border-warn bg-warn-soft p-4 space-y-3"
+            className="border border-warn bg-warn-soft rounded-[var(--r-sm)] p-4 space-y-3"
           >
             <div className="flex items-baseline justify-between gap-3">
               <div>
                 <h2 className="text-sm font-bold text-warn">Puntos débiles</h2>
                 <p className="text-xs text-ink">
-                  Ítems con 3 o más fallos recientes o 2 o más confusiones con
-                  otra pieza conocida.
+                  Piezas que fallaste varias veces o sueles confundir con otra.
                 </p>
               </div>
               {weakPoints.length > 0 ? (
@@ -328,12 +372,12 @@ export default function RouteTimelineScreen({
 
         {/* Barra de filtrado por categoría temática y buscador */}
         <section
-          aria-label="Filtros del mapa curricular"
-          className="border border-line bg-paper p-4 space-y-3"
+          aria-label="Filtros del mapa"
+          className="border border-line bg-paper rounded-[var(--r-sm)] p-4 space-y-3"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-muted">
-              Explorar temario por área o unidad
+              Explorar por tema o palabra
             </span>
             <div className="flex items-center gap-3 text-xs">
               {(categoryFilter !== 'todos' || normalizedQuery || selectedUnitId) && (
@@ -390,161 +434,148 @@ export default function RouteTimelineScreen({
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar tema, gramática, palabra, diálogo o kanji (ej. partículas, saludos, reserva, nf01)..."
+              placeholder="Buscar tema, palabra, diálogo o kanji (ej. partículas, saludos, reserva)..."
               aria-label="Buscar en el mapa de aprendizaje"
               className="w-full px-3 py-2 text-xs bg-canvas border border-line rounded-[var(--r-sm)] text-ink placeholder:text-muted focus:outline-none focus:border-brand"
             />
           </div>
         </section>
 
-        {/* Secciones por nivel (Fundamentos, N5..N1) con unidades temáticas, conteos reales y pasos completos */}
+        {/* Secciones por nivel (Fundamentos, N5..N1) */}
         <section aria-label="Niveles de la ruta" className="space-y-3">
-          {ORDERED_STAGES.map((stageId) => {
-            const allStageLessons = lessons.filter(
-              (l) => (l.stage ?? 'Fundamentos') === stageId
-            );
-            const stageUnits = didacticUnits.filter((u) => u.stage === stageId);
-            const activeUnitInStage = stageUnits.find(
-              (u) => u.id === selectedUnitId
-            );
-
-            const filteredStageLessons = allStageLessons.filter((l) => {
-              if (
-                activeUnitInStage &&
-                !activeUnitInStage.parts.some((p) => p.lessonId === l.id)
-              ) {
-                return false;
-              }
-              if (
-                categoryFilter !== 'todos' &&
-                classifyLessonCategory(l) !== categoryFilter
-              ) {
-                return false;
-              }
-              if (normalizedQuery) {
-                const haystack = `${l.title} ${l.subtitle ?? ''} ${l.goal ?? ''}`.toLowerCase();
-                if (haystack.includes(normalizedQuery)) return true;
-                return l.itemIds.some((id) => {
-                  const it = itemFor(id);
-                  if (!it) return false;
-                  return (
-                    it.jp.toLowerCase().includes(normalizedQuery) ||
-                    it.reading.toLowerCase().includes(normalizedQuery) ||
-                    it.romaji.toLowerCase().includes(normalizedQuery) ||
-                    (it.meaning ?? '').toLowerCase().includes(normalizedQuery) ||
-                    (it.grammarNote ?? '').toLowerCase().includes(normalizedQuery)
-                  );
-                });
-              }
-              return true;
-            });
-
-            const auditRow = LEVEL_CONTENT_AUDIT_TABLE.find(
-              (r) => r.stage === stageId
-            );
-            const completedInStage = allStageLessons.filter((l) =>
-              session.completedLessonIds.includes(l.id)
-            ).length;
-            const honestStatus = getLevelHonestStatus(
-              stageId,
-              completedInStage
-            );
-            const isStageExpanded =
-              Boolean(expandedStages[stageId]) ||
-              Boolean(normalizedQuery) ||
-              Boolean(activeUnitInStage);
-            const hasLessons = filteredStageLessons.length > 0;
-            const stageLimit = stageLimits[stageId] ?? 100;
-            const visibleStageLessons = filteredStageLessons.slice(
-              0,
-              stageLimit
-            );
-
-            // Conteos por categoría dentro de este nivel
-            const grammarStepsCount = allStageLessons.filter(
-              (l) => classifyLessonCategory(l) === 'gramatica'
-            ).length;
-            const kanaStepsCount = allStageLessons.filter(
-              (l) => classifyLessonCategory(l) === 'kana'
-            ).length;
-            const vocabStepsCount = allStageLessons.filter(
-              (l) => classifyLessonCategory(l) === 'vocabulario'
-            ).length;
-            const kanjiStepsCount = allStageLessons.filter(
-              (l) => classifyLessonCategory(l) === 'kanji'
-            ).length;
-
-            return (
-              <div
-                key={stageId}
-                className="border border-line bg-paper overflow-hidden"
+          {totalMatchingLessons === 0 &&
+          (normalizedQuery || categoryFilter !== 'todos' || selectedUnitId) ? (
+            <div className="border border-line bg-paper rounded-[var(--r-sm)] p-6 text-center space-y-2">
+              <p className="text-sm text-ink font-semibold">
+                No hay pasos que coincidan con los filtros actuales.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCategoryFilter('todos');
+                  setSearchQuery('');
+                  setSelectedUnitId(null);
+                }}
+                className="text-xs text-brand font-bold hover:underline cursor-pointer"
               >
-                <button
-                  type="button"
-                  onClick={() => toggleStage(stageId)}
-                  aria-expanded={isStageExpanded}
-                  className="w-full px-4 py-3 flex flex-wrap items-baseline justify-between gap-3 text-left cursor-pointer hover:bg-canvas"
-                >
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="text-sm font-bold text-ink">{stageId}</span>
-                    <span className="text-xs text-muted">
-                      ({stageUnits.length} unidades temáticas)
-                    </span>
-                    {currentLesson.stage === stageId ? (
-                      <span className="text-xs font-bold text-brand">
-                        · Nivel actual
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="text-xs text-muted font-mono tabular-nums">
-                    {honestStatus.labelEs}
-                  </div>
-                </button>
+                Restablecer filtros
+              </button>
+            </div>
+          ) : null}
+          {stageViews.map(
+            ({
+              stageId,
+              allStageLessons,
+              stageUnits,
+              activeUnitInStage,
+              filteredStageLessons
+            }) => {
+              const auditRow = LEVEL_CONTENT_AUDIT_TABLE.find(
+                (r) => r.stage === stageId
+              );
+              const completedInStage = allStageLessons.filter((l) =>
+                session.completedLessonIds.includes(l.id)
+              ).length;
+              const honestStatus = getLevelHonestStatus(
+                stageId,
+                completedInStage
+              );
+              const isStageExpanded =
+                Boolean(expandedStages[stageId]) ||
+                (Boolean(normalizedQuery) && filteredStageLessons.length > 0) ||
+                Boolean(activeUnitInStage);
+              const hasLessons = filteredStageLessons.length > 0;
+              const stageLimit = stageLimits[stageId] ?? 100;
+              const visibleStageLessons = filteredStageLessons.slice(
+                0,
+                stageLimit
+              );
 
-                {isStageExpanded ? (
-                  <div className="px-4 pb-4 pt-2 border-t border-line space-y-3">
-                    {auditRow ? (
-                      <div className="text-xs text-muted flex flex-wrap gap-x-4 gap-y-1 pb-2 border-b border-line">
-                        {grammarStepsCount > 0 && (
-                          <span>
-                            Gramática y uso:{' '}
-                            <strong className="text-ink">
-                              {grammarStepsCount} pasos
-                            </strong>
-                          </span>
-                        )}
-                        {kanaStepsCount > 0 && (
-                          <span>
-                            Kana:{' '}
-                            <strong className="text-ink">
-                              {kanaStepsCount} pasos
-                            </strong>
-                          </span>
-                        )}
-                        {vocabStepsCount > 0 && (
-                          <span>
-                            Vocabulario:{' '}
-                            <strong className="text-ink">
-                              {vocabStepsCount} pasos
-                            </strong>
-                          </span>
-                        )}
-                        {kanjiStepsCount > 0 && (
-                          <span>
-                            Kanji:{' '}
-                            <strong className="text-ink">
-                              {kanjiStepsCount} pasos ({auditRow.kanjiWithLessonCount} kanji)
-                            </strong>
-                          </span>
-                        )}
-                        <span>
-                          Oraciones contextuales:{' '}
-                          <strong className="text-ink">
-                            {auditRow.sentencesCount}
-                          </strong>
+              // Conteos por categoría dentro de este nivel
+              const grammarStepsCount = allStageLessons.filter(
+                (l) => classifyLessonCategory(l) === 'gramatica'
+              ).length;
+              const kanaStepsCount = allStageLessons.filter(
+                (l) => classifyLessonCategory(l) === 'kana'
+              ).length;
+              const vocabStepsCount = allStageLessons.filter(
+                (l) => classifyLessonCategory(l) === 'vocabulario'
+              ).length;
+              const kanjiStepsCount = allStageLessons.filter(
+                (l) => classifyLessonCategory(l) === 'kanji'
+              ).length;
+
+              return (
+                <div
+                  key={stageId}
+                  className="border border-line bg-paper rounded-[var(--r-sm)] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleStage(stageId)}
+                    aria-expanded={isStageExpanded}
+                    className="w-full px-4 py-3 flex flex-wrap items-baseline justify-between gap-3 text-left cursor-pointer hover:bg-canvas"
+                  >
+                    <div className="flex flex-wrap items-baseline gap-2">
+                      <span className="text-sm font-bold text-ink">{stageId}</span>
+                      <span className="text-xs text-muted">
+                        ({stageUnits.length} unidades)
+                      </span>
+                      {currentLesson.stage === stageId ? (
+                        <span className="text-xs font-bold text-brand">
+                          · Nivel actual
                         </span>
-                      </div>
-                    ) : null}
+                      ) : null}
+                    </div>
+                    <div className="text-xs text-muted font-mono tabular-nums">
+                      {honestStatus.labelEs}
+                    </div>
+                  </button>
+
+                  {isStageExpanded ? (
+                    <div className="px-4 pb-4 pt-2 border-t border-line space-y-3">
+                      {auditRow ? (
+                        <div className="text-xs text-muted flex flex-wrap gap-x-4 gap-y-1 pb-2 border-b border-line">
+                          {grammarStepsCount > 0 && (
+                            <span>
+                              Gramática y uso:{' '}
+                              <strong className="text-ink">
+                                {grammarStepsCount} pasos
+                              </strong>
+                            </span>
+                          )}
+                          {kanaStepsCount > 0 && (
+                            <span>
+                              Kana:{' '}
+                              <strong className="text-ink">
+                                {kanaStepsCount} pasos
+                              </strong>
+                            </span>
+                          )}
+                          {vocabStepsCount > 0 && (
+                            <span>
+                              Vocabulario:{' '}
+                              <strong className="text-ink">
+                                {vocabStepsCount} pasos
+                              </strong>
+                            </span>
+                          )}
+                          {kanjiStepsCount > 0 && (
+                            <span>
+                              Kanji:{' '}
+                              <strong className="text-ink">
+                                {kanjiStepsCount} pasos ({auditRow.kanjiWithLessonCount} kanji)
+                              </strong>
+                            </span>
+                          )}
+                          <span>
+                            Oraciones:{' '}
+                            <strong className="text-ink">
+                              {auditRow.sentencesCount}
+                            </strong>
+                          </span>
+                        </div>
+                      ) : null}
 
                     {/* Unidades temáticas del nivel */}
                     {stageUnits.length > 0 ? (
@@ -622,10 +653,10 @@ export default function RouteTimelineScreen({
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div>
                               <span className="font-bold text-ink">
-                                Diálogos situacionales y casos de comprensión ({stageId})
+                                Diálogos y casos prácticos
                               </span>
                               <span className="text-muted ml-2">
-                                {stageDialogues.length} diálogos · {stageCases.length} casos prácticos
+                                {stageDialogues.length} diálogos · {stageCases.length} casos
                               </span>
                             </div>
                             <div className="flex items-center gap-3">
@@ -661,13 +692,8 @@ export default function RouteTimelineScreen({
                                     key={dlg.id}
                                     className="p-3 border border-line bg-paper rounded-[var(--r-sm)] space-y-2"
                                   >
-                                    <div className="flex items-baseline justify-between gap-2">
-                                      <span className="font-bold text-ink">
-                                        {renderMixedJpText(dlg.titleEs)}
-                                      </span>
-                                      <span className="text-muted font-mono shrink-0">
-                                        {dlg.id}
-                                      </span>
+                                    <div className="font-bold text-ink">
+                                      {renderMixedJpText(dlg.titleEs)}
                                     </div>
                                     <div className="text-muted">
                                       Registro: {renderMixedJpText(dlg.registerEs)}
@@ -697,7 +723,7 @@ export default function RouteTimelineScreen({
                                                 aria-label={`Escuchar turno de ${turn.speaker}`}
                                               >
                                                 <Volume2 className="w-3 h-3 text-brand" />
-                                                <span>Voz TTS</span>
+                                                <span>Escuchar</span>
                                               </button>
                                             ) : null}
                                           </div>
@@ -719,7 +745,7 @@ export default function RouteTimelineScreen({
                               {stageCases.length > 0 ? (
                                 <div className="space-y-1.5">
                                   <div className="font-bold text-muted uppercase tracking-wider">
-                                    Casos de lectura y producción escrita ({stageId})
+                                    Casos de lectura y escritura
                                   </div>
                                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                     {stageCases.map((cs) => {
@@ -730,19 +756,14 @@ export default function RouteTimelineScreen({
                                           className="p-2.5 border border-line bg-paper rounded-[var(--r-sm)] space-y-1.5 flex flex-col justify-between"
                                         >
                                           <div className="space-y-1">
-                                            <div className="flex items-baseline justify-between gap-2">
-                                              <span className="font-bold text-ink">
-                                                {renderMixedJpText(cs.titleEs)}
-                                              </span>
-                                              <span className="text-muted font-mono shrink-0">
-                                                {cs.id}
-                                              </span>
+                                            <div className="font-bold text-ink">
+                                              {renderMixedJpText(cs.titleEs)}
                                             </div>
                                             <p className="text-muted leading-snug">
                                               {renderMixedJpText(cs.activityEs)}
                                             </p>
                                             <div className="text-ink pt-1 border-t border-line">
-                                              <span className="font-bold">Evidencia: </span>
+                                              <span className="font-bold">Objetivo: </span>
                                               {renderMixedJpText(cs.evidenceEs)}
                                             </div>
                                           </div>
@@ -774,7 +795,7 @@ export default function RouteTimelineScreen({
                                                     );
                                                   }
                                                 }}
-                                                placeholder="Respuesta escrita..."
+                                                placeholder="Escribe tu respuesta..."
                                                 className="flex-1 min-w-0 px-2 py-1 text-xs bg-canvas border border-line rounded-[var(--r-sm)] text-ink placeholder:text-muted focus:outline-none focus:border-brand"
                                               />
                                               <button
@@ -858,9 +879,6 @@ export default function RouteTimelineScreen({
                                   : 'bloqueado';
 
                             const isExpanded = expandedLessonId === lesson.id;
-                            const planCount =
-                              teachingForLesson(lesson.id)?.steps.length ??
-                              lesson.itemIds.length;
                             const subtitleText =
                               lesson.subtitle &&
                               lesson.subtitle.trim() !== lesson.title.trim()
@@ -948,8 +966,7 @@ export default function RouteTimelineScreen({
                                           </p>
                                         ) : null}
                                         <div>
-                                          {lesson.itemIds.length} piezas en este paso ·{' '}
-                                          {planCount} exposiciones y{' '}
+                                          {lesson.itemIds.length} piezas ·{' '}
                                           {lesson.tasks.length} ejercicios escritos
                                         </div>
                                       </div>
@@ -960,7 +977,6 @@ export default function RouteTimelineScreen({
                                         const it = itemFor(id);
                                         if (!it) return null;
                                         const hasWav = isAudioAvailableForItem(it);
-                                        const isWavVerified = isAudioVerifiedForItem(it);
                                         const hasTts = canUseBrowserJapaneseTts();
                                         const noteText =
                                           it.grammarNote ?? it.contrastNote;
@@ -973,20 +989,16 @@ export default function RouteTimelineScreen({
                                             key={id}
                                             className="p-2.5 border border-line bg-canvas rounded-[var(--r-sm)] space-y-1 text-ink"
                                           >
-                                            <div className="flex items-baseline justify-between gap-2">
-                                              <div className="flex items-baseline gap-1.5 flex-wrap">
-                                                <Jp className="font-bold text-base text-brand">
+                                            <div className="flex items-start justify-between gap-2">
+                                              <div className="space-y-0.5 min-w-0">
+                                                <Jp as="div" className="font-bold text-base text-brand leading-tight">
                                                   {it.jp}
                                                 </Jp>
-                                                {it.reading &&
-                                                it.reading !== it.jp ? (
-                                                  <Jp className="text-xs text-muted">
-                                                    {it.reading}
-                                                  </Jp>
-                                                ) : null}
-                                                <span className="font-mono text-xs text-muted">
-                                                  /{it.romaji}/
-                                                </span>
+                                                <div className="font-mono text-xs text-muted leading-tight">
+                                                  {it.reading && it.reading !== it.jp
+                                                    ? `${it.reading} · ${it.romaji}`
+                                                    : it.romaji}
+                                                </div>
                                               </div>
                                               {hasWav || hasTts ? (
                                                 <button
@@ -995,20 +1007,14 @@ export default function RouteTimelineScreen({
                                                     playUnifiedItemAudio(it, { force: true })
                                                   }
                                                   className="inline-flex items-center gap-1 text-xs text-brand hover:underline cursor-pointer shrink-0"
-                                                  aria-label="Escuchar audio"
+                                                  aria-label="Escuchar pronunciación"
                                                 >
                                                   <Volume2 className="w-3 h-3" />
-                                                  <span>
-                                                    {isWavVerified
-                                                      ? 'Audio (verificado)'
-                                                      : hasWav
-                                                        ? 'Audio (archivo)'
-                                                        : 'Pronunciación (TTS ja-JP)'}
-                                                  </span>
+                                                  <span>Escuchar</span>
                                                 </button>
                                               ) : null}
                                             </div>
-                                            <div className="font-bold text-ink">
+                                            <div className="font-bold text-ink leading-snug pt-0.5">
                                               {renderMixedJpText(
                                                 cleanDisplayEs(it.meaning ?? it.romaji)
                                               )}

@@ -103,9 +103,9 @@ export default function ManualWritingCanvas({
     <div className="space-y-3 border border-line bg-canvas p-4 rounded-[var(--r-sm)] max-w-xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
         <div>
-          <span className="font-bold text-ink">Práctica separada de escritura manual</span>
-          <p className="text-[11px] text-muted">
-            Modalidad motora independiente del teclado P1–P5.
+          <span className="font-bold text-ink">Escritura a mano</span>
+          <p className="text-xs text-muted">
+            Practica los trazos libremente (no afecta tu avance).
           </p>
         </div>
 
@@ -199,9 +199,9 @@ export default function ManualWritingCanvas({
         </div>
 
         <div className="flex-1 space-y-2.5 text-xs w-full">
-          <div className="font-mono text-[11px] text-muted">
-            Trazos trazados: {strokes.length}
-            {primaryGlyph ? ` · Referencia estándar: ${primaryGlyph.strokes.length}` : ''}
+          <div className="font-mono text-xs text-muted">
+            Tus trazos: {strokes.length}
+            {primaryGlyph ? ` · Modelo: ${primaryGlyph.strokes.length}` : ''}
           </div>
 
           <button
@@ -209,7 +209,7 @@ export default function ManualWritingCanvas({
             onClick={() => setShowComparison((c) => !c)}
             className="px-3 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer text-xs"
           >
-            {showComparison ? 'Ocultar referencia' : 'Comparar con orden KanjiVG'}
+            {showComparison ? 'Ocultar orden' : 'Ver orden de trazos'}
           </button>
 
           {showComparison ? (
@@ -222,13 +222,13 @@ export default function ManualWritingCanvas({
                     setSelfStatus('ok');
                     onSelfChecked?.('ok');
                   }}
-                  className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-[11px] ${
+                  className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
                     selfStatus === 'ok'
                       ? 'border-ok bg-ok-soft text-ok'
                       : 'border-line bg-paper text-ink hover:border-ok'
                   }`}
                 >
-                  Forma y orden correctos
+                  Me salió bien
                 </button>
                 <button
                   type="button"
@@ -237,20 +237,19 @@ export default function ManualWritingCanvas({
                     setStrokes([]);
                     onSelfChecked?.('retry');
                   }}
-                  className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-[11px] ${
+                  className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
                     selfStatus === 'retry'
                       ? 'border-warn bg-warn-soft text-warn'
                       : 'border-line bg-paper text-ink hover:border-warn'
                   }`}
                 >
-                  Repetir trazo limpio
+                  Volver a intentar
                 </button>
               </div>
             </div>
           ) : (
-            <p className="text-[11px] text-muted leading-relaxed">
-              Traza de memoria en el recuadro con ratón, dedo o lápiz; luego pulsa
-              Comparar con orden KanjiVG para comprobar proporciones y dirección.
+            <p className="text-xs text-muted leading-relaxed">
+              Dibuja de memoria en el recuadro y luego revisa el orden de trazos.
             </p>
           )}
         </div>

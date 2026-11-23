@@ -110,11 +110,13 @@ export default function SpeechPracticeBox({
       };
       rec.onerror = (err) => {
         setListening(false);
-        setErrorMsg(
+        const msg =
           err?.error === 'not-allowed'
-            ? 'Permiso de micrófono denegado en este navegador.'
-            : `El reconocimiento de voz no pudo completar la captura (${err?.error ?? 'error'}).`
-        );
+            ? 'Activa el permiso del micrófono en tu navegador.'
+            : err?.error === 'no-speech'
+              ? 'No se detectó voz. Intenta acercarte al micrófono.'
+              : 'No se pudo completar la captura de voz.';
+        setErrorMsg(msg);
       };
       rec.onend = () => {
         setListening(false);
@@ -132,9 +134,9 @@ export default function SpeechPracticeBox({
     <div className="space-y-2.5 border border-line bg-canvas p-4 rounded-[var(--r-sm)] max-w-xl mx-auto text-xs">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="font-bold text-ink">Práctica separada de habla</span>
-          <p className="text-[11px] text-muted">
-            Repite en voz alta; modalidad oral independiente del teclado P1–P5.
+          <span className="font-bold text-ink">Práctica de voz</span>
+          <p className="text-xs text-muted">
+            Repite en voz alta (no afecta tu avance).
           </p>
         </div>
 
@@ -142,10 +144,10 @@ export default function SpeechPracticeBox({
           <button
             type="button"
             onClick={() => playUnifiedItemAudio(item, { force: true })}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-line bg-paper hover:border-brand text-ink font-bold rounded-[var(--r-sm)] cursor-pointer text-[11px]"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-line bg-paper hover:border-brand text-ink font-bold rounded-[var(--r-sm)] cursor-pointer text-xs"
           >
             <Volume2 className="w-3.5 h-3.5 text-brand" />
-            <span>Escuchar modelo</span>
+            <span>Escuchar</span>
           </button>
         ) : null}
       </div>
@@ -169,25 +171,22 @@ export default function SpeechPracticeBox({
             }`}
           >
             {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
-            <span>{listening ? 'Detener escucha...' : 'Grabar pronunciación (ja-JP)'}</span>
+            <span>{listening ? 'Detener' : 'Hablar ahora'}</span>
           </button>
 
           {transcript !== null ? (
             <div className="flex items-center gap-2">
-              <span className="text-muted">Captado:</span>
+              <span className="text-muted">Escuchado:</span>
               <Jp className="font-bold text-ink">{transcript || '—'}</Jp>
               <span className={`font-bold ${matched ? 'text-ok' : 'text-warn'}`}>
-                {matched ? 'Coincidencia oral' : 'Vuelve a pronunciar comparando con el modelo'}
+                {matched ? '¡Bien pronunciado!' : 'Intenta de nuevo'}
               </span>
             </div>
           ) : null}
         </div>
       ) : (
-        <p className="text-[11px] text-muted leading-relaxed">
-          Este navegador no expone reconocimiento de voz{' '}
-          <span className="font-mono">SpeechRecognition (ja-JP)</span>. Practica
-          en voz alta comparando con la reproducción de estudio y mantén tu registro
-          real en teclado.
+        <p className="text-xs text-muted leading-relaxed">
+          Tu navegador no admite reconocimiento de voz. Escucha el audio y repite en voz alta.
         </p>
       )}
 

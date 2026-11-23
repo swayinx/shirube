@@ -11,6 +11,7 @@
   --s-card: 0 2px 8px -2px var(--shadow);
   --s-overlay: 0 8px 24px -4px var(--shadow);
   --jp-font-size: 28px;
+  --muted: var(--subtle);
   --warn: var(--warning);
   --warn-soft: var(--warningSoft);
 }
@@ -228,13 +229,59 @@
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0.01em;
-  color: var(--muted);
+  color: var(--subtle);
   opacity: 0.45;
   transition: opacity 120ms ease;
 }
 
 .respuesta-linea:focus::placeholder {
   opacity: 0.28;
+}
+
+/* Jerarquía tipográfica utilitaria compartida (máx. 3 niveles visibles) */
+@layer utilities {
+  .text-h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .text-h2 {
+    font-size: 1.125rem;
+    line-height: 1.35;
+    font-weight: 700;
+  }
+
+  .text-body {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .text-meta {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+}
+
+/* Esqueleto de carga suave usando únicamente tokens del tema */
+@keyframes shirube-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.52;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.skeleton-block {
+  background-color: var(--surfaceSecondary);
+  animation: shirube-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.skeleton-block-accent {
+  background-color: color-mix(in srgb, var(--accent) 18%, var(--surfaceSecondary));
+  animation: shirube-skeleton-pulse 1.6s ease-in-out infinite;
 }
 
 /* Zona reservada de feedback de altura mínima (52px) para cero layout shift y sin truncar */

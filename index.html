@@ -9,9 +9,206 @@
     <meta property="og:description" content="Shirube: aprende japonés desde Fundamentos hasta N1 por bloques i+1, con respuestas escritas, contrastes claros y grafo de conocimiento." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" /></noscript>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Shirube — Japonés</title>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var saved = null;
+        try {
+          saved = window.localStorage.getItem('shirube.theme.v1');
+        } catch (e) {}
+        var themeId;
+        if (saved === 'sumi-oscuro') {
+          themeId = 'sumi-oscuro';
+        } else if (saved) {
+          themeId = 'washi-claro';
+        } else {
+          themeId =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'sumi-oscuro'
+              : 'washi-claro';
+        }
+        var isDark = themeId === 'sumi-oscuro';
+        root.dataset.theme = themeId;
+        root.dataset.bsTheme = isDark ? 'dark' : 'light';
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #F6F3EC;
+        --surface: #FCFBF7;
+        --surfaceSecondary: #EDE8DD;
+        --text: #181614;
+        --subtle: #524D46;
+        --border: #CFC8B8;
+        --accent: #B8332A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="washi-claro"]) {
+          --bg: #141413;
+          --surface: #1E1D1B;
+          --surfaceSecondary: #282623;
+          --text: #F2EFE9;
+          --subtle: #B5AEA2;
+          --border: #3D3934;
+          --accent: #E05A4F;
+        }
+      }
+      :root[data-theme="sumi-oscuro"] {
+        --bg: #141413;
+        --surface: #1E1D1B;
+        --surfaceSecondary: #282623;
+        --text: #F2EFE9;
+        --subtle: #B5AEA2;
+        --border: #3D3934;
+        --accent: #E05A4F;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      .boot-shell {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg);
+        color: var(--text);
+        padding-bottom: 4rem;
+        box-sizing: border-box;
+      }
+      .boot-bar-m {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 3rem;
+        padding: 0 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .boot-bar-d {
+        display: none;
+        width: 100%;
+        border-bottom: 1px solid var(--border);
+      }
+      .boot-bar-d-inner {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        height: 3.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .boot-nav-d {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .boot-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        max-width: 36rem;
+        margin: 0 auto;
+        padding: 1.5rem;
+        box-sizing: border-box;
+      }
+      .boot-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .boot-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+      .boot-cover {
+        width: 5rem;
+        height: 5rem;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+      .boot-lines {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.625rem;
+        width: 100%;
+        max-width: 24rem;
+      }
+      .boot-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .boot-links,
+      .boot-stats {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem 1rem;
+      }
+      .boot-stats {
+        justify-content: space-between;
+        padding-top: 0.5rem;
+      }
+      .boot-nav-m {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3rem;
+        background-color: var(--surface);
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: center;
+        padding: 0 1rem;
+        gap: 1rem;
+      }
+      .boot-sk {
+        background-color: var(--surfaceSecondary);
+        border-radius: 4px;
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      .boot-sk-cta {
+        height: 3.5rem;
+        width: 100%;
+        border: 1px solid var(--border);
+        background-color: color-mix(in srgb, var(--accent) 18%, var(--surfaceSecondary));
+      }
+      @keyframes boot-pulse {
+        0%, 100% { opacity: 0.52; }
+        50% { opacity: 0.92; }
+      }
+      @media (min-width: 640px) {
+        .boot-shell { padding-bottom: 0; }
+        .boot-bar-m,
+        .boot-nav-m { display: none; }
+        .boot-bar-d { display: block; }
+        .boot-head { flex-direction: row; align-items: flex-start; }
+        .boot-cover { width: 6rem; height: 6rem; }
+        .boot-lines { align-items: flex-start; }
+        .boot-links { justify-content: space-between; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-sk { animation: none; opacity: 0.75; }
+      }
+    </style>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body><div id="root"><div class="boot-shell" aria-busy="true" aria-label="Cargando Shirube"><div class="boot-bar-m"><div class="boot-sk" style="height:1.25rem;width:6rem"></div><div class="boot-sk" style="height:1.75rem;width:1.75rem"></div></div><div class="boot-bar-d"><div class="boot-bar-d-inner"><div class="boot-sk" style="height:1.5rem;width:1.75rem"></div><div class="boot-nav-d"><div class="boot-sk" style="height:1rem;width:2.25rem"></div><div class="boot-sk" style="height:1rem;width:2.75rem"></div><div class="boot-sk" style="height:1rem;width:4rem"></div><div class="boot-sk" style="height:1rem;width:3rem"></div><div class="boot-sk" style="height:1.25rem;width:1.25rem;border-radius:9999px"></div></div></div></div><main class="boot-main"><div class="boot-stack"><div class="boot-head"><div class="boot-sk boot-cover"></div><div class="boot-lines"><div class="boot-sk" style="height:0.75rem;width:9rem"></div><div class="boot-sk" style="height:1.75rem;width:80%"></div><div class="boot-sk" style="height:1rem;width:60%"></div></div></div><div class="boot-actions"><div class="boot-sk boot-sk-cta"></div><div class="boot-links"><div class="boot-sk" style="height:1rem;width:10rem"></div><div class="boot-sk" style="height:1rem;width:11rem"></div></div></div><div class="boot-stats"><div class="boot-sk" style="height:0.875rem;width:7rem"></div><div class="boot-sk" style="height:0.875rem;width:5rem"></div><div class="boot-sk" style="height:0.875rem;width:6rem"></div></div></div></main><div class="boot-nav-m"><div class="boot-sk" style="height:0.875rem;width:2.5rem;margin:0 auto"></div><div class="boot-sk" style="height:0.875rem;width:2.5rem;margin:0 auto"></div><div class="boot-sk" style="height:0.875rem;width:3.5rem;margin:0 auto"></div><div class="boot-sk" style="height:0.875rem;width:3rem;margin:0 auto"></div></div></div></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

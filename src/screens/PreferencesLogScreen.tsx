@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../course/catalog';
-import { buildReviewQueue } from '../course/reviews';
+import { buildReviewQueue, type ReviewQueueSummary } from '../course/reviews';
 import { ThemeDefinition } from '../theme';
 import profileContract from '../learning/profile-contract.json';
 import type { ProfileRegistry } from '../learning/profile-store';
@@ -11,6 +11,7 @@ import {
   replayStudyEventsToState,
   resolveDefaultProfileId,
   serializeStudyLogToJson,
+  type ReplayedStudyState,
   StudyLogEvent
 } from '../learning/study-event-log';
 import {
@@ -28,6 +29,8 @@ export interface PreferencesLogScreenProps {
   onEventsImported: (nextEvents: StudyLogEvent[]) => void;
   currentLesson: Lesson;
   profileRegistry?: ProfileRegistry;
+  replayedState?: ReplayedStudyState;
+  reviewQueue?: ReviewQueueSummary;
   lastSyncResult?: StudySyncResult | null;
   onSwitchProfile?: (profileId: string) => void;
   onCreateProfile?: (name: string) => void;
@@ -44,6 +47,8 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   onEventsImported,
   currentLesson,
   profileRegistry,
+  replayedState,
+  reviewQueue,
   lastSyncResult,
   onSwitchProfile,
   onCreateProfile,
@@ -60,13 +65,20 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
 
   const activeProfileId =
     profileRegistry?.activeProfileId ?? resolveDefaultProfileId();
+  const activeProfileName =
+    profileRegistry?.profiles.find((p) => p.id === activeProfileId)?.name ??
+    'tu perfil';
   const configuredEndpoint = resolveConfiguredSyncEndpoint();
 
   const stats = useMemo(() => {
-    const replayed = replayStudyEventsToState(events);
-    const queue = buildReviewQueue(replayed.session);
-    const attemptsCount = events.filter((e) => e.kind === 'attempt').length;
-    const exposuresCount = events.filter((e) => e.kind === 'exposure').length;
+    const replayed = replayedState ?? replayStudyEventsToState(events);
+    const queue = reviewQueue ?? buildReviewQueue(replayed.session);
+    let attemptsCount = 0;
+    let exposuresCount = 0;
+    for (const ev of events) {
+      if (ev.kind === 'attempt') attemptsCount += 1;
+      else if (ev.kind === 'exposure') exposuresCount += 1;
+    }
     const fsrsCardsCount = Object.keys(replayed.fsrsCards).length;
     return {
       attemptsCount,
@@ -76,7 +88,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
       upcomingCount: queue.dueSoon.length + queue.stable.length,
       completedLessonsCount: replayed.session.completedLessonIds.length
     };
-  }, [events]);
+  }, [events, replayedState, reviewQueue]);
 
   const handleExport = () => {
     try {
@@ -85,15 +97,15 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = url;
-      anchor.download = `shirube-eventos-${activeProfileId}-${new Date().toISOString().slice(0, 10)}.json`;
+      anchor.download = `shirube-respaldo-${activeProfileId}-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(anchor);
       anchor.click();
       document.body.removeChild(anchor);
       URL.revokeObjectURL(url);
-      setStatusMessage(`Registro de ${activeProfileId} exportado en JSON (esquema v1).`);
+      setStatusMessage(`Respaldo de ${activeProfileName} descargado.`);
     } catch (error) {
       setStatusMessage(
-        error instanceof Error ? error.message : 'No se pudo exportar el registro.'
+        error instanceof Error ? error.message : 'No se pudo descargar el respaldo.'
       );
     }
   };
@@ -105,10 +117,12 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
       const text = await file.text();
       const updatedEvents = await importStudyLogFromJson(text, activeProfileId);
       onEventsImported(updatedEvents);
-      setStatusMessage(`Registro actualizado (${updatedEvents.length} eventos en ${activeProfileId}).`);
+      setStatusMessage(
+        `Progreso restaurado en ${activeProfileName} (${updatedEvents.length} registros).`
+      );
     } catch (error) {
       setStatusMessage(
-        error instanceof Error ? error.message : 'Archivo JSON inválido.'
+        error instanceof Error ? error.message : 'El archivo de respaldo no es válido.'
       );
     } finally {
       event.target.value = '';
@@ -121,19 +135,19 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = 'shirube-rescate-localstorage.json';
+    anchor.download = 'shirube-rescate-datos-anteriores.json';
     document.body.appendChild(anchor);
     anchor.click();
     document.body.removeChild(anchor);
     URL.revokeObjectURL(url);
-    setStatusMessage('Respaldo anterior exportado.');
+    setStatusMessage('Respaldo anterior descargado.');
   };
 
   const handleConfirmReset = async () => {
     const cleared = await clearAllStudyEvents(activeProfileId);
     onEventsImported(cleared);
     setConfirmingReset(false);
-    setStatusMessage(`Progreso local de ${activeProfileId} reiniciado correctamente.`);
+    setStatusMessage(`Progreso de ${activeProfileName} reiniciado.`);
   };
 
   const handleAddProfile = (e: React.FormEvent) => {
@@ -142,7 +156,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
     try {
       onCreateProfile(newProfileName);
       setNewProfileName('');
-      setStatusMessage('Nuevo perfil creado y activado.');
+      setStatusMessage('Perfil creado y activado.');
     } catch (err) {
       setStatusMessage(err instanceof Error ? err.message : 'No se pudo crear el perfil.');
     }
@@ -152,7 +166,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
     if (!onSyncNow) return;
     setIsSyncing(true);
     try {
-      const res = await onSyncNow('/api/v1/events');
+      const res = await onSyncNow(configuredEndpoint ?? undefined);
       setStatusMessage(res.messageEs);
     } finally {
       setIsSyncing(false);
@@ -166,16 +180,17 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
         currentLesson={currentLesson}
         onNavigate={onNavigate}
         onPreload={onPreloadScreen}
+        activeThemeId={activeThemeId}
       />
 
       <main className="flex-1 px-6 py-8">
         <div className="max-w-[640px] mx-auto">
           <header className="border-b border-line pb-4 mb-8">
-            <h1 className="text-h1 text-ink">Ajustes</h1>
+            <h1 className="text-xl font-bold text-ink">Ajustes</h1>
           </header>
 
           <section aria-label="Tema visual" className="pb-8 border-b border-line">
-            <h2 className="text-h2 text-ink mb-4">Tema</h2>
+            <h2 className="text-base font-bold text-ink mb-4">Tema</h2>
             <div className="flex flex-wrap gap-3">
               {themes.map((theme) => {
                 const isSelected = theme.id === activeThemeId;
@@ -185,7 +200,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                     type="button"
                     onClick={() => onSelectTheme(theme.id)}
                     aria-pressed={isSelected}
-                    className={`px-4 py-2.5 border text-body transition-colors cursor-pointer ${
+                    className={`px-4 py-2 border rounded-[var(--r-sm)] text-sm transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-brand text-brand-ink border-brand font-semibold'
                         : 'bg-paper text-ink border-line hover:border-ink'
@@ -199,10 +214,12 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
           </section>
 
           <section aria-label="Perfiles de estudio" className="py-8 border-b border-line space-y-4">
-            <div className="flex items-baseline justify-between">
-              <h2 className="text-h2 text-ink">Perfil activo</h2>
-              <span className="text-meta text-muted font-mono">
-                {activeProfileId} · máx. {profileContract.maxProfiles} perfiles
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-base font-bold text-ink">Perfil activo</h2>
+              <span className="text-xs text-muted">
+                {profileRegistry
+                  ? `${profileRegistry.profiles.length} de ${profileContract.maxProfiles}`
+                  : `Máx. ${profileContract.maxProfiles}`}
               </span>
             </div>
 
@@ -216,13 +233,13 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                       type="button"
                       onClick={() => onSwitchProfile?.(p.id)}
                       aria-pressed={isCurrent}
-                      className={`px-3.5 py-2 border text-xs transition-colors cursor-pointer ${
+                      className={`px-3.5 py-2 border rounded-[var(--r-sm)] text-xs transition-colors cursor-pointer ${
                         isCurrent
                           ? 'bg-brand text-brand-ink border-brand font-semibold'
                           : 'bg-paper text-ink border-line hover:border-ink'
                       }`}
                     >
-                      {p.name} ({p.id})
+                      {p.name || p.id}
                     </button>
                   );
                 })}
@@ -239,11 +256,11 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                     onChange={(e) => setNewProfileName(e.target.value)}
                     placeholder={`Nombre (ej. Estudiante ${profileRegistry.profiles.length + 1})`}
                     maxLength={60}
-                    className="px-3 py-1.5 bg-paper border border-line text-xs text-ink focus:outline-none focus:border-brand"
+                    className="px-3 py-1.5 bg-paper border border-line rounded-[var(--r-sm)] text-xs text-ink focus:outline-none focus:border-brand"
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1.5 bg-paper text-ink border border-line hover:border-ink text-xs font-semibold cursor-pointer"
+                    className="px-3 py-1.5 bg-paper text-ink border border-line hover:border-ink rounded-[var(--r-sm)] text-xs font-semibold cursor-pointer"
                   >
                     + Añadir perfil
                   </button>
@@ -251,61 +268,67 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
               )}
           </section>
 
-          <section aria-label="Estado de memoria FSRS" className="py-8 border-b border-line space-y-3">
-            <div className="flex items-baseline justify-between">
-              <h2 className="text-h2 text-ink">Motor de repaso espaciado (FSRS)</h2>
-              <span className="text-meta text-muted font-mono">ts-fsrs · retención 90%</span>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 border border-line bg-paper">
-                <div className="text-muted">Tarjetas FSRS activas</div>
-                <div className="text-base font-bold text-ink font-mono mt-0.5">
-                  {stats.fsrsCardsCount}
+          <section aria-label="Memoria y repasos" className="py-8 border-b border-line space-y-3">
+            <h2 className="text-base font-bold text-ink">Tu memoria y repasos</h2>
+            {events.length === 0 ? (
+              <p className="text-sm text-muted">
+                Aún no hay práctica registrada en este perfil.
+              </p>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+                <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
+                  <div className="text-muted">Piezas en repaso</div>
+                  <div className="text-base font-bold text-ink font-mono mt-0.5 tabular-nums">
+                    {stats.fsrsCardsCount}
+                  </div>
+                </div>
+                <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
+                  <div className="text-muted">Por repasar hoy</div>
+                  <div className="text-base font-bold text-brand font-mono mt-0.5 tabular-nums">
+                    {stats.dueNowCount}
+                  </div>
+                </div>
+                <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
+                  <div className="text-muted">Próximos repasos</div>
+                  <div className="text-base font-bold text-ink font-mono mt-0.5 tabular-nums">
+                    {stats.upcomingCount}
+                  </div>
+                </div>
+                <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
+                  <div className="text-muted">Respuestas escritas</div>
+                  <div className="text-base font-bold text-ink font-mono mt-0.5 tabular-nums">
+                    {stats.attemptsCount}
+                  </div>
+                </div>
+                <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
+                  <div className="text-muted">Fichas vistas</div>
+                  <div className="text-base font-bold text-ink font-mono mt-0.5 tabular-nums">
+                    {stats.exposuresCount}
+                  </div>
+                </div>
+                <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
+                  <div className="text-muted">Pasos completados</div>
+                  <div className="text-base font-bold text-ok font-mono mt-0.5 tabular-nums">
+                    {stats.completedLessonsCount}
+                  </div>
                 </div>
               </div>
-              <div className="p-3 border border-line bg-paper">
-                <div className="text-muted">Repasos vencidos hoy</div>
-                <div className="text-base font-bold text-brand font-mono mt-0.5">
-                  {stats.dueNowCount}
-                </div>
-              </div>
-              <div className="p-3 border border-line bg-paper">
-                <div className="text-muted">Repasos estables / próximos</div>
-                <div className="text-base font-bold text-ink font-mono mt-0.5">
-                  {stats.upcomingCount}
-                </div>
-              </div>
-              <div className="p-3 border border-line bg-paper">
-                <div className="text-muted">Intentos escritos</div>
-                <div className="text-base font-bold text-ink font-mono mt-0.5">
-                  {stats.attemptsCount}
-                </div>
-              </div>
-              <div className="p-3 border border-line bg-paper">
-                <div className="text-muted">Exposiciones vistas</div>
-                <div className="text-base font-bold text-ink font-mono mt-0.5">
-                  {stats.exposuresCount}
-                </div>
-              </div>
-              <div className="p-3 border border-line bg-paper">
-                <div className="text-muted">Pasos completados</div>
-                <div className="text-base font-bold text-ok font-mono mt-0.5">
-                  {stats.completedLessonsCount}
-                </div>
-              </div>
-            </div>
+            )}
           </section>
 
-          <section aria-label="Sincronización y registro de eventos" className="pt-8 space-y-4">
-            <div className="flex items-baseline justify-between">
-              <h2 className="text-h2 text-ink">Datos y sincronización ({events.length})</h2>
-              <span className="text-meta text-muted font-mono">
-                IndexedDB · {configuredEndpoint ? configuredEndpoint : 'BroadcastChannel local'}
+          <section aria-label="Copia de seguridad y sincronización" className="pt-8 space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-base font-bold text-ink">
+                Copia de seguridad y sincronización
+              </h2>
+              <span className="text-xs text-muted">
+                {configuredEndpoint ? 'Sincronización activa' : 'Solo en este dispositivo'}
+                {events.length > 0 ? ` · ${events.length} registros` : ''}
               </span>
             </div>
 
             {lastSyncResult && (
-              <p className="text-xs text-muted bg-paper border border-line px-3 py-2">
+              <p className="text-xs text-muted bg-paper border border-line rounded-[var(--r-sm)] px-3 py-2">
                 {lastSyncResult.messageEs}
               </p>
             )}
@@ -316,7 +339,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                   type="button"
                   disabled={isSyncing}
                   onClick={handleTriggerSync}
-                  className="px-4 py-2.5 bg-brand text-brand-ink font-semibold text-body cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 bg-brand hover:bg-brand-hover text-brand-ink font-semibold text-sm rounded-[var(--r-sm)] cursor-pointer disabled:opacity-50"
                 >
                   {isSyncing ? 'Sincronizando…' : 'Sincronizar ahora'}
                 </button>
@@ -324,16 +347,16 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
               <button
                 type="button"
                 onClick={handleExport}
-                className="px-4 py-2.5 bg-paper text-ink border border-line hover:border-ink text-body cursor-pointer"
+                className="px-4 py-2 bg-paper text-ink border border-line hover:border-ink text-sm rounded-[var(--r-sm)] cursor-pointer"
               >
-                Exportar JSON
+                Exportar respaldo
               </button>
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2.5 bg-paper text-ink border border-line hover:border-ink text-body cursor-pointer"
+                className="px-4 py-2 bg-paper text-ink border border-line hover:border-ink text-sm rounded-[var(--r-sm)] cursor-pointer"
               >
-                Importar JSON
+                Importar respaldo
               </button>
               <input
                 ref={fileInputRef}
@@ -341,38 +364,38 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                 accept="application/json,.json"
                 onChange={handleImportFile}
                 className="sr-only"
-                aria-label="Importar archivo JSON de eventos"
+                aria-label="Importar archivo de respaldo"
               />
               {legacyDump && (
                 <button
                   type="button"
                   onClick={handleExportLegacy}
-                  className="px-4 py-2.5 bg-paper text-muted border border-line hover:text-ink text-meta cursor-pointer"
+                  className="px-4 py-2 bg-paper text-muted border border-line hover:text-ink text-xs rounded-[var(--r-sm)] cursor-pointer"
                 >
-                  Rescatar datos previos
+                  Rescatar datos anteriores
                 </button>
               )}
               {!confirmingReset ? (
                 <button
                   type="button"
                   onClick={() => setConfirmingReset(true)}
-                  className="px-4 py-2.5 bg-paper text-warn border border-line hover:border-warn text-body cursor-pointer"
+                  className="px-4 py-2 bg-paper text-warn border border-line hover:border-warn text-sm rounded-[var(--r-sm)] cursor-pointer"
                 >
-                  Reiniciar progreso local
+                  Reiniciar progreso
                 </button>
               ) : (
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleConfirmReset}
-                    className="px-4 py-2.5 bg-warn-soft text-warn border border-warn font-bold text-body cursor-pointer"
+                    className="px-4 py-2 bg-warn-soft text-warn border border-warn font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
                   >
-                    Confirmar borrado
+                    Sí, borrar progreso
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmingReset(false)}
-                    className="px-3 py-2.5 bg-paper text-muted border border-line text-body cursor-pointer"
+                    className="px-3 py-2 bg-paper text-muted border border-line text-sm rounded-[var(--r-sm)] cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -381,7 +404,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
             </div>
 
             {statusMessage && (
-              <p role="status" className="text-meta text-ink pt-2">
+              <p role="status" className="text-xs text-ink pt-2">
                 {statusMessage}
               </p>
             )}

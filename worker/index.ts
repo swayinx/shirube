@@ -10,13 +10,29 @@ export interface WorkerEnv {
   ACCESS_ISSUER: string;
   ACCESS_AUD: string;
 }
-const noStore = (response: Response) => {
+const HASHED_ASSET_PATTERN = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css|svg|woff2?|png|webp)$/u;
+
+const withSecurityHeaders = (response: Response, cacheControl: string) => {
   const headers = new Headers(response.headers);
-  headers.set('Cache-Control', 'private, no-store');
+  headers.set('Cache-Control', cacheControl);
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Referrer-Policy', 'same-origin');
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 };
+const noStore = (response: Response) => withSecurityHeaders(response, 'private, no-store');
+
+function staticAssetCacheControl(pathname: string, status: number): string {
+  if (status !== 200 && status !== 206) {
+    return 'private, no-store';
+  }
+  if (HASHED_ASSET_PATTERN.test(pathname)) {
+    return 'private, max-age=31536000, immutable';
+  }
+  if (pathname.startsWith('/audio/') || pathname.startsWith('/course-audio/')) {
+    return 'private, max-age=86400';
+  }
+  return 'private, no-store';
+}
 const verifiers = new WeakMap<WorkerEnv, ReturnType<typeof createAccessVerifier>>();
 async function authenticate(request: Request, env: WorkerEnv) {
   let verifier = verifiers.get(env);
@@ -57,7 +73,8 @@ export async function handleRequest(request: Request, env: WorkerEnv,
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') throw new ApiError(405, 'METHOD_NOT_ALLOWED');
     if (url.pathname.startsWith('/course-audio/') && !mediaPaths.has(url.pathname)) throw new ApiError(404, 'NOT_FOUND');
-    return noStore(await env.ASSETS.fetch(request));
+    const assetResponse = await env.ASSETS.fetch(request);
+    return withSecurityHeaders(assetResponse, staticAssetCacheControl(url.pathname, assetResponse.status));
   } catch (error) {
     if (error instanceof AccessVerificationError || error instanceof ApiError)
       return noStore(Response.json({ error: error.code }, { status: error.status }));

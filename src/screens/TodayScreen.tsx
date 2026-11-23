@@ -99,12 +99,16 @@ export default function TodayScreen({
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.isComposing) return;
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        onStartStudy();
-      } else if (e.key === 'Escape' && showBatchPreview) {
+      if (e.key === 'Escape' && showBatchPreview) {
         e.preventDefault();
         setShowBatchPreview(false);
+        return;
+      }
+      if (e.key === 'Enter') {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('button, a, input, select, textarea')) return;
+        e.preventDefault();
+        onStartStudy();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -136,47 +140,53 @@ export default function TodayScreen({
           </div>
 
           <section
-            aria-label="Ítems de la próxima tanda agrupados por tema"
+            aria-label="Fichas de la próxima tanda por tema"
             className="space-y-4"
           >
-            {groupedByTheme.map(([themeLabel, cards]) => (
-              <div key={themeLabel} className="space-y-2">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-muted leading-snug">
-                  {renderMixedJpText(themeLabel)}
-                </h2>
-                <ul className="divide-y divide-line border-t border-b border-line">
-                  {cards.map((card, idx) => (
-                    <li
-                      key={card.key}
-                      className="py-2.5 flex items-baseline justify-between gap-4 text-sm"
-                    >
-                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 min-w-0">
-                        <span className="font-mono text-xs text-muted tabular-nums">
-                          {idx + 1}.
-                        </span>
-                        <Jp className="text-base font-bold text-ink">
-                          {card.item.jp}
-                        </Jp>
-                        <span className="text-muted text-xs leading-relaxed">
-                          ({cleanDisplayEs(card.item.meaning ?? card.item.romaji)})
-                        </span>
-                      </div>
-                      <span
-                        className={`text-xs shrink-0 ${
-                          card.reason === 'punto_debil'
-                            ? 'text-warn font-bold'
-                            : card.reason === 'repaso'
-                              ? 'text-brand font-semibold'
-                              : 'text-muted'
-                        }`}
+            {groupedByTheme.length === 0 ? (
+              <p className="text-sm text-muted py-4">
+                No hay fichas pendientes para hoy en este paso.
+              </p>
+            ) : (
+              groupedByTheme.map(([themeLabel, cards]) => (
+                <div key={themeLabel} className="space-y-2">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted leading-snug">
+                    {renderMixedJpText(themeLabel)}
+                  </h2>
+                  <ul className="divide-y divide-line border-t border-b border-line">
+                    {cards.map((card, idx) => (
+                      <li
+                        key={card.key}
+                        className="py-2.5 flex items-baseline justify-between gap-4 text-sm"
                       >
-                        {renderMixedJpText(card.reasonLabelEs)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 min-w-0">
+                          <span className="font-mono text-xs text-muted tabular-nums">
+                            {idx + 1}.
+                          </span>
+                          <Jp className="text-base font-bold text-ink">
+                            {card.item.jp}
+                          </Jp>
+                          <span className="text-muted text-sm leading-relaxed">
+                            {cleanDisplayEs(card.item.meaning ?? card.item.romaji)}
+                          </span>
+                        </div>
+                        <span
+                          className={`text-xs shrink-0 ${
+                            card.reason === 'punto_debil'
+                              ? 'text-warn font-bold'
+                              : card.reason === 'repaso'
+                                ? 'text-brand font-semibold'
+                                : 'text-muted'
+                          }`}
+                        >
+                          {renderMixedJpText(card.reasonLabelEs)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            )}
           </section>
 
           <div className="pt-2">
@@ -276,7 +286,7 @@ export default function TodayScreen({
                 onMouseEnter={() => onPreloadScreen('mapa')}
                 className="text-sm text-muted hover:text-ink underline underline-offset-4 py-1 px-2 cursor-pointer"
               >
-                Explorar todos los temas en Mapa →
+                Explorar temas en Mapa →
               </button>
             </div>
           </div>

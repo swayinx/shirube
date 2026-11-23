@@ -128,10 +128,11 @@ export function loadProfileRegistry(): ProfileRegistry {
   const storage = getStorage();
   if (!storage) return createDefaultRegistry();
 
+  let rawRegistry: string | null = null;
   try {
-    const raw = storage.getItem(profileContract.registryStorageKey);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<ProfileRegistry>;
+    rawRegistry = storage.getItem(profileContract.registryStorageKey);
+    if (rawRegistry) {
+      const parsed = JSON.parse(rawRegistry) as Partial<ProfileRegistry>;
       if (Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
         const activeId =
           typeof parsed.activeProfileId === 'string' &&
@@ -147,14 +148,22 @@ export function loadProfileRegistry(): ProfileRegistry {
       }
     }
   } catch {
-    const raw = storage.getItem(profileContract.registryStorageKey);
-    if (raw) {
-      captureRawRecovery(profileContract.registryStorageKey, raw, 'Corrupción en registro de perfiles');
+    if (rawRegistry) {
+      captureRawRecovery(
+        profileContract.registryStorageKey,
+        rawRegistry,
+        'Corrupción en registro de perfiles'
+      );
     }
   }
 
   const registry = createDefaultRegistry();
-  const legacyRaw = storage.getItem(profileContract.legacyStorageKey);
+  let legacyRaw: string | null = null;
+  try {
+    legacyRaw = storage.getItem(profileContract.legacyStorageKey);
+  } catch {
+    legacyRaw = null;
+  }
   if (legacyRaw) {
     try {
       const parsedLegacy = JSON.parse(legacyRaw);

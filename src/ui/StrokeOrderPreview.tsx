@@ -128,9 +128,9 @@ export default function StrokeOrderPreview({
   return (
     <div className="space-y-1.5">
       {!compact ? (
-        <div className="flex items-center justify-between gap-2 text-[11px] text-muted">
-          <span className="font-bold text-ink">Orden visual de trazos (KanjiVG)</span>
-          <span>Pulsa un número para aislar el trazo</span>
+        <div className="flex items-center justify-between gap-2 text-xs text-muted">
+          <span className="font-bold text-ink">Orden de trazos</span>
+          <span>Pulsa un número para verlo</span>
         </div>
       ) : null}
 

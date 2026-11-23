@@ -4,19 +4,9 @@ import reviewPolicy from '../course/review-policy.json';
 import { buildReviewQueue } from '../course/reviews';
 import { freshSession, type Attempt, type PresentationRecord, type Session } from '../course/session';
 import {
-  applyExerciseInputConversion,
-  buildAcceptedAnswers,
-  buildClozeSentenceForItem,
-  buildExerciseForItem,
-  buildSpanishMeaningCue,
   chooseExerciseType,
   classifyPieceType,
   cleanDisplayEs,
-  doesCueContainAnswer,
-  evaluateExerciseResponse,
-  finalizeExerciseInput,
-  isAudioAvailableForItem,
-  normalizeForCopyCheck,
   type CueKind,
   type ExerciseType,
   type ExpectedScript,
@@ -28,26 +18,13 @@ import { resolveDefaultProfileId } from './profile-store';
 
 export { resolveDefaultProfileId };
 
-export {
-  applyExerciseInputConversion,
-  buildAcceptedAnswers,
-  buildClozeSentenceForItem,
-  buildExerciseForItem,
-  buildSpanishMeaningCue,
-  chooseExerciseType,
-  classifyPieceType,
-  cleanDisplayEs,
-  doesCueContainAnswer,
-  evaluateExerciseResponse,
-  finalizeExerciseInput,
-  isAudioAvailableForItem,
-  normalizeForCopyCheck,
-  type CueKind,
-  type ExerciseType,
-  type ExpectedScript,
-  type GeneratedExercise,
-  type LoggedExerciseType,
-  type StudyPieceType
+export type {
+  CueKind,
+  ExerciseType,
+  ExpectedScript,
+  GeneratedExercise,
+  LoggedExerciseType,
+  StudyPieceType
 };
 
 export const STUDY_LOG_SCHEMA_VERSION = 1 as const;
@@ -230,14 +207,19 @@ export function isLegacyCopyAttempt(ev: StudyAttemptEvent): boolean {
  * Normaliza un evento leído de almacenamiento o importado para asegurar que los intentos
  * antiguos sin exerciseType P1-P5 queden explícitamente marcados con exerciseType = 'legacy-copy'.
  */
-export function normalizeStoredStudyEvent(ev: StudyLogEvent): StudyLogEvent {
-  const defaultProfileId = resolveDefaultProfileId();
+export function normalizeStoredStudyEvent(
+  ev: StudyLogEvent,
+  defaultProfileId: string = resolveDefaultProfileId()
+): StudyLogEvent {
   const canonicalProfileId =
     !ev.profileId || ev.profileId === 'default'
       ? defaultProfileId
       : ev.profileId;
 
   if (ev.kind === 'attempt' && isLegacyCopyAttempt(ev)) {
+    if (ev.profileId === canonicalProfileId && ev.exerciseType === 'legacy-copy') {
+      return ev;
+    }
     return {
       ...ev,
       profileId: canonicalProfileId,
@@ -251,6 +233,15 @@ export function normalizeStoredStudyEvent(ev: StudyLogEvent): StudyLogEvent {
     };
   }
   return ev;
+}
+
+function sortStudyEventsChronologically<T extends { at: string }>(events: readonly T[]): T[] {
+  for (let i = 1; i < events.length; i++) {
+    if (events[i - 1]!.at.localeCompare(events[i]!.at) > 0) {
+      return [...events].sort((a, b) => a.at.localeCompare(b.at));
+    }
+  }
+  return events as T[];
 }
 
 export function latencyBucketKey(
@@ -485,27 +476,12 @@ function extractContrastLinesFromCatalog(item: Item, confusedItem: Item | null):
   return lines.slice(0, 2);
 }
 
-/**
- * Detecta puntos débiles de forma 100 % determinista ignorando eventos 'legacy-copy' y 'exposure':
- * - >= 3 Again en los últimos 6 intentos válidos del ítem, O
- * - >= 2 confusiones con el mismo ítem (confusedWithItemId).
- */
-export function detectWeakPoints(events: StudyLogEvent[]): WeakPointEntry[] {
+function computeWeakPointsFromAttempts(
+  attemptsByItem: Map<string, StudyAttemptEvent[]>
+): WeakPointEntry[] {
   const windowSize = reviewPolicy.weakPointRecentAttemptsWindow ?? 6;
   const minAgain = reviewPolicy.weakPointMinAgainCount ?? 3;
   const minConfusion = reviewPolicy.weakPointMinConfusionCount ?? 2;
-
-  const attemptsByItem = new Map<string, StudyAttemptEvent[]>();
-  const sorted = [...events].sort((a, b) => a.at.localeCompare(b.at));
-
-  for (const ev of sorted) {
-    if (ev.kind !== 'attempt') continue;
-    if (isLegacyCopyAttempt(ev)) continue;
-    const list = attemptsByItem.get(ev.itemId) ?? [];
-    list.push(ev);
-    attemptsByItem.set(ev.itemId, list);
-  }
-
   const weakPoints: WeakPointEntry[] = [];
 
   for (const [itemId, itemAttempts] of attemptsByItem.entries()) {
@@ -590,6 +566,29 @@ export function detectWeakPoints(events: StudyLogEvent[]): WeakPointEntry[] {
   }
 
   return weakPoints;
+}
+
+/**
+ * Detecta puntos débiles de forma 100 % determinista ignorando eventos 'legacy-copy' y 'exposure':
+ * - >= 3 Again en los últimos 6 intentos válidos del ítem, O
+ * - >= 2 confusiones con el mismo ítem (confusedWithItemId).
+ */
+export function detectWeakPoints(events: StudyLogEvent[]): WeakPointEntry[] {
+  const attemptsByItem = new Map<string, StudyAttemptEvent[]>();
+  const sorted = sortStudyEventsChronologically(events);
+
+  for (const ev of sorted) {
+    if (ev.kind !== 'attempt') continue;
+    if (isLegacyCopyAttempt(ev)) continue;
+    const list = attemptsByItem.get(ev.itemId);
+    if (list) {
+      list.push(ev);
+    } else {
+      attemptsByItem.set(ev.itemId, [ev]);
+    }
+  }
+
+  return computeWeakPointsFromAttempts(attemptsByItem);
 }
 
 /**
@@ -1418,7 +1417,8 @@ export function replayStudyEventsToState(
   events: StudyLogEvent[],
   initialLessonId?: string
 ): ReplayedStudyState {
-  const sorted = [...events].sort((a, b) => a.at.localeCompare(b.at));
+  const defaultProfileId = resolveDefaultProfileId();
+  const sorted = sortStudyEventsChronologically(events);
   const session = freshSession();
   // En una sesión reconstruida desde el registro, las presentaciones iniciales se pueblan desde exposiciones reales
   session.presentations = [];
@@ -1430,6 +1430,7 @@ export function replayStudyEventsToState(
     string,
     { card: Card; lastRating: DerivedFsrsRating; lastAt: string }
   >();
+  const attemptsByItem = new Map<string, StudyAttemptEvent[]>();
   const attemptCountsByItem: Record<string, number> = {};
   const lastExerciseByItem: Record<string, ExerciseType> = {};
   const exposedItemIds: Record<string, boolean> = {};
@@ -1445,7 +1446,7 @@ export function replayStudyEventsToState(
   const validLatenciesByExercise: Record<string, number[]> = {};
 
   for (const rawEv of sorted) {
-    const ev = normalizeStoredStudyEvent(rawEv);
+    const ev = normalizeStoredStudyEvent(rawEv, defaultProfileId);
 
     if (ev.kind === 'session_lifecycle') {
       session.currentLessonId = ev.lessonId;
@@ -1496,6 +1497,13 @@ export function replayStudyEventsToState(
     // Parte 2: eventos antiguos de copia ('legacy-copy') NO cuentan para el estado de memoria ni para la confianza
     if (isLegacyCopyAttempt(ev)) {
       continue;
+    }
+
+    const itemAttemptList = attemptsByItem.get(ev.itemId);
+    if (itemAttemptList) {
+      itemAttemptList.push(ev);
+    } else {
+      attemptsByItem.set(ev.itemId, [ev]);
     }
 
     const exType = ev.exerciseType as ExerciseType;
@@ -1622,7 +1630,7 @@ export function replayStudyEventsToState(
     };
   }
 
-  const weakPoints = detectWeakPoints(sorted);
+  const weakPoints = computeWeakPointsFromAttempts(attemptsByItem);
 
   return {
     session,
@@ -1642,15 +1650,56 @@ export function replayStudyEventsToState(
 // ============================================================================
 const memoryEventsFallback: Map<string, StudyLogEvent> = new Map();
 const pendingFlushQueue: StudyLogEvent[] = [];
+const dbOpenPromiseCache = new Map<
+  string,
+  { factory: IDBFactory; promise: Promise<IDBDatabase> }
+>();
+let activeFlushPromise: Promise<void> | null = null;
 let lifecycleListenersRegistered = false;
 
 function hasIndexedDb(): boolean {
   return typeof indexedDB !== 'undefined';
 }
 
-function openEventsDb(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(IDB_DATABASE_NAME, STUDY_LOG_SCHEMA_VERSION);
+function dbCacheKey(dbName: string, version: number): string {
+  return `${dbName}:${version}`;
+}
+
+function clearCachedEventsDb(key: string, targetPromise?: Promise<IDBDatabase>): void {
+  const current = dbOpenPromiseCache.get(key);
+  if (!current) return;
+  if (!targetPromise || current.promise === targetPromise) {
+    dbOpenPromiseCache.delete(key);
+  }
+}
+
+function openEventsDb(
+  dbName: string = IDB_DATABASE_NAME,
+  version: number = STUDY_LOG_SCHEMA_VERSION
+): Promise<IDBDatabase> {
+  const factory = indexedDB;
+  const key = dbCacheKey(dbName, version);
+  const cached = dbOpenPromiseCache.get(key);
+  if (cached && cached.factory === factory) {
+    return cached.promise;
+  }
+  if (cached && cached.factory !== factory) {
+    dbOpenPromiseCache.delete(key);
+  }
+
+  let syncFailed = false;
+  let assignedPromise: Promise<IDBDatabase> | undefined;
+
+  const openPromise = new Promise<IDBDatabase>((resolve, reject) => {
+    let req: IDBOpenDBRequest;
+    try {
+      req = factory.open(dbName, version);
+    } catch (err) {
+      syncFailed = true;
+      reject(err instanceof Error ? err : new Error('No se pudo abrir IndexedDB'));
+      return;
+    }
+
     req.onupgradeneeded = () => {
       const db = req.result;
       if (!db.objectStoreNames.contains(IDB_STORE_NAME)) {
@@ -1658,39 +1707,131 @@ function openEventsDb(): Promise<IDBDatabase> {
         store.createIndex('by_at', 'at', { unique: false });
       }
     };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error ?? new Error('No se pudo abrir IndexedDB'));
-  });
-}
-
-async function writeSingleEventToIdb(rawEvent: StudyLogEvent): Promise<void> {
-  const event = normalizeStoredStudyEvent(rawEvent);
-  memoryEventsFallback.set(event.id, event);
-  if (!hasIndexedDb()) return;
-
-  const db = await openEventsDb();
-  await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
-    const store = tx.objectStore(IDB_STORE_NAME);
-    store.put(event);
-    tx.oncomplete = () => {
-      db.close();
-      resolve();
+    req.onsuccess = () => {
+      const db = req.result;
+      db.onclose = () => {
+        clearCachedEventsDb(key, assignedPromise);
+      };
+      db.onversionchange = () => {
+        clearCachedEventsDb(key, assignedPromise);
+        try {
+          db.close();
+        } catch {
+          // Ignorar si la conexión ya se estaba cerrando
+        }
+      };
+      resolve(db);
     };
-    tx.onerror = () => {
-      db.close();
-      reject(tx.error ?? new Error('Error al escribir evento en IndexedDB'));
+    req.onerror = () => {
+      clearCachedEventsDb(key, assignedPromise);
+      reject(req.error ?? new Error('No se pudo abrir IndexedDB'));
     };
   });
-}
 
-export async function flushPendingStudyEvents(): Promise<void> {
-  while (pendingFlushQueue.length > 0) {
-    const ev = pendingFlushQueue.shift();
-    if (ev) {
-      await writeSingleEventToIdb(ev);
-    }
+  assignedPromise = openPromise;
+  if (!syncFailed) {
+    dbOpenPromiseCache.set(key, { factory, promise: openPromise });
   }
+  return openPromise;
+}
+
+async function withEventsDb<T>(operation: (db: IDBDatabase) => Promise<T>): Promise<T> {
+  const key = dbCacheKey(IDB_DATABASE_NAME, STUDY_LOG_SCHEMA_VERSION);
+  const db = await openEventsDb();
+  try {
+    return await operation(db);
+  } catch (err) {
+    if (
+      typeof err === 'object' &&
+      err !== null &&
+      'name' in err &&
+      (err as { name?: unknown }).name === 'InvalidStateError'
+    ) {
+      clearCachedEventsDb(key);
+      const reopenedDb = await openEventsDb();
+      return operation(reopenedDb);
+    }
+    throw err;
+  }
+}
+
+function matchesProfileFilter(
+  ev: { profileId?: string },
+  profileId: string | undefined,
+  defaultId: string
+): boolean {
+  if (!profileId) return true;
+  if (ev.profileId === profileId) return true;
+  return (
+    (profileId === defaultId || profileId === 'perfil-principal') &&
+    (!ev.profileId || ev.profileId === 'default' || ev.profileId === 'perfil-principal')
+  );
+}
+
+async function writeEventsBatchToIdb(rawEvents: StudyLogEvent[]): Promise<StudyLogEvent[]> {
+  if (rawEvents.length === 0) return [];
+  const defaultProfileId = resolveDefaultProfileId();
+  const normalizedEvents = rawEvents.map((ev) =>
+    normalizeStoredStudyEvent(ev, defaultProfileId)
+  );
+
+  for (const event of normalizedEvents) {
+    memoryEventsFallback.set(event.id, event);
+  }
+  if (!hasIndexedDb()) return normalizedEvents;
+
+  await withEventsDb(
+    (db) =>
+      new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(IDB_STORE_NAME);
+        for (const event of normalizedEvents) {
+          store.put(event);
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = () =>
+          reject(tx.error ?? new Error('Error al escribir evento en IndexedDB'));
+        tx.onabort = () =>
+          reject(tx.error ?? new Error('Transacción abortada en IndexedDB'));
+      })
+  );
+
+  return normalizedEvents;
+}
+
+export function flushPendingStudyEvents(): Promise<void> {
+  if (activeFlushPromise) {
+    return activeFlushPromise.then(() => {
+      if (pendingFlushQueue.length > 0) {
+        return flushPendingStudyEvents();
+      }
+    });
+  }
+  if (pendingFlushQueue.length === 0) {
+    return Promise.resolve();
+  }
+
+  let run!: Promise<void>;
+  run = (async () => {
+    try {
+      while (pendingFlushQueue.length > 0) {
+        const batch = pendingFlushQueue.splice(0, pendingFlushQueue.length);
+        try {
+          await writeEventsBatchToIdb(batch);
+        } catch (err) {
+          pendingFlushQueue.unshift(...batch);
+          throw err;
+        }
+      }
+    } finally {
+      if (activeFlushPromise === run) {
+        activeFlushPromise = null;
+      }
+    }
+  })();
+
+  activeFlushPromise = run;
+  return run;
 }
 
 export function registerPageVisibilityFlush(onHiddenCallback?: () => void): void {
@@ -1701,7 +1842,7 @@ export function registerPageVisibilityFlush(onHiddenCallback?: () => void): void
     if (onHiddenCallback) {
       onHiddenCallback();
     }
-    void flushPendingStudyEvents();
+    void flushPendingStudyEvents().catch(() => {});
   };
 
   document.addEventListener('visibilitychange', () => {
@@ -1720,56 +1861,65 @@ export async function appendStudyEvent(rawEvent: StudyLogEvent): Promise<StudyLo
   return event;
 }
 
+export async function appendStudyEventsBatch(
+  rawEvents: StudyLogEvent[],
+  targetProfileId?: string
+): Promise<StudyLogEvent[]> {
+  if (rawEvents.length > 0) {
+    const defaultProfileId = resolveDefaultProfileId();
+    const prepared = rawEvents.map((ev) =>
+      normalizeStoredStudyEvent(
+        targetProfileId ? { ...ev, profileId: targetProfileId } : ev,
+        defaultProfileId
+      )
+    );
+    await writeEventsBatchToIdb(prepared);
+  }
+  return loadAllStudyEvents(targetProfileId);
+}
+
 export async function loadAllStudyEvents(profileId?: string): Promise<StudyLogEvent[]> {
-  const filterByProfile = (list: StudyLogEvent[]): StudyLogEvent[] => {
-    if (!profileId) return list;
-    const defaultId = resolveDefaultProfileId();
-    return list.filter((ev) => {
-      if (ev.profileId === profileId) return true;
-      if (
-        (profileId === defaultId || profileId === 'perfil-principal') &&
-        (!ev.profileId || ev.profileId === 'default' || ev.profileId === 'perfil-principal')
-      ) {
-        return true;
+  const defaultId = resolveDefaultProfileId();
+
+  const readFromFallback = (): StudyLogEvent[] => {
+    const list: StudyLogEvent[] = [];
+    for (const ev of memoryEventsFallback.values()) {
+      const normalized = normalizeStoredStudyEvent(ev, defaultId);
+      if (matchesProfileFilter(normalized, profileId, defaultId)) {
+        list.push(normalized);
       }
-      return false;
-    });
+    }
+    return sortStudyEventsChronologically(list);
   };
 
   if (!hasIndexedDb()) {
-    return filterByProfile(
-      Array.from(memoryEventsFallback.values())
-        .map(normalizeStoredStudyEvent)
-        .sort((a, b) => a.at.localeCompare(b.at))
-    );
+    return readFromFallback();
   }
 
   try {
-    const db = await openEventsDb();
-    const rows = await new Promise<StudyLogEvent[]>((resolve, reject) => {
-      const tx = db.transaction(IDB_STORE_NAME, 'readonly');
-      const store = tx.objectStore(IDB_STORE_NAME);
-      const req = store.getAll();
-      req.onsuccess = () => {
-        db.close();
-        resolve((req.result as StudyLogEvent[]) ?? []);
-      };
-      req.onerror = () => {
-        db.close();
-        reject(req.error ?? new Error('No se pudieron leer los eventos de IndexedDB'));
-      };
-    });
-    const normalizedRows = rows.map(normalizeStoredStudyEvent);
-    for (const r of normalizedRows) {
-      memoryEventsFallback.set(r.id, r);
-    }
-    return filterByProfile(normalizedRows.sort((a, b) => a.at.localeCompare(b.at)));
-  } catch {
-    return filterByProfile(
-      Array.from(memoryEventsFallback.values())
-        .map(normalizeStoredStudyEvent)
-        .sort((a, b) => a.at.localeCompare(b.at))
+    const rows = await withEventsDb(
+      (db) =>
+        new Promise<StudyLogEvent[]>((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE_NAME, 'readonly');
+          const store = tx.objectStore(IDB_STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => resolve((req.result as StudyLogEvent[]) ?? []);
+          req.onerror = () =>
+            reject(req.error ?? new Error('No se pudieron leer los eventos de IndexedDB'));
+        })
     );
+
+    const matchingRows: StudyLogEvent[] = [];
+    for (const rawRow of rows) {
+      const normalized = normalizeStoredStudyEvent(rawRow, defaultId);
+      memoryEventsFallback.set(normalized.id, normalized);
+      if (matchesProfileFilter(normalized, profileId, defaultId)) {
+        matchingRows.push(normalized);
+      }
+    }
+    return sortStudyEventsChronologically(matchingRows);
+  } catch {
+    return readFromFallback();
   }
 }
 
@@ -1777,7 +1927,8 @@ export function serializeStudyLogToJson(
   events: StudyLogEvent[],
   profileId: string = resolveDefaultProfileId()
 ): string {
-  const normalizedEvents = events.map(normalizeStoredStudyEvent);
+  const defaultId = resolveDefaultProfileId();
+  const normalizedEvents = events.map((ev) => normalizeStoredStudyEvent(ev, defaultId));
   const payload: ExportedStudyLogPayload = {
     format: 'shirube-append-log',
     schemaVersion: STUDY_LOG_SCHEMA_VERSION,
@@ -1786,7 +1937,7 @@ export function serializeStudyLogToJson(
     eventsCount: normalizedEvents.length,
     events: normalizedEvents
   };
-  return JSON.stringify(payload, null, 2);
+  return JSON.stringify(payload);
 }
 
 export async function importStudyLogFromJson(
@@ -1802,58 +1953,63 @@ export async function importStudyLogFromJson(
     throw new Error('Formato de registro inválido o versión de esquema incompatible.');
   }
 
+  const defaultId = resolveDefaultProfileId();
+  const normalizedEvents: StudyLogEvent[] = [];
   for (const ev of parsed.events) {
     if (!ev || typeof ev.id !== 'string' || typeof ev.at !== 'string') {
       throw new Error('Evento corrupto dentro del archivo JSON.');
     }
-    const normalized = normalizeStoredStudyEvent(
-      targetProfileId ? { ...ev, profileId: targetProfileId } : ev
+    normalizedEvents.push(
+      normalizeStoredStudyEvent(
+        targetProfileId ? { ...ev, profileId: targetProfileId } : ev,
+        defaultId
+      )
     );
-    await writeSingleEventToIdb(normalized);
   }
 
+  await writeEventsBatchToIdb(normalizedEvents);
   return loadAllStudyEvents(targetProfileId);
 }
 
 export async function clearAllStudyEvents(profileId?: string): Promise<StudyLogEvent[]> {
+  const defaultId = resolveDefaultProfileId();
   if (!profileId) {
     memoryEventsFallback.clear();
   } else {
     for (const [id, ev] of memoryEventsFallback.entries()) {
-      if (ev.profileId === profileId) {
+      if (matchesProfileFilter(ev, profileId, defaultId)) {
         memoryEventsFallback.delete(id);
       }
     }
   }
   if (!hasIndexedDb()) return [];
   try {
-    const db = await openEventsDb();
-    await new Promise<void>((resolve, reject) => {
-      const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
-      const store = tx.objectStore(IDB_STORE_NAME);
-      if (!profileId) {
-        store.clear();
-      } else {
-        const getAllReq = store.getAll();
-        getAllReq.onsuccess = () => {
-          const all = (getAllReq.result as StudyLogEvent[]) ?? [];
-          for (const ev of all) {
-            const norm = normalizeStoredStudyEvent(ev);
-            if (norm.profileId === profileId) {
-              store.delete(ev.id);
-            }
+    await withEventsDb(
+      (db) =>
+        new Promise<void>((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(IDB_STORE_NAME);
+          if (!profileId) {
+            store.clear();
+          } else {
+            const getAllReq = store.getAll();
+            getAllReq.onsuccess = () => {
+              const all = (getAllReq.result as StudyLogEvent[]) ?? [];
+              for (const ev of all) {
+                const norm = normalizeStoredStudyEvent(ev, defaultId);
+                if (matchesProfileFilter(norm, profileId, defaultId)) {
+                  store.delete(ev.id);
+                }
+              }
+            };
           }
-        };
-      }
-      tx.oncomplete = () => {
-        db.close();
-        resolve();
-      };
-      tx.onerror = () => {
-        db.close();
-        reject(tx.error ?? new Error('No se pudo limpiar IndexedDB'));
-      };
-    });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () =>
+            reject(tx.error ?? new Error('No se pudo limpiar IndexedDB'));
+          tx.onabort = () =>
+            reject(tx.error ?? new Error('Limpieza de IndexedDB abortada'));
+        })
+    );
     return [];
   } catch {
     return [];

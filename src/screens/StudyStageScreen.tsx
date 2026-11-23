@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useRef, useState, type FormEvent } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useReducer, useRef, useState, type FormEvent } from 'react';
 import { Check, Moon, Sun, Volume2, X } from 'lucide-react';
 import { itemFor, lessonFor, type Item, type Lesson } from '../course/catalog';
 import {
@@ -21,7 +21,6 @@ import {
   evaluateExerciseResponse,
   filterDistinctSpanishSynonyms,
   isAudioAvailableForItem,
-  isAudioVerifiedForItem,
   type ExerciseType
 } from '../learning/exercise-engine';
 import {
@@ -41,7 +40,6 @@ import {
   type WeakPointEntry
 } from '../learning/study-event-log';
 import {
-  canUseBrowserJapaneseTts,
   clearPendingAutoplay,
   playUnifiedItemAudio,
   stopAnyActiveAudio
@@ -53,15 +51,23 @@ import {
   InterlinearSentenceCard,
   SyntaxFormulaStrip
 } from '../ui/GrammarBreakdown';
-import ManualWritingCanvas from '../ui/ManualWritingCanvas';
-import SpeechPracticeBox from '../ui/SpeechPracticeBox';
-import StrokeOrderPreview from '../ui/StrokeOrderPreview';
 import { renderMixedJpText } from './TodayScreen';
 
-function getAudioButtonLabel(item: Item): string {
-  if (isAudioVerifiedForItem(item)) return 'Audio (verificado)';
-  if (isAudioAvailableForItem(item)) return 'Audio (archivo)';
-  return 'Pronunciación (TTS ja-JP)';
+const ManualWritingCanvas = lazy(() => import('../ui/ManualWritingCanvas'));
+const SpeechPracticeBox = lazy(() => import('../ui/SpeechPracticeBox'));
+const StrokeOrderPreview = lazy(() => import('../ui/StrokeOrderPreview'));
+
+function StrokePreviewFallback({ compact = false }: { compact?: boolean }) {
+  const boxSize = compact ? 'w-20 h-20' : 'w-24 h-24 sm:w-28 sm:h-28';
+  return (
+    <div
+      aria-hidden="true"
+      className="p-2 border border-line bg-canvas rounded-[var(--r-sm)] flex flex-col items-center gap-1.5"
+    >
+      <div className={`${boxSize} bg-paper rounded-[var(--r-sm)] animate-pulse`} />
+      <div className="h-4 w-16 bg-paper rounded-[var(--r-sm)] animate-pulse" />
+    </div>
+  );
 }
 
 function canPlayItemAudio(item: Item): boolean {
@@ -883,17 +889,20 @@ export default function StudyStageScreen({
           <div className="ficha-papel w-full max-w-md p-6 space-y-3 text-left">
             <div className="text-center space-y-1">
               <p className="text-xs font-bold uppercase tracking-wider text-ok">
-                {isStepCompleted ? 'Paso consolidado · Bloque asegurado' : 'Tanda terminada'}
+                {isStepCompleted ? 'Paso completado' : 'Tanda terminada'}
               </p>
               <h1 className="text-xl font-bold text-ink">
                 {totalCards} de {totalCards} fichas completadas
               </h1>
               <p className="text-xs text-muted">
-                {renderMixedJpText(activeLesson.title)}:{' '}
+                {renderMixedJpText(activeLesson.title)} ·{' '}
                 <strong className="text-ink">
                   {consolidatedCount} de {activeLesson.itemIds.length}
                 </strong>{' '}
-                piezas consolidadas ({assurance.requiredHitsPerItem} aciertos limpios + variedad).
+                piezas listas
+                {!isStepCompleted
+                  ? ` (${assurance.requiredHitsPerItem} aciertos sin ayuda por pieza).`
+                  : '.'}
               </p>
             </div>
 
@@ -1359,7 +1368,7 @@ export default function StudyStageScreen({
                       aria-label="Escuchar pronunciación"
                     >
                       <Volume2 className="w-4 h-4 text-brand" />
-                      <span>{getAudioButtonLabel(activeCard.item)}</span>
+                      <span>Escuchar</span>
                     </button>
                   ) : null}
                 </div>
@@ -1374,26 +1383,26 @@ export default function StudyStageScreen({
                   onPlaySymbolAudio={() => playUnifiedItemAudio(activeCard.item, { force: true })}
                 />
               ) : (
-                <div className="py-1 text-center space-y-2">
+                <div className="py-1 text-center space-y-1.5">
                   {pieceType === 'kanji' && activeCard.item.kanjiExposure ? (
-                    <div className="space-y-1.5">
+                    <div className="space-y-1">
                       <Jp
                         as="div"
                         className="text-7xl sm:text-8xl font-bold text-ink select-all tracking-tight leading-none py-1"
                       >
                         {activeCard.item.kanjiExposure.char}
                       </Jp>
-                      <div className="text-base text-muted">
-                        <Jp className="font-bold text-ink mr-2">
+                      {activeCard.item.reading ? (
+                        <Jp as="div" className="text-lg font-bold text-ink leading-tight">
                           {activeCard.item.reading}
                         </Jp>
-                        <span className="font-mono text-sm">
-                          {activeCard.item.romaji}
-                        </span>
+                      ) : null}
+                      <div className="font-mono text-xs sm:text-sm text-muted leading-tight">
+                        {activeCard.item.romaji}
                       </div>
                     </div>
                   ) : (
-                    <div className="space-y-2">
+                    <div className="space-y-1.5">
                       <Jp
                         as="div"
                         className={`${
@@ -1403,19 +1412,20 @@ export default function StudyStageScreen({
                         {activeCard.item.jp}
                       </Jp>
 
-                      <div className="text-base text-muted">
-                        {activeCard.item.reading &&
-                        activeCard.item.reading !== activeCard.item.jp ? (
-                          <Jp className="font-bold text-ink mr-2">
-                            {activeCard.item.reading}
-                          </Jp>
-                        ) : null}
-                        <span className="font-mono tracking-wider">{activeCard.item.romaji}</span>
+                      {activeCard.item.reading &&
+                      activeCard.item.reading !== activeCard.item.jp ? (
+                        <Jp as="div" className="text-base sm:text-lg font-bold text-ink leading-tight">
+                          {activeCard.item.reading}
+                        </Jp>
+                      ) : null}
+
+                      <div className="font-mono text-xs sm:text-sm text-muted tracking-wider leading-tight">
+                        {activeCard.item.romaji}
                       </div>
                     </div>
                   )}
 
-                  <p className="text-xl sm:text-2xl font-bold text-ink">
+                  <p className="text-xl sm:text-2xl font-bold text-ink pt-0.5">
                     {renderMixedJpText(meaningEs)}
                   </p>
                 </div>
@@ -1453,22 +1463,26 @@ export default function StudyStageScreen({
                           {cleanContextTranslation ? <span>— {cleanContextTranslation}</span> : null}
                         </div>
                       ) : comparisonSpec ? (
-                        <div className="px-3.5 py-2.5 bg-canvas border border-line rounded-[var(--r-sm)] text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
-                          <span>
-                            <Jp className="text-lg font-bold text-ink">{comparisonSpec.left.jp}</Jp>{' '}
-                            <span className="text-muted">({comparisonSpec.left.reading})</span>
-                          </span>
+                        <div className="px-3.5 py-2.5 bg-canvas border border-line rounded-[var(--r-sm)] text-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
+                          <div className="flex flex-col items-center">
+                            <Jp className="text-lg font-bold text-ink leading-tight">{comparisonSpec.left.jp}</Jp>
+                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.left.reading}</span>
+                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.left.meaningEs)}</span>
+                          </div>
                           <span className="text-muted font-bold">vs</span>
-                          <span>
-                            <Jp className="text-lg font-bold text-brand">{comparisonSpec.right.jp}</Jp>{' '}
-                            <span className="text-muted">({comparisonSpec.right.reading})</span>
-                          </span>
+                          <div className="flex flex-col items-center">
+                            <Jp className="text-lg font-bold text-brand leading-tight">{comparisonSpec.right.jp}</Jp>
+                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.right.reading}</span>
+                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.right.meaningEs)}</span>
+                          </div>
                         </div>
                       ) : null}
                     </div>
 
                     <div className="flex justify-center sm:justify-end">
-                      <StrokeOrderPreview jp={strokeTargetChar} compact />
+                      <Suspense fallback={<StrokePreviewFallback compact />}>
+                        <StrokeOrderPreview jp={strokeTargetChar} compact />
+                      </Suspense>
                     </div>
                   </div>
                 ) : (
@@ -1508,16 +1522,18 @@ export default function StudyStageScreen({
                       ) : null}
 
                       {comparisonSpec ? (
-                        <div className="p-3 bg-canvas border border-line rounded-[var(--r-sm)] text-sm flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                          <span>
-                            <Jp className="text-lg font-bold text-ink">{comparisonSpec.left.jp}</Jp>{' '}
-                            <span className="text-muted">({comparisonSpec.left.reading})</span>
-                          </span>
+                        <div className="p-3 bg-canvas border border-line rounded-[var(--r-sm)] text-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
+                          <div className="flex flex-col items-center">
+                            <Jp className="text-lg font-bold text-ink leading-tight">{comparisonSpec.left.jp}</Jp>
+                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.left.reading}</span>
+                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.left.meaningEs)}</span>
+                          </div>
                           <span className="text-muted font-bold">vs</span>
-                          <span>
-                            <Jp className="text-lg font-bold text-brand">{comparisonSpec.right.jp}</Jp>{' '}
-                            <span className="text-muted">({comparisonSpec.right.reading})</span>
-                          </span>
+                          <div className="flex flex-col items-center">
+                            <Jp className="text-lg font-bold text-brand leading-tight">{comparisonSpec.right.jp}</Jp>
+                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.right.reading}</span>
+                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.right.meaningEs)}</span>
+                          </div>
                         </div>
                       ) : null}
                     </div>
@@ -1658,7 +1674,7 @@ export default function StudyStageScreen({
                   aria-label="Escuchar pronunciación"
                 >
                   <Volume2 className="w-4 h-4 text-brand" />
-                  <span>{getAudioButtonLabel(activeCard.item)}</span>
+                  <span>Escuchar</span>
                 </button>
               ) : (
                 <span className="text-[11px] text-muted">
@@ -1730,7 +1746,7 @@ export default function StudyStageScreen({
             </label>
           ) : (
             <span className="text-sm font-semibold text-muted">
-              {practiceModality === 'writing' ? 'Práctica de trazo manual' : 'Práctica oral'}
+              {practiceModality === 'writing' ? 'Trazo libre' : 'Práctica en voz alta'}
             </span>
           )}
 
@@ -1822,17 +1838,33 @@ export default function StudyStageScreen({
             ) : null}
           </form>
         ) : practiceModality === 'writing' ? (
-          <ManualWritingCanvas
-            targetText={activeCard.item.jp}
-            strokeHint={activeCard.item.strokeHint}
-          />
+          <Suspense
+            fallback={
+              <div className="border border-line bg-canvas p-4 rounded-[var(--r-sm)] max-w-xl mx-auto h-[296px] flex items-center justify-center text-xs text-muted">
+                Cargando lienzo de trazos…
+              </div>
+            }
+          >
+            <ManualWritingCanvas
+              targetText={activeCard.item.jp}
+              strokeHint={activeCard.item.strokeHint}
+            />
+          </Suspense>
         ) : (
-          <SpeechPracticeBox
-            item={activeCard.item}
-            allowAudioCue={Boolean(
-              evaluated || activeExercise?.audioPolicy.allowManualAudioBeforeAnswer
-            )}
-          />
+          <Suspense
+            fallback={
+              <div className="border border-line bg-canvas p-4 rounded-[var(--r-sm)] max-w-xl mx-auto min-h-[104px] flex items-center justify-center text-xs text-muted">
+                Cargando práctica de voz…
+              </div>
+            }
+          >
+            <SpeechPracticeBox
+              item={activeCard.item}
+              allowAudioCue={Boolean(
+                evaluated || activeExercise?.audioPolicy.allowManualAudioBeforeAnswer
+              )}
+            />
+          </Suspense>
         )}
       </section>
 
@@ -1938,9 +1970,11 @@ export default function StudyStageScreen({
                         {evaluated.expectedDisplay}
                       </strong>
                       {evaluated.itemJp ? (
-                        <span className="text-sm text-muted">
-                          (<Jp className="font-semibold text-ink">{evaluated.itemJp}</Jp>
-                          {evaluated.itemRomaji ? ` · ${evaluated.itemRomaji}` : ''})
+                        <span className="inline-flex items-baseline gap-1.5 text-sm text-muted">
+                          <Jp className="font-semibold text-ink">{evaluated.itemJp}</Jp>
+                          {evaluated.itemRomaji ? (
+                            <span className="font-mono text-xs text-muted">{evaluated.itemRomaji}</span>
+                          ) : null}
                         </span>
                       ) : null}
                     </>
@@ -2057,7 +2091,7 @@ export default function StudyStageScreen({
           } border-t md:border-t-0 md:border-l p-5 overflow-y-auto space-y-4`}
         >
           <div className="flex items-center justify-between border-b border-line pb-2">
-            <span className="text-xs font-bold text-muted">Respuesta y contraste</span>
+            <span className="text-xs font-bold text-muted">Detalle de la ficha</span>
             <button
               type="button"
               onClick={() => dispatchCard({ type: 'CLOSE_REVEAL' })}
@@ -2068,18 +2102,22 @@ export default function StudyStageScreen({
             </button>
           </div>
 
-          <div className="space-y-1.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="flex items-baseline gap-2">
-                <Jp className="text-2xl font-bold text-brand">
+          <div className="space-y-1">
+            <div className="flex items-start justify-between gap-2">
+              <div className="space-y-0.5">
+                <Jp as="div" className="text-2xl font-bold text-brand leading-none">
                   {activeCard.item.jp}
                 </Jp>
-                <Jp className="text-sm text-muted">
-                  {activeCard.item.reading}
-                </Jp>
-                <span className="font-mono text-xs text-muted">
-                  ({activeCard.item.romaji})
-                </span>
+                <div className="flex items-baseline gap-2">
+                  {activeCard.item.reading && activeCard.item.reading !== activeCard.item.jp ? (
+                    <Jp className="text-xs font-semibold text-ink">
+                      {activeCard.item.reading}
+                    </Jp>
+                  ) : null}
+                  <span className="font-mono text-xs text-muted">
+                    {activeCard.item.romaji}
+                  </span>
+                </div>
               </div>
               {canPlayItemAudio(activeCard.item) &&
               (Boolean(evaluated) || Boolean(activeExercise?.audioPolicy.allowManualAudioBeforeAnswer)) ? (
@@ -2091,11 +2129,11 @@ export default function StudyStageScreen({
                   aria-label="Escuchar pronunciación"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
-                  <span>{getAudioButtonLabel(activeCard.item)}</span>
+                  <span>Escuchar</span>
                 </button>
               ) : null}
             </div>
-            <p className="text-base font-bold text-ink leading-snug">
+            <p className="text-base font-bold text-ink leading-snug pt-0.5">
               {renderMixedJpText(
                 cleanDisplayEs(activeCard.item.meaning ?? `Sonido ${activeCard.item.romaji}`)
               )}
@@ -2136,11 +2174,13 @@ export default function StudyStageScreen({
           ) : null}
 
           <div className="pt-2 border-t border-line">
-            <StrokeOrderPreview
-              jp={activeCard.item.kanjiExposure?.char ?? activeCard.item.jp}
-              strokeHint={activeCard.item.strokeHint}
-              compact
-            />
+            <Suspense fallback={<StrokePreviewFallback compact />}>
+              <StrokeOrderPreview
+                jp={activeCard.item.kanjiExposure?.char ?? activeCard.item.jp}
+                strokeHint={activeCard.item.strokeHint}
+                compact
+              />
+            </Suspense>
           </div>
 
           {activeCard.item.contextSentence || activeCard.item.contextWithTarget ? (

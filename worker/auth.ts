@@ -80,8 +80,10 @@ function keyServiceUnavailable(error: unknown): boolean {
     (error.code === 'ERR_JWKS_TIMEOUT' || error.code === 'ERR_JWKS_INVALID'));
 }
 
+const textEncoder = new TextEncoder();
+
 async function ownerId(issuer: string, subject: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${issuer}\0${subject}`));
+  const digest = await crypto.subtle.digest('SHA-256', textEncoder.encode(`${issuer}\0${subject}`));
   return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }
 

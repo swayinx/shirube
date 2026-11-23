@@ -31,6 +31,9 @@ export function canonicalJson(value: unknown, depth = 0): string {
   if (record(value)) return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonicalJson(value[key], depth + 1)}`).join(',')}}`;
   throw invalid();
 }
+const textEncoder = new TextEncoder();
+const utf8Decoder = new TextDecoder('utf-8', { fatal: true });
+
 export function parseEventBatch(value: unknown): LearningEvent[] {
   if (!record(value) || !keysExactly(value, ['version', 'events']) || value.version !== limits.version ||
       !Array.isArray(value.events) || !value.events.length || value.events.length > limits.maxBatchEvents) throw invalid();
@@ -39,7 +42,7 @@ export function parseEventBatch(value: unknown): LearningEvent[] {
         typeof event.id !== 'string' || !event.id.trim() || event.id.length > limits.maxIdLength ||
         /[\u0000-\u001f]/u.test(event.id) || typeof event.type !== 'string' || !limits.eventTypes.includes(event.type) ||
         !validEventDate(event.occurredAt, event.payload) || !record(event.payload) ||
-        new TextEncoder().encode(canonicalJson(event.payload)).byteLength > limits.maxPayloadBytes) throw invalid();
+        textEncoder.encode(canonicalJson(event.payload)).byteLength > limits.maxPayloadBytes) throw invalid();
     return event as LearningEvent;
   });
 }
@@ -64,6 +67,6 @@ export async function readEventBatch(request: Request): Promise<LearningEvent[]>
   let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
   let value: unknown;
-  try { value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)); } catch { throw invalid(); }
+  try { value = JSON.parse(utf8Decoder.decode(bytes)); } catch { throw invalid(); }
   return parseEventBatch(value);
 }

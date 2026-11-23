@@ -39,7 +39,8 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
   activeThemeId,
   onToggleTheme
 }) => {
-  const locationLabel = formatLocationWithinLevel(currentLesson);
+  const locationLabel =
+    activeScreen === 'hoy' ? null : formatLocationWithinLevel(currentLesson);
   const isDark = activeThemeId === 'sumi-oscuro';
 
   return (
@@ -50,8 +51,8 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
           type="button"
           onClick={() => onNavigate('hoy')}
           onTouchStart={() => onPreload?.('hoy')}
-          aria-label="Marca Shirube — Ir a Hoy"
-          className="inline-flex items-center gap-1.5 text-ink hover:text-brand cursor-pointer"
+          aria-label="Shirube — Ir a Hoy"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-ink hover:text-brand cursor-pointer transition-colors"
         >
           <Jp className="text-lg font-bold">標</Jp>
           <span className="text-xs font-bold tracking-wider uppercase text-muted">Shirube</span>
@@ -61,8 +62,8 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-            className="p-2 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
+            aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center -mr-2 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
           >
             {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
@@ -81,13 +82,13 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
               onClick={() => onNavigate('hoy')}
               onMouseEnter={() => onPreload?.('hoy')}
               onFocus={() => onPreload?.('hoy')}
-              aria-label="Marca Shirube — Ir a Hoy"
-              className="inline-flex items-center justify-center px-2 py-1 rounded-[var(--r-sm)] text-ink hover:text-brand cursor-pointer"
+              aria-label="Shirube — Ir a Hoy"
+              className="min-h-[44px] inline-flex items-center justify-center px-2 py-1 rounded-[var(--r-sm)] text-ink hover:text-brand cursor-pointer transition-colors"
             >
               <Jp className="text-lg font-bold">標</Jp>
             </button>
 
-            {activeScreen !== 'hoy' ? (
+            {locationLabel ? (
               <span
                 aria-label="Ubicación actual en el nivel"
                 className="px-2.5 py-1 bg-paper border border-line rounded-[var(--r-sm)] text-xs text-ink font-semibold truncate"
@@ -113,7 +114,7 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
                   aria-current={isActive ? 'page' : undefined}
                   className={`min-h-[44px] px-2 inline-flex items-center text-base cursor-pointer transition-colors ${
                     isActive
-                      ? 'text-brand font-bold underline decoration-2 underline-offset-8'
+                      ? 'text-brand font-semibold underline decoration-2 underline-offset-8'
                       : 'text-ink hover:text-brand font-normal'
                   }`}
                 >
@@ -126,9 +127,9 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
               <button
                 type="button"
                 onClick={onToggleTheme}
-                aria-label={isDark ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
-                className="min-h-[44px] px-2 inline-flex items-center text-muted hover:text-ink cursor-pointer transition-colors"
-                title={isDark ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+                aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
+                title={isDark ? 'Tema claro' : 'Tema oscuro'}
               >
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
@@ -140,7 +141,7 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
       {/* Móvil (<= 640px): Barra inferior fija con los 4 destinos con texto y objetivos >= 44x44 px */}
       <nav
         aria-label="Destinos principales móvil"
-        className="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-paper text-ink"
+        className="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-paper text-ink pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-4 max-w-md mx-auto">
           {NAV_DESTINATIONS.map((dest) => {
@@ -152,9 +153,9 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
                 onClick={() => onNavigate(dest.id)}
                 onTouchStart={() => onPreload?.(dest.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`min-h-[48px] min-w-[48px] px-2 py-2 flex items-center justify-center text-sm cursor-pointer ${
+                className={`min-h-[48px] min-w-[48px] px-2 py-2 flex items-center justify-center text-sm cursor-pointer transition-colors ${
                   isActive
-                    ? 'text-brand font-bold border-t-2 border-brand bg-canvas'
+                    ? 'text-brand font-semibold border-t-2 border-brand bg-canvas'
                     : 'text-ink hover:text-brand font-normal'
                 }`}
               >

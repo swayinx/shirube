@@ -1,4 +1,4 @@
-import fs from 'node:fs';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { defineConfig, type Plugin } from 'vite';
@@ -14,24 +14,8 @@ interface StoredSyncEvent {
 
 const LOCAL_SYNC_FILE = path.resolve(process.cwd(), '.local-sync', 'events.json');
 
-function readLocalSyncStore(): StoredSyncEvent[] {
-  try {
-    if (!fs.existsSync(LOCAL_SYNC_FILE)) return [];
-    const raw = fs.readFileSync(LOCAL_SYNC_FILE, 'utf8');
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeLocalSyncStore(events: StoredSyncEvent[]): void {
-  try {
-    fs.mkdirSync(path.dirname(LOCAL_SYNC_FILE), { recursive: true });
-    fs.writeFileSync(LOCAL_SYNC_FILE, JSON.stringify(events, null, 2), 'utf8');
-  } catch {
-    // Ignore write errors in read-only environments
-  }
+function sortEventsChronologically(events: Iterable<StoredSyncEvent>): StoredSyncEvent[] {
+  return Array.from(events).sort((a, b) => String(a.at).localeCompare(String(b.at)));
 }
 
 /**
@@ -41,6 +25,57 @@ function writeLocalSyncStore(events: StoredSyncEvent[]): void {
  * en la red local durante `npm run dev` y `npm run preview`.
  */
 function shirubeLocalSyncPlugin(): Plugin {
+  let eventsById: Map<string, StoredSyncEvent> | null = null;
+  let sortedEventsCache: StoredSyncEvent[] = [];
+  let loadPromise: Promise<void> | null = null;
+  let writeChain: Promise<void> = Promise.resolve();
+  let writeSeq = 0;
+
+  const ensureLoaded = async (): Promise<void> => {
+    if (eventsById !== null) return;
+    if (!loadPromise) {
+      loadPromise = (async () => {
+        const nextMap = new Map<string, StoredSyncEvent>();
+        try {
+          const raw = await fs.readFile(LOCAL_SYNC_FILE, 'utf8');
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            for (const ev of parsed) {
+              if (ev && typeof ev.id === 'string' && typeof ev.at === 'string') {
+                nextMap.set(ev.id, ev as StoredSyncEvent);
+              }
+            }
+          }
+        } catch {
+          // Archivo inexistente o ilegible: iniciar con almacén vacío
+        }
+        eventsById = nextMap;
+        sortedEventsCache = sortEventsChronologically(nextMap.values());
+      })().finally(() => {
+        loadPromise = null;
+      });
+    }
+    await loadPromise;
+  };
+
+  const persistSnapshot = (snapshot: StoredSyncEvent[]): Promise<void> => {
+    const payload = JSON.stringify(snapshot);
+    writeChain = writeChain
+      .catch(() => {})
+      .then(async () => {
+        const dir = path.dirname(LOCAL_SYNC_FILE);
+        const tmpFile = path.join(dir, `.events.${process.pid}.${++writeSeq}.tmp`);
+        try {
+          await fs.mkdir(dir, { recursive: true });
+          await fs.writeFile(tmpFile, payload, 'utf8');
+          await fs.rename(tmpFile, LOCAL_SYNC_FILE);
+        } catch {
+          await fs.rm(tmpFile, { force: true }).catch(() => {});
+        }
+      });
+    return writeChain;
+  };
+
   const attachMiddleware = (middlewares: {
     use: (fn: (req: IncomingMessage, res: ServerResponse, next: () => void) => void) => void;
   }) => {
@@ -65,85 +100,100 @@ function shirubeLocalSyncPlugin(): Plugin {
       if (urlObj.pathname === '/api/v1/events') {
         if (req.method === 'GET') {
           const profileId = (urlObj.searchParams.get('profileId') ?? 'perfil-principal').trim();
-          const allEvents = readLocalSyncStore();
-          const profileEvents = allEvents
-            .filter(
-              (ev) =>
-                ev.profileId === profileId ||
-                (profileId === 'perfil-principal' &&
-                  (!ev.profileId || ev.profileId === 'default'))
-            )
-            .sort((a, b) => String(a.at).localeCompare(String(b.at)));
-
-          res.statusCode = 200;
-          res.setHeader('Content-Type', 'application/json; charset=utf-8');
-          res.setHeader('Cache-Control', 'private, no-store');
-          res.end(
-            JSON.stringify({
-              format: 'shirube-append-log',
-              schemaVersion: 1,
-              exportedAt: new Date().toISOString(),
-              profileId,
-              eventsCount: profileEvents.length,
-              events: profileEvents
-            })
-          );
-          return;
-        }
-
-        if (req.method === 'POST') {
-          const chunks: Buffer[] = [];
-          req.on('data', (chunk: Buffer) => chunks.push(chunk));
-          req.on('end', () => {
-            try {
-              const rawBody = Buffer.concat(chunks).toString('utf8');
-              const parsed = JSON.parse(rawBody) as {
-                profileId?: string;
-                events?: StoredSyncEvent[];
-              };
-              const targetProfileId = (parsed.profileId ?? 'perfil-principal').trim();
-              const incoming = Array.isArray(parsed.events) ? parsed.events : [];
-              const existing = readLocalSyncStore();
-              const byId = new Map<string, StoredSyncEvent>(
-                existing.map((ev) => [ev.id, ev])
+          void ensureLoaded()
+            .then(() => {
+              const profileEvents = sortedEventsCache.filter(
+                (ev) =>
+                  ev.profileId === profileId ||
+                  (profileId === 'perfil-principal' &&
+                    (!ev.profileId || ev.profileId === 'default'))
               );
-
-              let addedCount = 0;
-              for (const ev of incoming) {
-                if (ev && typeof ev.id === 'string' && typeof ev.at === 'string') {
-                  if (!byId.has(ev.id)) {
-                    addedCount++;
-                  }
-                  byId.set(ev.id, {
-                    ...ev,
-                    profileId:
-                      !ev.profileId || ev.profileId === 'default'
-                        ? targetProfileId
-                        : ev.profileId
-                  });
-                }
-              }
-
-              const merged = Array.from(byId.values()).sort((a, b) =>
-                String(a.at).localeCompare(String(b.at))
-              );
-              writeLocalSyncStore(merged);
 
               res.statusCode = 200;
               res.setHeader('Content-Type', 'application/json; charset=utf-8');
               res.setHeader('Cache-Control', 'private, no-store');
               res.end(
                 JSON.stringify({
-                  ok: true,
-                  addedCount,
-                  totalStored: merged.length
+                  format: 'shirube-append-log',
+                  schemaVersion: 1,
+                  exportedAt: new Date().toISOString(),
+                  profileId,
+                  eventsCount: profileEvents.length,
+                  events: profileEvents
                 })
               );
-            } catch {
+            })
+            .catch(() => {
+              res.statusCode = 500;
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify({ ok: false, error: 'Error al leer el registro local' }));
+            });
+          return;
+        }
+
+        if (req.method === 'POST') {
+          const chunks: Buffer[] = [];
+          req.on('data', (chunk: Buffer) => chunks.push(chunk));
+          req.on('error', () => {
+            if (!res.headersSent) {
               res.statusCode = 400;
               res.setHeader('Content-Type', 'application/json; charset=utf-8');
-              res.end(JSON.stringify({ ok: false, error: 'Payload JSON inválido' }));
+              res.end(JSON.stringify({ ok: false, error: 'Error al leer el cuerpo de la petición' }));
             }
+          });
+          req.on('end', () => {
+            void ensureLoaded()
+              .then(async () => {
+                const rawBody = Buffer.concat(chunks).toString('utf8');
+                const parsed = JSON.parse(rawBody) as {
+                  profileId?: string;
+                  events?: StoredSyncEvent[];
+                };
+                const targetProfileId = (parsed.profileId ?? 'perfil-principal').trim();
+                const incoming = Array.isArray(parsed.events) ? parsed.events : [];
+                const storeMap = eventsById!;
+
+                let addedCount = 0;
+                let changed = false;
+                for (const ev of incoming) {
+                  if (ev && typeof ev.id === 'string' && typeof ev.at === 'string') {
+                    if (!storeMap.has(ev.id)) {
+                      addedCount++;
+                    }
+                    storeMap.set(ev.id, {
+                      ...ev,
+                      profileId:
+                        !ev.profileId || ev.profileId === 'default'
+                          ? targetProfileId
+                          : ev.profileId
+                    });
+                    changed = true;
+                  }
+                }
+
+                if (changed) {
+                  sortedEventsCache = sortEventsChronologically(storeMap.values());
+                  await persistSnapshot(sortedEventsCache);
+                }
+
+                res.statusCode = 200;
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.setHeader('Cache-Control', 'private, no-store');
+                res.end(
+                  JSON.stringify({
+                    ok: true,
+                    addedCount,
+                    totalStored: sortedEventsCache.length
+                  })
+                );
+              })
+              .catch(() => {
+                if (!res.headersSent) {
+                  res.statusCode = 400;
+                  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                  res.end(JSON.stringify({ ok: false, error: 'Payload JSON inválido' }));
+                }
+              });
           });
           return;
         }
@@ -166,6 +216,35 @@ function shirubeLocalSyncPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), shirubeLocalSyncPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/');
+          if (
+            normalized.includes('/node_modules/react/') ||
+            normalized.includes('/node_modules/react-dom/') ||
+            normalized.includes('/node_modules/scheduler/')
+          ) {
+            return 'vendor-react';
+          }
+          if (normalized.includes('/node_modules/lucide-react/')) {
+            return 'vendor-icons';
+          }
+          if (normalized.includes('/node_modules/ts-fsrs/')) {
+            return 'vendor-fsrs';
+          }
+          if (normalized.includes('/node_modules/wanakana/')) {
+            return 'vendor-wanakana';
+          }
+          if (normalized.endsWith('/src/generated/completeness-batches.json')) {
+            return 'course-catalog-data';
+          }
+          return undefined;
+        }
+      }
+    }
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

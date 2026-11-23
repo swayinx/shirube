@@ -1,18 +1,27 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Component,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type FC,
+  type ReactNode
+} from 'react';
 import {
   applyTheme,
   resolveTheme,
   themes as discoveredThemes,
-  ThemeDefinition
+  type ThemeDefinition
 } from '../theme';
-import { lessons } from '../course/catalog';
-import { buildReviewQueue } from '../course/reviews';
+import { lessonFor, lessons } from '../course/catalog';
+import { buildReviewQueue, type ReviewQueueSummary } from '../course/reviews';
 import { freshSession } from '../course/session';
-import type { ExerciseType } from '../learning/exercise-engine';
 import {
   createLearnerProfile,
   loadProfileRegistry,
-  ProfileRegistry,
+  type ProfileRegistry,
   switchActiveProfile
 } from '../learning/profile-store';
 import {
@@ -21,38 +30,92 @@ import {
   registerPageVisibilityFlush,
   replayStudyEventsToState,
   STUDY_LOG_SCHEMA_VERSION,
-  StudyAttemptEvent,
-  StudyExposureEvent,
-  StudyLogEvent,
-  StudyPieceType,
-  StudySessionLifecycleEvent,
-  WeakPointEntry
+  type ReplayedStudyState,
+  type StudyAttemptEvent,
+  type StudyExposureEvent,
+  type StudyLogEvent,
+  type StudySessionLifecycleEvent
 } from '../learning/study-event-log';
 import {
   broadcastLocalTabSync,
   resolveConfiguredSyncEndpoint,
-  StudySyncResult,
+  type StudySyncResult,
   subscribeToLocalTabSync,
   synchronizeProfileEvents
 } from '../learning/study-sync';
-import type { ScreenId } from '../screens/TodayScreen';
+import TodayScreen, { type ScreenId } from '../screens/TodayScreen';
 
-const loadTodayScreen = () => import('../screens/TodayScreen');
 const loadStudyStageScreen = () => import('../screens/StudyStageScreen');
 const loadRouteTimelineScreen = () => import('../screens/RouteTimelineScreen');
 const loadCoverageBarsScreen = () => import('../screens/CoverageBarsScreen');
 const loadPreferencesLogScreen = () => import('../screens/PreferencesLogScreen');
 
-const LazyTodayScreen = React.lazy(loadTodayScreen);
-const LazyStudyStageScreen = React.lazy(loadStudyStageScreen);
-const LazyRouteTimelineScreen = React.lazy(loadRouteTimelineScreen);
-const LazyCoverageBarsScreen = React.lazy(loadCoverageBarsScreen);
-const LazyPreferencesLogScreen = React.lazy(loadPreferencesLogScreen);
+const LazyStudyStageScreen = lazy(loadStudyStageScreen);
+const LazyRouteTimelineScreen = lazy(loadRouteTimelineScreen);
+const LazyCoverageBarsScreen = lazy(loadCoverageBarsScreen);
+const LazyPreferencesLogScreen = lazy(loadPreferencesLogScreen);
+
+const EMPTY_REVIEW_QUEUE: ReviewQueueSummary = {
+  dueNow: [],
+  dueSoon: [],
+  stable: [],
+  groups: []
+};
+
+function createEmptyReplayedState(): ReplayedStudyState {
+  return {
+    session: freshSession(),
+    fsrsCards: {},
+    attemptCountsByItem: {},
+    lastConfusedByItem: {},
+    lastExerciseByItem: {},
+    exposedItemIds: {},
+    weakPoints: [],
+    validLatenciesByType: {
+      kana: [],
+      palabra: [],
+      kanji: [],
+      frase: []
+    },
+    validLatenciesByExercise: {}
+  };
+}
+
+function sameEventLog(a: StudyLogEvent[], b: StudyLogEvent[]): boolean {
+  if (a === b) return true;
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i]?.id !== b[i]?.id) return false;
+  }
+  return true;
+}
+
+function resolveInitialTheme(): ThemeDefinition {
+  if (typeof window !== 'undefined') {
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage?.getItem('shirube.theme.v1') ?? null;
+    } catch {
+      stored = null;
+    }
+    if (stored) {
+      return resolveTheme(stored);
+    }
+    try {
+      if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+        return resolveTheme('sumi-oscuro');
+      }
+    } catch {
+      // Ignorar errores de matchMedia
+    }
+  }
+  return resolveTheme();
+}
 
 export function preloadScreen(screen: ScreenId): void {
   switch (screen) {
     case 'hoy':
-      void loadTodayScreen();
+      // TodayScreen forma parte del bundle inicial síncrono
       break;
     case 'estudio':
       void loadStudyStageScreen();
@@ -69,18 +132,63 @@ export function preloadScreen(screen: ScreenId): void {
   }
 }
 
-const ScreenSkeleton: React.FC = () => (
+const ScreenSkeleton: FC = () => (
   <div
     aria-busy="true"
     aria-label="Cargando vista"
-    className="min-h-dvh bg-canvas text-ink flex flex-col justify-between px-6 py-8 max-w-[640px] mx-auto"
+    className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0"
   >
-    <div className="h-4 w-28 bg-paper border border-line" />
-    <div className="space-y-4 my-auto">
-      <div className="h-8 w-3/4 bg-paper border border-line" />
-      <div className="h-12 w-44 bg-paper border border-line" />
+    <div className="sm:hidden flex items-center justify-between px-4 h-12 border-b border-line bg-canvas">
+      <div className="h-5 w-24 rounded-[var(--r-sm)] skeleton-block" />
+      <div className="h-7 w-7 rounded-[var(--r-sm)] skeleton-block" />
     </div>
-    <div className="h-4 w-48 bg-paper border border-line" />
+
+    <div className="hidden sm:block w-full border-b border-line bg-canvas">
+      <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
+        <div className="h-6 w-7 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="flex items-center gap-6">
+          <div className="h-4 w-9 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-4 w-11 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-4 w-16 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-4 w-12 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-5 w-5 rounded-full skeleton-block" />
+        </div>
+      </div>
+    </div>
+
+    <div className="flex-1 flex flex-col justify-center max-w-xl w-full mx-auto px-6 py-6">
+      <div className="space-y-6">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[var(--r-sm)] border border-line shrink-0 skeleton-block" />
+          <div className="space-y-2.5 flex-1 w-full max-w-sm">
+            <div className="h-3 w-36 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
+            <div className="h-7 w-4/5 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
+            <div className="h-4 w-3/5 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="h-14 w-full rounded-[var(--r-sm)] border border-line skeleton-block-accent" />
+          <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3">
+            <div className="h-4 w-40 rounded-[var(--r-sm)] skeleton-block" />
+            <div className="h-4 w-44 rounded-[var(--r-sm)] skeleton-block" />
+          </div>
+        </div>
+
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+          <div className="h-3.5 w-28 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-3.5 w-20 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-3.5 w-24 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+      </div>
+    </div>
+
+    <div className="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-paper h-12 px-4 grid grid-cols-4 items-center gap-4">
+      <div className="h-3.5 w-10 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+      <div className="h-3.5 w-10 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+      <div className="h-3.5 w-14 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+      <div className="h-3.5 w-12 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+    </div>
   </div>
 );
 
@@ -89,11 +197,11 @@ interface ErrorBoundaryState {
   message: string;
 }
 
-class ScreenErrorBoundary extends React.Component<
-  { onRetry: () => void; children: React.ReactNode },
+class ScreenErrorBoundary extends Component<
+  { onRetry: () => void; children: ReactNode },
   ErrorBoundaryState
 > {
-  constructor(props: { onRetry: () => void; children: React.ReactNode }) {
+  constructor(props: { onRetry: () => void; children: ReactNode }) {
     super(props);
     this.state = { hasError: false, message: '' };
   }
@@ -139,46 +247,78 @@ function resolveInitialScreenFromUrl(): ScreenId {
   return 'hoy';
 }
 
-export const OneThingShell: React.FC = () => {
-  const themes = useMemo<ThemeDefinition[]>(() => discoveredThemes, []);
-  const [activeTheme, setActiveTheme] = useState<ThemeDefinition>(() => resolveTheme());
-  const [screen, setScreen] = useState<ScreenId>(() => resolveInitialScreenFromUrl());
+export const OneThingShell: FC = () => {
+  const themes = discoveredThemes;
+  const [activeTheme, setActiveTheme] = useState<ThemeDefinition>(resolveInitialTheme);
+  const [screen, setScreen] = useState<ScreenId>(resolveInitialScreenFromUrl);
   const [weakPointsOnlyMode, setWeakPointsOnlyMode] = useState(false);
-  const [profileRegistry, setProfileRegistry] = useState<ProfileRegistry>(() =>
-    loadProfileRegistry()
-  );
+  const [profileRegistry, setProfileRegistry] = useState<ProfileRegistry>(loadProfileRegistry);
   const activeProfileId = profileRegistry.activeProfileId;
   const [events, setEvents] = useState<StudyLogEvent[]>([]);
+  const [hydratedProfileId, setHydratedProfileId] = useState<string | null>(null);
   const [lastSyncResult, setLastSyncResult] = useState<StudySyncResult | null>(null);
+  const isHydrating = hydratedProfileId !== activeProfileId;
 
   useEffect(() => {
     applyTheme(activeTheme.id);
   }, [activeTheme]);
 
   useEffect(() => {
-    let cancelled = false;
-    void loadAllStudyEvents(activeProfileId).then((loaded) => {
-      if (!cancelled) {
-        setEvents(loaded);
-      }
-      if (resolveConfiguredSyncEndpoint()) {
-        void synchronizeProfileEvents({ profileId: activeProfileId }).then((res) => {
-          if (!cancelled) {
-            setEvents(res.events);
-            setLastSyncResult(res);
-          }
-        });
-      }
-    });
+    if (screen !== 'hoy') {
+      preloadScreen(screen);
+    }
+  }, [screen]);
 
+  useEffect(() => {
+    if (isHydrating || screen === 'estudio' || typeof window === 'undefined') return;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const idleId = w.requestIdleCallback(() => preloadScreen('estudio'), { timeout: 1200 });
+      return () => w.cancelIdleCallback?.(idleId);
+    }
+    const timerId = window.setTimeout(() => preloadScreen('estudio'), 250);
+    return () => window.clearTimeout(timerId);
+  }, [isHydrating, screen]);
+
+  useEffect(() => {
+    let cancelled = false;
     registerPageVisibilityFlush();
-    preloadScreen('estudio');
+
+    void loadAllStudyEvents(activeProfileId)
+      .then((loaded) => {
+        if (cancelled) return;
+        setEvents((prev) => (sameEventLog(prev, loaded) ? prev : loaded));
+        setHydratedProfileId(activeProfileId);
+
+        if (resolveConfiguredSyncEndpoint()) {
+          void synchronizeProfileEvents({ profileId: activeProfileId })
+            .then((res) => {
+              if (cancelled) return;
+              setLastSyncResult(res);
+              setEvents((prev) =>
+                res.pulledCount === 0 && sameEventLog(prev, res.events) ? prev : res.events
+              );
+            })
+            .catch(() => {
+              // synchronizeProfileEvents gestiona offline-fallback internamente
+            });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setEvents([]);
+          setHydratedProfileId(activeProfileId);
+        }
+      });
 
     const unsubscribe = subscribeToLocalTabSync((signal) => {
       if (signal.profileId === activeProfileId) {
         void loadAllStudyEvents(activeProfileId).then((reloaded) => {
           if (!cancelled) {
-            setEvents(reloaded);
+            setEvents((prev) => (sameEventLog(prev, reloaded) ? prev : reloaded));
           }
         });
       }
@@ -190,38 +330,25 @@ export const OneThingShell: React.FC = () => {
     };
   }, [activeProfileId]);
 
-  const replayed = useMemo(() => {
+  const replayed = useMemo<ReplayedStudyState>(() => {
     if (events.length === 0) {
-      const emptyLatencies: Record<StudyPieceType, number[]> = {
-        kana: [],
-        palabra: [],
-        kanji: [],
-        frase: []
-      };
-      return {
-        session: freshSession(),
-        fsrsCards: {},
-        attemptCountsByItem: {} as Record<string, number>,
-        lastConfusedByItem: {} as Record<string, string>,
-        lastExerciseByItem: {} as Record<string, ExerciseType>,
-        exposedItemIds: {} as Record<string, boolean>,
-        weakPoints: [] as WeakPointEntry[],
-        validLatenciesByType: emptyLatencies,
-        validLatenciesByExercise: {} as Record<string, number[]>
-      };
+      return createEmptyReplayedState();
     }
     return replayStudyEventsToState(events);
   }, [events]);
 
   const currentLesson = useMemo(() => {
-    return (
-      lessons.find((l) => l.id === replayed.session.currentLessonId) ?? lessons[0]!
-    );
+    return lessonFor(replayed.session.currentLessonId) ?? lessons[0]!;
   }, [replayed.session.currentLessonId]);
 
-  const dueReviewsCount = useMemo(() => {
-    return buildReviewQueue(replayed.session).dueNow.length;
-  }, [replayed.session]);
+  const reviewQueue = useMemo<ReviewQueueSummary>(() => {
+    if (isHydrating || replayed.session.attempts.length === 0) {
+      return EMPTY_REVIEW_QUEUE;
+    }
+    return buildReviewQueue(replayed.session);
+  }, [isHydrating, replayed.session]);
+
+  const dueReviewsCount = reviewQueue.dueNow.length;
 
   const handleNavigate = useCallback((target: ScreenId) => {
     if (target !== 'estudio') {
@@ -282,8 +409,10 @@ export const OneThingShell: React.FC = () => {
         broadcastLocalTabSync(activeProfileId);
         if (action === 'complete' && resolveConfiguredSyncEndpoint()) {
           void synchronizeProfileEvents({ profileId: activeProfileId }).then((res) => {
-            setEvents(res.events);
             setLastSyncResult(res);
+            setEvents((prev) =>
+              res.pulledCount === 0 && sameEventLog(prev, res.events) ? prev : res.events
+            );
           });
         }
       });
@@ -293,7 +422,7 @@ export const OneThingShell: React.FC = () => {
 
   const handleSelectLessonFromMap = useCallback(
     (lessonId: string) => {
-      const targetLesson = lessons.find((l) => l.id === lessonId);
+      const targetLesson = lessonFor(lessonId);
       const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
       const ev: StudySessionLifecycleEvent = {
         id: `evt-sel-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -337,115 +466,139 @@ export const OneThingShell: React.FC = () => {
     }
   }, [activeTheme.id, themes]);
 
-  const handleSwitchProfile = useCallback((nextProfileId: string) => {
-    const { registry } = switchActiveProfile(nextProfileId);
-    setProfileRegistry(registry);
-  }, []);
+  const handleSwitchProfile = useCallback(
+    (nextProfileId: string) => {
+      const { registry } = switchActiveProfile(nextProfileId);
+      if (registry.activeProfileId !== activeProfileId) {
+        setHydratedProfileId(null);
+        setEvents([]);
+        setLastSyncResult(null);
+      }
+      setProfileRegistry(registry);
+    },
+    [activeProfileId]
+  );
 
-  const handleCreateProfile = useCallback((name: string) => {
-    const { registry } = createLearnerProfile(name);
-    setProfileRegistry(registry);
-  }, []);
+  const handleCreateProfile = useCallback(
+    (name: string) => {
+      const { registry } = createLearnerProfile(name);
+      if (registry.activeProfileId !== activeProfileId) {
+        setHydratedProfileId(null);
+        setEvents([]);
+        setLastSyncResult(null);
+      }
+      setProfileRegistry(registry);
+    },
+    [activeProfileId]
+  );
 
   const handleSyncNow = useCallback(async (endpointOverride?: string) => {
     const res = await synchronizeProfileEvents({
       profileId: activeProfileId,
       endpointOverride
     });
-    setEvents(res.events);
     setLastSyncResult(res);
+    setEvents((prev) =>
+      res.pulledCount === 0 && sameEventLog(prev, res.events) ? prev : res.events
+    );
     return res;
   }, [activeProfileId]);
 
   return (
     <ScreenErrorBoundary onRetry={() => handleNavigate('hoy')}>
-      <Suspense fallback={<ScreenSkeleton />}>
-        {screen === 'hoy' && (
-          <LazyTodayScreen
-            session={replayed.session}
-            lesson={currentLesson}
-            dueReviewsCount={dueReviewsCount}
-            weakPoints={replayed.weakPoints}
-            exposedItemIds={replayed.exposedItemIds}
-            activeThemeId={activeTheme.id}
-            onToggleTheme={handleToggleTheme}
-            onStartStudy={() => {
-              setWeakPointsOnlyMode(false);
-              setScreen('estudio');
-            }}
-            onNavigate={handleNavigate}
-            onPreloadScreen={(target) => preloadScreen(target)}
-          />
-        )}
+      {isHydrating ? (
+        <ScreenSkeleton />
+      ) : (
+        <Suspense fallback={<ScreenSkeleton />}>
+          {screen === 'hoy' && (
+            <TodayScreen
+              session={replayed.session}
+              lesson={currentLesson}
+              dueReviewsCount={dueReviewsCount}
+              weakPoints={replayed.weakPoints}
+              exposedItemIds={replayed.exposedItemIds}
+              activeThemeId={activeTheme.id}
+              onToggleTheme={handleToggleTheme}
+              onStartStudy={() => {
+                setWeakPointsOnlyMode(false);
+                setScreen('estudio');
+              }}
+              onNavigate={handleNavigate}
+              onPreloadScreen={preloadScreen}
+            />
+          )}
 
-        {screen === 'estudio' && (
-          <LazyStudyStageScreen
-            session={replayed.session}
-            lesson={currentLesson}
-            weakPoints={replayed.weakPoints}
-            exposedItemIds={replayed.exposedItemIds}
-            lastExerciseByItem={replayed.lastExerciseByItem}
-            validLatenciesByExercise={replayed.validLatenciesByExercise}
-            validLatenciesByType={replayed.validLatenciesByType}
-            weakPointsOnly={weakPointsOnlyMode}
-            attemptCountsByItem={replayed.attemptCountsByItem}
-            lastConfusedByItem={replayed.lastConfusedByItem}
-            activeThemeId={activeTheme.id}
-            onToggleTheme={handleToggleTheme}
-            onRecordExposureEvent={handleRecordExposureEvent}
-            onRecordAttemptEvent={handleRecordAttemptEvent}
-            onSessionLifecycle={handleSessionLifecycle}
-            onExit={() => handleNavigate('hoy')}
-          />
-        )}
+          {screen === 'estudio' && (
+            <LazyStudyStageScreen
+              session={replayed.session}
+              lesson={currentLesson}
+              weakPoints={replayed.weakPoints}
+              exposedItemIds={replayed.exposedItemIds}
+              lastExerciseByItem={replayed.lastExerciseByItem}
+              validLatenciesByExercise={replayed.validLatenciesByExercise}
+              validLatenciesByType={replayed.validLatenciesByType}
+              weakPointsOnly={weakPointsOnlyMode}
+              attemptCountsByItem={replayed.attemptCountsByItem}
+              lastConfusedByItem={replayed.lastConfusedByItem}
+              activeThemeId={activeTheme.id}
+              onToggleTheme={handleToggleTheme}
+              onRecordExposureEvent={handleRecordExposureEvent}
+              onRecordAttemptEvent={handleRecordAttemptEvent}
+              onSessionLifecycle={handleSessionLifecycle}
+              onExit={() => handleNavigate('hoy')}
+            />
+          )}
 
-        {screen === 'mapa' && (
-          <LazyRouteTimelineScreen
-            session={replayed.session}
-            currentLesson={currentLesson}
-            fsrsCards={replayed.fsrsCards}
-            weakPoints={replayed.weakPoints}
-            activeThemeId={activeTheme.id}
-            onToggleTheme={handleToggleTheme}
-            onSelectLesson={handleSelectLessonFromMap}
-            onStartWeakPointsBatch={handleStartWeakPointsBatch}
-            onNavigate={handleNavigate}
-            onPreloadScreen={(target) => preloadScreen(target)}
-          />
-        )}
+          {screen === 'mapa' && (
+            <LazyRouteTimelineScreen
+              session={replayed.session}
+              currentLesson={currentLesson}
+              fsrsCards={replayed.fsrsCards}
+              weakPoints={replayed.weakPoints}
+              activeThemeId={activeTheme.id}
+              onToggleTheme={handleToggleTheme}
+              onSelectLesson={handleSelectLessonFromMap}
+              onStartWeakPointsBatch={handleStartWeakPointsBatch}
+              onNavigate={handleNavigate}
+              onPreloadScreen={preloadScreen}
+            />
+          )}
 
-        {screen === 'cobertura' && (
-          <LazyCoverageBarsScreen
-            session={replayed.session}
-            currentLesson={currentLesson}
-            activeThemeId={activeTheme.id}
-            onToggleTheme={handleToggleTheme}
-            onNavigate={handleNavigate}
-            onPreloadScreen={(target) => preloadScreen(target)}
-          />
-        )}
+          {screen === 'cobertura' && (
+            <LazyCoverageBarsScreen
+              session={replayed.session}
+              currentLesson={currentLesson}
+              activeThemeId={activeTheme.id}
+              onToggleTheme={handleToggleTheme}
+              onNavigate={handleNavigate}
+              onPreloadScreen={preloadScreen}
+            />
+          )}
 
-        {screen === 'ajustes' && (
-          <LazyPreferencesLogScreen
-            themes={themes}
-            activeThemeId={activeTheme.id}
-            onSelectTheme={handleSelectTheme}
-            events={events}
-            onEventsImported={(nextEvents) => {
-              setEvents(nextEvents);
-              broadcastLocalTabSync(activeProfileId);
-            }}
-            currentLesson={currentLesson}
-            profileRegistry={profileRegistry}
-            lastSyncResult={lastSyncResult}
-            onSwitchProfile={handleSwitchProfile}
-            onCreateProfile={handleCreateProfile}
-            onSyncNow={handleSyncNow}
-            onNavigate={handleNavigate}
-            onPreloadScreen={(target) => preloadScreen(target)}
-          />
-        )}
-      </Suspense>
+          {screen === 'ajustes' && (
+            <LazyPreferencesLogScreen
+              themes={themes}
+              activeThemeId={activeTheme.id}
+              onSelectTheme={handleSelectTheme}
+              events={events}
+              replayedState={replayed}
+              reviewQueue={reviewQueue}
+              onEventsImported={(nextEvents) => {
+                setEvents(nextEvents);
+                broadcastLocalTabSync(activeProfileId);
+              }}
+              currentLesson={currentLesson}
+              profileRegistry={profileRegistry}
+              lastSyncResult={lastSyncResult}
+              onSwitchProfile={handleSwitchProfile}
+              onCreateProfile={handleCreateProfile}
+              onSyncNow={handleSyncNow}
+              onNavigate={handleNavigate}
+              onPreloadScreen={preloadScreen}
+            />
+          )}
+        </Suspense>
+      )}
     </ScreenErrorBoundary>
   );
 };
