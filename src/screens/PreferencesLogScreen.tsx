@@ -25,6 +25,7 @@ export interface PreferencesLogScreenProps {
   themes: ThemeDefinition[];
   activeThemeId: string;
   onSelectTheme: (themeId: string) => void;
+  onToggleTheme?: () => void;
   events: StudyLogEvent[];
   onEventsImported: (nextEvents: StudyLogEvent[]) => void;
   currentLesson: Lesson;
@@ -43,6 +44,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   themes,
   activeThemeId,
   onSelectTheme,
+  onToggleTheme,
   events,
   onEventsImported,
   currentLesson,
@@ -181,6 +183,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
         onNavigate={onNavigate}
         onPreload={onPreloadScreen}
         activeThemeId={activeThemeId}
+        onToggleTheme={onToggleTheme}
       />
 
       <main className="flex-1 px-6 py-8">

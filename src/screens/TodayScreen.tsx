@@ -123,6 +123,8 @@ export default function TodayScreen({
           currentLesson={lesson}
           onNavigate={onNavigate}
           onPreload={onPreloadScreen}
+          activeThemeId={activeThemeId}
+          onToggleTheme={onToggleTheme}
         />
 
         <main className="flex-1 w-full max-w-xl mx-auto px-6 py-6 space-y-5">

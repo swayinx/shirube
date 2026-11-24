@@ -75,15 +75,15 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
         aria-label="Navegación principal escritorio"
         className="hidden sm:block w-full border-b border-line bg-canvas text-ink"
       >
-        <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="max-w-3xl mx-auto px-6 h-14 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+          <div className="flex items-center gap-3 min-w-0 overflow-hidden">
             <button
               type="button"
               onClick={() => onNavigate('hoy')}
               onMouseEnter={() => onPreload?.('hoy')}
               onFocus={() => onPreload?.('hoy')}
               aria-label="Shirube — Ir a Hoy"
-              className="min-h-[44px] inline-flex items-center justify-center px-2 py-1 rounded-[var(--r-sm)] text-ink hover:text-brand cursor-pointer transition-colors"
+              className="min-h-[44px] shrink-0 inline-flex items-center justify-center px-2 py-1 rounded-[var(--r-sm)] text-ink hover:text-brand cursor-pointer transition-colors"
             >
               <Jp className="text-lg font-bold">標</Jp>
             </button>
@@ -91,7 +91,7 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
             {locationLabel ? (
               <span
                 aria-label="Ubicación actual en el nivel"
-                className="px-2.5 py-1 bg-paper border border-line rounded-[var(--r-sm)] text-xs text-ink font-semibold truncate"
+                className="px-2.5 py-1 bg-paper border border-line rounded-[var(--r-sm)] text-xs text-ink font-semibold truncate max-w-[14rem]"
               >
                 {locationLabel}
               </span>
@@ -112,13 +112,21 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
                   onMouseEnter={() => onPreload?.(dest.id)}
                   onFocus={() => onPreload?.(dest.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`min-h-[44px] px-2 inline-flex items-center text-base cursor-pointer transition-colors ${
+                  className={`min-h-[44px] px-2 inline-grid place-items-center text-base cursor-pointer transition-colors ${
                     isActive
                       ? 'text-brand font-semibold underline decoration-2 underline-offset-8'
                       : 'text-ink hover:text-brand font-normal'
                   }`}
                 >
-                  {dest.labelEs}
+                  <span
+                    aria-hidden="true"
+                    className="col-start-1 row-start-1 font-semibold invisible select-none pointer-events-none"
+                  >
+                    {dest.labelEs}
+                  </span>
+                  <span className="col-start-1 row-start-1">
+                    {dest.labelEs}
+                  </span>
                 </button>
               );
             })}
@@ -128,12 +136,14 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
+                className="min-h-[44px] min-w-[44px] shrink-0 inline-flex items-center justify-center text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
                 title={isDark ? 'Tema claro' : 'Tema oscuro'}
               >
                 {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
               </button>
-            ) : null}
+            ) : (
+              <span aria-hidden="true" className="w-[44px] h-[44px] shrink-0" />
+            )}
           </nav>
         </div>
       </header>

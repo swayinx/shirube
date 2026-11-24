@@ -44,6 +44,7 @@ import {
   synchronizeProfileEvents
 } from '../learning/study-sync';
 import TodayScreen, { type ScreenId } from '../screens/TodayScreen';
+import TopContextBar from './TopContextBar';
 
 const loadStudyStageScreen = () => import('../screens/StudyStageScreen');
 const loadRouteTimelineScreen = () => import('../screens/RouteTimelineScreen');
@@ -132,65 +133,273 @@ export function preloadScreen(screen: ScreenId): void {
   }
 }
 
-const ScreenSkeleton: FC = () => (
-  <div
-    aria-busy="true"
-    aria-label="Cargando vista"
-    className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0"
-  >
+const SkeletonTopBarPlaceholder: FC = () => (
+  <>
     <div className="sm:hidden flex items-center justify-between px-4 h-12 border-b border-line bg-canvas">
       <div className="h-5 w-24 rounded-[var(--r-sm)] skeleton-block" />
       <div className="h-7 w-7 rounded-[var(--r-sm)] skeleton-block" />
     </div>
 
     <div className="hidden sm:block w-full border-b border-line bg-canvas">
-      <div className="max-w-2xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
-        <div className="h-6 w-7 rounded-[var(--r-sm)] skeleton-block" />
-        <div className="flex items-center gap-6">
+      <div className="max-w-3xl mx-auto px-6 h-14 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="h-6 w-7 rounded-[var(--r-sm)] skeleton-block shrink-0" />
+        </div>
+        <div className="flex items-center gap-6 shrink-0">
           <div className="h-4 w-9 rounded-[var(--r-sm)] skeleton-block" />
           <div className="h-4 w-11 rounded-[var(--r-sm)] skeleton-block" />
           <div className="h-4 w-16 rounded-[var(--r-sm)] skeleton-block" />
           <div className="h-4 w-12 rounded-[var(--r-sm)] skeleton-block" />
-          <div className="h-5 w-5 rounded-full skeleton-block" />
+          <div className="h-5 w-5 mx-2.5 rounded-full skeleton-block" />
         </div>
       </div>
     </div>
+  </>
+);
 
-    <div className="flex-1 flex flex-col justify-center max-w-xl w-full mx-auto px-6 py-6">
-      <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[var(--r-sm)] border border-line shrink-0 skeleton-block" />
-          <div className="space-y-2.5 flex-1 w-full max-w-sm">
-            <div className="h-3 w-36 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
-            <div className="h-7 w-4/5 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
-            <div className="h-4 w-3/5 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
-          </div>
+const SkeletonMobileBottomNav: FC = () => (
+  <div className="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-paper h-12 px-4 grid grid-cols-4 items-center gap-4">
+    <div className="h-3.5 w-10 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+    <div className="h-3.5 w-10 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+    <div className="h-3.5 w-14 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+    <div className="h-3.5 w-12 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+  </div>
+);
+
+const TodaySkeletonBody: FC = () => (
+  <main className="flex-1 flex flex-col justify-center max-w-xl w-full mx-auto px-6 py-6">
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[var(--r-sm)] border border-line shrink-0 skeleton-block" />
+        <div className="space-y-2.5 flex-1 w-full max-w-sm">
+          <div className="h-3 w-36 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
+          <div className="h-7 w-4/5 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
+          <div className="h-4 w-3/5 rounded-[var(--r-sm)] mx-auto sm:mx-0 skeleton-block" />
         </div>
+      </div>
 
-        <div className="space-y-3">
-          <div className="h-14 w-full rounded-[var(--r-sm)] border border-line skeleton-block-accent" />
-          <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3">
-            <div className="h-4 w-40 rounded-[var(--r-sm)] skeleton-block" />
-            <div className="h-4 w-44 rounded-[var(--r-sm)] skeleton-block" />
-          </div>
+      <div className="space-y-3">
+        <div className="h-14 w-full rounded-[var(--r-sm)] border border-line skeleton-block-accent" />
+        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3">
+          <div className="h-4 w-40 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-4 w-44 rounded-[var(--r-sm)] skeleton-block" />
         </div>
+      </div>
 
-        <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-          <div className="h-3.5 w-28 rounded-[var(--r-sm)] skeleton-block" />
-          <div className="h-3.5 w-20 rounded-[var(--r-sm)] skeleton-block" />
+      <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+        <div className="h-3.5 w-28 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="h-3.5 w-20 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="h-3.5 w-24 rounded-[var(--r-sm)] skeleton-block" />
+      </div>
+    </div>
+  </main>
+);
+
+const MapaSkeletonBody: FC = () => (
+  <main className="flex-1 max-w-3xl w-full mx-auto px-6 py-6 space-y-6">
+    <section className="border border-line bg-paper rounded-[var(--r-sm)] p-4 space-y-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <div className="space-y-1.5">
+          <div className="h-5 w-40 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-3 w-64 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+        <div className="flex items-center gap-4">
+          <div className="h-3.5 w-28 rounded-[var(--r-sm)] skeleton-block-accent" />
           <div className="h-3.5 w-24 rounded-[var(--r-sm)] skeleton-block" />
         </div>
       </div>
-    </div>
+      <div className="divide-y divide-line border-t border-line">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="py-2 flex items-center justify-between gap-4">
+            <div className="h-3.5 w-24 rounded-[var(--r-sm)] skeleton-block" />
+            <div className="h-3.5 w-28 rounded-[var(--r-sm)] skeleton-block" />
+          </div>
+        ))}
+      </div>
+    </section>
 
-    <div className="sm:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-line bg-paper h-12 px-4 grid grid-cols-4 items-center gap-4">
-      <div className="h-3.5 w-10 mx-auto rounded-[var(--r-sm)] skeleton-block" />
-      <div className="h-3.5 w-10 mx-auto rounded-[var(--r-sm)] skeleton-block" />
-      <div className="h-3.5 w-14 mx-auto rounded-[var(--r-sm)] skeleton-block" />
-      <div className="h-3.5 w-12 mx-auto rounded-[var(--r-sm)] skeleton-block" />
+    <section className="border border-line bg-paper rounded-[var(--r-sm)] p-4 space-y-3">
+      <div className="flex items-center justify-between gap-2">
+        <div className="h-3 w-44 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="h-3 w-28 rounded-[var(--r-sm)] skeleton-block" />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <div className="h-7 w-16 rounded-[var(--r-sm)] skeleton-block-accent" />
+        <div className="h-7 w-24 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="h-7 w-20 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="h-7 w-20 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="h-7 w-24 rounded-[var(--r-sm)] skeleton-block" />
+      </div>
+      <div className="h-9 w-full rounded-[var(--r-sm)] skeleton-block" />
+    </section>
+
+    <div className="space-y-3">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="border border-line bg-paper rounded-[var(--r-sm)] p-4 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-4">
+            <div className="h-5 w-36 rounded-[var(--r-sm)] skeleton-block" />
+            <div className="h-4 w-20 rounded-[var(--r-sm)] skeleton-block" />
+          </div>
+          <div className="h-1.5 w-full rounded-full bg-line overflow-hidden">
+            <div className="h-full w-1/3 rounded-full skeleton-block-accent" />
+          </div>
+        </div>
+      ))}
     </div>
+  </main>
+);
+
+const CoberturaSkeletonBody: FC = () => (
+  <main className="flex-1 px-6 py-6">
+    <div className="max-w-[640px] mx-auto">
+      <header className="border-b border-line pb-3 mb-6">
+        <div className="h-6 w-36 rounded-[var(--r-sm)] skeleton-block" />
+      </header>
+
+      <div className="divide-y divide-line border-b border-line">
+        {['w-1/4', 'w-1/6', 'w-2/5'].map((barWidth, i) => (
+          <div key={i} className="py-5 space-y-2.5">
+            <div className="flex items-baseline justify-between gap-4">
+              <div className="h-5 w-20 rounded-[var(--r-sm)] skeleton-block" />
+              <div className="flex items-baseline gap-4">
+                <div className="h-4 w-36 rounded-[var(--r-sm)] skeleton-block" />
+                <div className="h-3.5 w-14 rounded-[var(--r-sm)] skeleton-block" />
+              </div>
+            </div>
+            <div className="h-1.5 w-full bg-line rounded-full overflow-hidden">
+              <div className={`h-full ${barWidth} rounded-full skeleton-block-accent`} />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 flex items-center justify-between">
+        <div className="h-3.5 w-40 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="h-3.5 w-24 rounded-[var(--r-sm)] skeleton-block" />
+      </div>
+    </div>
+  </main>
+);
+
+const AjustesSkeletonBody: FC = () => (
+  <main className="flex-1 px-6 py-8">
+    <div className="max-w-[640px] mx-auto">
+      <header className="border-b border-line pb-4 mb-8">
+        <div className="h-6 w-24 rounded-[var(--r-sm)] skeleton-block" />
+      </header>
+
+      <section className="pb-8 border-b border-line space-y-4">
+        <div className="h-5 w-16 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="flex flex-wrap gap-3">
+          <div className="h-9 w-28 rounded-[var(--r-sm)] skeleton-block-accent" />
+          <div className="h-9 w-28 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+      </section>
+
+      <section className="py-8 border-b border-line space-y-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <div className="h-5 w-28 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-3.5 w-12 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <div className="h-8 w-24 rounded-[var(--r-sm)] skeleton-block-accent" />
+          <div className="h-8 w-24 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <div className="h-8 w-44 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-8 w-28 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+      </section>
+
+      <section className="py-8 border-b border-line space-y-3">
+        <div className="h-5 w-40 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div
+              key={i}
+              className="p-3 border border-line bg-paper rounded-[var(--r-sm)] space-y-2"
+            >
+              <div className="h-3 w-24 rounded-[var(--r-sm)] skeleton-block" />
+              <div className="h-5 w-10 rounded-[var(--r-sm)] skeleton-block" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="pt-8 space-y-4">
+        <div className="h-5 w-52 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="flex flex-wrap gap-3">
+          <div className="h-9 w-36 rounded-[var(--r-sm)] skeleton-block-accent" />
+          <div className="h-9 w-32 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-9 w-32 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+      </section>
+    </div>
+  </main>
+);
+
+const StudySkeleton: FC = () => (
+  <div
+    aria-busy="true"
+    aria-label="Cargando sesión de estudio"
+    className="min-h-dvh bg-canvas text-ink"
+  >
+    <main className="study-viewport-grid max-w-3xl mx-auto px-4 sm:px-6">
+      <div className="flex items-center justify-between gap-3 h-[40px]">
+        <div className="h-6 w-14 rounded-[var(--r-sm)] skeleton-block" />
+        <div className="flex-1 h-1.5 rounded-full bg-line overflow-hidden max-w-md mx-auto">
+          <div className="h-full w-1/5 rounded-full skeleton-block-accent" />
+        </div>
+        <div className="h-4 w-12 rounded-[var(--r-sm)] skeleton-block" />
+      </div>
+
+      <div className="my-auto w-full max-w-2xl mx-auto flex flex-col justify-center gap-3 pb-[7dvh] sm:pb-[9dvh] pt-2">
+        <div className="ficha-papel w-full px-6 py-6 sm:px-8 flex flex-col items-center justify-center gap-4 min-h-[190px] sm:min-h-[210px]">
+          <div className="h-3 w-28 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-12 w-36 rounded-[var(--r-sm)] skeleton-block" />
+          <div className="h-4 w-44 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+
+        <div className="max-w-2xl w-full mx-auto py-3 border-b-2 border-line">
+          <div className="h-6 w-40 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+
+        <div className="feedback-slot max-w-2xl mx-auto w-full px-5 py-3 border border-line bg-paper flex items-center">
+          <div className="h-4 w-48 rounded-[var(--r-sm)] skeleton-block" />
+        </div>
+      </div>
+    </main>
   </div>
 );
+
+const ScreenSkeleton: FC<{ screen: ScreenId; topBar?: ReactNode }> = ({
+  screen,
+  topBar
+}) => {
+  if (screen === 'estudio') {
+    return <StudySkeleton />;
+  }
+
+  return (
+    <div
+      aria-busy="true"
+      aria-label={`Cargando ${screen}`}
+      className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0"
+    >
+      {topBar ?? <SkeletonTopBarPlaceholder />}
+
+      {screen === 'mapa' && <MapaSkeletonBody />}
+      {screen === 'cobertura' && <CoberturaSkeletonBody />}
+      {screen === 'ajustes' && <AjustesSkeletonBody />}
+      {screen === 'hoy' && <TodaySkeletonBody />}
+
+      {!topBar && <SkeletonMobileBottomNav />}
+    </div>
+  );
+};
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -507,9 +716,27 @@ export const OneThingShell: FC = () => {
   return (
     <ScreenErrorBoundary onRetry={() => handleNavigate('hoy')}>
       {isHydrating ? (
-        <ScreenSkeleton />
+        <ScreenSkeleton screen={screen} />
       ) : (
-        <Suspense fallback={<ScreenSkeleton />}>
+        <Suspense
+          fallback={
+            <ScreenSkeleton
+              screen={screen}
+              topBar={
+                screen !== 'estudio' ? (
+                  <TopContextBar
+                    activeScreen={screen}
+                    currentLesson={currentLesson}
+                    onNavigate={handleNavigate}
+                    onPreload={preloadScreen}
+                    activeThemeId={activeTheme.id}
+                    onToggleTheme={handleToggleTheme}
+                  />
+                ) : undefined
+              }
+            />
+          }
+        >
           {screen === 'hoy' && (
             <TodayScreen
               session={replayed.session}
@@ -579,6 +806,7 @@ export const OneThingShell: FC = () => {
             <LazyPreferencesLogScreen
               themes={themes}
               activeThemeId={activeTheme.id}
+              onToggleTheme={handleToggleTheme}
               onSelectTheme={handleSelectTheme}
               events={events}
               replayedState={replayed}
