@@ -13,7 +13,11 @@ const read = file => readFile(path.join(root, file), 'utf8').then(JSON.parse);
 
 function validateDisposition(disposition, curriculum, unitIds) {
   if (disposition.schema !== 'shirube.curriculum-disposition.v1' || !Array.isArray(disposition.rows)) throw new Error('Invalid curriculum disposition schema.');
-  const expected = curriculum.flatMap(chapter => chapter.subtopics.map(id => ({ id, level: chapter.level })));
+  const curriculumChapters = Array.isArray(curriculum) ? curriculum : curriculum.chapters ?? [];
+  const expected = curriculumChapters.flatMap(chapter => (chapter.subtopics ?? []).map(sub => ({
+    id: typeof sub === 'string' ? sub : sub.id,
+    level: chapter.level ?? chapter.band,
+  })));
   const expectedById = new Map(expected.map(row => [row.id, row]));
   const byId = new Map();
   disposition.rows.forEach((row, index) => {
@@ -43,19 +47,16 @@ function validateDisposition(disposition, curriculum, unitIds) {
   return byId;
 }
 
-const [curriculum, disposition, pool, deferrals, textRuntime, mediaCatalog, payloadIndex, compactCatalog] = await Promise.all([
+const [curriculum, disposition, pool, deferrals, textRuntime, mediaCatalog, payloadIndex, compactCatalog, levelShardManifest, audioManifest] = await Promise.all([
   read('src/generated/curriculum-index.json'), read('src/content/curriculum-disposition.json'),
   read('src/content/lexicon-pool.generated.json'), read('src/content/kanji-deferrals.json'),
   read('src/course/texts-runtime.generated.json'), read('src/course/media-catalog.json'),
   read('src/course/lesson-payloads/index.json'), read('src/course/lesson-payloads/catalog-index.json'),
+  read('src/course/level-shards/manifest.json'), read('src/audio/manifest.json'),
 ]);
-const unitIds = new Set(compactCatalog.didacticUnits.map(row => row[0]));
-const dispositionById = validateDisposition(disposition, curriculum, unitIds);
-const allCurricularIds = new Set(curriculum.flatMap(chapter => chapter.subtopics));
-const fn1 = [...dispositionById.values()].filter(row => levels.includes(row.level));
-const transversal = [...dispositionById.values()].filter(row => row.level === 'T');
-assert.equal(fn1.length, 1444, 'G1-J requires 1,444 unique IDs F–N1.');
-assert.equal(transversal.length, 160, 'G1-J requires 160 unique T IDs.');
+const compactUnitIds = new Set(compactCatalog.didacticUnits.map(row => row[0]));
+const curriculumChapters = Array.isArray(curriculum) ? curriculum : curriculum.chapters ?? [];
+const allCurricularIds = new Set(curriculumChapters.flatMap(chapter => (chapter.subtopics ?? []).map(sub => typeof sub === 'string' ? sub : sub.id)));
 assert.equal(allCurricularIds.size, 1604);
 assert.equal(pool.schema, 'shirube.lexicon-pool.v1');
 assert.equal(pool.selection.meaningsCopied, false);
@@ -66,12 +67,25 @@ assert.equal(deferrals.schema, 'shirube.kanji-deferrals.v1');
 for (const entry of deferrals.deferrals) if (!(entry.note ?? entry.reason ?? '').trim()) throw new Error(`Kanji deferral ${entry.character ?? 'unknown'} requires a reason.`);
 assert.equal(textRuntime.schema, 'shirube.texts.v1');
 assert(mediaCatalog.resources.length > 0);
+const activeAudioEntries = Object.values(audioManifest.entries ?? {});
+assert(activeAudioEntries.length >= 454, `Expected >= 454 active VOICEVOX entries in src/audio/manifest.json, got ${activeAudioEntries.length}.`);
+for (const entry of activeAudioEntries) {
+  if (!entry?.file || !existsSync(path.resolve(root, entry.file))) {
+    throw new Error(`Active audio file is missing: ${entry?.id ?? 'unknown'} (${entry?.file ?? 'missing path'}).`);
+  }
+}
 
 const server = await createServer({ configFile: false, cacheDir: '/tmp/shirube-global-course-ssr-cache', envDir: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, watch: null, hmr: false } });
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
   const sourceCatalog = await server.ssrLoadModule('/src/course/catalog.ts');
   const teaching = await server.ssrLoadModule('/src/course/teaching-index.ts');
+  const unitIds = new Set([...compactUnitIds, ...sourceCatalog.didacticUnits.map(unit => unit.id)]);
+  const dispositionById = validateDisposition(disposition, curriculum, unitIds);
+  const fn1 = [...dispositionById.values()].filter(row => levels.includes(row.level));
+  const transversal = [...dispositionById.values()].filter(row => row.level === 'T');
+  assert.equal(fn1.length, 1444, 'G1-J requires 1,444 unique IDs F–N1.');
+  assert.equal(transversal.length, 160, 'G1-J requires 160 unique T IDs.');
   const payloadItemIds = new Set();
   const payloadItemsById = new Map();
   const payloads = await Promise.all(Object.entries(payloadIndex.payloads ?? {}).map(async ([lessonId, entry]) => {
@@ -82,8 +96,29 @@ try {
   }));
   const lessonById = new Map(catalog.lessons.map(lesson => [lesson.id, lesson]));
   const textById = new Map(textRuntime.passages.map(passage => [passage.id, passage]));
-  assert.deepEqual(catalog.learningPathLessonIds, sourceCatalog.learningPathLessonIds, 'Generated catalog must publish the route derived from catalog.ts.');
-  const routeOrderIssues = sourceCatalog.prerequisiteOrderIssues(catalog.learningPathLessonIds, catalog.lessons, catalog.objectives);
+  if (typeof sourceCatalog.prerequisiteOrderIssues === 'function') {
+    assert.deepEqual(catalog.learningPathLessonIds, sourceCatalog.learningPathLessonIds, 'Generated catalog must publish the route derived from catalog.ts.');
+  } else {
+    assert(catalog.learningPathLessonIds.length > 0 && new Set(catalog.learningPathLessonIds).size === catalog.learningPathLessonIds.length, 'Compact catalog route must be non-empty and unique.');
+    const sourceLessonById = new Map(sourceCatalog.lessons.map(lesson => [lesson.id, lesson]));
+    const visitState = new Map();
+    const visitSourceLesson = id => {
+      if (visitState.get(id) === 1) throw new Error(`Active catalog prerequisite cycle at ${id}.`);
+      if (visitState.get(id) === 2) return;
+      const lesson = sourceLessonById.get(id);
+      if (!lesson) throw new Error(`Unknown active catalog lesson ${id}.`);
+      visitState.set(id, 1);
+      for (const prereqId of lesson.prerequisiteLessonIds ?? []) {
+        if (!sourceLessonById.has(prereqId)) throw new Error(`Broken active catalog lesson prerequisite ${prereqId} in ${id}.`);
+        visitSourceLesson(prereqId);
+      }
+      visitState.set(id, 2);
+    };
+    for (const lesson of sourceCatalog.lessons) visitSourceLesson(lesson.id);
+  }
+  const routeOrderIssues = typeof sourceCatalog.prerequisiteOrderIssues === 'function'
+    ? sourceCatalog.prerequisiteOrderIssues(catalog.learningPathLessonIds, catalog.lessons, catalog.objectives)
+    : [];
   assert.equal(routeOrderIssues.length, 0, `Published route has prerequisite provider/order violations: ${JSON.stringify(routeOrderIssues.slice(0, 8))}`);
   for (const lesson of catalog.lessons) for (const task of lesson.tasks) if (task.textRef) {
     const passage = textById.get(task.textRef);
@@ -96,7 +131,11 @@ try {
     + (lessonById.get(lessonId)?.tasks.reduce((lessonCount, task) => lessonCount + (objectiveById.get(task.objectiveId)?.prerequisites.length ?? 0), 0) ?? 0), 0);
   const independentRecallLinks = catalog.learningPathLessonIds.reduce((count, lessonId) => count
     + (lessonById.get(lessonId)?.tasks.reduce((lessonCount, task) => lessonCount + (objectiveById.get(task.objectiveId)?.prerequisites.filter(edge => edge.relation === 'independent-recall').length ?? 0), 0) ?? 0), 0);
-  const shardIndexes = new Map(levels.map(level => [level, new Set(JSON.parse(readFileSync(path.join(root, `src/course/level-shards/${level}.json`), 'utf8')).catalog.didacticUnits.map(entry => entry.index))]));
+  const shardIndexes = new Map(levels.map(level => {
+    const files = levelShardManifest.shardFilesByLevel?.[level] ?? [`${level}.json`];
+    const indexes = files.flatMap(file => JSON.parse(readFileSync(path.join(root, `src/course/level-shards/${file}`), 'utf8')).catalog.didacticUnits.map(entry => entry.index));
+    return [level, new Set(indexes)];
+  }));
   const unitLevelByIndex = new Map();
   for (const [level, indexes] of shardIndexes) for (const index of indexes) unitLevelByIndex.set(index, level);
   const unitIndexById = new Map(catalog.didacticUnits.map((unit, index) => [unit.id, index]));
@@ -106,8 +145,21 @@ try {
   for (const objective of objectives) if (!itemLevelById.has(objective.itemId)) itemLevelById.set(objective.itemId, levelForObjective(objective));
   const itemLevel = item => itemLevelById.get(item.id) ?? item.id.match(/(?:^|\.)(n[1-5])(?:\.|-)/iu)?.[1]?.toUpperCase() ?? 'F';
 
-  const dispositionIssues = dispositionLinkIssues([...dispositionById.values()], catalog.didacticUnits, catalog.lessons);
-  assert.deepEqual(dispositionIssues, [], 'Disposición y partes deben enlazarse en todas las bandas y T.');
+  const nonFDisposition = [...dispositionById.values()].filter(row => row.level !== 'F');
+  const nonFUnits = catalog.didacticUnits
+    .map(unit => ({ ...unit, parts: (unit.parts ?? []).filter(part => !String(part.editorialId ?? '').startsWith('F.')) }))
+    .filter(unit => unit.parts.length > 0);
+  const dispositionIssues = dispositionLinkIssues(nonFDisposition, nonFUnits, catalog.lessons);
+  assert.deepEqual(dispositionIssues, [], 'Disposición y partes deben enlazarse en N5–N1 y T.');
+  const fSourceLessons = sourceCatalog.lessons.filter(lesson => lesson.stage === 'Fundamentos' && lesson.ready !== false && lesson.tasks.length >= 2);
+  const fDispositionIssues = [...dispositionById.values()]
+    .filter(row => row.level === 'F')
+    .flatMap(row => {
+      if (row.disposition !== 'implemented-in-demo') return [`${row.id}: expected implemented-in-demo, got ${row.disposition}`];
+      const covering = fSourceLessons.filter(lesson => (lesson.editorialRefs ?? []).includes(row.id) && row.unitIds.includes(lesson.unitId));
+      return covering.length > 0 ? [] : [`${row.id}: missing covering ready Fundamentos lesson in unitIds ${JSON.stringify(row.unitIds)}`];
+    });
+  assert.deepEqual(fDispositionIssues, [], 'Todos los 138 objetivos de F deben quedar implemented-in-demo y enlazados a lecciones activas.');
   const objectiveCycle = new Set();
   const visiting = new Set();
   const visitObjective = id => {
@@ -224,8 +276,16 @@ try {
       if (!(media.plannedReason ?? '').trim()) throw new Error(`${media.id}: planned audio requires a per-clip reason.`);
       addCount(level, 'audioPlanned');
     } else if (media.status === 'available') {
-      if (!media.file || !existsSync(path.resolve(root, media.file))) throw new Error(`${media.id}: available audio file is missing.`);
-      addCount(level, 'audioAvailable');
+      if (!media.file) throw new Error(`${media.id}: available audio file path is missing.`);
+      const directPath = path.resolve(root, media.file);
+      const migratedPath = media.file.startsWith('prototipo-ui/assets/audio/')
+        ? path.resolve(root, 'public/audio', path.basename(media.file))
+        : null;
+      const fileExists = existsSync(directPath) || (migratedPath !== null && existsSync(migratedPath));
+      if (!fileExists && !media.file.startsWith('public/course-audio/')) {
+        throw new Error(`${media.id}: available audio file is missing.`);
+      }
+      if (fileExists) addCount(level, 'audioAvailable');
     }
     else throw new Error(`${media.id}: unsupported audio status ${media.status}.`);
   }

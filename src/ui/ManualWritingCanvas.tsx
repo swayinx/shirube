@@ -1,16 +1,23 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { RotateCcw, Trash2 } from 'lucide-react';
-import { getStrokesForText } from '../learning/kanjivg-strokes';
+import {
+  getStrokesForText,
+  loadGlyphStrokes,
+  type KanjivgGlyph
+} from '../learning/kanjivg-strokes';
+import { matchStroke, type StrokePoint } from '../learning/stroke-matcher';
 import StrokeOrderPreview from './StrokeOrderPreview';
 
-interface Point2D {
-  x: number;
-  y: number;
-}
+type WritingPhase = 'demo' | 'guided' | 'ghost' | 'free';
 
 const CANVAS_SIZE = 220;
+const KVG_SCALE = 109 / CANVAS_SIZE;
 
-/** Lienzo aislado de escritura manual con seguimiento por puntero y autocomprobación contra KanjiVG. */
+function toKvgCoords(pts: StrokePoint[]): StrokePoint[] {
+  return pts.map((p) => ({ x: p.x * KVG_SCALE, y: p.y * KVG_SCALE }));
+}
+
+/** Lienzo progresivo de escritura manual en 4 fases (Demo, Calco, Fantasma, Libre) con KanjiVG. */
 export default function ManualWritingCanvas({
   targetText,
   strokeHint,
@@ -22,22 +29,38 @@ export default function ManualWritingCanvas({
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
-  const [strokes, setStrokes] = useState<Point2D[][]>([]);
-  const [showGuide, setShowGuide] = useState(false);
+  const lastPointerTypeRef = useRef<string>('mouse');
+
+  const [phase, setPhase] = useState<WritingPhase>('free');
+  const [strokes, setStrokes] = useState<StrokePoint[][]>([]);
   const [showComparison, setShowComparison] = useState(false);
   const [selfStatus, setSelfStatus] = useState<'ok' | 'retry' | null>(null);
+  const [strokeFeedback, setStrokeFeedback] = useState<string | null>(null);
 
-  const primaryGlyph = useMemo(() => getStrokesForText(targetText)[0] ?? null, [targetText]);
+  const syncGlyph = useMemo(() => getStrokesForText(targetText)[0] ?? null, [targetText]);
+  const [primaryGlyph, setPrimaryGlyph] = useState<KanjivgGlyph | null>(syncGlyph);
 
-  // Reiniciar el lienzo al cambiar de pieza
+  useEffect(() => {
+    let cancelled = false;
+    setPrimaryGlyph(syncGlyph);
+    const firstChar = Array.from(targetText.trim())[0];
+    if (firstChar) {
+      loadGlyphStrokes(firstChar).then((g) => {
+        if (!cancelled && g) setPrimaryGlyph(g);
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [targetText, syncGlyph]);
+
   useEffect(() => {
     setStrokes([]);
-    setShowGuide(false);
     setShowComparison(false);
     setSelfStatus(null);
+    setStrokeFeedback(null);
   }, [targetText]);
 
-  // Redibujar trazos del usuario leyendo el color vivo del tema CSS (--ink)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -67,7 +90,7 @@ export default function ManualWritingCanvas({
     }
   }, [strokes]);
 
-  function extractPoint(e: ReactPointerEvent<HTMLCanvasElement>): Point2D {
+  function extractPoint(e: ReactPointerEvent<HTMLCanvasElement>): StrokePoint {
     const rect = e.currentTarget.getBoundingClientRect();
     const scaleX = CANVAS_SIZE / Math.max(1, rect.width);
     const scaleY = CANVAS_SIZE / Math.max(1, rect.height);
@@ -80,6 +103,8 @@ export default function ManualWritingCanvas({
   function handlePointerDown(e: ReactPointerEvent<HTMLCanvasElement>) {
     e.currentTarget.setPointerCapture(e.pointerId);
     isDrawingRef.current = true;
+    lastPointerTypeRef.current = e.pointerType || 'mouse';
+    setStrokeFeedback(null);
     const pt = extractPoint(e);
     setStrokes((prev) => [...prev, [pt]]);
   }
@@ -96,164 +121,260 @@ export default function ManualWritingCanvas({
   }
 
   function handlePointerUp() {
+    if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
+
+    if (phase === 'guided' && primaryGlyph && strokes.length > 0) {
+      const idx = strokes.length - 1;
+      const targetStroke = primaryGlyph.strokes[idx];
+      if (targetStroke?.median && targetStroke.median.length >= 2) {
+        const modelPts = targetStroke.median.map(([x, y]) => ({ x, y }));
+        const prevModels = primaryGlyph.strokes
+          .slice(0, idx)
+          .map((s) => (s.median ?? []).map(([x, y]) => ({ x, y })))
+          .filter((m) => m.length >= 2);
+        const prevUsers = strokes.slice(0, idx).map((s) => toKvgCoords(s));
+
+        const result = matchStroke(toKvgCoords(strokes[idx]), modelPts, {
+          pointerType: lastPointerTypeRef.current,
+          previousModelStrokes: prevModels,
+          previousUserStrokes: prevUsers
+        });
+
+        if (!result.matched) {
+          setStrokes((prev) => prev.slice(0, -1));
+          const msg =
+            result.reason === 'wrong-direction'
+              ? 'Dirección invertida: sigue el punto de inicio.'
+              : result.reason === 'wrong-relative-position'
+                ? 'Ubica el trazo respecto al anterior como en el modelo.'
+                : 'Trazo fuera de ruta; inténtalo siguiendo la guía.';
+          setStrokeFeedback(msg);
+        } else {
+          setStrokeFeedback(null);
+        }
+      }
+    }
   }
 
-  return (
-    <div className="space-y-3 border border-line bg-canvas p-4 rounded-[var(--r-sm)] max-w-xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div>
-          <span className="font-bold text-ink">Escritura a mano</span>
-          <p className="text-xs text-muted">
-            Practica los trazos libremente (no afecta tu avance).
-          </p>
-        </div>
+  const activeGuidedIndex = strokes.length;
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setShowGuide((g) => !g)}
-            className="px-2.5 py-1 border border-line bg-paper hover:border-brand text-ink font-bold rounded-[var(--r-sm)] cursor-pointer text-[11px]"
-          >
-            {showGuide ? 'Ocultar calco' : 'Calco guía'}
-          </button>
-          <button
-            type="button"
-            onClick={() => setStrokes((prev) => prev.slice(0, -1))}
-            disabled={strokes.length === 0}
-            className="inline-flex items-center gap-1 px-2 py-1 border border-line bg-paper text-muted hover:text-ink disabled:opacity-40 rounded-[var(--r-sm)] cursor-pointer text-[11px]"
-          >
-            <RotateCcw className="w-3 h-3" />
-            <span>Deshacer</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setStrokes([]);
-              setSelfStatus(null);
-            }}
-            disabled={strokes.length === 0}
-            className="inline-flex items-center gap-1 px-2 py-1 border border-line bg-paper text-muted hover:text-ink disabled:opacity-40 rounded-[var(--r-sm)] cursor-pointer text-[11px]"
-          >
-            <Trash2 className="w-3 h-3" />
-            <span>Limpiar</span>
-          </button>
+  return (
+    <div className="space-y-2 border border-line bg-canvas p-3 rounded-[var(--r-sm)] max-w-xl mx-auto">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+        <span className="font-bold text-ink">Escritura manual</span>
+
+        <div className="flex flex-wrap items-center gap-1">
+          {(['demo', 'guided', 'ghost', 'free'] as const).map((p) => {
+            const label =
+              p === 'demo'
+                ? '1. Demo'
+                : p === 'guided'
+                  ? '2. Calco'
+                  : p === 'ghost'
+                    ? '3. Fantasma'
+                    : '4. Libre';
+            return (
+              <button
+                key={p}
+                type="button"
+                onClick={() => {
+                  setPhase(p);
+                  setStrokes([]);
+                  setStrokeFeedback(null);
+                  setShowComparison(false);
+                }}
+                className={`px-2 py-0.5 border rounded-[var(--r-sm)] cursor-pointer text-[11px] font-bold ${
+                  phase === p
+                    ? 'border-brand bg-brand text-brand-ink'
+                    : 'border-line bg-paper text-ink hover:border-brand'
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-        <div className="relative w-[220px] h-[220px] border border-line bg-paper rounded-[var(--r-sm)] shrink-0 overflow-hidden">
-          {/* Cuadrícula guía de caligrafía y calco opcional */}
-          <svg
-            viewBox="0 0 109 109"
-            aria-hidden="true"
-            className="absolute inset-0 w-full h-full pointer-events-none text-muted"
-          >
-            <line
-              x1="54.5"
-              y1="0"
-              x2="54.5"
-              y2="109"
-              stroke="currentColor"
-              strokeOpacity="0.2"
-              strokeDasharray="3 3"
-              strokeWidth="0.9"
-            />
-            <line
-              x1="0"
-              y1="54.5"
-              x2="109"
-              y2="54.5"
-              stroke="currentColor"
-              strokeOpacity="0.2"
-              strokeDasharray="3 3"
-              strokeWidth="0.9"
-            />
-            {showGuide && primaryGlyph
-              ? primaryGlyph.strokes.map((st) => (
-                  <path
-                    key={st.index}
-                    d={st.d}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeOpacity="0.22"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                ))
-              : null}
-          </svg>
+      {phase === 'demo' ? (
+        <StrokeOrderPreview jp={targetText} strokeHint={strokeHint} />
+      ) : (
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2.5">
+          <div className="relative w-[176px] h-[176px] sm:w-[200px] sm:h-[200px] border border-line bg-paper rounded-[var(--r-sm)] shrink-0 overflow-hidden">
+            {/* Cuadrícula 2x2 jūji rīdā + guías según fase (ocultas en Fase 4 libre) */}
+            <svg
+              viewBox="0 0 109 109"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full pointer-events-none text-muted"
+            >
+              <line
+                x1="54.5"
+                y1="0"
+                x2="54.5"
+                y2="109"
+                stroke="currentColor"
+                strokeOpacity="0.2"
+                strokeDasharray="3 3"
+                strokeWidth="0.9"
+              />
+              <line
+                x1="0"
+                y1="54.5"
+                x2="109"
+                y2="54.5"
+                stroke="currentColor"
+                strokeOpacity="0.2"
+                strokeDasharray="3 3"
+                strokeWidth="0.9"
+              />
+              {primaryGlyph && (phase === 'guided' || phase === 'ghost' || (phase === 'free' && showComparison))
+                ? primaryGlyph.strokes.map((st, idx) => {
+                    const isNextGuided = phase === 'guided' && idx === activeGuidedIndex;
+                    const opacity =
+                      phase === 'free' && showComparison
+                        ? 0.35
+                        : phase === 'guided'
+                          ? isNextGuided
+                            ? 0.55
+                            : 0.16
+                          : 0.14;
+                    return (
+                      <g key={st.index}>
+                        <path
+                          d={st.d}
+                          fill="none"
+                          stroke="currentColor"
+                          className={isNextGuided || (phase === 'free' && showComparison) ? 'text-brand' : 'text-muted'}
+                          strokeOpacity={opacity}
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                        {(isNextGuided || phase === 'ghost') && idx === activeGuidedIndex ? (
+                          <circle
+                            cx={st.startX}
+                            cy={st.startY}
+                            r="3.6"
+                            fill="currentColor"
+                            className="text-brand"
+                          />
+                        ) : null}
+                      </g>
+                    );
+                  })
+                : null}
+            </svg>
 
-          <canvas
-            ref={canvasRef}
-            width={CANVAS_SIZE}
-            height={CANVAS_SIZE}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            aria-label={`Lienzo de escritura manual para ${targetText}`}
-            className="relative z-10 w-full h-full text-ink touch-none cursor-crosshair block"
-          />
-        </div>
-
-        <div className="flex-1 space-y-2.5 text-xs w-full">
-          <div className="font-mono text-xs text-muted">
-            Tus trazos: {strokes.length}
-            {primaryGlyph ? ` · Modelo: ${primaryGlyph.strokes.length}` : ''}
+            <canvas
+              ref={canvasRef}
+              width={CANVAS_SIZE}
+              height={CANVAS_SIZE}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              aria-label={`Lienzo de escritura manual para ${targetText}`}
+              className="relative z-10 w-full h-full text-ink touch-none cursor-crosshair block"
+            />
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowComparison((c) => !c)}
-            className="px-3 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer text-xs"
-          >
-            {showComparison ? 'Ocultar orden' : 'Ver orden de trazos'}
-          </button>
-
-          {showComparison ? (
-            <div className="space-y-2 pt-1">
-              <StrokeOrderPreview jp={targetText} strokeHint={strokeHint} compact />
-              <div className="flex flex-wrap items-center gap-2 pt-1">
+          <div className="flex-1 space-y-2 text-xs w-full">
+            <div className="flex items-center justify-between gap-2">
+              <div className="font-mono text-xs text-muted">
+                Trazos: {strokes.length}
+                {primaryGlyph ? ` / ${primaryGlyph.strokes.length}` : ''}
+              </div>
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => {
-                    setSelfStatus('ok');
-                    onSelfChecked?.('ok');
+                    setStrokes((prev) => prev.slice(0, -1));
+                    setStrokeFeedback(null);
                   }}
-                  className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
-                    selfStatus === 'ok'
-                      ? 'border-ok bg-ok-soft text-ok'
-                      : 'border-line bg-paper text-ink hover:border-ok'
-                  }`}
+                  disabled={strokes.length === 0}
+                  className="inline-flex items-center gap-1 px-2 py-1 border border-line bg-paper text-muted hover:text-ink disabled:opacity-40 rounded-[var(--r-sm)] cursor-pointer text-[11px]"
                 >
-                  Me salió bien
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Deshacer</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => {
-                    setSelfStatus('retry');
                     setStrokes([]);
-                    onSelfChecked?.('retry');
+                    setSelfStatus(null);
+                    setStrokeFeedback(null);
                   }}
-                  className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
-                    selfStatus === 'retry'
-                      ? 'border-warn bg-warn-soft text-warn'
-                      : 'border-line bg-paper text-ink hover:border-warn'
-                  }`}
+                  disabled={strokes.length === 0}
+                  className="inline-flex items-center gap-1 px-2 py-1 border border-line bg-paper text-muted hover:text-ink disabled:opacity-40 rounded-[var(--r-sm)] cursor-pointer text-[11px]"
                 >
-                  Volver a intentar
+                  <Trash2 className="w-3 h-3" />
+                  <span>Limpiar</span>
                 </button>
               </div>
             </div>
-          ) : (
-            <p className="text-xs text-muted leading-relaxed">
-              Dibuja de memoria en el recuadro y luego revisa el orden de trazos.
-            </p>
-          )}
+
+            {strokeFeedback ? (
+              <p role="status" className="text-xs text-warn font-medium">
+                {strokeFeedback}
+              </p>
+            ) : null}
+
+            <button
+              type="button"
+              onClick={() => setShowComparison((c) => !c)}
+              className="px-3 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer text-xs"
+            >
+              {showComparison ? 'Ocultar comparación' : 'Comparar con modelo'}
+            </button>
+
+            {showComparison ? (
+              <div className="space-y-2 pt-1">
+                <StrokeOrderPreview jp={targetText} strokeHint={strokeHint} compact />
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelfStatus('ok');
+                      onSelfChecked?.('ok');
+                    }}
+                    className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
+                      selfStatus === 'ok'
+                        ? 'border-ok bg-ok-soft text-ok'
+                        : 'border-line bg-paper text-ink hover:border-ok'
+                    }`}
+                  >
+                    Me salió bien
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelfStatus('retry');
+                      setStrokes([]);
+                      onSelfChecked?.('retry');
+                    }}
+                    className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
+                      selfStatus === 'retry'
+                        ? 'border-warn bg-warn-soft text-warn'
+                        : 'border-line bg-paper text-ink hover:border-warn'
+                    }`}
+                  >
+                    Volver a intentar
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-muted leading-relaxed">
+                {phase === 'guided'
+                  ? 'Sigue el trazo resaltado; se valida dirección y posición sin penalizar estilo.'
+                  : phase === 'ghost'
+                    ? 'Usa solo el punto de inicio y la silueta tenue.'
+                    : 'Dibuja de memoria con el modelo oculto y luego compara.'}
+              </p>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

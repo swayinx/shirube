@@ -6,98 +6,129 @@
       "id": "F.01.1",
       "level": "F",
       "order": 0,
-      "disposition": "planned",
-      "unitIds": [],
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-f01-vocales",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
       "prerequisiteIds": []
     },
     {
       "id": "F.01.2",
       "level": "F",
       "order": 1,
-      "disposition": "planned",
-      "unitIds": [],
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-f01-vocales",
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
       "prerequisiteIds": []
     },
     {
       "id": "F.01.3",
       "level": "F",
       "order": 2,
-      "disposition": "planned",
-      "unitIds": [],
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
       "prerequisiteIds": []
     },
     {
       "id": "F.01.4",
       "level": "F",
       "order": 3,
-      "disposition": "planned",
-      "unitIds": [],
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
       "prerequisiteIds": []
     },
     {
       "id": "F.01.5",
       "level": "F",
       "order": 4,
-      "disposition": "planned",
-      "unitIds": [],
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
       "prerequisiteIds": []
     },
     {
       "id": "F.01.6",
       "level": "F",
       "order": 5,
-      "disposition": "planned",
-      "unitIds": [],
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
       "prerequisiteIds": []
     },
     {
       "id": "F.02.1",
       "level": "F",
       "order": 6,
-      "disposition": "planned",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.vocales"
+        "unit-f01-vocales"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.01.6"
+      ]
     },
     {
       "id": "F.02.2",
       "level": "F",
       "order": 7,
-      "disposition": "planned",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.vocales"
+        "unit-f02-fila-k"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.01.6"
+      ]
     },
     {
       "id": "F.02.3",
       "level": "F",
       "order": 8,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-y-vocales-seguidas"
+        "unit-f01-vocales",
+        "unit-gen-fundamentos-kana-hira-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.01.6"
+      ]
     },
     {
       "id": "F.02.4",
       "level": "F",
       "order": 9,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.k-y-aplicacion",
-        "ud.fund.mora-y-vocales-seguidas"
+        "unit-f01-vocales",
+        "unit-gen-fundamentos-kana-hira-basico",
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.01.6"
+      ]
     },
     {
       "id": "F.02.5",
       "level": "F",
       "order": 10,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
+      ],
+      "prerequisiteIds": [
+        "F.01.6"
+      ]
     },
     {
       "id": "F.03.1",
@@ -105,245 +136,291 @@
       "order": 11,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.vocales"
+        "unit-f01-vocales"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.02.5"
+      ]
     },
     {
       "id": "F.03.2",
       "level": "F",
       "order": 12,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.k-ko-recovery",
-        "ud.fund.hiragana.k-recovery",
-        "ud.fund.hiragana.k-y-aplicacion",
-        "ud.fund.hiragana.s"
+        "unit-f02-fila-k",
+        "unit-gen-fundamentos-kana-hira-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.02.5"
+      ]
     },
     {
       "id": "F.03.3",
       "level": "F",
       "order": 13,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.n",
-        "ud.fund.hiragana.t"
+        "unit-gen-fundamentos-kana-hira-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.02.5"
+      ]
     },
     {
       "id": "F.03.4",
       "level": "F",
       "order": 14,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.h",
-        "ud.fund.hiragana.m"
+        "unit-gen-fundamentos-kana-hira-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.02.5"
+      ]
     },
     {
       "id": "F.03.5",
       "level": "F",
       "order": 15,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.r",
-        "ud.fund.hiragana.y"
+        "unit-gen-fundamentos-kana-hira-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.02.5"
+      ]
     },
     {
       "id": "F.03.6",
       "level": "F",
       "order": 16,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.w"
+        "unit-gen-fundamentos-kana-hira-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.02.5"
+      ]
     },
     {
       "id": "F.03.7",
       "level": "F",
       "order": 17,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-f03-particulas-y-puente",
+        "unit-gen-fundamentos-kana-hira-basico",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.02.5"
+      ]
     },
     {
       "id": "F.04.1",
       "level": "F",
       "order": 18,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.katakana.vowels",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.03.7"
+      ]
     },
     {
       "id": "F.04.2",
       "level": "F",
       "order": 19,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.katakana.k",
-        "ud.fund.katakana.s",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.03.7"
+      ]
     },
     {
       "id": "F.04.3",
       "level": "F",
       "order": 20,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.katakana.n",
-        "ud.fund.katakana.t",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.03.7"
+      ]
     },
     {
       "id": "F.04.4",
       "level": "F",
       "order": 21,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.katakana.h",
-        "ud.fund.katakana.m",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.03.7"
+      ]
     },
     {
       "id": "F.04.5",
       "level": "F",
       "order": 22,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.katakana.r",
-        "ud.fund.katakana.y",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.03.7"
+      ]
     },
     {
       "id": "F.04.6",
       "level": "F",
       "order": 23,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.katakana.w-n",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-basico"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.03.7"
+      ]
     },
     {
       "id": "F.04.7",
       "level": "F",
       "order": 24,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.03.7"
+      ]
     },
     {
       "id": "F.05.1",
       "level": "F",
       "order": 25,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
+      ],
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.2",
       "level": "F",
       "order": 26,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.g"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.3",
       "level": "F",
       "order": 27,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.z"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.4",
       "level": "F",
       "order": 28,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.d"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.5",
       "level": "F",
       "order": 29,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.b"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.6",
       "level": "F",
       "order": 30,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.p"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.7",
       "level": "F",
       "order": 31,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
+      ],
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.8",
       "level": "F",
       "order": 32,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.9",
       "level": "F",
       "order": 33,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.05.10",
       "level": "F",
       "order": 34,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.04.7"
+      ]
     },
     {
       "id": "F.06.1",
@@ -351,9 +428,11 @@
       "order": 35,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.yoon-f06-1"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.2",
@@ -361,9 +440,11 @@
       "order": 36,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.yoon-f06-2"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.3",
@@ -371,9 +452,11 @@
       "order": 37,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.yoon-f06-3"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.4",
@@ -381,9 +464,11 @@
       "order": 38,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.yoon-f06-4"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.5",
@@ -391,9 +476,11 @@
       "order": 39,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.yoon-f06-5"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.6",
@@ -401,9 +488,11 @@
       "order": 40,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.yoon-f06-6"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.7",
@@ -411,864 +500,1195 @@
       "order": 41,
       "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.hiragana.yoon-f06-7"
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.8",
       "level": "F",
       "order": 42,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-kata-dakuten-yoon"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.9",
       "level": "F",
       "order": 43,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.06.10",
       "level": "F",
       "order": 44,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-kana-hira-dakuten-yoon"
+      ],
+      "prerequisiteIds": [
+        "F.05.10"
+      ]
     },
     {
       "id": "F.07.1",
       "level": "F",
       "order": 45,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-f07-1",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.06.10"
+      ]
     },
     {
       "id": "F.07.2",
       "level": "F",
       "order": 46,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-f07-2",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.06.10"
+      ]
     },
     {
       "id": "F.07.3",
       "level": "F",
       "order": 47,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-f07-3"
+        "unit-f01-vocales",
+        "unit-f02-fila-k",
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.06.10"
+      ]
     },
     {
       "id": "F.07.4",
       "level": "F",
       "order": 48,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-f07-4",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.06.10"
+      ]
     },
     {
       "id": "F.07.5",
       "level": "F",
       "order": 49,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-f07-5",
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-kana-hira-basico",
+        "unit-gen-fundamentos-kana-kata-basico",
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.06.10"
+      ]
     },
     {
       "id": "F.07.6",
       "level": "F",
       "order": 50,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-f07-6"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.06.10"
+      ]
     },
     {
       "id": "F.07.7",
       "level": "F",
       "order": 51,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.mora-f07-7"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.06.10"
+      ]
     },
     {
       "id": "F.08.1",
       "level": "F",
       "order": 52,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f08-1"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.07.7"
+      ],
       "note": "C07: Transcripción auditiva libre de cinco palabras breves con consonantes combinadas con vocales: かさ・たこ・ねこ・はな・みず. Es una muestra de combinaciones consonante-vocal, no una demostración del inventario completo. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.08.2",
       "level": "F",
       "order": 53,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f08-2"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.07.7"
+      ],
       "note": "C07: Transcripción auditiva de una palabra clara por cada kana objetivo: し・ち・つ・ふ・じ. し se muestra en kana grande mediante しろ; しゃしん no se usa para adjudicar し aislado ni yōon. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.08.3",
       "level": "F",
       "order": 54,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f08-3"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.07.7"
+      ],
       "note": "C07: Transcripción auditiva de los pares か/が, さ/ざ, た/だ y は/ば/ぱ para observar sonoridad escrita; no se evalúa producción ni articulación. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.08.4",
       "level": "F",
       "order": 55,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f08-4"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.07.7"
+      ],
       "note": "C07: Transcripción de palabras con ら・り・る en distintas posiciones (から・とら・くるま・とり). Reconocer su realización como golpe breve alveolar y diferenciarla de r/l del español requiere grabación humana revisada. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.08.5",
       "level": "F",
       "order": 56,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f08-5"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.07.7"
+      ],
       "note": "C07: Transcripción de tokens con ふ・し・ち・つ como apoyo a la escucha de las formas; la comparación de realizaciones articulatorias queda parcial hasta disponer de grabaciones humanas variadas. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.08.6",
       "level": "F",
       "order": 57,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f08-6"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.07.7"
+      ],
       "note": "C07: Transcripción auditiva contrastiva de yōon frente a dos kana grandes: きゃ/きや y しゃ/しや. Las parejas difieren en la secuencia y se escuchan como estímulos separados, sin opción múltiple. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.08.7",
       "level": "F",
       "order": 58,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f08-7"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.07.7"
+      ],
       "note": "C07: Transcripción auditiva de los pares de sonido す/つ y じ/ず. Se limita a la proximidad sonora; la semejanza visual de otros kana no se presenta como evidencia auditiva. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.09.1",
       "level": "F",
       "order": 59,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f09-1"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.08.7"
+      ],
       "note": "C07: Escucha y cuenta la diferencia de una mora en el par familiar おばさん／おばあさん. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.09.2",
       "level": "F",
       "order": 60,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f09-2"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.08.7"
+      ],
       "note": "C07: Compara una vocal alta sonora y una realización ensordecida en un entorno de consonantes sordas, sin convertir la tendencia en regla absoluta. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.09.3",
       "level": "F",
       "order": 61,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f09-3"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.08.7"
+      ],
       "note": "C07: Escucha formas con y sin っ; cuenta el cierre como mora propia y no añadas una vocal para leerlo. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.09.4",
       "level": "F",
       "order": 62,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f09-4"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.08.7"
+      ],
       "note": "C07: Reconoce cómo cambia la realización aproximada de ん antes de consonantes y al final de un recorte. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.09.5",
       "level": "F",
       "order": 63,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f09-5"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-dialogos-y-casos"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.08.7"
+      ],
       "note": "C07: Escucha una frase original en dos estilos naturales y describe el enlace entre palabras sin asumir que cada reducción sea obligatoria. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.09.6",
       "level": "F",
       "order": 64,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f09-6"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-dialogos-y-casos"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.08.7"
+      ],
       "note": "C07: Reconoce la mora como unidad temporal de referencia del japonés, separándola del acento de intensidad del español. Disposición parcial; archivos/disponibilidad por recurso, pronunciación y revisión editorial pendientes."
     },
     {
       "id": "F.10.1",
       "level": "F",
       "order": 65,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.prosody-f10-1"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.09.6"
+      ],
       "note": "C02: selección con enseñanza/tareas enlazadas; no acredita cobertura completa del apartado ni revisión humana."
     },
     {
       "id": "F.10.2",
       "level": "F",
       "order": 66,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.prosody-f10-2"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.09.6"
+      ],
       "note": "C02: selección con enseñanza/tareas enlazadas; no acredita cobertura completa del apartado ni revisión humana."
     },
     {
       "id": "F.10.3",
       "level": "F",
       "order": 67,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.prosody-f10-3"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.09.6"
+      ],
       "note": "C02: selección con enseñanza/tareas enlazadas; no acredita cobertura completa del apartado ni revisión humana."
     },
     {
       "id": "F.10.4",
       "level": "F",
       "order": 68,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.prosody-f10-4"
+        "unit-gen-fundamentos-dialogos-y-casos",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.09.6"
+      ],
       "note": "C02: selección con enseñanza/tareas enlazadas; no acredita cobertura completa del apartado ni revisión humana."
     },
     {
       "id": "F.10.5",
       "level": "F",
       "order": 69,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.prosody-f10-5"
+        "unit-gen-fundamentos-dialogos-y-casos",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.09.6"
+      ],
       "note": "C02: selección con enseñanza/tareas enlazadas; no acredita cobertura completa del apartado ni revisión humana."
     },
     {
       "id": "F.10.6",
       "level": "F",
       "order": 70,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.prosody-f10-6"
+        "unit-gen-fundamentos-dialogos-y-casos",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "F.09.6"
+      ],
       "note": "C02: selección con enseñanza/tareas enlazadas; no acredita cobertura completa del apartado ni revisión humana."
     },
     {
       "id": "F.11.1",
       "level": "F",
       "order": 71,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.10.6"
+      ]
     },
     {
       "id": "F.11.2",
       "level": "F",
       "order": 72,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.10.6"
+      ]
     },
     {
       "id": "F.11.3",
       "level": "F",
       "order": 73,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.10.6"
+      ]
     },
     {
       "id": "F.11.4",
       "level": "F",
       "order": 74,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.10.6"
+      ]
     },
     {
       "id": "F.11.5",
       "level": "F",
       "order": 75,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.10.6"
+      ]
     },
     {
       "id": "F.11.6",
       "level": "F",
       "order": 76,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.10.6"
+      ]
     },
     {
       "id": "F.12.1",
       "level": "F",
       "order": 77,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f12-1"
+        "unit-f03-particulas-y-puente"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.11.6"
+      ]
     },
     {
       "id": "F.12.2",
       "level": "F",
       "order": 78,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f12-2"
+        "unit-f03-particulas-y-puente"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.11.6"
+      ]
     },
     {
       "id": "F.12.3",
       "level": "F",
       "order": 79,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.fund.f12-3"
+        "unit-f03-particulas-y-puente"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.11.6"
+      ]
     },
     {
       "id": "F.12.4",
       "level": "F",
       "order": 80,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.11.6"
+      ]
     },
     {
       "id": "F.12.5",
       "level": "F",
       "order": 81,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.11.6"
+      ]
     },
     {
       "id": "F.12.6",
       "level": "F",
       "order": 82,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.11.6"
+      ]
     },
     {
       "id": "F.13.1",
       "level": "F",
       "order": 83,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.12.6"
+      ]
     },
     {
       "id": "F.13.2",
       "level": "F",
       "order": 84,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.12.6"
+      ]
     },
     {
       "id": "F.13.3",
       "level": "F",
       "order": 85,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.12.6"
+      ]
     },
     {
       "id": "F.13.4",
       "level": "F",
       "order": 86,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.12.6"
+      ]
     },
     {
       "id": "F.13.5",
       "level": "F",
       "order": 87,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-lote-6-gramatica-y-uso",
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.12.6"
+      ]
     },
     {
       "id": "F.13.6",
       "level": "F",
       "order": 88,
-      "disposition": "partial-in-demo",
+      "disposition": "implemented-in-demo",
       "unitIds": [
-        "ud.n5.d01.katakana-usos"
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
       ],
-      "prerequisiteIds": []
+      "prerequisiteIds": [
+        "F.12.6"
+      ]
     },
     {
       "id": "F.14.1",
       "level": "F",
       "order": 89,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.13.6"
+      ]
     },
     {
       "id": "F.14.2",
       "level": "F",
       "order": 90,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.13.6"
+      ]
     },
     {
       "id": "F.14.3",
       "level": "F",
       "order": 91,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.13.6"
+      ]
     },
     {
       "id": "F.14.4",
       "level": "F",
       "order": 92,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.13.6"
+      ]
     },
     {
       "id": "F.14.5",
       "level": "F",
       "order": 93,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.13.6"
+      ]
     },
     {
       "id": "F.14.6",
       "level": "F",
       "order": 94,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.13.6"
+      ]
     },
     {
       "id": "F.14.7",
       "level": "F",
       "order": 95,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.13.6"
+      ]
     },
     {
       "id": "F.15.1",
       "level": "F",
       "order": 96,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.14.7"
+      ]
     },
     {
       "id": "F.15.2",
       "level": "F",
       "order": 97,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.14.7"
+      ]
     },
     {
       "id": "F.15.3",
       "level": "F",
       "order": 98,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.14.7"
+      ]
     },
     {
       "id": "F.15.4",
       "level": "F",
       "order": 99,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.14.7"
+      ]
     },
     {
       "id": "F.15.5",
       "level": "F",
       "order": 100,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.14.7"
+      ]
     },
     {
       "id": "F.15.6",
       "level": "F",
       "order": 101,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.14.7"
+      ]
     },
     {
       "id": "F.15.7",
       "level": "F",
       "order": 102,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.14.7"
+      ]
     },
     {
       "id": "F.16.1",
       "level": "F",
       "order": 103,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.15.7"
+      ]
     },
     {
       "id": "F.16.2",
       "level": "F",
       "order": 104,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.15.7"
+      ]
     },
     {
       "id": "F.16.3",
       "level": "F",
       "order": 105,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.15.7"
+      ]
     },
     {
       "id": "F.16.4",
       "level": "F",
       "order": 106,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.15.7"
+      ]
     },
     {
       "id": "F.16.5",
       "level": "F",
       "order": 107,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.15.7"
+      ]
     },
     {
       "id": "F.16.6",
       "level": "F",
       "order": 108,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.15.7"
+      ]
     },
     {
       "id": "F.17.1",
       "level": "F",
       "order": 109,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.16.6"
+      ]
     },
     {
       "id": "F.17.2",
       "level": "F",
       "order": 110,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.16.6"
+      ]
     },
     {
       "id": "F.17.3",
       "level": "F",
       "order": 111,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.16.6"
+      ]
     },
     {
       "id": "F.17.4",
       "level": "F",
       "order": 112,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.16.6"
+      ]
     },
     {
       "id": "F.17.5",
       "level": "F",
       "order": 113,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.16.6"
+      ]
     },
     {
       "id": "F.17.6",
       "level": "F",
       "order": 114,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.16.6"
+      ]
     },
     {
       "id": "F.17.7",
       "level": "F",
       "order": 115,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.16.6"
+      ]
     },
     {
       "id": "F.18.1",
       "level": "F",
       "order": 116,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.17.7"
+      ]
     },
     {
       "id": "F.18.2",
       "level": "F",
       "order": 117,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.17.7"
+      ]
     },
     {
       "id": "F.18.3",
       "level": "F",
       "order": 118,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.17.7"
+      ]
     },
     {
       "id": "F.18.4",
       "level": "F",
       "order": 119,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.17.7"
+      ]
     },
     {
       "id": "F.18.5",
       "level": "F",
       "order": 120,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.17.7"
+      ]
     },
     {
       "id": "F.18.6",
       "level": "F",
       "order": 121,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.17.7"
+      ]
     },
     {
       "id": "F.19.1",
       "level": "F",
       "order": 122,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.19.2",
       "level": "F",
       "order": 123,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.19.3",
       "level": "F",
       "order": 124,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.19.4",
       "level": "F",
       "order": 125,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.19.5",
       "level": "F",
       "order": 126,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.19.6",
       "level": "F",
       "order": 127,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.19.7",
       "level": "F",
       "order": 128,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.19.8",
       "level": "F",
       "order": 129,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.18.6"
+      ]
     },
     {
       "id": "F.20.1",
       "level": "F",
       "order": 130,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "F.20.2",
       "level": "F",
       "order": 131,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "F.20.3",
       "level": "F",
       "order": 132,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "F.20.4",
       "level": "F",
       "order": 133,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "F.20.5",
       "level": "F",
       "order": 134,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "F.20.6",
       "level": "F",
       "order": 135,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "F.20.7",
       "level": "F",
       "order": 136,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "F.20.8",
       "level": "F",
       "order": 137,
-      "disposition": "planned",
-      "unitIds": [],
-      "prerequisiteIds": []
+      "disposition": "implemented-in-demo",
+      "unitIds": [
+        "unit-gen-fundamentos-ortografia-fonologia-referencia"
+      ],
+      "prerequisiteIds": [
+        "F.19.8"
+      ]
     },
     {
       "id": "N5.01.1",

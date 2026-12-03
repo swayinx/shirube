@@ -123,14 +123,17 @@ function InterlinearTokenColumn({ token }: { token: InterlinearToken }) {
         {token.jp}
       </Jp>
 
-      <div className={`w-full rounded-full mt-2 mb-1.5 ${style.bar}`} aria-hidden="true" />
-
-      <div className="text-xs sm:text-sm leading-snug">
-        <span className="font-mono text-muted mr-1.5">{token.reading}</span>
-        <strong className="font-bold text-ink">{token.glossEs}</strong>
+      <div className="font-mono text-xs text-muted leading-tight mt-1">
+        {token.reading}
       </div>
 
-      <div className={`text-[11px] sm:text-xs font-semibold leading-tight mt-0.5 ${style.roleText}`}>
+      <div className={`w-full rounded-full my-1 ${style.bar}`} aria-hidden="true" />
+
+      <div className="text-xs sm:text-sm font-bold text-ink leading-snug">
+        {token.glossEs}
+      </div>
+
+      <div className={`text-[11px] font-semibold leading-tight mt-0.5 ${style.roleText}`}>
         {token.roleTagEs}
       </div>
     </>
@@ -144,7 +147,7 @@ function InterlinearTokenColumn({ token }: { token: InterlinearToken }) {
         onClick={() => playAudioAssetById(audioId)}
         title={`Escuchar ${token.jp} (${token.reading})`}
         aria-label={`Escuchar ${token.jp}: ${token.glossEs}`}
-        className="group inline-flex flex-col items-center text-center min-w-[4.5rem] px-2 py-1 cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand rounded-[var(--r-sm)]"
+        className="group inline-flex flex-col items-center text-center px-1.5 py-1 cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand rounded-[var(--r-sm)]"
       >
         {inner}
       </button>
@@ -152,7 +155,7 @@ function InterlinearTokenColumn({ token }: { token: InterlinearToken }) {
   }
 
   return (
-    <div className="inline-flex flex-col items-center text-center min-w-[4.5rem] px-2 py-1">
+    <div className="inline-flex flex-col items-center text-center px-1.5 py-1">
       {inner}
     </div>
   );
@@ -208,7 +211,7 @@ export function InterlinearSentenceCard({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-start justify-center gap-x-6 sm:gap-x-10 gap-y-3 pt-1">
+      <div className="flex flex-wrap items-start justify-center gap-x-2 sm:gap-x-3.5 gap-y-2.5 pt-1">
         {activeExample.tokens.map((token, idx) => (
           <InterlinearTokenColumn key={`${token.jp}-${idx}`} token={token} />
         ))}
@@ -262,27 +265,29 @@ export function OrthographyContrastBlock({
           <span className="text-xs font-bold uppercase tracking-wider text-muted">
             {contrast.asSyllable.labelEs}
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <Jp className="text-2xl sm:text-3xl font-bold text-ink">
-              {contrast.asSyllable.wordJp}
-            </Jp>
-            <span className="font-mono text-xs sm:text-sm text-muted">
+          <div className="flex flex-col items-center gap-0.5">
+            <div className="flex items-center justify-center gap-1.5">
+              <Jp className="text-2xl sm:text-3xl font-bold text-ink leading-none">
+                {contrast.asSyllable.wordJp}
+              </Jp>
+              {syllableAudioId ? (
+                <button
+                  type="button"
+                  onPointerDown={() => clearPendingAutoplay()}
+                  onClick={() => playAudioAssetById(syllableAudioId)}
+                  className="p-1 text-brand hover:opacity-80 cursor-pointer"
+                  aria-label={`Escuchar ${contrast.asSyllable.wordJp}`}
+                >
+                  <Volume2 className="w-4 h-4" />
+                </button>
+              ) : null}
+            </div>
+            <div className="font-mono text-xs text-muted leading-tight">
               {contrast.asSyllable.reading}
-            </span>
-            <span className="text-sm font-bold text-ink">
-              = {contrast.asSyllable.meaningEs}
-            </span>
-            {syllableAudioId ? (
-              <button
-                type="button"
-                onPointerDown={() => clearPendingAutoplay()}
-                onClick={() => playAudioAssetById(syllableAudioId)}
-                className="p-1 text-brand hover:opacity-80 cursor-pointer"
-                aria-label={`Escuchar ${contrast.asSyllable.wordJp}`}
-              >
-                <Volume2 className="w-4 h-4" />
-              </button>
-            ) : null}
+            </div>
+            <div className="text-sm font-bold text-ink leading-snug">
+              {contrast.asSyllable.meaningEs}
+            </div>
           </div>
           <p className="text-xs text-muted leading-snug">
             {renderMixedJpText(contrast.asSyllable.noteEs)}
@@ -299,13 +304,13 @@ export function OrthographyContrastBlock({
             </span>
           </div>
 
-          <div className="flex flex-wrap items-baseline justify-center gap-2">
+          <div className="flex flex-wrap items-start justify-center gap-x-1.5 gap-y-1">
             {contrast.asConnector.tokens.map((tok, idx) => {
               const st = roleStyle(tok.role);
               return (
-                <span key={`${tok.jp}-${idx}`} className="inline-flex items-baseline gap-1">
-                  <Jp className={`text-2xl sm:text-3xl font-bold ${st.jp}`}>{tok.jp}</Jp>
-                  <span className="font-mono text-xs text-muted">{tok.reading}</span>
+                <span key={`${tok.jp}-${idx}`} className="inline-flex flex-col items-center text-center px-1">
+                  <Jp className={`text-2xl sm:text-3xl font-bold leading-none ${st.jp}`}>{tok.jp}</Jp>
+                  <span className="font-mono text-xs text-muted leading-tight mt-0.5">{tok.reading}</span>
                 </span>
               );
             })}
@@ -426,7 +431,7 @@ export function GrammarBridgeIntroView({
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-start justify-center gap-12 sm:gap-20 py-2">
+          <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-12 py-2">
             {data.disguises.map((d) => (
               <button
                 key={d.jp}

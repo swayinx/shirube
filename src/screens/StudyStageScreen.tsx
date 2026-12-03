@@ -41,9 +41,13 @@ import {
 } from '../learning/study-event-log';
 import {
   clearPendingAutoplay,
+  getLastAudioDebug,
   playUnifiedItemAudio,
-  stopAnyActiveAudio
+  stopAnyActiveAudio,
+  subscribeAudioDebug,
+  type AudioDebugSnapshot
 } from '../audio';
+import { isLocalDevPreviewEnabled } from '../learning/dev-preview';
 import Jp from '../ui/Jp';
 import {
   GrammarBridgeIntroView,
@@ -52,6 +56,31 @@ import {
   SyntaxFormulaStrip
 } from '../ui/GrammarBreakdown';
 import { renderMixedJpText } from './TodayScreen';
+import PitchContourSvg, { type PitchSource } from '../ui/PitchContourSvg';
+
+type ProsodyEntry = {
+  moras: string[];
+  accentKernel: number;
+  devoicedIndices?: number[];
+  source?: PitchSource;
+};
+
+let prosodyEntriesCache: Record<string, ProsodyEntry> | null = null;
+let prosodyEntriesPromise: Promise<Record<string, ProsodyEntry>> | null = null;
+
+function loadProsodyEntries(): Promise<Record<string, ProsodyEntry>> {
+  if (prosodyEntriesCache) return Promise.resolve(prosodyEntriesCache);
+  if (!prosodyEntriesPromise) {
+    prosodyEntriesPromise = fetch('/audio/prosody-index.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { entries?: Record<string, ProsodyEntry> } | null) => {
+        prosodyEntriesCache = data?.entries ?? {};
+        return prosodyEntriesCache;
+      })
+      .catch(() => ({}));
+  }
+  return prosodyEntriesPromise;
+}
 
 const ManualWritingCanvas = lazy(() => import('../ui/ManualWritingCanvas'));
 const SpeechPracticeBox = lazy(() => import('../ui/SpeechPracticeBox'));
@@ -154,6 +183,27 @@ export default function StudyStageScreen({
   ) => void;
   onExit: () => void;
 }) {
+  const [prosodyEntries, setProsodyEntries] = useState<Record<string, ProsodyEntry>>(
+    () => prosodyEntriesCache ?? {}
+  );
+  const [devAudioDebug, setDevAudioDebug] = useState<AudioDebugSnapshot | null>(() =>
+    isLocalDevPreviewEnabled() ? getLastAudioDebug() : null
+  );
+
+  useEffect(() => {
+    if (!isLocalDevPreviewEnabled()) return;
+    return subscribeAudioDebug((snap) => setDevAudioDebug(snap));
+  }, []);
+  useEffect(() => {
+    if (prosodyEntriesCache) return;
+    let active = true;
+    void loadProsodyEntries().then((entries) => {
+      if (active) setProsodyEntries(entries);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
   const [batchSeed, setBatchSeed] = useState(0);
   const [activeLesson, setActiveLesson] = useState<Lesson>(() => lesson);
   const [localExposedIds, setLocalExposedIds] = useState<Record<string, boolean>>(
@@ -322,10 +372,33 @@ export default function StudyStageScreen({
   }, []);
 
   const lastPlayedCardKeyRef = useRef<string | null>(null);
+  const [shadowingActive, setShadowingActive] = useState(false);
+  const shadowingTimerRef = useRef<number | null>(null);
+
+  function cancelShadowing() {
+    if (shadowingTimerRef.current !== null) {
+      window.clearTimeout(shadowingTimerRef.current);
+      shadowingTimerRef.current = null;
+    }
+    setShadowingActive(false);
+  }
+
+  function startShadowing(item: Item) {
+    cancelShadowing();
+    clearPendingAutoplay();
+    playUnifiedItemAudio(item, { force: true });
+    setShadowingActive(true);
+    shadowingTimerRef.current = window.setTimeout(() => {
+      shadowingTimerRef.current = null;
+      playUnifiedItemAudio(item, { force: true });
+      setShadowingActive(false);
+    }, 1300);
+  }
 
   // Al cambiar únicamente la identidad real de la ficha (cardInstanceKey), sincronizar máquina y audio
   useEffect(() => {
     if (batchFinished) return;
+    cancelShadowing();
     dispatchCard({
       type: 'SYNC_CARD',
       cardInstanceKey,
@@ -367,12 +440,14 @@ export default function StudyStageScreen({
   useEffect(() => {
     return () => {
       lastPlayedCardKeyRef.current = null;
+      cancelShadowing();
       stopAnyActiveAudio();
       clearPendingAutoplay();
     };
   }, []);
 
   function advanceToNextCard() {
+    cancelShadowing();
     stopAnyActiveAudio();
     clearPendingAutoplay();
     if (pendingAttemptUpdateRef.current) {
@@ -806,6 +881,7 @@ export default function StudyStageScreen({
   }
 
   function handleExitClick() {
+    cancelShadowing();
     stopAnyActiveAudio();
     clearPendingAutoplay();
     if (!batchFinishedRef.current) {
@@ -880,6 +956,15 @@ export default function StudyStageScreen({
               {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           ) : null}
+
+      {isLocalDevPreviewEnabled() && devAudioDebug ? (
+        <div
+          data-testid="dev-audio-debug"
+          className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
+        >
+          {JSON.stringify(devAudioDebug)}
+        </div>
+      ) : null}
         </header>
 
         <section
@@ -1048,6 +1133,15 @@ export default function StudyStageScreen({
               {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           ) : null}
+
+      {isLocalDevPreviewEnabled() && devAudioDebug ? (
+        <div
+          data-testid="dev-audio-debug"
+          className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
+        >
+          {JSON.stringify(devAudioDebug)}
+        </div>
+      ) : null}
         </header>
 
         {/* FILA 2 (minmax(0, 1fr)): TARJETA DE CONTRASTE AMPLIA Y CLARA */}
@@ -1216,6 +1310,15 @@ export default function StudyStageScreen({
               {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           ) : null}
+
+      {isLocalDevPreviewEnabled() && devAudioDebug ? (
+        <div
+          data-testid="dev-audio-debug"
+          className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
+        >
+          {JSON.stringify(devAudioDebug)}
+        </div>
+      ) : null}
         </header>
 
         <GrammarBridgeIntroView
@@ -1321,6 +1424,14 @@ export default function StudyStageScreen({
               : 'max-w-3xl mx-auto flex flex-col justify-center gap-4 pb-[5dvh] sm:pb-[7dvh] pt-2'
           }`}
         >
+          {isLocalDevPreviewEnabled() && devAudioDebug ? (
+            <div
+              data-testid="dev-audio-debug"
+              className="text-[10px] font-mono text-muted border border-line bg-paper px-2 py-0.5 rounded-[var(--r-sm)] break-all"
+            >
+              {JSON.stringify(devAudioDebug)}
+            </div>
+          ) : null}
           <section aria-label={grammarSchema ? `Nueva ${grammarSchema.badgeTypeEs}` : 'Nueva pieza'}>
             <article
               className={`ficha-papel w-full flex flex-col justify-between shadow-sm ${
@@ -1342,7 +1453,7 @@ export default function StudyStageScreen({
                   )}
 
                   {activeCard.waveLabelEs ? (
-                    <span className="px-2 py-0.5 text-[11px] font-medium text-muted bg-canvas border border-line rounded-[var(--r-sm)] shrink-0">
+                    <span className="px-1.5 py-0.5 text-[11px] font-medium text-muted shrink-0">
                       {activeCard.waveLabelEs}
                     </span>
                   ) : null}
@@ -1360,16 +1471,35 @@ export default function StudyStageScreen({
                   ) : null}
 
                   {!grammarSchema && canPlayItemAudio(activeCard.item) ? (
-                    <button
-                      type="button"
-                      onPointerDown={() => clearPendingAutoplay()}
-                      onClick={() => playUnifiedItemAudio(activeCard.item, { force: true })}
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-muted hover:text-ink cursor-pointer"
-                      aria-label="Escuchar pronunciación"
-                    >
-                      <Volume2 className="w-4 h-4 text-brand" />
-                      <span>Escuchar</span>
-                    </button>
+                    <div className="inline-flex items-center gap-2">
+                      <button
+                        type="button"
+                        onPointerDown={() => clearPendingAutoplay()}
+                        onClick={() => {
+                          cancelShadowing();
+                          playUnifiedItemAudio(activeCard.item, { force: true });
+                        }}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border border-line bg-canvas text-ink hover:border-brand rounded-[var(--r-sm)] cursor-pointer transition-colors"
+                        aria-label="Escuchar pronunciación"
+                      >
+                        <Volume2 className="w-3.5 h-3.5 text-brand" />
+                        <span>Escuchar</span>
+                      </button>
+                      <button
+                        type="button"
+                        onPointerDown={() => clearPendingAutoplay()}
+                        onClick={() => startShadowing(activeCard.item)}
+                        className={`inline-flex items-center px-2.5 py-1 text-xs border rounded-[var(--r-sm)] cursor-pointer transition-colors ${
+                          shadowingActive
+                            ? 'border-brand bg-canvas text-brand font-semibold'
+                            : 'border-line bg-canvas text-muted hover:text-ink hover:border-brand'
+                        }`}
+                        aria-label="Practicar repetición guiada en voz alta"
+                        aria-live="polite"
+                      >
+                        <span>{shadowingActive ? 'Repite en voz alta' : 'Shadowing'}</span>
+                      </button>
+                    </div>
                   ) : null}
                 </div>
               </div>
@@ -1422,6 +1552,22 @@ export default function StudyStageScreen({
                       <div className="font-mono text-xs sm:text-sm text-muted tracking-wider leading-tight">
                         {activeCard.item.romaji}
                       </div>
+
+                      {activeCard.item.audioAssetId &&
+                      prosodyEntries[activeCard.item.audioAssetId]?.moras?.length >= 2 ? (
+                        <div className="pt-1 flex justify-center">
+                          <PitchContourSvg
+                            moras={prosodyEntries[activeCard.item.audioAssetId].moras}
+                            accentKernel={
+                              prosodyEntries[activeCard.item.audioAssetId].accentKernel
+                            }
+                            devoicedIndices={
+                              prosodyEntries[activeCard.item.audioAssetId].devoicedIndices
+                            }
+                            source={prosodyEntries[activeCard.item.audioAssetId].source}
+                          />
+                        </div>
+                      ) : null}
                     </div>
                   )}
 
@@ -1553,7 +1699,8 @@ export default function StudyStageScreen({
               Entendido
             </button>
             <span className="text-xs sm:text-sm text-muted">
-              Observa y escucha · Pulsa Enter cuando estés listo
+              Observa y escucha
+              <span className="hidden sm:inline"> · Pulsa Enter cuando estés listo</span>
             </span>
           </footer>
         </div>
@@ -1848,6 +1995,18 @@ export default function StudyStageScreen({
             <ManualWritingCanvas
               targetText={activeCard.item.jp}
               strokeHint={activeCard.item.strokeHint}
+              onSelfChecked={(outcome) => {
+                if (outcome === 'ok') {
+                  onRecordExposureEvent({
+                    kind: 'exposure',
+                    itemId: activeCard.item.id,
+                    pieceType: classifyPieceType(activeCard.item),
+                    lessonId: activeCard.lessonId,
+                    phase: 'teaching',
+                    versionPolitica: CURRENT_POLICY_VERSION
+                  });
+                }
+              }}
             />
           </Suspense>
         ) : (

@@ -1881,7 +1881,7 @@ export function buildFormulaForItem(itemId: string): FormulaicCardSpec | null {
       terms: [
         {
           jp: it.jp,
-          sub: `sonido /${it.romaji}/`,
+          sub: `sonido ${it.romaji}`,
           meaning: itemId === 'a' ? 'cruz superior + lazo sin punto' : 'lazo continuo + punto lateral',
           accent: true
         }

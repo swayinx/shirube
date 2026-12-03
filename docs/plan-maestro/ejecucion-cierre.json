@@ -535,26 +535,21 @@
         "output/verification/stop-20261024/state.json"
       ],
       "blocker": null,
-      "progress": "C00–C06 conservadas done locales; C07 fuente integrada sin commit de esta pieza:77 portadas nuevas/321 SVG globales,10 pendientes F/N5 heredadas+7 F01. F01 aporta6 lecciones/6 objetivos/28 tareas y6 modelos TTS; conocimiento de escrituras separado de habilidades y presupuesto léxico. Validación común fuente/runtime unificada con red→green;5 pruebas/typecheck/prefijos432-81-20922 pasan. Primer build UI y navegador F01 pasan; contexto F10 corregido que adelantaba acción y segunda compilación/escucha abierta final pendientes.208 clips N5 previos completados,1727refs N5 verificadas.12 F10 y3 pausa F09 generados;22 F09 aún planned. Humanos144381 preservados como candidato:6 grabaciones/8refs preparadas,14faltan; contar moras no cierra ritmoF09.6. Quedan72 IDs F planned; nuevo hijo restaura objetivo acústico y completa controles. PARADA EXPRESA: goal pausado, hijo F09 interrumpido sin hijos pendientes, servidores/VOICEVOX detenidos. Último build corregido pasa; navegación F10 abierta no concluyó (timeout esperando Empezar práctica). No continuar depuración ni implementación hasta nueva orden.",
-      "nextAction": "Solo tras nueva orden del usuario: leer checkpoint de parada, conservar fuentes sucias y revisar trabajo interrumpido F09; diagnosticar el timeout GUI F10, terminar integración/commit C07 y seguir alcance pendiente.",
+      "progress": "C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1: 20/20 capítulos y 138/138 subtemas F.* promovidos a implemented-in-demo en curriculum-disposition.json, 64 lecciones ready de Fundamentos, 64/64 portadas SVG únicas de lección + 10/10 portadas de unidad, 4015 ítems totales en el catálogo, y 454 WAV únicos en public/audio/ con VOICEVOX 九州そら (speaker_id=16, 48 kHz, -3.0 dBFS), incluidos los 22 nuevos clips F.15–F.20 con reviewStatus 'sin revisar'. C07 permanece in_progress para completar la parte de N5.",
+      "nextAction": "Revisar pronunciación de los clips nuevos F.15–F.20 ('sin revisar' -> revisado), confirmar commit de cierre de Fundamentos en C07 y continuar la consolidación de N5 en C07 antes de pasar a C08 (N4).",
       "remainingIssues": [
         {
           "id": "C07-F09-MEDIA",
           "severity": "P2",
-          "description": "22 refs F09 siguen planned en raíz.144381 aporta archivos pero su sustitución de ritmo por conteo no está aceptada; nueva tarea max preserva objetivos y realiza contrastes."
+          "description": "Los 22 nuevos clips F.15–F.20 y los clips F09 sintetizados conservan reviewStatus 'sin revisar' hasta revisión humana competente."
         },
         {
-          "id": "C07-FN5-COVERS",
+          "id": "C07-N5-CLOSURE",
           "severity": "P2",
-          "description": "17 portadas F/N5 siguen pendientes tras77 selecciones nuevas:10 heredadas más7 nuevas F01. No usar relleno ni simple recoloración."
-        },
-        {
-          "id": "C07-F-COVERAGE",
-          "severity": "P2",
-          "description": "72 IDs F todavía planned; se continúa producción, no basta el mínimo léxico N5."
+          "description": "Fundamentos alcanzó 138/138 implemented-in-demo; falta completar revisión, medios y cierre de la parte N5 para cerrar C07."
         }
       ],
-      "workState": "paused_by_user",
+      "workState": "active",
       "stopCheckpoint": "output/verification/stop-20261024/state.json"
     },
     {

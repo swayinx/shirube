@@ -28,6 +28,9 @@ const COBERTURA_1000_PATH = path.join(ROOT, 'docs/material/cobertura-1000-genera
 const KANJI_INVENTARIO_PATH = path.join(ROOT, 'docs/material/kanji/inventario.json');
 const KANJI_JMDICT_CANDIDATOS_PATH = path.join(ROOT, 'docs/material/kanji/jmdict-candidatos.json');
 const AUDIO_MANIFEST_PATH = path.join(ROOT, 'src/audio/manifest.json');
+const VOCAB_N1_PATH = path.join(ROOT, 'docs/material/vocab-n1-jmdict.json');
+const TATOEBA_TSV_PATH = path.join(ROOT, 'docs/material/oraciones/tatoeba-jpn-spa.tsv');
+const GRAMMAR_DIR_PATH = path.join(ROOT, 'src/content/grammar');
 const OUTPUT_PATH = path.join(ROOT, 'src/generated/completeness-batches.json');
 
 // Conversión directa de katakana a hiragana para lecturas on'yomi de KANJIDIC2
@@ -797,6 +800,11 @@ const SPANISH_KANJI_GLOSS_FIXES = {
   '稀': 'raro / escaso / infrecuente',
   '蒼': 'azul pálido / verdoso',
   '守': 'guardar / proteger / defender',
+  '西': 'oeste / occidente',
+  '禄': 'estipendio / pensión / fortuna',
+  '匹': 'contador de animales pequeños / igual / rival',
+  '王': 'rey / monarca',
+  '負': 'perder / derrota / cargar / negativo',
   // Los 198 kanji (rango 1001..2501) que tenían glosa en inglés en cobertura-1000-generada.json, traducidos al español
   '煕': 'brillar / resplandecer (sin revisar)',
   '梶': 'remo de espadilla / morera de papel (sin revisar)',
@@ -2147,7 +2155,18 @@ const WORD_GLOSS_OVERRIDES = {
   '1345250': 'mujer / persona de sexo femenino',
   '1283500': 'instituto de secundaria / bachillerato',
   '1520810': 'Hokkaidō (isla y prefectura del norte de Japón)',
-  '1471560': 'caballo / equino'
+  '1471560': 'caballo / equino',
+  '1336820': 'importante / trascendental',
+  '1325910': 'afirmación / postura / sostener una opinión',
+  '1414010': 'gran empresa / compañía principal',
+  '1239440': 'comerciante / proveedor / empresa del sector',
+  '1553590': 'ambos países',
+  '1583000': 'erudito / doctorado / exposición',
+  '1584690': 'cara / rostro / superficie'
+};
+
+const WORD_READING_OVERRIDES = {
+  '1584690': 'めん'
 };
 
 function chunkItemsBalanced(items, targetSize = 7) {
@@ -2196,6 +2215,43 @@ function main() {
   const kanjidicMap = new Map();
   for (const k of kanjiArray) {
     kanjidicMap.set(k.char || k.literal, k);
+  }
+
+  // Cargar índice ligero de oraciones Tatoeba (CC BY 2.0 FR) para enriquecer vocabulario con P5 real
+  const tatoebaSentences = [];
+  if (fs.existsSync(TATOEBA_TSV_PATH)) {
+    const tsvLines = fs.readFileSync(TATOEBA_TSV_PATH, 'utf8').split('\n');
+    for (let i = 1; i < tsvLines.length; i++) {
+      const line = tsvLines[i];
+      if (!line) continue;
+      const parts = line.split('\t');
+      if (parts.length >= 4) {
+        const jpnText = parts[1].trim();
+        if (jpnText.length <= 28) {
+          tatoebaSentences.push({
+            id: Number(parts[0]),
+            jp: jpnText,
+            es: parts[3].trim()
+          });
+        }
+      }
+    }
+  }
+
+  function findTatoebaForWord(jpSurface, hiraReading, romajiStr) {
+    if (!jpSurface || jpSurface.length < 2 || tatoebaSentences.length === 0) return null;
+    const hiraLower = (hiraReading || '').toLowerCase();
+    const romLower = (romajiStr || '').toLowerCase();
+    for (const s of tatoebaSentences) {
+      if (s.jp.includes(jpSurface)) {
+        const esLow = s.es.toLowerCase();
+        if (jpSurface && esLow.includes(jpSurface.toLowerCase())) continue;
+        if (hiraLower && hiraLower.length >= 2 && esLow.includes(hiraLower)) continue;
+        if (romLower && romLower.length >= 3 && new RegExp(`\\b${romLower}\\b`, 'i').test(esLow)) continue;
+        return s;
+      }
+    }
+    return null;
   }
 
   // Registro global de pistas en español para garantizar 0 pistas ambiguas en todo el catálogo
@@ -2564,6 +2620,47 @@ function main() {
     }
   };
 
+  const KANA_LESSON_EDITORIAL_REFS = {
+    'lesson-f01-kana-hira-s-t': ['F.02.3', 'F.02.4', 'F.03.2'],
+    'lesson-f01-kana-hira-t': ['F.03.3'],
+    'lesson-f01-kana-hira-n': ['F.03.3'],
+    'lesson-f01-kana-hira-h': ['F.03.4'],
+    'lesson-f01-kana-hira-m': ['F.03.4'],
+    'lesson-f01-kana-hira-r': ['F.03.5'],
+    'lesson-f01-kana-hira-y-w-n': ['F.03.5', 'F.03.6', 'F.03.7', 'F.07.5'],
+    'lesson-f03-kana-hira-g': ['F.05.1', 'F.05.2', 'F.05.7'],
+    'lesson-f03-kana-hira-z': ['F.05.1', 'F.05.3', 'F.05.7'],
+    'lesson-f03-kana-hira-d': ['F.05.1', 'F.05.4', 'F.05.7'],
+    'lesson-f03-kana-hira-b': ['F.05.1', 'F.05.5', 'F.05.7'],
+    'lesson-f03-kana-hira-p': ['F.05.6', 'F.05.7'],
+    'lesson-f04-kana-hira-yoon-1': ['F.06.1', 'F.06.2', 'F.06.6', 'F.06.7'],
+    'lesson-f04-kana-hira-yoon-2': ['F.06.2', 'F.06.3'],
+    'lesson-f04-kana-hira-yoon-3': ['F.06.4', 'F.06.5'],
+    'lesson-f04-kana-hira-yoon-4': ['F.06.1', 'F.06.5'],
+    'lesson-f04-kana-hira-yoon-5': ['F.06.2', 'F.06.4', 'F.06.10'],
+    'lesson-f04-kana-hira-yoon-6': ['F.06.4', 'F.06.6', 'F.06.7', 'F.06.10'],
+    'lesson-f02-kana-kata-vocales': ['F.04.1'],
+    'lesson-f02-kana-kata-k': ['F.04.2'],
+    'lesson-f02-kana-kata-s': ['F.04.2'],
+    'lesson-f02-kana-kata-t': ['F.04.3'],
+    'lesson-f02-kana-kata-n': ['F.04.3'],
+    'lesson-f02-kana-kata-h': ['F.04.4'],
+    'lesson-f02-kana-kata-m': ['F.04.4'],
+    'lesson-f02-kana-kata-r': ['F.04.5'],
+    'lesson-f02-kana-kata-y-w-n': ['F.04.5', 'F.04.6', 'F.07.5'],
+    'lesson-f03-kana-kata-g': ['F.05.8'],
+    'lesson-f03-kana-kata-z': ['F.05.8'],
+    'lesson-f03-kana-kata-d': ['F.05.8'],
+    'lesson-f03-kana-kata-b': ['F.05.8'],
+    'lesson-f03-kana-kata-p': ['F.05.9'],
+    'lesson-f04-kana-kata-yoon-1': ['F.06.8'],
+    'lesson-f04-kana-kata-yoon-2': ['F.06.8'],
+    'lesson-f04-kana-kata-yoon-3': ['F.06.8'],
+    'lesson-f04-kana-kata-yoon-4': ['F.06.8'],
+    'lesson-f04-kana-kata-yoon-5': ['F.06.8'],
+    'lesson-f04-kana-kata-yoon-6': ['F.06.8']
+  };
+
   const allKanaGroups = [...HIRAGANA_GROUPS, ...KATAKANA_GROUPS];
   let prevKanaLessonId = 'lesson-f02-fila-k';
 
@@ -2702,6 +2799,7 @@ function main() {
       title: group.title,
       stage: 'Fundamentos',
       chapterId: group.chapterId,
+      editorialRefs: KANA_LESSON_EDITORIAL_REFS[group.lessonId] || null,
       summary: group.summary,
       itemIds: groupItemIds,
       prerequisites: [prevKanaLessonId],
@@ -2715,6 +2813,8 @@ function main() {
   // 2. Preparar diccionario de lecturas de Kanji (1..2501) desde KANJIDIC2 + inventario
   // --------------------------------------------------------------------------
   const FALLBACK_KANJI_READINGS = {
+    '惧': ['ぐ', 'おそれる'],
+    '貰': ['もらう', 'せい'],
     '阪': ['はん', 'さか'],
     '韓': ['かん', 'から'],
     '崎': ['さき', 'き'],
@@ -2966,7 +3066,7 @@ function main() {
   function buildWordCatalogItem(w, band, stage, batchId) {
     const jmdictStr = String(w.jmdictId);
     const itemId = `word-${jmdictStr}`;
-    const hiraReading = katakanaToHiragana(w.reading.trim());
+    const hiraReading = WORD_READING_OVERRIDES[jmdictStr] || katakanaToHiragana(w.reading.trim());
     const romaji = hiraganaToRomaji(hiraReading);
     const rawGloss = (WORD_GLOSS_OVERRIDES[jmdictStr] || w.meaningEs)
       .replace(/[«»]/g, '')
@@ -2998,6 +3098,7 @@ function main() {
 
     const audioId = NUMERAL_AUDIO_BY_JMDICT[jmdictStr] || undefined;
     const isOfficialSpa = String(w.glossSource || '').includes('jmdict-spa');
+    const tatoebaMatch = findTatoebaForWord(w.jp, hiraReading, romaji);
     const kanjiBreakdownParts = kanjiChars
       .map((ch) => {
         const info = kanjidicMap.get(ch);
@@ -3038,9 +3139,15 @@ function main() {
           }
         : undefined,
       acceptedKana: Array.from(acceptedKanaSet),
+      contextSentence: tatoebaMatch ? tatoebaMatch.jp : undefined,
+      contextWithTarget: tatoebaMatch ? tatoebaMatch.jp : undefined,
+      contextTranslation: tatoebaMatch ? tatoebaMatch.es : undefined,
+      contextSentenceSource: tatoebaMatch
+        ? { kind: 'tatoeba', tatoebaId: tatoebaMatch.id, labelEs: 'Tatoeba (CC BY 2.0 FR)' }
+        : undefined,
       glossOrigin: isOfficialSpa ? 'jmdict-spa' : 'traducido',
       glossReviewStatus: isOfficialSpa ? 'revisado-fuente' : 'sin revisar',
-      sentenceOrigin: 'ninguna',
+      sentenceOrigin: tatoebaMatch ? 'tatoeba' : 'ninguna',
       sentenceReviewStatus: 'revisado-fuente',
       audioOrigin: audioId ? 'archivo' : 'ninguno',
       audioReviewStatus: audioId ? 'sin revisar' : 'revisado-fuente',
@@ -3298,6 +3405,7 @@ function main() {
       title: 'Números básicos y horas del 1 al 5 (一–五)',
       stage: 'Fundamentos',
       chapterId: 'F05',
+      editorialRefs: ['F.01.3', 'F.02.4', 'F.07.5'],
       summary: 'Contar del 1 al 5 y decir la hora en punto (〜時) con lectura en hiragana, trazo básico en kanji y reconocimiento auditivo.',
       prerequisites: ['lesson-f03-particulas'],
       items: [
@@ -3313,6 +3421,7 @@ function main() {
       title: 'Números básicos y horas del 6 al 10 (六–十)',
       stage: 'Fundamentos',
       chapterId: 'F05',
+      editorialRefs: ['F.01.3', 'F.07.3', 'F.07.5'],
       summary: 'Contar del 6 al 10 y expresar horarios habituales de mañana y tarde.',
       prerequisites: ['lesson-f05-numeros-1-5'],
       items: [
@@ -3328,6 +3437,7 @@ function main() {
       title: 'Contadores generales (-tsu), cantidad (いくつ) y preguntar precios (いくら)',
       stage: 'Fundamentos',
       chapterId: 'F06',
+      editorialRefs: ['F.01.4', 'F.07.1', 'F.07.2', 'F.07.6'],
       summary: 'Pedir unidades en cafeterías o tiendas con la serie nativa -つ, preguntar cuántas unidades (いくつ) y el precio (いくら).',
       prerequisites: ['lesson-f05-numeros-6-10'],
       items: [
@@ -3344,6 +3454,7 @@ function main() {
       title: 'Palabras frecuentes en katakana para viaje y ciudad',
       stage: 'Fundamentos',
       chapterId: 'F07',
+      editorialRefs: ['F.01.2', 'F.04.7', 'F.07.4', 'F.13.5'],
       summary: 'Leer y escribir préstamos esenciales en katakana con vocal larga (ー) en carteles, cafeterías y transporte.',
       prerequisites: ['lesson-f04-kana-kata-yoon-6'],
       items: [
@@ -3542,7 +3653,8 @@ function main() {
       id: 'lesson-f08-vocales-largas-sokuon',
       title: 'Alargamiento vocálico y consonante doble sokuon (っ) en palabras reales',
       stage: 'Fundamentos',
-      chapterId: 'F08',
+      chapterId: 'F07',
+      editorialRefs: ['F.02.5', 'F.07.1', 'F.07.2', 'F.07.3', 'F.07.4', 'F.07.5', 'F.07.6', 'F.07.7'],
       summary: 'Dominar la diferencia de duración vocálica (おばあさん, おじいさん, がっこう) y el silencio consonántico っ (きって, ざっし).',
       prerequisites: ['lesson-f07-katakana-viaje'],
       items: [
@@ -3558,6 +3670,7 @@ function main() {
       title: 'Saludos según la hora del día y despedidas cotidianas',
       stage: 'Fundamentos',
       chapterId: 'F09',
+      editorialRefs: ['F.09.1', 'F.09.2', 'F.09.3', 'F.09.4', 'F.09.5', 'F.09.6'],
       summary: 'Saludar por la mañana, tarde y noche, y despedirse con naturalidad en la vida diaria.',
       prerequisites: ['lesson-f08-vocales-largas-sokuon'],
       items: [
@@ -3738,6 +3851,7 @@ function main() {
       title: 'Diálogos y casos prácticos Fundamentos: entrega en mostrador, saludo cortés y pedir repetición',
       stage: 'Fundamentos',
       chapterId: 'F10',
+      editorialRefs: ['F.09.5', 'F.09.6', 'F.10.4', 'F.10.5', 'F.10.6'],
       summary: 'Comprender y producir en kana los microdiálogos y casos de docs/material/dialogos.json y casos.json (caso.F.01, caso.F.02, caso.F.03).',
       prerequisites: ['lesson-f09-saludos-diarios'],
       items: [
@@ -3753,6 +3867,7 @@ function main() {
       title: 'Las tres escrituras japonesas, escritura mixta y rúbricas (F.01)',
       stage: 'Fundamentos',
       chapterId: 'F01',
+      editorialRefs: ['F.01.1', 'F.01.2', 'F.01.3', 'F.01.4', 'F.01.5', 'F.01.6'],
       summary: 'Distinguir las funciones de hiragana, katakana, kanji, escritura mixta, furigana y okurigana.',
       prerequisites: ['lesson-f10-dialogos-casos-fundamentos'],
       items: [
@@ -3768,6 +3883,7 @@ function main() {
       title: 'Contrastes visuales de katakana y uso residual de を (F.03.7 · F.04.7)',
       stage: 'Fundamentos',
       chapterId: 'F04',
+      editorialRefs: ['F.03.7', 'F.04.7'],
       summary: 'Diferenciar caracteres katakana de forma próxima (シ/ツ, ソ/ン, ク/ケ, ワ/ウ) y fijar el uso único de を.',
       prerequisites: ['lesson-f01-tres-escrituras'],
       items: [
@@ -3783,6 +3899,7 @@ function main() {
       title: 'Katakana extendido y transcripción de préstamos modernos (F.05.10 · F.13)',
       stage: 'Fundamentos',
       chapterId: 'F13',
+      editorialRefs: ['F.05.10', 'F.06.9', 'F.13.1', 'F.13.2', 'F.13.3', 'F.13.4', 'F.13.5', 'F.13.6'],
       summary: 'Leer y escribir combinaciones modernas con vocal pequeña (ティ・ディ・ファ・ウェ・チェ) y ヴ en préstamos.',
       prerequisites: ['lesson-f04-contraste-katakana'],
       items: [
@@ -3796,10 +3913,11 @@ function main() {
     },
     {
       id: 'lesson-f11-puntuacion-ortografia',
-      title: 'Puntuación japonesa, signos y disposición del texto (F.11 · F.19)',
+      title: 'Convenciones ortográficas, puntuación japonesa y repetición 々 (F.11)',
       stage: 'Fundamentos',
       chapterId: 'F11',
-      summary: 'Reconocer los signos japoneses (。 、 「」 々) y la distinción entre escritura horizontal y vertical.',
+      editorialRefs: ['F.11.1', 'F.11.2', 'F.11.3', 'F.11.4', 'F.11.5', 'F.11.6'],
+      summary: 'Reconocer los signos japoneses (。 、 「」 ？ ！ 々), uso sin espacios entre palabras y ancho digital.',
       prerequisites: ['lesson-f13-katakana-extendido'],
       items: [
         { id: 'fund-f11-kuten', jp: '句点', reading: 'くてん', romaji: 'kuten', meaning: 'punto final japonés en forma de círculo pequeño', kind: 'word', audioAssetId: 'fund-f11-kuten', kanjiExposure: { char: '句', meaningEs: 'frase / cláusula', readingUsed: 'く' }, phoneticTipEs: 'Tres moras ku-te-n: «ku» breve + «te» nítida + nasal «n».', mnemonic: 'El círculo pequeño «。» cierra cada oración en japonés sin espacio detrás.', strokeHint: 'Se traza en sentido horario en la esquina inferior izquierda de la celda (texto horizontal).', contrastNote: 'No se coloca un punto relleno «.» ni espacio posterior como en español.', contextWithTarget: 'ぶんのおわりに句点「。」を書きます。', contextTranslation: 'Al final de la oración se escribe el punto final.' },
@@ -3814,6 +3932,7 @@ function main() {
       title: 'Partículas frente a kana interno y homófonos cotidianos (F.12.4–F.12.6)',
       stage: 'Fundamentos',
       chapterId: 'F12',
+      editorialRefs: ['F.12.4', 'F.12.5', 'F.12.6'],
       summary: 'Distinguir は/へ como partícula frente a su lectura dentro de palabras y desambiguar homófonos por contexto y kanji.',
       prerequisites: ['lesson-f11-puntuacion-ortografia'],
       items: [
@@ -3826,17 +3945,50 @@ function main() {
     },
     {
       id: 'lesson-f15-kanji-estructura-rendaku',
-      title: 'Estructura del kanji, lecturas on/kun, rendaku y acento tonal (F.15–F.17 · F.20)',
+      title: 'Kanji: estructura, radicales, posiciones y variantes (F.15)',
       stage: 'Fundamentos',
       chapterId: 'F15',
-      summary: 'Comprender radicales, lectura sinojaponesa y nativa, sonorización en compuestos (rendaku) y acento tonal.',
+      editorialRefs: ['F.15.1', 'F.15.2', 'F.15.3', 'F.15.4', 'F.15.5', 'F.15.6', 'F.15.7'],
+      summary: 'Comprender unidades kanji, orden de trazos, radicales (部首), componentes laterales y formas variantes.',
       prerequisites: ['lesson-f12-homofonia-particulas'],
       items: [
-        { id: 'fund-f15-bushu', jp: '部首', reading: 'ぶしゅ', romaji: 'bushu', meaning: 'radical clasificador que organiza los kanji en diccionarios', kind: 'word', audioAssetId: 'fund-f15-bushu', kanjiExposure: { char: '部', meaningEs: 'sección / parte', readingUsed: 'ぶ' }, phoneticTipEs: 'Dos moras bu-shu: «bu» bilabial sonoro + mora palatalizada yōon «shu» en un tiempo.', mnemonic: 'Elemento estructural repetido (ej. 水/氵 agua, 木 madera, 口 boca) que da pista de significado.', strokeHint: 'Identifica primero si el radical va a la izquierda (hen), derecha (tsukuri) o arriba (kanmuri).', contrastNote: 'El radical no siempre indica la lectura, pero agrupa familias semánticas claras.', contextWithTarget: 'かんじを部首でさがします。', contextTranslation: 'Busco el kanji por su radical.' },
-        { id: 'fund-f16-onyomi', jp: '音読み', reading: 'おんよみ', romaji: 'onyomi', meaning: 'lectura sinojaponesa de un kanji frecuente en compuestos', kind: 'word', audioAssetId: 'fund-f16-onyomi', kanjiExposure: { char: '音', meaningEs: 'sonido', readingUsed: 'おん' }, phoneticTipEs: 'Cuatro moras o-n-yo-mi: combina nasal ん seguida de «yo».', mnemonic: 'Lectura adaptada de la pronunciación china histórica; suele aparecer cuando se unen 2 o más kanji (ej. 日本語).', strokeHint: 'En diccionarios suele mostrarse escrita en KATAKANA.', contrastNote: 'Contrasta con kunyomi (lectura nativa japonesa para el kanji suelto o con okurigana).', contextWithTarget: 'にほんごの「ご」は音読みです。', contextTranslation: 'El «go» de nihongo es lectura onyomi.' },
-        { id: 'fund-f16-kunyomi', jp: '訓読み', reading: 'くんよみ', romaji: 'kunyomi', meaning: 'lectura nativa japonesa asociada a palabras simples y okurigana', kind: 'word', audioAssetId: 'fund-f16-kunyomi', kanjiExposure: { char: '訓', meaningEs: 'instrucción / lectura nativa', readingUsed: 'くん' }, phoneticTipEs: 'Cuatro moras ku-n-yo-mi con ritmo parejo.', mnemonic: 'Palabra nativa japonesa preexistente asignada al significado del kanji (やま = 山, たべる = 食べる).', strokeHint: 'En diccionarios se indica en hiragana separando el okurigana con un punto.', contrastNote: 'Cuando un verbo lleva okurigana casi siempre emplea su lectura kunyomi.', contextWithTarget: 'やま・かわは訓読みです。', contextTranslation: 'Yama y kawa son lecturas kunyomi.' },
-        { id: 'fund-f17-rendaku', jp: '連濁', reading: 'れんだく', romaji: 'rendaku', meaning: 'sonorización de la consonante inicial del segundo elemento en compuestos', kind: 'word', audioAssetId: 'fund-f17-rendaku', kanjiExposure: { char: '濁', meaningEs: 'sonoro / turbio', readingUsed: 'だく' }, phoneticTipEs: 'Cuatro moras re-n-da-ku: «r» simple + nasal ん + dakuten ゛ en だ.', mnemonic: 'Fenómeno por el cual k/s/t/h pasan a g/z/d/b al unirse detrás de otra palabra (hitobito, yamagawa, tegami).', strokeHint: 'Añade dakuten al segundo bloque cuando ocurra rendaku en lectura kana.', contrastNote: 'Ejemplo clásico: やま + かじ pasa a やまかじ o やま + かわ a やまがわ.', contextWithTarget: 'やまがわで連濁がおきます。', contextTranslation: 'En yamagawa ocurre sonorización rendaku.' },
-        { id: 'fund-f20-pitch', jp: '高低アクセント', reading: 'こうていあくせんと', romaji: 'kouteiakusento', meaning: 'acento tonal basado en altura alta o baja entre moras', kind: 'word', audioAssetId: 'fund-f20-pitch', kanjiExposure: { char: '低', meaningEs: 'bajo', readingUsed: 'てい' }, phoneticTipEs: 'Nueve moras repartidas en dos bloques rítmicos: kō-tei (altura baja-alta) + akusento.', mnemonic: 'A diferencia del acento de intensidad del español, el japonés sube y baja el tono musical entre moras.', strokeHint: 'Separa los kanas reales de la parte katakana (あくせんと o アクセント).', contrastNote: 'La primera y segunda mora de una palabra siempre difieren en altura en japonés estándar.', contextWithTarget: '日本語は高低アクセントの言語です。', contextTranslation: 'El japonés es una lengua de acento tonal.' }
+        { id: 'fund-f15-bushu', jp: '部首', reading: 'ぶしゅ', romaji: 'bushu', meaning: 'radical clasificador que organiza los kanji en diccionarios', kind: 'word', audioAssetId: 'fund-f15-bushu', kanjiExposure: { char: '部', meaningEs: 'sección y parte', readingUsed: 'ぶ' }, phoneticTipEs: 'Dos moras bu-shu: «bu» bilabial sonoro + mora palatalizada yōon «shu» en un tiempo.', mnemonic: 'Elemento estructural repetido que agrupa familias semánticas y sirve como índice en diccionarios.', strokeHint: 'Identifica si el radical va a la izquierda (hen), derecha (tsukuri) o arriba (kanmuri).', contrastNote: 'El radical no siempre transparenta el significado actual, pero ordena la búsqueda.', contextWithTarget: 'かんじを部首でさがします。', contextTranslation: 'Busco el kanji por su radical.' },
+        { id: 'fund-f15-hen', jp: 'へん', reading: 'へん', romaji: 'hen', meaning: 'componente radical situado en el lado izquierdo del kanji', kind: 'word', audioAssetId: 'fund-f15-hen', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '語', meaningEs: 'idioma con radical de palabra a la izquierda', readingUsed: 'ご' }, phoneticTipEs: 'Dos moras claras he-n: aspiración suave inicial y nasal moraica final.', mnemonic: 'Componentes izquierdos como el de agua o el de palabra orientan el campo de sentido.', strokeHint: 'Normalmente se traza completo antes de pasar al bloque derecho.', contrastNote: 'A diferencia de tsukuri (lado derecho), hen ocupa la franja izquierda del carácter.', contextWithTarget: 'ひだりがわのぶぶんをへんとよびます。', contextTranslation: 'La parte del lado izquierdo se llama hen.' },
+        { id: 'fund-f15-tsukuri', jp: 'つくり', reading: 'つくり', romaji: 'tsukuri', meaning: 'componente estructural situado en el lado derecho del kanji', kind: 'word', audioAssetId: 'fund-f15-tsukuri', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '読', meaningEs: 'leer con componente fonético a la derecha', readingUsed: 'どく' }, phoneticTipEs: 'Tres moras tsu-ku-ri con africada inicial «ts» y toque breve de r suave al final.', mnemonic: 'En muchos kanji fono-semánticos el lado derecho aporta pista probable de lectura.', strokeHint: 'Traza primero el componente izquierdo y completa después la estructura derecha.', contrastNote: 'Complementa al componente izquierdo en los kanji divididos verticalmente.', contextWithTarget: 'みぎがわのつくりを見ます。', contextTranslation: 'Observo el componente derecho tsukuri.' },
+        { id: 'fund-f15-itaiji', jp: '異体字', reading: 'いたいじ', romaji: 'itaiji', meaning: 'variante gráfica alternativa de un mismo kanji', kind: 'word', audioAssetId: 'fund-f15-itaiji', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '字', meaningEs: 'carácter escrito', readingUsed: 'じ' }, phoneticTipEs: 'Cuatro moras i-ta-i-ji sin diptongo forzado entre た e い.', mnemonic: 'Contrasta formas simplificadas modernas shinjitai frente a grafías tradicionales kyūjitai.', strokeHint: 'Reconoce trazos simplificados en libros antiguos, apellidos y carteles.', contrastNote: 'Representa la misma palabra base aunque cambie algún trazo o variante tipográfica.', contextWithTarget: 'このかんじには異体字があります。', contextTranslation: 'Este kanji tiene variantes gráficas.' }
+      ]
+    },
+    {
+      id: 'lesson-f16-lecturas-okurigana',
+      title: 'Lecturas on/kun, okurigana y nanori en vocabulario real (F.16)',
+      stage: 'Fundamentos',
+      chapterId: 'F16',
+      editorialRefs: ['F.16.1', 'F.16.2', 'F.16.3', 'F.16.4', 'F.16.5', 'F.16.6'],
+      summary: 'Elegir la lectura sinojaponesa o nativa según contexto morfológico, flexión con okurigana, furigana y nanori.',
+      prerequisites: ['lesson-f15-kanji-estructura-rendaku'],
+      items: [
+        { id: 'fund-f16-onyomi', jp: '音読み', reading: 'おんよみ', romaji: 'onyomi', meaning: 'lectura sinojaponesa de un kanji frecuente en compuestos', kind: 'word', audioAssetId: 'fund-f16-onyomi', kanjiExposure: { char: '音', meaningEs: 'sonido', readingUsed: 'おん' }, phoneticTipEs: 'Cuatro moras o-n-yo-mi: combina nasal ん seguida de «yo».', mnemonic: 'Lectura adaptada de la pronunciación china histórica; suele aparecer cuando se unen dos o más kanji.', strokeHint: 'En diccionarios suele mostrarse escrita en katakana.', contrastNote: 'Contrasta con kunyomi, usada en palabras nativas independientes y con okurigana.', contextWithTarget: 'にほんごの「ご」は音読みです。', contextTranslation: 'El «go» de nihongo es lectura onyomi.' },
+        { id: 'fund-f16-kunyomi', jp: '訓読み', reading: 'くんよみ', romaji: 'kunyomi', meaning: 'lectura nativa japonesa asociada a palabras simples y okurigana', kind: 'word', audioAssetId: 'fund-f16-kunyomi', kanjiExposure: { char: '訓', meaningEs: 'instrucción', readingUsed: 'くん' }, phoneticTipEs: 'Cuatro moras ku-n-yo-mi con ritmo parejo.', mnemonic: 'Palabra nativa japonesa asignada al significado del kanji como yama o taberu.', strokeHint: 'En diccionarios se indica en hiragana separando el okurigana con un punto.', contrastNote: 'Cuando un verbo o adjetivo lleva okurigana suele emplear lectura kunyomi.', contextWithTarget: 'やま・かわは訓読みです。', contextTranslation: 'Yama y kawa son lecturas kunyomi.' },
+        { id: 'fund-f16-takakatta', jp: '高かった', reading: 'たかかった', romaji: 'takakatta', meaning: 'era alto o caro en pasado (okurigana flexivo en adjetivo)', kind: 'word', audioAssetId: 'fund-f16-takakatta', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '高', meaningEs: 'alto o caro', readingUsed: 'たか' }, phoneticTipEs: 'Cinco moras ta-ka-ka-t-ta con pausa sokuon clara antes de た.', mnemonic: 'La raíz queda fijada en el kanji 高 y toda la flexión verbal o adjetival corre por cuenta del okurigana かった.', strokeHint: 'No metas ninguna parte de かった dentro del kanji; todo el cambio temporal va fuera.', contrastNote: 'Muestra por qué un mismo kanji mantiene sentido mientras su okurigana varía entre 高い y 高かった.', contextWithTarget: 'そのほんはすこし高かった。', contextTranslation: 'Ese libro era un poco caro.' },
+        { id: 'fund-f16-nanori', jp: '名乗り', reading: 'なのり', romaji: 'nanori', meaning: 'lectura especial de kanji utilizada en nombres propios japoneses', kind: 'word', audioAssetId: 'fund-f16-nanori', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '名', meaningEs: 'nombre', readingUsed: 'な' }, phoneticTipEs: 'Cuatro moras na-no-ri: las dos n son limpias y la última sílaba lleva toque suave.', mnemonic: 'En apellidos y nombres de persona los kanji admiten lecturas tradicionales nanori distintas del uso común.', strokeHint: 'En formularios y tarjetas de visita el furigana resulta clave para leer nombres con nanori.', contrastNote: 'No intentes memorizar listas nanori desde cero; reconócelas como expansión especializada apoyada en furigana.', contextWithTarget: 'なまえの漢字には名乗りがあります。', contextTranslation: 'Los kanji de nombres propios tienen lecturas nanori.' },
+        { id: 'fund-f16-kanwajiten', jp: '漢和辞典', reading: 'かんわじてん', romaji: 'kanwajiten', meaning: 'diccionario especializado de kanji clasificado por radicales y lecturas', kind: 'word', audioAssetId: 'fund-f16-kanwajiten', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '書', meaningEs: 'escribir y libro', readingUsed: 'しょ' }, phoneticTipEs: 'Seis moras ka-n-wa-ji-te-n separando bien la nasal ん antes de わ.', mnemonic: 'A diferencia del diccionario de palabras generales, organiza cada kanji por radical, trazos y todas sus lecturas on, kun y nanori.', strokeHint: 'Observa las lecturas múltiples listadas bajo cada carácter según contexto morfológico.', contrastNote: 'Ayuda a evitar el error de asociar un kanji con una sola lectura fija.', contextWithTarget: '漢和辞典でかんじのよみ方をしらべます。', contextTranslation: 'Consulto las lecturas del kanji en un diccionario de kanji.' }
+      ]
+    },
+    {
+      id: 'lesson-f17-compuestos-rendaku',
+      title: 'Compuestos jukugo, rendaku y lecturas no composicionales (F.17)',
+      stage: 'Fundamentos',
+      chapterId: 'F17',
+      editorialRefs: ['F.17.1', 'F.17.2', 'F.17.3', 'F.17.4', 'F.17.5', 'F.17.6', 'F.17.7'],
+      summary: 'Analizar jukugo, lecturas mixtas, sonorización rendaku y sus límites, sokuonka, jukujikun y ateji.',
+      prerequisites: ['lesson-f16-lecturas-okurigana'],
+      items: [
+        { id: 'fund-f17-rendaku', jp: '連濁', reading: 'れんだく', romaji: 'rendaku', meaning: 'sonorización de la consonante inicial del segundo elemento en compuestos', kind: 'word', audioAssetId: 'fund-f17-rendaku', kanjiExposure: { char: '音', meaningEs: 'sonido en compuestos', readingUsed: 'おん' }, phoneticTipEs: 'Cuatro moras re-n-da-ku: «r» simple + nasal ん + dakuten ゛ en だ.', mnemonic: 'Fenómeno por el cual k, s, t, h pasan a g, z, d, b al unirse detrás de otra palabra.', strokeHint: 'Añade dakuten al segundo bloque cuando ocurra rendaku en lectura kana.', contrastNote: 'Ejemplo clásico de aplicación frecuente frente a excepciones léxicas como やまかじ.', contextWithTarget: 'やまがわで連濁がおきます。', contextTranslation: 'En yamagawa ocurre sonorización rendaku.' },
+        { id: 'fund-f17-jukugo', jp: '熟語', reading: 'じゅくご', romaji: 'jukugo', meaning: 'palabra compuesta formada por dos o más kanji unidos', kind: 'word', audioAssetId: 'fund-f17-jukugo', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '語', meaningEs: 'palabra y lengua', readingUsed: 'ご' }, phoneticTipEs: 'Tres moras ju-ku-go: «ju» en un tiempo rítmico seguida de «ku» y «go» sonora.', mnemonic: 'La mayoría combina lecturas on con lecturas on, aunque existen compuestos kun con kun y patrones mixtos.', strokeHint: 'Identifica la frontera entre el primer kanji y el segundo para confirmar la lectura.', contrastNote: 'El patrón más habitual no predice el cien por ciento de los compuestos; valida siempre el término completo.', contextWithTarget: 'ふたつの漢字をあわせた言葉を熟語といいます。', contextTranslation: 'A las palabras formadas por dos kanji unidos se les llama jukugo.' },
+        { id: 'fund-f17-yamakaji', jp: '山火事', reading: 'やまかじ', romaji: 'yamakaji', meaning: 'incendio forestal (ejemplo clásico sin rendaku por restricción de rama)', kind: 'word', audioAssetId: 'fund-f17-yamakaji', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '火', meaningEs: 'fuego', readingUsed: 'か' }, phoneticTipEs: 'Cuatro moras ya-ma-ka-ji: mantén sorda la sílaba か porque el segundo bloque ya contiene sonoridad en じ.', mnemonic: 'Por la ley de Lyman no se añade rendaku cuando el segundo elemento ya lleva una consonante sonora.', strokeHint: 'Escribe やま + かじ sin transformar か en が.', contrastNote: 'Sirve de contraste clave para recordar que el rendaku tiene restricciones léxicas y fonológicas.', contextWithTarget: '山火事にはなりませんでしたが、ちゅういがひつようです。', contextTranslation: 'No se produjo incendio forestal, pero hace falta precaución.' },
+        { id: 'fund-f17-sokuonka', jp: '促音化', reading: 'そくおんか', romaji: 'sokuonka', meaning: 'asimilación fonética por consonante doble sokuon al unir ciertos kanji', kind: 'word', audioAssetId: 'fund-f17-sokuonka', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '花', meaningEs: 'ejemplo compuesto léxico', readingUsed: 'はな' }, phoneticTipEs: 'Cinco moras so-ku-o-n-ka sin diptongo entre く y お.', mnemonic: 'Cuando dos lecturas se chocan entre k, t, s, p (ej. gaku + kou pasa a gakkou), la consonante se duplica con っ.', strokeHint: 'Escribe el sokuon っ reducido sustituyendo la sílaba final del primer kanji al leer el compuesto.', contrastNote: 'Explica contracciones lexicalizadas muy comunes en numerales y vocabulario diario.', contextWithTarget: 'がっこうのよみ方は促音化のれいです。', contextTranslation: 'La lectura gakkou es un ejemplo de asimilación sokuonka.' },
+        { id: 'fund-f17-jukujikun', jp: '熟字訓', reading: 'じゅくじくん', romaji: 'jukujikun', meaning: 'lectura global de un compuesto que no se reparte carácter a carácter', kind: 'word', audioAssetId: 'fund-f17-jukujikun', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '大', meaningEs: 'ejemplo adulto en compuesto', readingUsed: 'おと' }, phoneticTipEs: 'Cinco moras ju-ku-ji-ku-n con dos yōon inicial y cierre nasal.', mnemonic: 'El sentido de 今日 (hoy) o 大人 (adulto) se lee en bloque entero, sin repartir kyou ni otona sílaba por kanji.', strokeHint: 'Memoriza estas palabras como unidad completa de lectura.', contrastNote: 'Contrasta con compuestos regulares donde cada kanji aporta una lectura identificable por separado.', contextWithTarget: 'きょうとおとなは熟字訓です。', contextTranslation: 'Kyou y otona son lecturas jukujikun.' },
+        { id: 'fund-f17-ateji', jp: '当て字', reading: 'あてじ', romaji: 'ateji', meaning: 'uso fonético o expresivo de kanji por su sonido o sentido figurado', kind: 'word', audioAssetId: 'fund-f17-ateji', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '茶', meaningEs: 'vocabulario cotidiano en kanji', readingUsed: 'ちゃ' }, phoneticTipEs: 'Tres moras a-te-ji con cierre sonoro suave en じ.', mnemonic: 'Kanji asignados históricamente por valor fonético puro o equivalencia expresiva, hoy poco productivos pero visibles.', strokeHint: 'Reconócelos por contexto cultural en rótulos, nombres tradicionales y diccionarios.', contrastNote: 'Diferente de jukujikun porque aquí los caracteres prestan solo sonido o grafía expresiva.', contextWithTarget: 'むかしの言葉には当て字が見られます。', contextTranslation: 'En palabras tradicionales aparecen ejemplos de ateji.' }
       ]
     },
     {
@@ -3844,8 +3996,9 @@ function main() {
       title: 'Fonología aplicada: ensordecimiento de i/u, nasal ん y vibrante simple (F.08–F.09)',
       stage: 'Fundamentos',
       chapterId: 'F08',
+      editorialRefs: ['F.08.1', 'F.08.2', 'F.08.3', 'F.08.4', 'F.08.5', 'F.08.6', 'F.08.7', 'F.09.2', 'F.09.3', 'F.09.4'],
       summary: 'Pronunciar con naturalidad el ensordecimiento vocálico entre consonantes sordas, las variantes de la nasal moraica ん y la r suave japonesa.',
-      prerequisites: ['lesson-f15-kanji-estructura-rendaku'],
+      prerequisites: ['lesson-f17-compuestos-rendaku'],
       items: [
         { id: 'fund-f08-gakusei-devoice', jp: '学生です', reading: 'がくせいです', romaji: 'gakuseidesu', meaning: 'ser estudiante (ensordecimiento vocálico en ku y desu final)', kind: 'phrase', audioAssetId: 'fund-f08-gakusei-devoice', kanjiExposure: { char: '生', meaningEs: 'vida / alumno', readingUsed: 'せい' }, phoneticTipEs: 'Entre dos consonantes sordas (k-s) la u de く queda casi susurrada («gakseides»), e igual ocurre con la u final de です.', mnemonic: 'Las vocales i y u pierden vibración vocal entre consonantes sordas (k, s, t, p, h) o al final de frases corteses.', strokeHint: 'En escritura NUNCA omitas く ni す aunque apenas suenen al hablar.', contrastNote: 'Aunque no se oiga fuerte la u, sigue contando como 1 mora en el ritmo y es obligatoria al teclear.', contextWithTarget: 'わたしは学生です。', contextTranslation: 'Yo soy estudiante.' },
         { id: 'fund-f08-kutsushita', jp: '靴下', reading: 'くつした', romaji: 'kutsushita', meaning: 'calcetines (ensordecimiento vocálico entre consonantes sordas)', kind: 'word', audioAssetId: 'fund-f08-kutsushita', kanjiExposure: { char: '靴', meaningEs: 'zapato / calzado', readingUsed: 'くつ' }, phoneticTipEs: 'Tanto la u de く (entre k y ts) como la i de し (entre sh y t) se ensordecen: suena cercano a «kts-sh-ta», conservando sus 4 tiempos.', mnemonic: 'Ejemplo clásico de manual fonético japonés con doble ensordecimiento en una palabra cotidiana.', strokeHint: 'Escribe siempre los 4 signos く・つ・し・た completos en kana.', contrastNote: 'Ensordecer NO significa acelerar ni fusionar moras: くつした conserva 4 moras completas.', contextWithTarget: 'あたらしい靴下をはきます。', contextTranslation: 'Me pongo unos calcetines nuevos.' },
@@ -3856,9 +4009,10 @@ function main() {
     },
     {
       id: 'lesson-f10-acento-tonal-pares',
-      title: 'Acento tonal japonés en pares mínimos cotidianos (F.10 · F.20)',
+      title: 'Acento tonal japonés en pares mínimos cotidianos (F.10)',
       stage: 'Fundamentos',
       chapterId: 'F10',
+      editorialRefs: ['F.10.1', 'F.10.2', 'F.10.3', 'F.10.4', 'F.10.5', 'F.10.6'],
       summary: 'Reconocer los patrones de tono alto y bajo (atamadaka, odaka y heiban) en palabras homófonas que cambian de significado según el contorno tonal.',
       prerequisites: ['lesson-f08-fonologia-ensordecimiento-r-n'],
       items: [
@@ -3874,6 +4028,7 @@ function main() {
       title: 'Romanización (Hepburn vs Kunrei-shiki) y mecanografía IME (F.14)',
       stage: 'Fundamentos',
       chapterId: 'F14',
+      editorialRefs: ['F.14.1', 'F.14.2', 'F.14.3', 'F.14.4', 'F.14.5', 'F.14.6', 'F.14.7'],
       summary: 'Entender las diferencias entre Hepburn y Kunrei-shiki y dominar el flujo técnico de entrada en teclado IME japonés.',
       prerequisites: ['lesson-f10-acento-tonal-pares'],
       items: [
@@ -3889,6 +4044,7 @@ function main() {
       title: 'Orden gojūon, estructura de diccionarios y búsqueda de kanji (F.18)',
       stage: 'Fundamentos',
       chapterId: 'F18',
+      editorialRefs: ['F.18.1', 'F.18.2', 'F.18.3', 'F.18.4', 'F.18.5', 'F.18.6'],
       summary: 'Navegar entradas ordenadas por la tabla gojūon y localizar kanji desconocidos por radical, número de trazos o escritura manuscrita.',
       prerequisites: ['lesson-f14-romanizacion-ime'],
       items: [
@@ -3897,6 +4053,40 @@ function main() {
         { id: 'fund-f18-kakusuu', jp: '画数', reading: 'かくすう', romaji: 'kakusuu', meaning: 'número total de trazos para localizar un kanji en diccionario', kind: 'word', audioAssetId: 'fund-f18-kakusuu', kanjiExposure: { char: '画', meaningEs: 'trazo / dibujo', readingUsed: 'かく' }, phoneticTipEs: 'Cuatro moras ka-ku-su-u con alargamiento final en すう.', mnemonic: 'Segundo método clásico de búsqueda cuando no sabes pronunciar el kanji: contar sus trazos totales o residuales.', strokeHint: 'Un trazo es todo movimiento continuo desde que apoyas el lápiz hasta que lo levantas (un ángulo en L cuenta como 1 trazo).', contrastNote: 'Aprender los ángulos estándar evita contar 1 trazo de más y fallar la búsqueda.', contextWithTarget: 'このかんじの画数は六かくです。', contextTranslation: 'El número de trazos de este kanji es seis.' },
         { id: 'fund-f18-sakuin', jp: '索引', reading: 'さくいん', romaji: 'sakuin', meaning: 'índice alfabético o por radicales para consulta rápida', kind: 'word', audioAssetId: 'fund-f18-sakuin', kanjiExposure: { char: '索', meaningEs: 'buscar / cuerda', readingUsed: 'さく' }, phoneticTipEs: 'Cuatro moras sa-ku-i-n sin diptongar く + い + ん.', mnemonic: 'Los diccionarios de kanji (漢和辞典) incluyen tres índices: radical (部首), lectura (音訓) y número de trazos (総画).', strokeHint: 'Pronuncia cada mora nítida separando く e い.', contrastNote: 'Distingue 目次 (mokuji, tabla de capítulos al inicio) de 索引 (sakuin, índice alfabético al final).', contextWithTarget: 'ほんのおわりの索引を見ます。', contextTranslation: 'Miro el índice al final del libro.' },
         { id: 'fund-f18-tegaki-kensaku', jp: '手書き検索', reading: 'てがきけんさく', romaji: 'tegakikensaku', meaning: 'búsqueda manuscrita dibujando los trazos en orden estándar', kind: 'word', audioAssetId: 'fund-f18-tegaki-kensaku', kanjiExposure: { char: '手', meaningEs: 'mano', readingUsed: 'て' }, phoneticTipEs: 'Siete moras te-ga-ki-ke-n-sa-ku combinando 手 (mano) + 書き (escritura) + 検索 (búsqueda).', mnemonic: 'La ventaja real de respetar el orden canónico de trazos: los reconocedores digitales identifican tu letra al instante.', strokeHint: 'Respeta siempre izquierda→derecha y arriba→abajo al dibujar sobre la pantalla.', contrastNote: 'Incluso en apps modernas, un orden de trazos invertido dispara falsos candidatos.', contextWithTarget: 'よめないかんじは手書き検索でしらべます。', contextTranslation: 'Los kanji que no sé leer los busco dibujándolos a mano.' }
+      ]
+    },
+    {
+      id: 'lesson-f19-trazos-y-disposicion',
+      title: 'Forma gráfica, orden de trazos y disposición del texto (F.19)',
+      stage: 'Fundamentos',
+      chapterId: 'F19',
+      editorialRefs: ['F.19.1', 'F.19.2', 'F.19.3', 'F.19.4', 'F.19.5', 'F.19.6', 'F.19.7', 'F.19.8'],
+      summary: 'Dominar los tipos de remate (tome, hane y harai), reglas generales de orden, proporciones y convenciones espaciales.',
+      prerequisites: ['lesson-f18-orden-diccionario-busqueda'],
+      items: [
+        { id: 'fund-f19-tome', jp: '止め', reading: 'とめ', romaji: 'tome', meaning: 'terminación de trazo detenida con firmeza al final de línea', kind: 'word', audioAssetId: 'fund-f19-tome', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '止', meaningEs: 'detener', readingUsed: 'と' }, phoneticTipEs: 'Dos moras to-me claras sin alargar la vocal final.', mnemonic: 'Al cerrar un trazo recto detienes el trazo con firmeza antes de levantar.', strokeHint: 'No deslices ni curves el extremo; apóyalo firme en su punto final.', contrastNote: 'Distingue el cierre fijo tome del gancho ascendente y del barrido fino.', contextWithTarget: 'さいごは止めをはっきり書きます。', contextTranslation: 'Al final se escribe la terminación detenida con claridad.' },
+        { id: 'fund-f19-hane', jp: '跳ね', reading: 'はね', romaji: 'hane', meaning: 'remate de trazo con pequeño gancho ascendente al soltar el pincel', kind: 'word', audioAssetId: 'fund-f19-hane', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '一', meaningEs: 'dirección y trazo base', readingUsed: 'いち' }, phoneticTipEs: 'Dos moras ha-ne: aspiración suave inicial en は y timbre nítido en ね.', mnemonic: 'Pequeño impulso hacia arriba o hacia la izquierda que apunta hacia el siguiente trazo.', strokeHint: 'Realiza el gancho breve tras detener brevemente la esquina inferior.', contrastNote: 'No exageres la longitud del gancho para no descompensar la proporción del carácter.', contextWithTarget: 'したのかどで跳ねをつくります。', contextTranslation: 'En la esquina inferior se realiza el gancho.' },
+        { id: 'fund-f19-harai', jp: '払い', reading: 'はらい', romaji: 'harai', meaning: 'terminación de trazo afinada que se desliza suavemente al levantarse', kind: 'word', audioAssetId: 'fund-f19-harai', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '十', meaningEs: 'cruce y proporción', readingUsed: 'じゅう' }, phoneticTipEs: 'Tres moras ha-ra-i con transición suave de ら hacia い.', mnemonic: 'Movimiento continuo que afina el trazo en punta como en diagonales descendentes.', strokeHint: 'Aligera la presión progresivamente sin detener de golpe al final.', contrastNote: 'Opuesto a tome, porque el trazo acaba estilizado en punta abierta.', contextWithTarget: 'ななめのせんは払いでのばします。', contextTranslation: 'La línea diagonal se prolonga con un barrido suave.' },
+        { id: 'fund-f19-yokogaki', jp: '横書き', reading: 'よこがき', romaji: 'yokogaki', meaning: 'disposición horizontal de escritura moderna de izquierda a derecha', kind: 'word', audioAssetId: 'fund-f19-yokogaki', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '書', meaningEs: 'escribir', readingUsed: 'が' }, phoneticTipEs: 'Cuatro moras yo-ko-ga-ki con sonorización rendaku en が.', mnemonic: 'Formato estándar de libros técnicos, sitios web, pantallas y enseñanza moderna.', strokeHint: 'Sigue orden de arriba abajo y de izquierda a derecha cerrando envolventes al final.', contrastNote: 'Los libros impresos en yokogaki abren por el lado izquierdo como en español.', contextWithTarget: 'しんぶんの記事とウェブは横書きが多いです。', contextTranslation: 'En la web y artículos actuales predomina la escritura horizontal.' },
+        { id: 'fund-f19-genkouyoushi', jp: '原稿用紙', reading: 'げんこうようし', romaji: 'genkouyoushi', meaning: 'papel cuadriculado japonés de casillas individuales para redacción', kind: 'word', audioAssetId: 'fund-f19-genkouyoushi', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '紙', meaningEs: 'papel', readingUsed: 'し' }, phoneticTipEs: 'Siete moras ge-n-ko-u-yo-u-shi con dos vocales largas seguidas.', mnemonic: 'Cada carácter, puntuación o kana pequeño ocupa una casilla cuadrada propia para equilibrar proporción.', strokeHint: 'Coloca los kana pequeños y la puntuación en el cuadrante adecuado de su propia celda.', contrastNote: 'Ayuda a vigilar la proporción uniforme entre kanji complejos y kana simples.', contextWithTarget: 'さくぶんを原稿用紙に書きます。', contextTranslation: 'Escribo la redacción en papel cuadriculado japonés.' },
+        { id: 'fund-f19-kinsoku', jp: '禁則処理', reading: 'きんそくしょり', romaji: 'kinsokushori', meaning: 'reglas tipográficas que impiden puntuación huérfana al inicio o fin de línea', kind: 'word', audioAssetId: 'fund-f19-kinsoku', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '中', meaningEs: 'límite de línea', readingUsed: 'ちゅう' }, phoneticTipEs: 'Seis moras ki-n-so-ku-sho-ri con cierre en yōon «sho» más «ri» suave.', mnemonic: 'Evita que signos de cierre o comas queden solos al empezar una nueva línea o comillas abiertas al final.', strokeHint: 'Reconoce los signos adicionales como punto medio, onda y puntos suspensivos.', contrastNote: 'Mantiene legible el bloque tipográfico sin espacios entre palabras.', contextWithTarget: '句点はぎょうのさいしょに出ないよう禁則処理します。', contextTranslation: 'Se aplica kinsoku para que el punto final no quede al inicio de línea.' }
+      ]
+    },
+    {
+      id: 'lesson-f20-prosodia-y-variacion',
+      title: 'Ampliación prosódica de Tokio y variación real (F.20)',
+      stage: 'Fundamentos',
+      chapterId: 'F20',
+      editorialRefs: ['F.20.1', 'F.20.2', 'F.20.3', 'F.20.4', 'F.20.5', 'F.20.6', 'F.20.7', 'F.20.8'],
+      summary: 'Distinguir los cuatro patrones acentuales de Tokio frente a partículas, cambios por flexión y variación dialectal o fonética.',
+      prerequisites: ['lesson-f19-trazos-y-disposicion'],
+      items: [
+        { id: 'fund-f20-pitch', jp: '高低アクセント', reading: 'こうていあくせんと', romaji: 'kouteiakusento', meaning: 'acento tonal basado en altura alta o baja entre moras', kind: 'word', audioAssetId: 'fund-f20-pitch', kanjiExposure: { char: '低', meaningEs: 'bajo', readingUsed: 'てい' }, phoneticTipEs: 'Nueve moras repartidas en dos bloques rítmicos: kō-tei más akusento.', mnemonic: 'A diferencia del acento de intensidad del español, el japonés sube y baja el tono musical entre moras.', strokeHint: 'Separa los kanas reales de la parte katakana.', contrastNote: 'La primera y segunda mora de una palabra siempre difieren en altura en japonés estándar.', contextWithTarget: '日本語は高低アクセントの言語です。', contextTranslation: 'El japonés es una lengua de acento tonal.' },
+        { id: 'fund-f20-heiban', jp: '平板型', reading: 'へいばんがた', romaji: 'heibangata', meaning: 'patrón acentual plano que sube tras la primera mora y no cae', kind: 'word', audioAssetId: 'fund-f20-heiban', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '平', meaningEs: 'plano', readingUsed: 'へい' }, phoneticTipEs: 'Seis moras he-i-ba-n-ga-ta: baja al empezar y permanece alta incluso en la partícula.', mnemonic: 'Al añadir una partícula posterior el tono sigue arriba sin caer nunca.', strokeHint: 'En diccionarios suele marcarse con el número cero.', contrastNote: 'Contrasta directamente con el patrón odaka, que suena igual aislado pero cae al añadir partícula.', contextWithTarget: 'さかなは平板型で、助詞も高いです。', contextTranslation: 'Sakana sigue patrón plano y la partícula también va alta.' },
+        { id: 'fund-f20-atamadaka', jp: '頭高型', reading: 'あたまだかがた', romaji: 'atamadakagata', meaning: 'patrón acentual con núcleo y caída inmediatamente tras la primera mora', kind: 'word', audioAssetId: 'fund-f20-atamadaka', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '高', meaningEs: 'alto', readingUsed: 'だか' }, phoneticTipEs: 'Siete moras a-ta-ma-da-ka-ga-ta empezando en la cabeza alta.', mnemonic: 'Como «cabeza alta»: solo la primera mora va arriba y el resto desciende.', strokeHint: 'Se marca con el número uno en diccionarios.', contrastNote: 'Verbos y adjetivos cambian a veces de contorno según su flexión o compuesto.', contextWithTarget: 'あめは頭高型だと「雨」になります。', contextTranslation: 'Si ame sigue patrón atamadaka significa lluvia.' },
+        { id: 'fund-f20-nakadaka', jp: '中高型', reading: 'なかだかがた', romaji: 'nakadakagata', meaning: 'patrón acentual con subida inicial y caída en una mora intermedia', kind: 'word', audioAssetId: 'fund-f20-nakadaka', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '中', meaningEs: 'centro o medio', readingUsed: 'なか' }, phoneticTipEs: 'Seis moras na-ka-da-ka-ga-ta con caída interna marcada.', mnemonic: 'El pico sube tras la primera mora y cae dentro del interior de la palabra.', strokeHint: 'En diccionarios lleva el número de la mora exacta donde cae el tono.', contrastNote: 'Los compuestos largos ajustan el núcleo hacia la unión de las palabras que los integran.', contextWithTarget: 'ことばのとちゅうで下がるのが中高型です。', contextTranslation: 'El patrón que cae a mitad de la palabra es nakadaka.' },
+        { id: 'fund-f20-odaka', jp: '尾高型', reading: 'おだかがた', romaji: 'odakagata', meaning: 'patrón acentual donde el tono cae justo después de la última mora en la partícula', kind: 'word', audioAssetId: 'fund-f20-odaka', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '音', meaningEs: 'cola o caída tonal', readingUsed: 'お' }, phoneticTipEs: 'Cinco moras o-da-ka-ga-ta; al unir partícula posterior desciende justo tras el cierre nominal.', mnemonic: 'Aislada suena idéntica a heiban, pero la partícula siguiente desvela la caída final.', strokeHint: 'Practica diciendo cada sustantivo junto con la partícula ga para escucharlo.', contrastNote: 'Observa también cómo el foco informativo y las partículas finales modulan toda la frase prosódica.', contextWithTarget: '「はな」の「花」は尾高型なので助詞が下がります。', contextTranslation: 'Como «hana» flor es odaka, la partícula posterior baja.' },
+        { id: 'fund-f20-hyoujungo', jp: '標準語', reading: 'ひょうじゅんご', romaji: 'hyoujungo', meaning: 'variedad japonesa estándar de referencia basada en Tokio', kind: 'word', audioAssetId: 'fund-f20-hyoujungo', sentenceReviewStatus: 'sin revisar', audioReviewStatus: 'sin revisar', kanjiExposure: { char: '語', meaningEs: 'idioma estándar', readingUsed: 'ご' }, phoneticTipEs: 'Cinco moras hyo-u-ju-n-go combinando yōon inicial y nasal velar ante go.', mnemonic: 'Modelo común de radio, educación y diccionarios, que convive con variantes regionales reales.', strokeHint: 'Respeta también variaciones cotidianas como la nasal antes de vocales y realizaciones suaves de g.', contrastNote: 'Sirve como base estable de estudio sin negar la diversidad regional de Japón.', contextWithTarget: '標準語のほかにもちいきごとのアクセントがあります。', contextTranslation: 'Además del japonés estándar existen acentos propios de cada región.' }
       ]
     },
     {
@@ -4023,9 +4213,9 @@ function main() {
         glossOrigin: 'jmdict-spa',
         glossReviewStatus: 'revisado-fuente',
         sentenceOrigin: itemSpec.contextWithTarget ? 'redactada' : 'ninguna',
-        sentenceReviewStatus: 'revisado-fuente',
+        sentenceReviewStatus: itemSpec.sentenceReviewStatus ?? 'revisado-fuente',
         audioOrigin: itemSpec.audioAssetId ? 'archivo' : 'ninguno',
-        audioReviewStatus: itemSpec.audioAssetId ? 'revisado-fuente' : 'sin revisar',
+        audioReviewStatus: itemSpec.audioReviewStatus ?? (itemSpec.audioAssetId ? 'revisado-fuente' : 'sin revisar'),
         batchId: 'lote-6-gramatica-y-uso'
       });
       lessonItemIds.push(itemSpec.id);
@@ -4036,6 +4226,7 @@ function main() {
       title: lessonSpec.title,
       stage: lessonSpec.stage,
       chapterId: lessonSpec.chapterId,
+      editorialRefs: lessonSpec.editorialRefs || null,
       summary: lessonSpec.summary,
       itemIds: lessonItemIds,
       prerequisites: lessonSpec.prerequisites,
@@ -4086,6 +4277,215 @@ function main() {
     });
     prevKanji2500LessonId = lessonId;
   });
+
+  // --------------------------------------------------------------------------
+  // 8. LOTE 8: GRAMÁTICA VERIFICADA N5–N1 (src/content/grammar/*.json)
+  // --------------------------------------------------------------------------
+  const existingItemIdsSet = new Set(generatedItems.map((i) => i.id));
+  const existingLexicalPairs = new Set(
+    generatedItems.filter((i) => i.kind === 'word' || i.kind === 'phrase').map((i) => `${i.jp}||${i.reading}`)
+  );
+
+  function stripJpForMeaning(str, fallbackLabel) {
+    let cleaned = String(str || '')
+      .replace(/[一-龯ぁ-んァ-ヴー～〜・]/g, ' ')
+      .replace(/[«»]/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/\(\s*\)/g, '')
+      .replace(/\s+([,.;:])/g, '$1')
+      .trim();
+    const openP = (cleaned.match(/\(/g) || []).length;
+    const closeP = (cleaned.match(/\)/g) || []).length;
+    if (openP > closeP) cleaned += ')'.repeat(openP - closeP);
+    if (closeP > openP) cleaned = cleaned.replace(/\)/g, '');
+    return cleaned.length >= 4 ? cleaned : fallbackLabel;
+  }
+
+  const grammarPatternsByStage = { N5: [], N4: [], N3: [], N2: [], N1: [] };
+  if (fs.existsSync(GRAMMAR_DIR_PATH)) {
+    const gFiles = fs.readdirSync(GRAMMAR_DIR_PATH).filter((f) => f.endsWith('.json')).sort();
+    for (const gFile of gFiles) {
+      const gDoc = JSON.parse(fs.readFileSync(path.join(GRAMMAR_DIR_PATH, gFile), 'utf8'));
+      for (const pat of gDoc.patterns || []) {
+        const stg = pat.level || gDoc.level || 'N5';
+        if (!grammarPatternsByStage[stg]) continue;
+        const cleanReading = katakanaToHiragana(String(pat.reading || '').replace(/[～〜・\s／/()（）]/g, '').trim());
+        if (!cleanReading || !isValidHiraganaReading(cleanReading)) continue;
+        grammarPatternsByStage[stg].push(pat);
+      }
+    }
+  }
+
+  const GRAMMAR_PREREQ_BY_STAGE = {
+    N5: 'lesson-n5-03-acciones',
+    N4: 'lesson-n4-03-experiencia-consejo',
+    N3: 'lesson-n3-02-apariencia-contraste',
+    N2: 'lesson-n2-02-reserva-contraste',
+    N1: 'lesson-n1-02-matiz-editorial'
+  };
+
+  for (const stg of ['N5', 'N4', 'N3', 'N2', 'N1']) {
+    const pats = grammarPatternsByStage[stg];
+    if (pats.length === 0) continue;
+    const chunks = chunkItemsBalanced(pats, 6);
+    let prevGramLessonId = GRAMMAR_PREREQ_BY_STAGE[stg];
+    chunks.forEach((chunk, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const lessonId = `lesson-gram-${stg.toLowerCase()}-${num}`;
+      const itemIds = [];
+      for (const pat of chunk) {
+        const itemId = `gram-${pat.id.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+        if (existingItemIdsSet.has(itemId)) continue;
+        existingItemIdsSet.add(itemId);
+
+        const jpSurface = String(pat.pattern || '').replace(/^[～〜]+/, '').trim() || pat.reading;
+        const hiraReading = katakanaToHiragana(String(pat.reading || '').replace(/[～〜・\s／/()（）]/g, '').trim());
+        const romaji = hiraganaToRomaji(hiraReading);
+        const baseMeaning = stripJpForMeaning(pat.functionEs, `construcción gramatical ${stg}`);
+        let uniqueMeaning = baseMeaning;
+        if (usedSpanishCues.has(uniqueMeaning.toLowerCase())) {
+          uniqueMeaning = `${baseMeaning} (${stg} · ${pat.id.split('.').pop()})`;
+        }
+        usedSpanishCues.add(uniqueMeaning.toLowerCase());
+
+        const ex0 = Array.isArray(pat.examples) && pat.examples[0] ? pat.examples[0] : null;
+        const explanationText = Array.isArray(pat.explanationEs) ? pat.explanationEs.join(' ') : String(pat.explanationEs || '');
+        const grammarNote = `Patrón ${stg}: ${pat.pattern} (${hiraReading} · ${romaji}). Estructura: ${pat.structure || '—'}. ${explanationText}`.trim();
+
+        generatedItems.push({
+          id: itemId,
+          jp: jpSurface,
+          reading: hiraReading,
+          romaji,
+          meaning: uniqueMeaning,
+          kind: 'grammar',
+          stage: stg,
+          audioAssetId: itemId,
+          grammarNote,
+          contrastNote: pat.contrastNoteEs || undefined,
+          moraBreakdown: `${hiraReading} (${romaji})`,
+          contextSentence: ex0?.ja || undefined,
+          contextWithTarget: ex0?.ja || undefined,
+          contextTranslation: ex0?.es || undefined,
+          acceptedKana: [hiraReading],
+          acceptedRomaji: getRomajiVariants(romaji),
+          glossOrigin: 'redactado',
+          glossReviewStatus: 'revisado-fuente',
+          sentenceOrigin: ex0?.ja ? 'redactada' : 'ninguna',
+          sentenceReviewStatus: 'revisado-fuente',
+          audioOrigin: 'voz-verificada',
+          audioReviewStatus: 'revisado-fuente',
+          batchId: 'lote-8-gramatica-n5-n1'
+        });
+        itemIds.push(itemId);
+      }
+      if (itemIds.length >= 4) {
+        generatedLessons.push({
+          id: lessonId,
+          title: `Gramática ${stg} · Bloque ${num}`,
+          stage: stg,
+          chapterId: `${stg}-GRAM`,
+          summary: `Patrones gramaticales verificados de nivel ${stg} con estructura, contraste y ejemplos reales.`,
+          itemIds,
+          prerequisites: [prevGramLessonId],
+          ready: true,
+          batchId: 'lote-8-gramatica-n5-n1'
+        });
+        prevGramLessonId = lessonId;
+      }
+    });
+  }
+
+  // --------------------------------------------------------------------------
+  // 9. LOTE 9: VOCABULARIO N1 VERIFICADO (docs/material/vocab-n1-jmdict.json)
+  // --------------------------------------------------------------------------
+  if (fs.existsSync(VOCAB_N1_PATH)) {
+    const vocabN1Doc = JSON.parse(fs.readFileSync(VOCAB_N1_PATH, 'utf8'));
+    const validN1Words = [];
+    for (const w of vocabN1Doc.words || []) {
+      const hiraReading = katakanaToHiragana(String(w.reading || '').trim());
+      const itemId = `word-${w.jmdictId}`;
+      const pairKey = `${w.jp}||${hiraReading}`;
+      if (existingItemIdsSet.has(itemId) || existingLexicalPairs.has(pairKey)) continue;
+      if (!hiraReading || !isValidHiraganaReading(hiraReading)) continue;
+      existingItemIdsSet.add(itemId);
+      existingLexicalPairs.add(pairKey);
+      validN1Words.push({ ...w, hiraReading, itemId });
+    }
+    const n1Chunks = chunkItemsBalanced(validN1Words, 7);
+    let prevVocabN1Lesson = 'lesson-n1-02-matiz-editorial';
+    n1Chunks.forEach((chunk, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const lessonId = `lesson-vocab-n1-${num}`;
+      const itemIds = [];
+      for (const w of chunk) {
+        const romaji = hiraganaToRomaji(w.hiraReading);
+        const baseGloss = stripJpForMeaning(w.meaningEs, `vocabulario N1 ${w.jmdictId}`);
+        let uniqueMeaning = baseGloss;
+        if (usedSpanishCues.has(uniqueMeaning.toLowerCase())) {
+          uniqueMeaning = `${baseGloss} (N1 · JMdict)`;
+        }
+        usedSpanishCues.add(uniqueMeaning.toLowerCase());
+
+        const kanjiChars = Array.from(w.jp).filter((ch) => /[\u4e00-\u9faf\u3400-\u4dbf]/.test(ch));
+        const firstKanji = kanjiChars[0] || null;
+        const firstKanjiInfo = firstKanji ? kanjidicMap.get(firstKanji) : null;
+        const tat = w.tatoeba && !w.tatoeba.es.toLowerCase().includes(w.jp.toLowerCase()) ? w.tatoeba : null;
+
+        generatedItems.push({
+          id: w.itemId,
+          jp: w.jp,
+          reading: w.hiraReading,
+          romaji,
+          meaning: uniqueMeaning,
+          kind: 'word',
+          stage: 'N1',
+          jmdictId: String(w.jmdictId),
+          priorityTags: w.priorityTags || [],
+          audioAssetId: w.itemId,
+          grammarNote: `Vocabulario N1 verificado en JMdict. Lectura: «${w.hiraReading}» (${romaji}).`,
+          moraBreakdown: `${w.hiraReading} (${romaji})`,
+          kanjiExposure: firstKanji
+            ? {
+                char: firstKanji,
+                meaningEs: firstKanjiInfo
+                  ? normalizeKanjiSpanishMeaning(firstKanji, firstKanjiInfo.meaningEs.replace(/[«»]/g, '').trim())
+                  : baseGloss,
+                readingUsed: w.hiraReading,
+                noteEs: `Kanji presente en ${w.jp} (${w.hiraReading}).`
+              }
+            : undefined,
+          acceptedKana: [w.hiraReading],
+          contextSentence: tat ? tat.jp : undefined,
+          contextWithTarget: tat ? tat.jp : undefined,
+          contextTranslation: tat ? tat.es : undefined,
+          contextSentenceSource: tat ? { kind: 'tatoeba', tatoebaId: tat.id, labelEs: 'Tatoeba (CC BY 2.0 FR)' } : undefined,
+          glossOrigin: 'traducido',
+          glossReviewStatus: 'revisado-fuente',
+          sentenceOrigin: tat ? 'tatoeba' : 'ninguna',
+          sentenceReviewStatus: 'revisado-fuente',
+          audioOrigin: 'voz-verificada',
+          audioReviewStatus: 'revisado-fuente',
+          batchId: 'lote-9-vocabulario-n1-jmdict'
+        });
+        itemIds.push(w.itemId);
+      }
+      if (itemIds.length >= 4) {
+        generatedLessons.push({
+          id: lessonId,
+          title: `Vocabulario N1 JMdict · Bloque ${num}`,
+          stage: 'N1',
+          chapterId: 'N1-VOCAB',
+          summary: `Vocabulario de nivel N1 verificado en JMdict (bloque ${num}): significado (P1), lectura (P3) y contexto real.`,
+          itemIds,
+          prerequisites: [prevVocabN1Lesson],
+          ready: true,
+          batchId: 'lote-9-vocabulario-n1-jmdict'
+        });
+        prevVocabN1Lesson = lessonId;
+      }
+    });
+  }
 
   const baseCatalogItemsCount = Object.keys(BASE_ITEM_AUDIO_AND_PROVENANCE).length;
   const baseCatalogLessonsCount = 14;

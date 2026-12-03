@@ -860,7 +860,7 @@ export function getGrammarTeachingSchema(item: Item | undefined): GrammarTeachin
     categoryLabelEs: isParticle ? 'Partícula gramatical' : 'Conector gramatical',
     pronunciationBadgeEs:
       item.reading && item.reading !== item.jp
-        ? `Se lee /${item.romaji}/ al conectar`
+        ? `Se lee ${item.romaji} al conectar`
         : undefined,
     oneLineCoreEs: cleanDisplayEs(item.grammarNote ?? item.mnemonic ?? cleanMeaning),
     formulaSegments: [
@@ -868,20 +868,40 @@ export function getGrammarTeachingSchema(item: Item | undefined): GrammarTeachin
       { labelEs: cleanMeaning, role: 'connector', sampleJp: item.jp, sampleReading: item.romaji }
     ],
     examples: item.contextSentence
-      ? [
-          {
-            tokens: [
-              {
-                jp: item.contextSentence,
-                reading: item.romaji,
-                glossEs: cleanMeaning,
-                roleTagEs: 'EJEMPLO',
-                role: 'connector'
-              }
-            ],
-            translationEs: cleanDisplayEs(item.contextTranslation ?? cleanMeaning)
+      ? (() => {
+          const sent = item.contextSentence;
+          const needle = item.reading && sent.includes(item.reading) ? item.reading : sent.includes(item.jp) ? item.jp : '';
+          let tokens: InterlinearToken[];
+          if (needle && sent.length > needle.length) {
+            const idx = sent.indexOf(needle);
+            const pre = sent.slice(0, idx).trim();
+            const post = sent.slice(idx + needle.length).trim();
+            tokens = [];
+            if (pre) {
+              tokens.push({ jp: pre, reading: pre, glossEs: 'Contexto previo', roleTagEs: 'CONTEXTO', role: 'noun' });
+            }
+            tokens.push({ jp: needle, reading: item.romaji, glossEs: cleanMeaning, roleTagEs: 'PATRÓN', role: 'connector', audioAssetId: item.audioAssetId });
+            if (post) {
+              tokens.push({ jp: post, reading: post, glossEs: 'Cierre', roleTagEs: 'CONTEXTO', role: 'verb' });
+            }
+            if (tokens.length < 2) {
+              tokens.push({ jp: sent, reading: item.romaji, glossEs: cleanMeaning, roleTagEs: 'ORACIÓN', role: 'context' });
+            }
+          } else {
+            const mid = Math.max(1, Math.floor(sent.length / 2));
+            tokens = [
+              { jp: sent.slice(0, mid), reading: sent.slice(0, mid), glossEs: 'Contexto', roleTagEs: 'CONTEXTO', role: 'noun' },
+              { jp: sent.slice(mid), reading: item.romaji, glossEs: cleanMeaning, roleTagEs: 'PATRÓN', role: 'connector', audioAssetId: item.audioAssetId }
+            ];
           }
-        ]
+          return [
+            {
+              tokens,
+              translationEs: cleanDisplayEs(item.contextTranslation ?? cleanMeaning),
+              sentenceAudioAssetId: item.audioAssetId
+            }
+          ];
+        })()
       : []
   };
 }

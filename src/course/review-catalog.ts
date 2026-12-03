@@ -3,10 +3,40 @@ import { shortAnswerResponseSupported } from './response-contract';
 import type { DidacticUnit, Item, Lesson, Objective, Task } from './catalog';
 
 type ReviewTaskKind = Task['kind'];
-const supportedDimensions = reviewPolicy.supportedDimensions as Record<Objective['dimension'], ReviewTaskKind>;
-const supportedModalities = reviewPolicy.supportedModalities as Record<Objective['dimension'], Objective['modality']>;
-const responseSpecs = reviewPolicy.responseSpecs as Record<Objective['dimension'], Task['responseSpec']>;
-const unsupportedReviewExemptions = new Set<Objective['dimension']>(reviewPolicy.unsupportedReviewExemptions as Objective['dimension'][]);
+type ReviewPolicyLegacyConfig = {
+  supportedDimensions?: Record<Objective['dimension'], ReviewTaskKind>;
+  supportedModalities?: Record<Objective['dimension'], Objective['modality']>;
+  responseSpecs?: Record<Objective['dimension'], Task['responseSpec']>;
+  unsupportedReviewExemptions?: Objective['dimension'][];
+};
+const legacyReviewPolicy = reviewPolicy as unknown as ReviewPolicyLegacyConfig;
+const supportedDimensions = (legacyReviewPolicy.supportedDimensions ?? {
+  'kana-decoding': 'reading',
+  'written-form-production': 'writing',
+  'lexical-meaning-retrieval': 'meaning',
+  'kana-structure-retrieval': 'short-answer',
+  'written-structure-retrieval': 'short-answer',
+  'listening-comprehension': 'short-answer'
+}) as Record<Objective['dimension'], ReviewTaskKind>;
+const supportedModalities = (legacyReviewPolicy.supportedModalities ?? {
+  'kana-decoding': 'reading',
+  'written-form-production': 'written-production',
+  'lexical-meaning-retrieval': 'reading',
+  'kana-structure-retrieval': 'reading',
+  'written-structure-retrieval': 'written-production',
+  'listening-comprehension': 'listening'
+}) as Record<Objective['dimension'], Objective['modality']>;
+const responseSpecs = (legacyReviewPolicy.responseSpecs ?? {
+  'kana-decoding': { input: 'keyboard', language: 'ja', system: 'romaji' },
+  'written-form-production': { input: 'keyboard', language: 'ja', system: 'hiragana' },
+  'lexical-meaning-retrieval': { input: 'keyboard', language: 'es', system: 'free-text' },
+  'kana-structure-retrieval': { input: 'keyboard', language: 'ja', system: 'hiragana' },
+  'written-structure-retrieval': { input: 'keyboard', language: 'ja', system: 'hiragana' },
+  'listening-comprehension': { input: 'keyboard', language: 'es', system: 'free-text' }
+}) as Record<Objective['dimension'], Task['responseSpec']>;
+const unsupportedReviewExemptions = new Set<Objective['dimension']>(
+  legacyReviewPolicy.unsupportedReviewExemptions ?? (['inferential-comprehension', 'register-production'] as Objective['dimension'][])
+);
 const compatibleResponse = (kind: ReviewTaskKind, response: Task['responseSpec'], objective: Objective) => response.input === 'keyboard' && (
   kind === 'short-answer' ? shortAnswerResponseSupported(response, objective.dimension === 'written-structure-retrieval')
     : kind === 'reading' ? response.language === 'ja' && response.system === 'romaji'

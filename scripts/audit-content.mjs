@@ -230,13 +230,13 @@ function main() {
   ).length;
 
   const editorialChaptersByStage = {
-    Fundamentos: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0 },
-    N5: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0 },
-    N4: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0 },
-    N3: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0 },
-    N2: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0 },
-    N1: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0 },
-    Transversal: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0 }
+    Fundamentos: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0, subtopicsWithRealLesson: 0 },
+    N5: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0, subtopicsWithRealLesson: 0 },
+    N4: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0, subtopicsWithRealLesson: 0 },
+    N3: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0, subtopicsWithRealLesson: 0 },
+    N2: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0, subtopicsWithRealLesson: 0 },
+    N1: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0, subtopicsWithRealLesson: 0 },
+    Transversal: { totalChapters: 0, chaptersWithRealLesson: 0, subtopics: 0, subtopicsWithRealLesson: 0 }
   };
 
   const coveredChapterPrefixes = new Set();
@@ -250,6 +250,8 @@ function main() {
   }
 
   let totalChaptersWithRealLesson = 0;
+  let totalSubtopicsEditorial = 0;
+  let totalSubtopicsWithRealLesson = 0;
   for (const ch of cobertura.capitulos || cobertura.chapters || []) {
     const rawStage = ch.banda || ch.stage;
     const stageKey =
@@ -261,12 +263,20 @@ function main() {
     const subtopicsList = ch.objetivos || ch.subtopics || [];
     editorialChaptersByStage[stageKey].totalChapters += 1;
     editorialChaptersByStage[stageKey].subtopics += subtopicsList.length;
+    totalSubtopicsEditorial += subtopicsList.length;
 
     const normId = String(ch.id).replace(/[.-]/g, '');
     const hasLesson = coveredChapterPrefixes.has(normId);
     if (hasLesson) {
       editorialChaptersByStage[stageKey].chaptersWithRealLesson += 1;
       totalChaptersWithRealLesson += 1;
+    }
+    for (const obj of subtopicsList) {
+      const normObjId = String(obj.id || '').replace(/[.-]/g, '');
+      if (normObjId && coveredChapterPrefixes.has(normObjId)) {
+        editorialChaptersByStage[stageKey].subtopicsWithRealLesson += 1;
+        totalSubtopicsWithRealLesson += 1;
+      }
     }
   }
 
@@ -767,25 +777,33 @@ function main() {
     'utf8'
   );
 
+  const totalEditorialChapters = Object.values(editorialChaptersByStage).reduce((s, r) => s + r.totalChapters, 0);
+  const generatedItemsCount = items.filter((item) => Boolean(item.batchId)).length;
+  const baseItemsCount = items.length - generatedItemsCount;
+  const baseLessonsCount = lessons.filter(
+    (l) => l.batchId === 'lote-2-base-f-n5' || l.batchId === 'lote-6-base-n4-n1'
+  ).length;
+  const generatedLessonsCount = lessons.length - baseLessonsCount;
+
   const resumenMd = `# Auditoría de completitud del temario — Shirube
 
 Generado automáticamente por \`npm run audit:content\` (\`scripts/audit-content.mjs\`).
 
 ## 1. Inventario por nivel y tipo (con lección \`ready\` en catálogo)
 
-| Nivel | Kana | Palabra | Kanji | Frase | Gramática | Total en lección | Lecciones \`ready\` | Solo en datos (\`inventario\`/\`1000\`) | Capítulos índice (con lección / total) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Fundamentos** | ${catalogByLevelAndType.Fundamentos.kana} | ${catalogByLevelAndType.Fundamentos.palabra} | ${catalogByLevelAndType.Fundamentos.kanji} | ${catalogByLevelAndType.Fundamentos.frase} | ${catalogByLevelAndType.Fundamentos.gramática} | **${catalogByLevelAndType.Fundamentos.total}** | ${lessons.filter((l) => l.stage === 'Fundamentos').length} | ${wordsDataOnlyByLevel.Fundamentos + kanjiInvDataOnlyByLevel.Fundamentos} | ${editorialChaptersByStage.Fundamentos.chaptersWithRealLesson} / ${editorialChaptersByStage.Fundamentos.totalChapters} |
-| **N5** | ${catalogByLevelAndType.N5.kana} | ${catalogByLevelAndType.N5.palabra} | ${catalogByLevelAndType.N5.kanji} | ${catalogByLevelAndType.N5.frase} | ${catalogByLevelAndType.N5.gramática} | **${catalogByLevelAndType.N5.total}** | ${lessons.filter((l) => l.stage === 'N5').length} | ${wordsDataOnlyByLevel.N5 + kanjiInvDataOnlyByLevel.N5} | ${editorialChaptersByStage.N5.chaptersWithRealLesson} / ${editorialChaptersByStage.N5.totalChapters} |
-| **N4** | ${catalogByLevelAndType.N4.kana} | ${catalogByLevelAndType.N4.palabra} | ${catalogByLevelAndType.N4.kanji} | ${catalogByLevelAndType.N4.frase} | ${catalogByLevelAndType.N4.gramática} | **${catalogByLevelAndType.N4.total}** | ${lessons.filter((l) => l.stage === 'N4').length} | ${wordsDataOnlyByLevel.N4 + kanjiInvDataOnlyByLevel.N4} | ${editorialChaptersByStage.N4.chaptersWithRealLesson} / ${editorialChaptersByStage.N4.totalChapters} |
-| **N3** | ${catalogByLevelAndType.N3.kana} | ${catalogByLevelAndType.N3.palabra} | ${catalogByLevelAndType.N3.kanji} | ${catalogByLevelAndType.N3.frase} | ${catalogByLevelAndType.N3.gramática} | **${catalogByLevelAndType.N3.total}** | ${lessons.filter((l) => l.stage === 'N3').length} | ${wordsDataOnlyByLevel.N3 + kanjiInvDataOnlyByLevel.N3} | ${editorialChaptersByStage.N3.chaptersWithRealLesson} / ${editorialChaptersByStage.N3.totalChapters} |
-| **N2** | ${catalogByLevelAndType.N2.kana} | ${catalogByLevelAndType.N2.palabra} | ${catalogByLevelAndType.N2.kanji} | ${catalogByLevelAndType.N2.frase} | ${catalogByLevelAndType.N2.gramática} | **${catalogByLevelAndType.N2.total}** | ${lessons.filter((l) => l.stage === 'N2').length} | ${wordsDataOnlyByLevel.N2 + kanjiInvDataOnlyByLevel.N2} | ${editorialChaptersByStage.N2.chaptersWithRealLesson} / ${editorialChaptersByStage.N2.totalChapters} |
-| **N1** | ${catalogByLevelAndType.N1.kana} | ${catalogByLevelAndType.N1.palabra} | ${catalogByLevelAndType.N1.kanji} | ${catalogByLevelAndType.N1.frase} | ${catalogByLevelAndType.N1.gramática} | **${catalogByLevelAndType.N1.total}** | ${lessons.filter((l) => l.stage === 'N1').length} | ${wordsDataOnlyByLevel.N1 + kanjiInvDataOnlyByLevel.N1} | ${editorialChaptersByStage.N1.chaptersWithRealLesson} / ${editorialChaptersByStage.N1.totalChapters} |
-| **Total** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.kana, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.palabra, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.kanji, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.frase, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.gramática, 0)}** | **${itemsAuditMatrix.length}** | **${lessons.length}** | **${Object.values(wordsDataOnlyByLevel).reduce((a, b) => a + b, 0) + Object.values(kanjiInvDataOnlyByLevel).reduce((a, b) => a + b, 0)}** | **${totalChaptersWithRealLesson} / 258** |
+| Nivel | Kana | Palabra | Kanji | Frase | Gramática | Total en lección | Lecciones \`ready\` | Solo en datos (\`inventario\`/\`1000\`) | Capítulos índice (con lección / total) | Subtemas índice (con lección / total) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Fundamentos** | ${catalogByLevelAndType.Fundamentos.kana} | ${catalogByLevelAndType.Fundamentos.palabra} | ${catalogByLevelAndType.Fundamentos.kanji} | ${catalogByLevelAndType.Fundamentos.frase} | ${catalogByLevelAndType.Fundamentos.gramática} | **${catalogByLevelAndType.Fundamentos.total}** | ${lessons.filter((l) => l.stage === 'Fundamentos').length} | ${wordsDataOnlyByLevel.Fundamentos + kanjiInvDataOnlyByLevel.Fundamentos} | ${editorialChaptersByStage.Fundamentos.chaptersWithRealLesson} / ${editorialChaptersByStage.Fundamentos.totalChapters} | ${editorialChaptersByStage.Fundamentos.subtopicsWithRealLesson} / ${editorialChaptersByStage.Fundamentos.subtopics} |
+| **N5** | ${catalogByLevelAndType.N5.kana} | ${catalogByLevelAndType.N5.palabra} | ${catalogByLevelAndType.N5.kanji} | ${catalogByLevelAndType.N5.frase} | ${catalogByLevelAndType.N5.gramática} | **${catalogByLevelAndType.N5.total}** | ${lessons.filter((l) => l.stage === 'N5').length} | ${wordsDataOnlyByLevel.N5 + kanjiInvDataOnlyByLevel.N5} | ${editorialChaptersByStage.N5.chaptersWithRealLesson} / ${editorialChaptersByStage.N5.totalChapters} | ${editorialChaptersByStage.N5.subtopicsWithRealLesson} / ${editorialChaptersByStage.N5.subtopics} |
+| **N4** | ${catalogByLevelAndType.N4.kana} | ${catalogByLevelAndType.N4.palabra} | ${catalogByLevelAndType.N4.kanji} | ${catalogByLevelAndType.N4.frase} | ${catalogByLevelAndType.N4.gramática} | **${catalogByLevelAndType.N4.total}** | ${lessons.filter((l) => l.stage === 'N4').length} | ${wordsDataOnlyByLevel.N4 + kanjiInvDataOnlyByLevel.N4} | ${editorialChaptersByStage.N4.chaptersWithRealLesson} / ${editorialChaptersByStage.N4.totalChapters} | ${editorialChaptersByStage.N4.subtopicsWithRealLesson} / ${editorialChaptersByStage.N4.subtopics} |
+| **N3** | ${catalogByLevelAndType.N3.kana} | ${catalogByLevelAndType.N3.palabra} | ${catalogByLevelAndType.N3.kanji} | ${catalogByLevelAndType.N3.frase} | ${catalogByLevelAndType.N3.gramática} | **${catalogByLevelAndType.N3.total}** | ${lessons.filter((l) => l.stage === 'N3').length} | ${wordsDataOnlyByLevel.N3 + kanjiInvDataOnlyByLevel.N3} | ${editorialChaptersByStage.N3.chaptersWithRealLesson} / ${editorialChaptersByStage.N3.totalChapters} | ${editorialChaptersByStage.N3.subtopicsWithRealLesson} / ${editorialChaptersByStage.N3.subtopics} |
+| **N2** | ${catalogByLevelAndType.N2.kana} | ${catalogByLevelAndType.N2.palabra} | ${catalogByLevelAndType.N2.kanji} | ${catalogByLevelAndType.N2.frase} | ${catalogByLevelAndType.N2.gramática} | **${catalogByLevelAndType.N2.total}** | ${lessons.filter((l) => l.stage === 'N2').length} | ${wordsDataOnlyByLevel.N2 + kanjiInvDataOnlyByLevel.N2} | ${editorialChaptersByStage.N2.chaptersWithRealLesson} / ${editorialChaptersByStage.N2.totalChapters} | ${editorialChaptersByStage.N2.subtopicsWithRealLesson} / ${editorialChaptersByStage.N2.subtopics} |
+| **N1** | ${catalogByLevelAndType.N1.kana} | ${catalogByLevelAndType.N1.palabra} | ${catalogByLevelAndType.N1.kanji} | ${catalogByLevelAndType.N1.frase} | ${catalogByLevelAndType.N1.gramática} | **${catalogByLevelAndType.N1.total}** | ${lessons.filter((l) => l.stage === 'N1').length} | ${wordsDataOnlyByLevel.N1 + kanjiInvDataOnlyByLevel.N1} | ${editorialChaptersByStage.N1.chaptersWithRealLesson} / ${editorialChaptersByStage.N1.totalChapters} | ${editorialChaptersByStage.N1.subtopicsWithRealLesson} / ${editorialChaptersByStage.N1.subtopics} |
+| **Total** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.kana, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.palabra, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.kanji, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.frase, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.gramática, 0)}** | **${itemsAuditMatrix.length}** | **${lessons.length}** | **${Object.values(wordsDataOnlyByLevel).reduce((a, b) => a + b, 0) + Object.values(kanjiInvDataOnlyByLevel).reduce((a, b) => a + b, 0)}** | **${totalChaptersWithRealLesson} / ${totalEditorialChapters}** | **${totalSubtopicsWithRealLesson} / ${totalSubtopicsEditorial}** |
 
-*Nota sobre reconciliación del catálogo:* El catálogo activo (\`src/course/catalog.ts\`) integra **70 ítems base** (en **14 pasos base**) más **3.872 ítems generados** (en **574 pasos generados** por \`scripts/build-completeness-batches.mjs\`), sumando exactamente **${itemsAuditMatrix.length} ítems** y **${lessons.length} pasos \`ready\`**.
+*Nota sobre reconciliación del catálogo:* El catálogo activo (\`src/course/catalog.ts\`) integra **${baseItemsCount} ítems base** (en **${baseLessonsCount} pasos base**) más **${generatedItemsCount} ítems generados** (en **${generatedLessonsCount} pasos generados** por \`scripts/build-completeness-batches.mjs\`), sumando exactamente **${itemsAuditMatrix.length} ítems** y **${lessons.length} pasos \`ready\`**.
 
-*Nota sobre el índice editorial:* De los **258 capítulos** (**1.604 subtemas**, incluyendo 20 transversales), **${totalChaptersWithRealLesson}** cuentan con lección real en el catálogo; los restantes pertenecen a capítulos gramaticales/discursivos N4–N1 y transversales registrados como \`BLOQUEADO\` en \`docs/completitud/bloqueos.json\`.
+*Nota sobre el índice editorial:* De los **${totalEditorialChapters} capítulos** (**${totalSubtopicsEditorial} subtemas**, incluyendo 20 capítulos transversales), **${totalChaptersWithRealLesson}** capítulos y **${totalSubtopicsWithRealLesson}** subtemas cuentan con lección real en el catálogo (\`Fundamentos\`: **${editorialChaptersByStage.Fundamentos.chaptersWithRealLesson} / ${editorialChaptersByStage.Fundamentos.totalChapters}** capítulos y **${editorialChaptersByStage.Fundamentos.subtopicsWithRealLesson} / ${editorialChaptersByStage.Fundamentos.subtopics}** subtemas); los restantes pertenecen a bloques gramaticales/discursivos N4–N1 y transversales registrados como \`BLOQUEADO\` en \`docs/completitud/bloqueos.json\`.
 
 ## 2. Conteos por área (1.4) y chequeos de calidad (1.3)
 

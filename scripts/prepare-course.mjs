@@ -650,15 +650,67 @@ const COVER_SPECS = [
   },
   {
     id: 'thematic.batch.fund.f15-kanji-estructura',
-    badge: 'F.15–F.20 · KANJI',
-    title: 'Estructura del kanji, lecturas on/kun, rendaku y acento tonal',
-    subtitle: 'Radicales clasificadores (部首), lectura sinojaponesa/nativa y sonorización en compuestos',
-    footerRule: 'Los compuestos unen kanji con lecturas on y aplican rendaku (ej. やまがわ).',
+    badge: 'F.15 · KANJI',
+    title: 'Estructura del kanji, radicales y variantes gráficas',
+    subtitle: 'Radical clasificador (部首), componentes lateral izquierdo y derecho e itaiji',
+    footerRule: 'Los componentes posicionan significado o pista fonética y ordenan la búsqueda.',
     cards: [
       { jp: '部首', kvgChar: '部', sub: 'bushu · radical', note: 'Clave de diccionario' },
-      { jp: '音読み', kvgChar: '音', sub: 'onyomi · lectura on', note: 'Frecuente en compuestos' },
-      { jp: '訓読み', kvgChar: '訓', sub: 'kunyomi · lectura kun', note: 'Palabra nativa + okurigana' },
-      { jp: '連濁', kvgChar: '濁', sub: 'rendaku · sonorización', note: 'k/s/t/h → g/z/d/b' }
+      { jp: 'へん', kvgChar: 'へ', sub: 'hen · lado izquierdo', note: 'Bloque lateral semántico' },
+      { jp: 'つくり', kvgChar: 'つ', sub: 'tsukuri · lado derecho', note: 'Complemento estructural' },
+      { jp: '異体字', kvgChar: '書', sub: 'itaiji · variantes', note: 'Formas impresas y simplificadas' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f16-lecturas-okurigana',
+    badge: 'F.16 · LECTURAS',
+    title: 'Lecturas on/kun, okurigana y nanori',
+    subtitle: 'Alternancia de lectura sinojaponesa, nativa y flexión escrita fuera del kanji',
+    footerRule: 'El okurigana explicita la conjugación; nanori nombra apellidos y nombres propios.',
+    cards: [
+      { jp: '音読み', kvgChar: '音', sub: 'onyomi · sinojaponesa', note: 'Usada en compuestos' },
+      { jp: '訓読み', kvgChar: '書', sub: 'kunyomi · nativa', note: 'Palabra base y verbo' },
+      { jp: '高かった', kvgChar: '高', sub: 'okurigana · pasado', note: 'Cambia fuera del kanji' },
+      { jp: '名乗り', kvgChar: '名', sub: 'nanori · nombres', note: 'Lectura especializada' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f17-compuestos-rendaku',
+    badge: 'F.17 · COMPUESTOS',
+    title: 'Compuestos jukugo, rendaku y lecturas globales',
+    subtitle: 'Unión de raíces, sonorización condicional, sokuonka y jukujikun o ateji',
+    footerRule: 'La lectura del compuesto combina reglas fonéticas y convenciones léxicas fijas.',
+    cards: [
+      { jp: '熟語', kvgChar: '語', sub: 'jukugo · compuesto', note: 'Dos o más kanji unidos' },
+      { jp: '山火事', kvgChar: '山', sub: 'rendaku y bloqueos', note: 'Sonorización condicional' },
+      { jp: '促音化', kvgChar: '火', sub: 'sokuonka · pausa っ', note: 'Asimilación en compuestos' },
+      { jp: '熟字訓', kvgChar: '大', sub: 'jukujikun · 今日 大人', note: 'Lectura global no literal' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f19-trazos-disposicion',
+    badge: 'F.19 · TRAZOS',
+    title: 'Forma gráfica, orden de trazos y disposición escrita',
+    subtitle: 'Remates tome, hane y harai, escritura yokogaki, genkō yōshi y reglas kinsoku',
+    footerRule: 'Detener, enganchar o afinar el trazo define proporción; kinsoku protege saltos de línea.',
+    cards: [
+      { jp: '止め', kvgChar: '止', sub: 'tome · parada firme', note: 'Cierre neto del trazo' },
+      { jp: '跳ね', kvgChar: '一', sub: 'hane · gancho', note: 'Impulso ascendente final' },
+      { jp: '払い', kvgChar: '十', sub: 'harai · barrido', note: 'Salida afinada en curva' },
+      { jp: '横書き', kvgChar: '書', sub: 'yokogaki y genkō yōshi', note: 'Casillas y salto kinsoku' }
+    ]
+  },
+  {
+    id: 'thematic.batch.fund.f20-prosodia-variacion',
+    badge: 'F.20 · PROSODIA',
+    title: 'Patrones acentuales de Tokio y variación regional',
+    subtitle: 'Contornos heiban, atamadaka, nakadaka y odaka frente a partículas y habla real',
+    footerRule: 'La partícula posterior confirma si existe caída tonal tras la última mora.',
+    cards: [
+      { jp: '平板型', kvgChar: '低', sub: 'heiban · sin caída', note: 'Sigue alto en partícula' },
+      { jp: '頭高型', kvgChar: '高', sub: 'atamadaka · núcleo 1', note: 'Cae tras la 1.ª mora' },
+      { jp: '中高型', kvgChar: '中', sub: 'nakadaka · caída media', note: 'Desciende en mora interna' },
+      { jp: '標準語', kvgChar: '音', sub: 'odaka y variación real', note: 'Referencia y diversidad' }
     ]
   },
   {
@@ -711,6 +763,110 @@ const COVER_SPECS = [
       { jp: '辞書', kvgChar: '辞', sub: 'jisho · diccionario', note: 'Buscar en forma simple' },
       { jp: '画数', kvgChar: '画', sub: 'kakusuu · trazos', note: 'Conteo por ángulos limpios' },
       { jp: '手書き', kvgChar: '手', sub: 'Búsqueda manual', note: 'El orden correcto decide' }
+    ]
+  },
+  {
+    id: 'thematic.ud.fund.particulas',
+    badge: 'U03 · PARTÍCULAS',
+    title: 'Arquitectura de la oración: は ・ を ・ へ ・ の',
+    subtitle: 'Marcadores gramaticales nucleares para unir sustantivos, verbos y cópula です',
+    footerRule: '은/は marca tema, を objeto directo, へ dirección y の conexión nominal.',
+    cards: [
+      { jp: 'は', kvgChar: 'は', sub: 'wa · tema de la frase', note: 'Escrito ha, leído wa' },
+      { jp: 'を', kvgChar: 'を', sub: 'o · objeto directo', note: 'Marca lo que recibe la acción' },
+      { jp: 'へ', kvgChar: 'へ', sub: 'e · dirección o meta', note: 'Escrito he, leído e' },
+      { jp: 'の', kvgChar: 'の', sub: 'no · vínculo nominal', note: 'Une dos sustantivos' }
+    ]
+  },
+  {
+    id: 'thematic.ud.fund.hiragana.dakuten-yoon',
+    badge: 'U05 · HIRAGANA II',
+    title: 'Hiragana con dakuten, handakuten y yōon',
+    subtitle: 'Sonorización con ゛ y ゜ (が–ぽ) y moras palatalizadas con ゃ・ゅ・ょ pequeñas',
+    footerRule: 'Un signo consonántico más yōon pequeño forma una única mora rítmica.',
+    cards: [
+      { jp: 'が', kvgChar: 'が', sub: 'ga · dakuten k→g', note: 'Base か más dos trazos' },
+      { jp: 'ざ', kvgChar: 'ざ', sub: 'za · dakuten s→z', note: 'Base さ sonorizada' },
+      { jp: 'ば', kvgChar: 'ば', sub: 'ba · dakuten h→b', note: 'Frente a ぱ con círculo' },
+      { jp: 'ゃ', kvgChar: 'ゃ', sub: 'yōon pequeño', note: 'きゃ es una sola mora' }
+    ]
+  },
+  {
+    id: 'thematic.batch.katakana.yoon-1',
+    badge: 'F.06 · KATAKANA YŌON I',
+    title: 'Katakana yōon I: grupos KY y SH (キャ–ショ)',
+    subtitle: 'Combinaciones de キ y シ con ャ・ュ・ョ pequeñas en una sola mora',
+    footerRule: 'Diferencia siempre la ャ pequeña frente a ヤ grande.',
+    cards: [
+      { jp: 'キ', kvgChar: 'キ', sub: 'Base ki + ャ・ュ・ョ', note: 'kya, kyu, kyo' },
+      { jp: 'ヤ', kvgChar: 'ヤ', sub: 'ゃ angular en préstamo', note: 'Cierra una sola mora' },
+      { jp: 'シ', kvgChar: 'シ', sub: 'Base shi + ャ・ュ・ョ', note: 'sha, shu, sho' },
+      { jp: 'ヨ', kvgChar: 'ヨ', sub: 'ショ · キョ finales', note: 'Sube o mantiene base' }
+    ]
+  },
+  {
+    id: 'thematic.batch.katakana.yoon-2',
+    badge: 'F.06 · KATAKANA YŌON II',
+    title: 'Katakana yōon II: grupos CH y NY (チャ–ニョ)',
+    subtitle: 'Palatalización en préstamos con チ y ニ más vocal pequeña ャ・ュ・ョ',
+    footerRule: 'チャ (cha) forma 1 mora; チヤ (chiya) se lee en 2 tiempos.',
+    cards: [
+      { jp: 'チ', kvgChar: 'チ', sub: 'Base chi → チャ・チュ・チョ', note: 'Sonido cha, chu, cho' },
+      { jp: 'ヤ', kvgChar: 'ヤ', sub: 'ャ en préstamos diarios', note: 'Ej. チャンス (oportunidad)' },
+      { jp: 'ニ', kvgChar: 'ニ', sub: 'Base ni → ニャ・ニュ・ニョ', note: 'Sonido nya, nyu, nyo' },
+      { jp: 'ユ', kvgChar: 'ユ', sub: 'チュ · ニュ en palabras', note: 'Ej. ニュース (noticias)' }
+    ]
+  },
+  {
+    id: 'thematic.batch.katakana.yoon-3',
+    badge: 'F.06 · KATAKANA YŌON III',
+    title: 'Katakana yōon III: grupos HY y MY (ヒャ–ミョ)',
+    subtitle: 'Series ヒ y ミ combinadas con ャ・ュ・ョ en una sola unidad rítmica',
+    footerRule: 'ヒュ (hyu) conserva la aspiración suave antes de la semivocal.',
+    cards: [
+      { jp: 'ヒ', kvgChar: 'ヒ', sub: 'Base hi → ヒャ・ヒュ・ヒョ', note: 'hya, hyu, hyo' },
+      { jp: 'ユ', kvgChar: 'ユ', sub: 'ヒュー · ミュー largas', note: 'Ej. ヒューズ' },
+      { jp: 'ミ', kvgChar: 'ミ', sub: 'Base mi → ミャ・ミュ・ミョ', note: 'mya, myu, myo' },
+      { jp: 'ヨ', kvgChar: 'ヨ', sub: 'ヒョ · ミョ en lectura', note: 'Ej. ミュージアム' }
+    ]
+  },
+  {
+    id: 'thematic.batch.katakana.yoon-4',
+    badge: 'F.06 · KATAKANA YŌON IV',
+    title: 'Katakana yōon IV: grupos RY y GY (リャ–ギョ)',
+    subtitle: 'Vibrante suave リ y base sonora ギ con ャ・ュ・ョ pequeñas',
+    footerRule: 'En katakana ギ añade dakuten sobre キ antes de ャ・ュ・ョ.',
+    cards: [
+      { jp: 'リ', kvgChar: 'リ', sub: 'Base ri → リャ・リュ・リョ', note: 'rya, ryu, ryo' },
+      { jp: 'ユ', kvgChar: 'ユ', sub: 'リュ en préstamo común', note: 'Ej. リュック (mochila)' },
+      { jp: 'キ', kvgChar: 'キ', sub: 'Base de ギ (dakuten)', note: 'gya, gyu, gyo' },
+      { jp: 'ヨ', kvgChar: 'ヨ', sub: 'ギョ · リョ en palabras', note: 'Lectura fluida continua' }
+    ]
+  },
+  {
+    id: 'thematic.batch.katakana.yoon-5',
+    badge: 'F.06 · KATAKANA YŌON V',
+    title: 'Katakana yōon V: grupos J y BY (ジャ–ビュ)',
+    subtitle: 'Sonoras ジ y ビ combinadas con ャ・ュ para préstamos frecuentes',
+    footerRule: 'ジャ (ja) es muy frecuente; ビュ aparece en palabras como デビュー.',
+    cards: [
+      { jp: 'サ', kvgChar: 'サ', sub: 'Familia sibilante sonora', note: 'Relación ジ + ャ/ュ/ョ' },
+      { jp: 'ヤ', kvgChar: 'ヤ', sub: 'ジャ en préstamos reales', note: 'Ej. シャツ y ジャズ' },
+      { jp: 'バ', kvgChar: 'バ', sub: 'Fila dakuten bilabial', note: 'bya, byu con ャ・ュ' },
+      { jp: 'ユ', kvgChar: 'ユ', sub: 'ビュ en uso moderno', note: 'Ej. ビュッフェ (bufé)' }
+    ]
+  },
+  {
+    id: 'thematic.batch.katakana.yoon-6',
+    badge: 'F.06 · KATAKANA YŌON VI',
+    title: 'Katakana yōon VI: cierre BY y grupo PY (ビョ–ピョ)',
+    subtitle: 'Cierre de serie bilabial sonora y serie sorda oclusiva con handakuten ゜',
+    footerRule: 'ピ + ャ・ュ・ョ produce pya, pyu, pyo en una única mora.',
+    cards: [
+      { jp: 'ハ', kvgChar: 'ハ', sub: 'Raíz de la fila ha-ba-pa', note: 'Base común de dakuten/handakuten' },
+      { jp: 'パ', kvgChar: 'パ', sub: 'Círculo handakuten ゜', note: 'Marca serie sorda p-' },
+      { jp: 'ユ', kvgChar: 'ユ', sub: 'ピュー en tecnología', note: 'Ej. コンピューター' },
+      { jp: 'ヨ', kvgChar: 'ヨ', sub: 'ビョ y ピョ finales', note: 'Cierre del inventario yōon' }
     ]
   },
   {

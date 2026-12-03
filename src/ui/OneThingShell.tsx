@@ -466,11 +466,38 @@ export const OneThingShell: FC = () => {
   const [events, setEvents] = useState<StudyLogEvent[]>([]);
   const [hydratedProfileId, setHydratedProfileId] = useState<string | null>(null);
   const [lastSyncResult, setLastSyncResult] = useState<StudySyncResult | null>(null);
+  const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
   const isHydrating = hydratedProfileId !== activeProfileId;
 
   useEffect(() => {
     applyTheme(activeTheme.id);
   }, [activeTheme]);
+
+  useEffect(() => {
+    if (!resolveConfiguredSyncEndpoint()) return;
+    let cancelled = false;
+    void fetch('/api/v1/me', {
+      credentials: 'same-origin',
+      cache: 'no-store',
+      redirect: 'error',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+      .then(async (res) => {
+        if (cancelled || !res.ok) return;
+        const contentType = res.headers.get('Content-Type') ?? '';
+        if (!contentType.startsWith('application/json')) return;
+        const data = (await res.json()) as { email?: unknown };
+        if (!cancelled && typeof data.email === 'string' && data.email.trim()) {
+          setAuthenticatedEmail(data.email.trim());
+        }
+      })
+      .catch(() => {
+        // Ignorar en dev local o sin conexión; el estado permanece null.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (screen !== 'hoy') {
@@ -713,6 +740,23 @@ export const OneThingShell: FC = () => {
     return res;
   }, [activeProfileId]);
 
+  const handleSignOut = useCallback(async () => {
+    if (typeof window === 'undefined') return;
+    if ('caches' in window) {
+      try {
+        const keys = await window.caches.keys();
+        await Promise.all(
+          keys
+            .filter((key) => key.startsWith('shirube'))
+            .map((key) => window.caches.delete(key))
+        );
+      } catch {
+        // Continuar al cierre de sesión oficial aunque Cache API no esté disponible.
+      }
+    }
+    window.location.assign('/cdn-cgi/access/logout');
+  }, []);
+
   return (
     <ScreenErrorBoundary onRetry={() => handleNavigate('hoy')}>
       {isHydrating ? (
@@ -818,9 +862,11 @@ export const OneThingShell: FC = () => {
               currentLesson={currentLesson}
               profileRegistry={profileRegistry}
               lastSyncResult={lastSyncResult}
+              authenticatedEmail={authenticatedEmail}
               onSwitchProfile={handleSwitchProfile}
               onCreateProfile={handleCreateProfile}
               onSyncNow={handleSyncNow}
+              onSignOut={handleSignOut}
               onNavigate={handleNavigate}
               onPreloadScreen={preloadScreen}
             />

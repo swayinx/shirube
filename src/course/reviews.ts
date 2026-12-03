@@ -1,4 +1,5 @@
-import { createEmptyCard, fsrs, Rating, State, type Card as FsrsCard } from 'ts-fsrs';
+import { createEmptyCard, Rating, State, type Card as FsrsCard } from 'ts-fsrs';
+import { createShirubeScheduler } from './fsrs-scheduler';
 import reviewPolicy from './review-policy.json';
 import {
   items,
@@ -46,10 +47,7 @@ export interface ReviewQueueSummary {
   nextRecommendedReview?: ItemReviewState;
 }
 
-const scheduler = fsrs({
-  request_retention: reviewPolicy.fsrsRequestRetention,
-  maximum_interval: reviewPolicy.maximumIntervalDays
-});
+const scheduler = createShirubeScheduler(reviewPolicy.fsrsRequestRetention);
 
 function buildReviewTask(item: Item, objective: Objective): Task {
   const isMeaningTask = Boolean(item.meaning) && objective.modality === 'reading';

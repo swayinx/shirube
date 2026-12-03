@@ -28,7 +28,11 @@ function staticAssetCacheControl(pathname: string, status: number): string {
   if (HASHED_ASSET_PATTERN.test(pathname)) {
     return 'private, max-age=31536000, immutable';
   }
-  if (pathname.startsWith('/audio/') || pathname.startsWith('/course-audio/')) {
+  if (
+    pathname.startsWith('/audio/') ||
+    pathname.startsWith('/course-audio/') ||
+    pathname.startsWith('/strokes/')
+  ) {
     return 'private, max-age=86400';
   }
   return 'private, no-store';

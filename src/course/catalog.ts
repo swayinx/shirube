@@ -1,6 +1,7 @@
 import completenessBatchesData from '../generated/completeness-batches.json';
 import dialogosRaw from '../../docs/material/dialogos.json';
 import casosRaw from '../../docs/material/casos.json';
+import { hasAudioAsset } from '../audio';
 import {
   EXTRA_ITEM_COMPARISONS,
   ITEM_WRITING_FORMS,
@@ -619,7 +620,10 @@ const BASE_META_MAP = (
 function withForm(list: RawItem[]): Item[] {
   return list.map((item) => {
     const meta = BASE_META_MAP[item.id];
-    const audioAssetId = item.audioAssetId ?? meta?.audioAssetId;
+    const audioAssetId =
+      item.audioAssetId ??
+      meta?.audioAssetId ??
+      (hasAudioAsset(item.id) ? item.id : undefined);
     const isOriginalVowel =
       item.id === 'a' ||
       item.id === 'i' ||
@@ -2397,6 +2401,7 @@ const GENERATED_BATCH_ITEMS: Item[] = (
 ).items.map((raw) => ({
   ...raw,
   form: raw.form ?? raw.jp,
+  audioAssetId: raw.audioAssetId ?? (hasAudioAsset(raw.id) ? raw.id : undefined),
   kanjiExposure: raw.kanjiExposure
     ? {
         char: raw.kanjiExposure.char,
@@ -2423,7 +2428,14 @@ export const baseCatalogItems: Item[] = [
   ...n1CoreItems
 ];
 
-export const items: Item[] = [...baseCatalogItems, ...GENERATED_BATCH_ITEMS];
+const cleanPhoneticTip = (value?: string): string | undefined =>
+  value ? value.replace(/\/([a-zɯāīūēō]+)\//gi, '$1') : value;
+
+export const items: Item[] = [...baseCatalogItems, ...GENERATED_BATCH_ITEMS].map((item) =>
+  item.phoneticTipEs
+    ? { ...item, phoneticTipEs: cleanPhoneticTip(item.phoneticTipEs) }
+    : item
+);
 
 export const objectives: Objective[] = [
   {
@@ -2641,6 +2653,7 @@ export const objectives: Objective[] = [
         title: string;
         stage: StageId;
         chapterId: string;
+        editorialRefs?: string[] | null;
         summary: string;
         itemIds: string[];
         prerequisites: string[];
@@ -2659,7 +2672,7 @@ export const objectives: Objective[] = [
     lessonId: raw.id,
     itemIds: raw.itemIds,
     prerequisiteObjectiveIds: [],
-    editorialRefs: [raw.chapterId]
+    editorialRefs: Array.from(new Set([raw.chapterId, ...(raw.editorialRefs ?? [])]))
   }))
 ];
 
@@ -2674,7 +2687,7 @@ const RAW_BASE_LESSONS: Omit<Lesson, 'ready' | 'batchId'>[] = [
     subtitle: 'Reconocimiento visual y producción escrita de las cinco moras base',
     goal: 'Identificar la lectura de あ, い, う, え, お y escribir cada vocal en hiragana de memoria.',
     realUse: 'Base fonética y gráfica de toda sílaba japonesa; desbloquea de inmediato las 6 palabras reales 100 % vocálicas de F01·B.',
-    editorialRefs: ['F01.1', 'F01.2', 'F02.1'],
+    editorialRefs: ['F.01.1', 'F.01.2', 'F.02.1', 'F.03.1'],
     coverId: 'thematic.demo.vowels',
     coverAlt: 'Lámina caligráfica de las cinco vocales japonesas あ い う え お con trazos KanjiVG',
     coverCaption: 'Las cinco vocales puras en hiragana: cada carácter representa exactamente una mora.',
@@ -2707,7 +2720,7 @@ const RAW_BASE_LESSONS: Omit<Lesson, 'ready' | 'batchId'>[] = [
     subtitle: 'Todo escrito exclusivamente con あ・い・う・え・お: nada que no hayas aprendido ya',
     goal: 'Comprender la diferencia entre あお (el color azul) y あおい (azul, adjetivo -い), distinguir いえ (casa) de いいえ (no) y construir «あおい いえ» (casa azul).',
     realUse: 'Con solo las 5 vocales ya puedes nombrar el color azul (あお), describir una casa azul (あおい いえ), decir arriba (うえ), amor (あい) y responder no (いいえ).',
-    editorialRefs: ['F02.1', 'F05.2', 'F07.1'],
+    editorialRefs: ['F.02.1', 'F.02.3', 'F.02.4', 'F.07.3'],
     coverId: 'thematic.demo.vowel-words',
     coverAlt: 'Lámina tipográfica y caligráfica: あお vs あおい, いえ vs いいえ, うえ y あい',
     coverCaption: 'Lámina tipográfica D8: contraste entre あお (sustantivo) y あおい (adjetivo -い), e いえ (casa) frente a いいえ (no).',
@@ -2742,7 +2755,7 @@ const RAW_BASE_LESSONS: Omit<Lesson, 'ready' | 'batchId'>[] = [
     subtitle: 'Consonante [k] combinada con las cinco vocales que ya dominas',
     goal: 'Reconocer al instante y escribir か, き, く, け y こ sin depender del orden de la fila.',
     realUse: 'Habilita la partícula interrogativa か y verbos esenciales de movimiento y comunicación.',
-    editorialRefs: ['F02.2'],
+    editorialRefs: ['F.02.2', 'F.03.2'],
     coverId: 'thematic.demo.k-row',
     coverAlt: 'Lámina caligráfica de la serie hiragana か き く け こ',
     coverCaption: 'Fila K en hiragana: か (ka), き (ki), く (ku), け (ke), こ (ko).',
@@ -2775,7 +2788,7 @@ const RAW_BASE_LESSONS: Omit<Lesson, 'ready' | 'batchId'>[] = [
     subtitle: 'Todos los ejemplos usan exclusivamente las 10 letras que ya sabes (あ..お + か..こ)',
     goal: 'Comprender y escribir de memoria えき, ここ, いく, かく, きく, こえ, あき y おおきい.',
     realUse: 'Permite referirse a la estación (えき), a este lugar (ここ), describir cosas grandes (おおきい いえ) y expresar acciones como ir (いく), escribir (かく) y escuchar (きく).',
-    editorialRefs: ['F02.2', 'F05.2', 'N5.07.1'],
+    editorialRefs: ['F.02.2', 'F.03.2', 'F.07.3', 'N5.07.1'],
     coverId: 'thematic.demo.k-words',
     coverAlt: 'Lámina tipográfica de vocabulario con vocales y fila K: えき, ここ, いく, かく, きく, おおきい',
     coverCaption: 'Acciones y lugares reales 100 % decodificables con vocales + fila K.',
@@ -2814,7 +2827,7 @@ const RAW_BASE_LESSONS: Omit<Lesson, 'ready' | 'batchId'>[] = [
     subtitle: 'Cómo ensamblar tus palabras de F01 y F02 en oraciones japonesas completas',
     goal: 'Comprender la función exacta de は (wa), を (o), へ (e), の (no) y です (desu) aplicándolas únicamente al vocabulario que ya dominas.',
     realUse: 'Te da el permiso gramatical para construir oraciones reales como «えきへ いく» (ir a la estación), «こえを きく» (escuchar la voz), «いえの うえ» (encima de la casa) y «ここは えきです» (aquí es la estación).',
-    editorialRefs: ['F12.1', 'F12.2', 'F12.3'],
+    editorialRefs: ['F.03.7', 'F.12.1', 'F.12.2', 'F.12.3'],
     coverId: 'thematic.batch.f12.f12-1',
     coverAlt: 'Lámina de partículas japonesas は を へ の y cópula です',
     coverCaption: 'Partículas nucleares que conectan sustantivos y verbos: は (tema), を (objeto), へ (dirección), の (conexión), です (cópula).',
@@ -3171,12 +3184,12 @@ const FUNDAMENTOS_LESSON_COVER_MAP: Record<string, string> = {
   'lesson-f03-kana-kata-d': 'thematic.batch.katakana.t-application',
   'lesson-f03-kana-kata-b': 'thematic.batch.katakana.h-application',
   'lesson-f03-kana-kata-p': 'thematic.batch.katakana.y-row',
-  'lesson-f04-kana-kata-yoon-1': 'thematic.ud.fund.hiragana.yoon-f06-1',
-  'lesson-f04-kana-kata-yoon-2': 'thematic.ud.fund.hiragana.yoon-f06-2',
-  'lesson-f04-kana-kata-yoon-3': 'thematic.ud.fund.hiragana.yoon-f06-3',
-  'lesson-f04-kana-kata-yoon-4': 'thematic.ud.fund.hiragana.yoon-f06-4',
-  'lesson-f04-kana-kata-yoon-5': 'thematic.ud.fund.hiragana.yoon-f06-5',
-  'lesson-f04-kana-kata-yoon-6': 'thematic.ud.fund.hiragana.yoon-f06-6',
+  'lesson-f04-kana-kata-yoon-1': 'thematic.batch.katakana.yoon-1',
+  'lesson-f04-kana-kata-yoon-2': 'thematic.batch.katakana.yoon-2',
+  'lesson-f04-kana-kata-yoon-3': 'thematic.batch.katakana.yoon-3',
+  'lesson-f04-kana-kata-yoon-4': 'thematic.batch.katakana.yoon-4',
+  'lesson-f04-kana-kata-yoon-5': 'thematic.batch.katakana.yoon-5',
+  'lesson-f04-kana-kata-yoon-6': 'thematic.batch.katakana.yoon-6',
   'lesson-f05-numeros-1-5': 'thematic.batch.fund.f05-numeros-1-5',
   'lesson-f05-numeros-6-10': 'thematic.batch.fund.f05-numeros-6-10',
   'lesson-f06-contadores-tsu': 'thematic.batch.fund.f06-contadores-tsu',
@@ -3190,15 +3203,19 @@ const FUNDAMENTOS_LESSON_COVER_MAP: Record<string, string> = {
   'lesson-f11-puntuacion-ortografia': 'thematic.batch.fund.f11-puntuacion',
   'lesson-f12-homofonia-particulas': 'thematic.batch.fund.f12-homofonia',
   'lesson-f15-kanji-estructura-rendaku': 'thematic.batch.fund.f15-kanji-estructura',
+  'lesson-f16-lecturas-okurigana': 'thematic.batch.fund.f16-lecturas-okurigana',
+  'lesson-f17-compuestos-rendaku': 'thematic.batch.fund.f17-compuestos-rendaku',
   'lesson-f08-fonologia-ensordecimiento-r-n': 'thematic.batch.fund.f08-fonologia',
   'lesson-f10-acento-tonal-pares': 'thematic.batch.fund.f10-acento-tonal',
   'lesson-f14-romanizacion-ime': 'thematic.batch.fund.f14-romanizacion-ime',
-  'lesson-f18-orden-diccionario-busqueda': 'thematic.batch.fund.f18-orden-diccionario'
+  'lesson-f18-orden-diccionario-busqueda': 'thematic.batch.fund.f18-orden-diccionario',
+  'lesson-f19-trazos-y-disposicion': 'thematic.batch.fund.f19-trazos-disposicion',
+  'lesson-f20-prosodia-y-variacion': 'thematic.batch.fund.f20-prosodia-variacion'
 };
 
 const GENERATED_UNIT_COVER_MAP: Record<string, string> = {
   'Fundamentos:kana-hira-basico': 'thematic.ud.fund.hiragana.s',
-  'Fundamentos:kana-hira-dakuten-yoon': 'thematic.ud.fund.hiragana.yoon-f06-1',
+  'Fundamentos:kana-hira-dakuten-yoon': 'thematic.ud.fund.hiragana.dakuten-yoon',
   'Fundamentos:kana-kata-basico': 'thematic.ud.fund.katakana.vowels',
   'Fundamentos:kana-kata-dakuten-yoon': 'thematic.ud.fund.katakana.w-n',
   'Fundamentos:lote-6-gramatica-y-uso': 'thematic.ud.fund.lote-6',
@@ -3213,6 +3230,7 @@ const GENERATED_BATCH_LESSONS: Lesson[] = (
       title: string;
       stage: StageId;
       chapterId: string;
+      editorialRefs?: string[] | null;
       summary: string;
       itemIds: string[];
       prerequisites: string[];
@@ -3283,7 +3301,7 @@ const GENERATED_BATCH_LESSONS: Lesson[] = (
     subtitle: raw.summary,
     goal: raw.summary,
     realUse: raw.summary,
-    editorialRefs: [raw.chapterId],
+    editorialRefs: Array.from(new Set([raw.chapterId, ...(raw.editorialRefs ?? [])])),
     coverId: FUNDAMENTOS_LESSON_COVER_MAP[raw.id] ?? 'thematic.demo.vowels',
     coverAlt: raw.title,
     coverCaption: raw.summary,
@@ -3341,7 +3359,7 @@ export const didacticUnits: DidacticUnit[] = [
     title: 'Vocales japonesas y palabras 100 % vocálicas (contraste あお vs あおい)',
     summary: 'Domina las cinco moras vocálicas あ・い・う・え・お y aplícalas de inmediato en palabras reales construidas exclusivamente con esas 5 letras, entendiendo por qué あお es sustantivo y あおい es adjetivo en -い.',
     realUseGoal: 'Leer y escribir sin ayuda las 5 vocales, distinguir あお (el color azul) de あおい (azul, adjetivo -い) e いえ (casa) de いいえ (no), y formar «あおい いえ» (casa azul).',
-    editorialRefs: ['F01.1', 'F01.2', 'F02.1', 'F05.2', 'F07.1'],
+    editorialRefs: ['F.01.1', 'F.01.2', 'F.02.1', 'F.05.2', 'F.07.1'],
     coverId: 'thematic.ud.fund.hiragana.vocales',
     coverAlt: 'Unidad 1: Vocales japonesas あ い う え お y palabras 100 % vocálicas',
     coverCaption: 'De las cinco vocales puras a tus primeras palabras y combinaciones reales sin signos desconocidos.',
@@ -3353,7 +3371,7 @@ export const didacticUnits: DidacticUnit[] = [
         code: 'Parte 1.1 · F01·A',
         title: 'Moras vocálicas あ・い・う・え・お',
         summary: 'Sonido puro, trazo KanjiVG y reconocimiento auditivo y escrito de las cinco vocales.',
-        editorialRefs: ['F01.1', 'F01.2', 'F02.1'],
+        editorialRefs: ['F.01.1', 'F.01.2', 'F.02.1', 'F.03.1'],
         coverId: 'thematic.demo.vowels',
         coverAlt: 'Cinco vocales en hiragana あ い う え お',
         coverCaption: 'Lectura, audio y escritura de あ・い・う・え・お.',
@@ -3368,7 +3386,7 @@ export const didacticUnits: DidacticUnit[] = [
         code: 'Parte 1.2 · F01·B',
         title: 'Palabras 100 % vocálicas (あお・あおい・いえ・いいえ・うえ・あい)',
         summary: 'Diferencia estructural entre あお (sustantivo) y あおい (adjetivo -い), vocal larga en いいえ y frases 100 % decodificables.',
-        editorialRefs: ['F02.1', 'F05.2', 'F07.1'],
+        editorialRefs: ['F.02.1', 'F.02.3', 'F.05.2', 'F.07.1'],
         coverId: 'thematic.demo.vowel-words',
         coverAlt: 'Lámina tipográfica D8: あお, あおい, いえ, いいえ, うえ, あい',
         coverCaption: 'Cero material no enseñado: todo construido solo con あ・い・う・え・お.',
@@ -3386,7 +3404,7 @@ export const didacticUnits: DidacticUnit[] = [
     title: 'Fila K en hiragana y primeros lugares, verbos y adjetivos',
     summary: 'Incorpora か・き・く・け・こ y multiplica tus combinaciones usando solo las 10 letras aprendidas (えき, ここ, いく, かく, きく, こえ, あき, おおきい).',
     realUseGoal: 'Escribir la serie K y construir combinaciones como «あおい えき» (estación azul), «おおきい いえ» (casa grande) y «こえ、きく» (escuchar la voz).',
-    editorialRefs: ['F02.2', 'F05.2', 'N5.07.1'],
+    editorialRefs: ['F.02.2', 'F.03.2', 'F.05.2', 'N5.07.1'],
     coverId: 'thematic.ud.fund.hiragana.k-y-aplicacion',
     coverAlt: 'Unidad 2: Fila K か き く け こ y vocabulario de estación y acciones',
     coverCaption: 'Con diez caracteres de hiragana ya lees y escribes verbos, lugares y adjetivos.',
@@ -3398,7 +3416,7 @@ export const didacticUnits: DidacticUnit[] = [
         code: 'Parte 2.1 · F02·A',
         title: 'Moras de la fila K (か・き・く・け・こ)',
         summary: 'Lectura, trazo y entrada por teclado de la serie K.',
-        editorialRefs: ['F02.2'],
+        editorialRefs: ['F.02.2', 'F.03.2'],
         coverId: 'thematic.demo.k-row',
         coverAlt: 'Kana de la fila K: か き く け こ',
         coverCaption: 'Dominio visual y de teclado de か・き・く・け・こ.',
@@ -3413,7 +3431,7 @@ export const didacticUnits: DidacticUnit[] = [
         code: 'Parte 2.2 · F02·B',
         title: 'Lugares, verbos en -く y adjetivo おおきい (えき・ここ・いく・かく・きく)',
         summary: 'Sustantivos, verbos en forma de diccionario y el adjetivo おおきい con ejemplos 100 % de F01+F02.',
-        editorialRefs: ['F02.2', 'F05.2', 'N5.07.1'],
+        editorialRefs: ['F.02.2', 'F.05.2', 'N5.07.1'],
         coverId: 'thematic.demo.k-words',
         coverAlt: 'Estación えき y acciones いく, かく, きく',
         coverCaption: 'Aplicación en palabras reales sin letras desconocidas.',
@@ -3431,8 +3449,8 @@ export const didacticUnits: DidacticUnit[] = [
     title: 'Arquitectura de la oración: partículas は・を・へ・の y cópula です',
     summary: 'Descubre cómo el japonés marca el tema (は), el objeto directo (を), la dirección (へ) y la conexión entre sustantivos (の) sobre las palabras que ya dominas.',
     realUseGoal: 'Pasar de palabras sueltas a oraciones completas como «えきへ いく», «こえを きく», «いえの うえ» y «ここは えきです».',
-    editorialRefs: ['F12.1', 'F12.2', 'F12.3'],
-    coverId: 'thematic.batch.f12.f12-1',
+    editorialRefs: ['F.12.1', 'F.12.2', 'F.12.3'],
+    coverId: 'thematic.ud.fund.particulas',
     coverAlt: 'Unidad 3: Partículas nucleares は を へ の y cópula です',
     coverCaption: 'El pegamento lógico del japonés explicado sobre tu propio vocabulario.',
     coverTone: 'accent',
@@ -3443,7 +3461,7 @@ export const didacticUnits: DidacticUnit[] = [
         code: 'Parte 3.1 · F03·A',
         title: 'Partículas は [wa]・を [o]・へ [e]・の [no] y cópula です',
         summary: 'Por qué は se lee «wa», を se lee «o» y へ se lee «e», y cómo arman tus primeras frases.',
-        editorialRefs: ['F12.1', 'F12.2', 'F12.3'],
+        editorialRefs: ['F.12.1', 'F.12.2', 'F.12.3'],
         coverId: 'thematic.batch.f12.f12-1',
         coverAlt: 'Lámina de partículas は を へ の です',
         coverCaption: 'Puente gramatical entre Fundamentos y N5.',
@@ -3764,10 +3782,14 @@ function classifyGeneratedUnitSubkey(lesson: Lesson): string {
       'lesson-f11-puntuacion-ortografia',
       'lesson-f12-homofonia-particulas',
       'lesson-f15-kanji-estructura-rendaku',
+      'lesson-f16-lecturas-okurigana',
+      'lesson-f17-compuestos-rendaku',
       'lesson-f08-fonologia-ensordecimiento-r-n',
       'lesson-f10-acento-tonal-pares',
       'lesson-f14-romanizacion-ime',
-      'lesson-f18-orden-diccionario-busqueda'
+      'lesson-f18-orden-diccionario-busqueda',
+      'lesson-f19-trazos-y-disposicion',
+      'lesson-f20-prosodia-y-variacion'
     ].includes(lesson.id)
   ) {
     return 'Fundamentos:ortografia-fonologia-referencia';

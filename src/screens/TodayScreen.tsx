@@ -128,17 +128,26 @@ export default function TodayScreen({
         />
 
         <main className="flex-1 w-full max-w-xl mx-auto px-6 py-6 space-y-5">
-          <div className="flex items-baseline justify-between border-b border-line pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
             <h1 className="text-lg font-bold text-ink">
               Qué veré hoy ({previewDeck.length} fichas)
             </h1>
-            <button
-              type="button"
-              onClick={() => setShowBatchPreview(false)}
-              className="text-xs text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
-            >
-              Volver
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={onStartStudy}
+                className="px-4 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-xs rounded-[var(--r-sm)] cursor-pointer transition-colors"
+              >
+                Empezar
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowBatchPreview(false)}
+                className="text-xs text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
+              >
+                Volver
+              </button>
+            </div>
           </div>
 
           <section
@@ -271,7 +280,7 @@ export default function TodayScreen({
               onFocus={() => onPreloadScreen('estudio')}
               className="w-full py-4 px-6 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-lg rounded-[var(--r-sm)] cursor-pointer transition-colors"
             >
-              Continuar ({lesson.itemIds.length} piezas)
+              Continuar ({lesson.itemIds.length} piezas · {previewDeck.length} fichas)
             </button>
 
             <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3">
@@ -302,7 +311,7 @@ export default function TodayScreen({
               type="button"
               onClick={() => onNavigate('cobertura')}
               onMouseEnter={() => onPreloadScreen('cobertura')}
-              className="hover:text-ink underline decoration-line hover:decoration-ink underline-offset-4 py-1 cursor-pointer text-left"
+              className="hover:text-ink py-1 cursor-pointer text-left transition-colors"
             >
               {wordsStatText}
             </button>
@@ -311,7 +320,7 @@ export default function TodayScreen({
               type="button"
               onClick={() => onNavigate('cobertura')}
               onMouseEnter={() => onPreloadScreen('cobertura')}
-              className="hover:text-ink underline decoration-line hover:decoration-ink underline-offset-4 py-1 cursor-pointer text-left"
+              className="hover:text-ink py-1 cursor-pointer text-left transition-colors"
             >
               {kanjiStatText}
             </button>
@@ -319,7 +328,7 @@ export default function TodayScreen({
             <button
               type="button"
               onClick={() => setShowBatchPreview(true)}
-              className="hover:text-ink underline decoration-line hover:decoration-ink underline-offset-4 py-1 cursor-pointer text-left"
+              className="hover:text-ink py-1 cursor-pointer text-left transition-colors"
             >
               {reviewsStatText}
             </button>

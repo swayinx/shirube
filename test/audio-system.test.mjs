@@ -463,3 +463,220 @@ test('playAudioAssetById reproduce un único archivo WAV real por oración compl
   globalThis.document = origDoc;
   delete globalThis.Audio;
 });
+
+function buildMinimalTar(entries) {
+  const blocks = [];
+  const enc = new TextEncoder();
+  const writeAscii = (buf, offset, maxLen, str) => {
+    buf.set(enc.encode(str).subarray(0, maxLen), offset);
+  };
+  for (const entry of entries) {
+    const header = new Uint8Array(512);
+    writeAscii(header, 0, 100, entry.name);
+    writeAscii(header, 100, 8, '0000644\0');
+    writeAscii(header, 108, 8, '0000000\0');
+    writeAscii(header, 116, 8, '0000000\0');
+    writeAscii(header, 124, 12, entry.data.length.toString(8).padStart(11, '0') + '\0');
+    writeAscii(header, 136, 12, '00000000000\0');
+    header.fill(0x20, 148, 156);
+    header[156] = '0'.charCodeAt(0);
+    writeAscii(header, 257, 6, 'ustar\0');
+    writeAscii(header, 263, 2, '00');
+    let sum = 0;
+    for (let i = 0; i < 512; i++) sum += header[i];
+    writeAscii(header, 148, 8, sum.toString(8).padStart(6, '0') + '\0 ');
+    blocks.push(header);
+    if (entry.data.length > 0) {
+      const padded = new Uint8Array(Math.ceil(entry.data.length / 512) * 512);
+      padded.set(entry.data, 0);
+      blocks.push(padded);
+    }
+  }
+  blocks.push(new Uint8Array(512));
+  blocks.push(new Uint8Array(512));
+  const total = blocks.reduce((acc, b) => acc + b.length, 0);
+  const out = new Uint8Array(total);
+  let pos = 0;
+  for (const b of blocks) {
+    out.set(b, pos);
+    pos += b.length;
+  }
+  return out.buffer;
+}
+
+test('AudioTarBundleCache: reproduce .m4a vía AudioContext.decodeAudioData() y hace fallback silencioso a WAV si falla', async () => {
+  const m4aBytes = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+  const tarBuffer = buildMinimalTar([{ name: 'test-bundled.m4a', data: m4aBytes }]);
+
+  let fetchShouldFail = false;
+  let fetchCalls = 0;
+  let decodeCalls = 0;
+  let startedSources = [];
+  let stoppedSources = 0;
+  let htmlPlayedUrls = [];
+
+  class MockAudioContext {
+    constructor() {
+      this.state = 'running';
+      this.destination = { id: 'dest' };
+    }
+    resume() {
+      this.state = 'running';
+      return Promise.resolve();
+    }
+    decodeAudioData(buf) {
+      decodeCalls++;
+      return Promise.resolve({ duration: 0.4, byteLength: buf.byteLength });
+    }
+    createBuffer() {
+      return {};
+    }
+    createBufferSource() {
+      const src = {
+        buffer: null,
+        onended: null,
+        connect() {},
+        start() {
+          startedSources.push(src);
+        },
+        stop() {
+          stoppedSources++;
+        },
+        disconnect() {}
+      };
+      return src;
+    }
+  }
+
+  class FallbackAudioPlayer {
+    constructor(url) {
+      this._attrSrc = url || '';
+      this.paused = true;
+      this.readyState = 4;
+      this.currentTime = 0;
+      this.onended = null;
+      this.onerror = null;
+    }
+    getAttribute(name) {
+      return name === 'src' ? this._attrSrc : null;
+    }
+    setAttribute() {}
+    get src() {
+      return this._attrSrc;
+    }
+    set src(v) {
+      this._attrSrc = v;
+    }
+    play() {
+      this.paused = false;
+      htmlPlayedUrls.push(this._attrSrc);
+      return Promise.resolve();
+    }
+    pause() {
+      this.paused = true;
+    }
+  }
+
+  const origWindow = globalThis.window;
+  const origDoc = globalThis.document;
+  const origFetch = globalThis.fetch;
+
+  globalThis.window = {
+    AudioContext: MockAudioContext,
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  globalThis.Audio = FallbackAudioPlayer;
+  globalThis.fetch = async () => {
+    fetchCalls++;
+    if (fetchShouldFail) {
+      return { ok: false, status: 503 };
+    }
+    return {
+      ok: true,
+      status: 200,
+      arrayBuffer: async () => tarBuffer.slice(0)
+    };
+  };
+
+  const {
+    AUDIO_MANIFEST,
+    playUnifiedItemAudio,
+    playAudioAssetSequence,
+    stopAnyActiveAudio,
+    resetAudioStateForTests
+  } = await import('../src/audio/index.ts');
+
+  const testId = '__test_bundled_entry__';
+  AUDIO_MANIFEST.entries[testId] = {
+    id: testId,
+    file: 'public/audio/vowel-a.wav',
+    jp: 'あ',
+    reading: 'あ',
+    romaji: 'a',
+    durationMs: 400,
+    sha256: 'abc123def456',
+    origin: 'voz-verificada',
+    reviewStatus: 'revisado-fuente',
+    license: 'VOICEVOX',
+    bundleUrl: '/audio/bundles/test-bundle.tar',
+    bundleEntry: 'test-bundled.m4a'
+  };
+
+  try {
+    resetAudioStateForTests();
+
+    // 1. Reproducción desde tar bundle vía AudioContext.decodeAudioData() sin tocar HTMLAudioElement
+    playUnifiedItemAudio(
+      { id: testId, jp: 'あ', reading: 'あ', audioAssetId: testId },
+      { force: true }
+    );
+    await new Promise((r) => setTimeout(r, 20));
+
+    assert.equal(fetchCalls, 1, 'Debe descargar el tar bundle una vez');
+    assert.equal(decodeCalls, 1, 'Debe decodificar el .m4a con AudioContext.decodeAudioData()');
+    assert.equal(startedSources.length, 1, 'Debe iniciar AudioBufferSourceNode');
+    assert.equal(htmlPlayedUrls.length, 0, 'No debe usar HTMLAudioElement cuando el bundle funciona');
+
+    // stopAnyActiveAudio detiene el AudioBufferSourceNode activo
+    stopAnyActiveAudio();
+    assert.equal(stoppedSources, 1, 'stopAnyActiveAudio debe detener el AudioBufferSourceNode');
+
+    // 2. Fallback automático y silencioso a WAV estándar si falla el tar bundle
+    resetAudioStateForTests();
+    fetchShouldFail = true;
+    playUnifiedItemAudio(
+      { id: testId, jp: 'あ', reading: 'あ', audioAssetId: testId },
+      { force: true }
+    );
+    await new Promise((r) => setTimeout(r, 20));
+
+    assert.equal(htmlPlayedUrls.length, 1, 'Debe hacer fallback silencioso a HTMLAudioElement');
+    assert.ok(htmlPlayedUrls[0].includes('/audio/vowel-a.wav'), 'El fallback debe usar resolveAudioUrl');
+
+    // 3. Secuencia combinando entrada en bundle y WAV estándar
+    resetAudioStateForTests();
+    fetchShouldFail = false;
+    startedSources = [];
+    htmlPlayedUrls = [];
+
+    const seqOk = playAudioAssetSequence([testId, 'vowel-a'], 5);
+    assert.equal(seqOk, true);
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(startedSources.length, 1, 'El 1er clip de la secuencia debe reproducirse vía AudioContext');
+    assert.equal(htmlPlayedUrls.length, 0);
+
+    // Simular fin del 1er clip -> dispara el 2do (WAV estándar)
+    startedSources[0].onended?.();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(htmlPlayedUrls.length, 1, 'El 2do clip WAV debe reproducirse vía HTMLAudioElement');
+    assert.ok(htmlPlayedUrls[0].includes('vowel-a.wav'));
+  } finally {
+    delete AUDIO_MANIFEST.entries[testId];
+    resetAudioStateForTests();
+    globalThis.window = origWindow;
+    globalThis.document = origDoc;
+    globalThis.fetch = origFetch;
+    delete globalThis.Audio;
+  }
+});

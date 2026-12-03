@@ -28,19 +28,54 @@ function loadDiskKanjivgMap() {
 
 test('Fundamentos cubre F.01–F.20 con 100% WAV locales, notas pedagógicas, portadas únicas y trazos KanjiVG', () => {
   const fundLessons = lessons.filter((l) => l.stage === 'Fundamentos');
-  assert.ok(fundLessons.length >= 59, `Se esperaban >= 59 pasos en Fundamentos; hallados ${fundLessons.length}`);
+  assert.ok(fundLessons.length >= 64, `Se esperaban >= 64 pasos en Fundamentos; hallados ${fundLessons.length}`);
 
   const requiredCoverageLessons = [
     'lesson-f08-fonologia-ensordecimiento-r-n',
     'lesson-f10-acento-tonal-pares',
     'lesson-f14-romanizacion-ime',
-    'lesson-f18-orden-diccionario-busqueda'
+    'lesson-f16-lecturas-okurigana',
+    'lesson-f17-compuestos-rendaku',
+    'lesson-f18-orden-diccionario-busqueda',
+    'lesson-f19-trazos-y-disposicion',
+    'lesson-f20-prosodia-y-variacion'
   ];
   for (const lessonId of requiredCoverageLessons) {
     const found = fundLessons.find((l) => l.id === lessonId);
     assert.ok(found, `Falta la lección obligatoria de cobertura F.01–F.20: ${lessonId}`);
     assert.ok(found.itemIds.length >= 5, `${lessonId} debe tener al menos 5 ítems`);
   }
+
+  const curriculumIndex = JSON.parse(fs.readFileSync(path.resolve('src/generated/curriculum-index.json'), 'utf8'));
+  const curriculumChapters = Array.isArray(curriculumIndex) ? curriculumIndex : curriculumIndex.chapters ?? [];
+  const fChapters = curriculumChapters.filter((ch) => (ch.level ?? ch.band) === 'F');
+  assert.equal(fChapters.length, 20, 'El índice curricular de Fundamentos debe tener exactamente 20 capítulos (F.01–F.20)');
+  const expectedFSubtopics = new Set(
+    fChapters.flatMap((ch) => (ch.subtopics ?? []).map((s) => (typeof s === 'string' ? s : s.id)))
+  );
+  assert.equal(expectedFSubtopics.size, 138, 'Fundamentos debe declarar exactamente 138 subtemas F.01.1–F.20.8');
+
+  const coveredFRefs = new Set();
+  for (const lesson of fundLessons) {
+    for (const ref of lesson.editorialRefs ?? []) {
+      if (ref.startsWith('F.')) coveredFRefs.add(ref);
+    }
+  }
+  const missingFRefs = [...expectedFSubtopics].filter((id) => !coveredFRefs.has(id));
+  assert.deepEqual(missingFRefs, [], `Faltan subtemas F.* en editorialRefs de Fundamentos: ${missingFRefs.join(', ')}`);
+
+  const dispositionData = JSON.parse(fs.readFileSync(path.resolve('src/content/curriculum-disposition.json'), 'utf8'));
+  const fDispositionRows = (dispositionData.rows ?? []).filter((row) => row.level === 'F');
+  assert.equal(fDispositionRows.length, 138, 'curriculum-disposition.json debe tener 138 filas para el nivel F');
+  const pendingFRows = fDispositionRows.filter(
+    (row) => row.disposition !== 'implemented-in-demo' || !Array.isArray(row.unitIds) || row.unitIds.length === 0
+  );
+  assert.deepEqual(pendingFRows, [], 'Todas las 138 filas de F en curriculum-disposition.json deben estar implemented-in-demo con unitIds');
+
+  const voiceConfig = JSON.parse(fs.readFileSync(path.resolve('src/audio/voice.json'), 'utf8'));
+  assert.equal(voiceConfig.engine, 'voicevox_core', 'Motor de voz debe ser voicevox_core');
+  assert.equal(voiceConfig.speakerId, 16, 'La voz canónica debe ser speakerId 16 (九州そら)');
+  assert.equal(voiceConfig.sampleRate, 48000, 'La frecuencia de muestreo canónica debe ser 48000 Hz');
 
   const audioDir = path.resolve('public/audio');
   const coversDir = path.resolve('prototipo-ui/assets/course-covers');

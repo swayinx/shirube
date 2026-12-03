@@ -9,8 +9,8 @@
     <meta property="og:description" content="Shirube: aprende japonés desde Fundamentos hasta N1 por bloques i+1, con respuestas escritas, contrastes claros y grafo de conocimiento." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" /></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Shirube — Japonés</title>
     <script>
@@ -35,6 +35,20 @@
         root.dataset.theme = themeId;
         root.dataset.bsTheme = isDark ? 'dark' : 'light';
         root.style.colorScheme = isDark ? 'dark' : 'light';
+        var jpFont = 'klee';
+        var jpScale = 'normal';
+        try {
+          var savedFont = window.localStorage.getItem('shirube.jp-font.v1');
+          if (savedFont === 'klee' || savedFont === 'ud' || savedFont === 'mincho') {
+            jpFont = savedFont;
+          }
+          var savedScale = window.localStorage.getItem('shirube.jp-scale.v1');
+          if (savedScale === 'normal' || savedScale === 'large') {
+            jpScale = savedScale;
+          }
+        } catch (e) {}
+        root.dataset.jpFont = jpFont;
+        root.dataset.jpScale = jpScale;
       })();
     </script>
     <style>

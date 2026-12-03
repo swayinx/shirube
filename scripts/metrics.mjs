@@ -63,7 +63,7 @@ async function initialGzipBytes() {
 }
 
 async function main() {
-  const [catalog, payloadIndex, mediaCatalog, kanjiInventory, coverPlan, textRuntime, curriculum, disposition, deferrals] = await Promise.all([
+  const [catalog, payloadIndex, mediaCatalog, kanjiInventory, coverPlan, textRuntime, curriculum, disposition, deferrals, levelShardManifest] = await Promise.all([
     readJson('src/course/lesson-payloads/catalog-index.json'),
     readJson('src/course/lesson-payloads/index.json'),
     readJson('src/course/media-catalog.json'),
@@ -73,14 +73,20 @@ async function main() {
     readJson('src/generated/curriculum-index.json'),
     readJson('src/content/curriculum-disposition.json'),
     readJson('src/content/kanji-deferrals.json'),
+    readJson('src/course/level-shards/manifest.json'),
   ]);
   if (catalog.schema !== 9 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
     throw new Error('El índice compacto del curso cambió de contrato; actualiza scripts/metrics.mjs.');
   }
 
-  const levelShards = await Promise.all(levels.map(level => readJson(`src/course/level-shards/${level}.json`)));
   const unitLevelByIndex = new Map();
-  for (const [index, shard] of levelShards.entries()) for (const unit of shard.catalog.didacticUnits) unitLevelByIndex.set(unit.index, levels[index]);
+  for (const level of levels) {
+    const files = levelShardManifest.shardFilesByLevel?.[level] ?? [`${level}.json`];
+    for (const file of files) {
+      const shard = await readJson(`src/course/level-shards/${file}`);
+      for (const unit of shard.catalog.didacticUnits) unitLevelByIndex.set(unit.index, level);
+    }
+  }
   const n5UnitIndices = new Set(catalog.didacticUnits.flatMap((unit, index) =>
     unitLevelByIndex.get(index) === 'N5' ? [index] : []));
   const n5ItemIds = new Set(catalog.objectives
@@ -276,13 +282,16 @@ async function main() {
   const dispositionById = new Map((disposition.rows ?? []).map(row => [row.id, row]));
   const dispositionNames = ['planned', 'partial-in-demo', 'implemented-in-demo', 'deferred'];
   const dispositionBySource = new Map();
-  for (const chapter of curriculum) {
-    const counts = dispositionBySource.get(chapter.source) ?? new Map(dispositionNames.map(name => [name, 0]));
-    for (const id of chapter.subtopics) {
+  const curriculumChapters = Array.isArray(curriculum) ? curriculum : curriculum.chapters ?? [];
+  for (const chapter of curriculumChapters) {
+    const source = chapter.source ?? 'desconocido';
+    const counts = dispositionBySource.get(source) ?? new Map(dispositionNames.map(name => [name, 0]));
+    for (const subtopic of chapter.subtopics ?? []) {
+      const id = typeof subtopic === 'string' ? subtopic : subtopic.id;
       const row = dispositionById.get(id);
       if (row && counts.has(row.disposition)) counts.set(row.disposition, counts.get(row.disposition) + 1);
     }
-    dispositionBySource.set(chapter.source, counts);
+    dispositionBySource.set(source, counts);
   }
   for (const payload of payloads) for (const task of payload.review === true ? [] : payload.tasks ?? []) {
     if (task.mode === 'independent' && task.audioRef && task.objectiveId?.endsWith('.listening-comprehension')) {

@@ -61,8 +61,21 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
 
       <main className="flex-1 px-6 py-6">
         <div className="max-w-[640px] mx-auto">
-          <header className="border-b border-line pb-3 mb-6">
-            <h1 className="text-xl font-bold text-ink">Cobertura real</h1>
+          <header className="border-b border-line pb-3 mb-6 flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h1 className="text-xl font-bold text-ink">Cobertura real</h1>
+              <p className="text-xs text-muted mt-0.5">
+                Qué parte del japonés cotidiano ya reconoces.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('hoy')}
+              onMouseEnter={() => onPreloadScreen?.('hoy')}
+              className="text-xs text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
+            >
+              Ir a Hoy →
+            </button>
           </header>
 
           <section
@@ -89,7 +102,17 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
                 </div>
               </div>
               <div className="h-1.5 w-full bg-line rounded-full overflow-hidden">
-                <div className="h-full bg-brand rounded-full" style={{ width: `${wordsPct}%` }} />
+                <div
+                  className="h-full bg-brand rounded-full"
+                  style={{
+                    width:
+                      wordsPct > 0
+                        ? `${wordsPct}%`
+                        : report.words.masteredCount > 0
+                          ? '4px'
+                          : '0%'
+                  }}
+                />
               </div>
 
               {expandedRow === 'words' && (
@@ -162,7 +185,17 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
                 </div>
               </div>
               <div className="h-1.5 w-full bg-line rounded-full overflow-hidden">
-                <div className="h-full bg-brand rounded-full" style={{ width: `${kanjiPct}%` }} />
+                <div
+                  className="h-full bg-brand rounded-full"
+                  style={{
+                    width:
+                      kanjiPct > 0
+                        ? `${kanjiPct}%`
+                        : report.kanji.masteredCount > 0
+                          ? '4px'
+                          : '0%'
+                  }}
+                />
               </div>
 
               {expandedRow === 'kanji' && (
@@ -228,7 +261,17 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
                 </div>
               </div>
               <div className="h-1.5 w-full bg-line rounded-full overflow-hidden">
-                <div className="h-full bg-brand rounded-full" style={{ width: `${phrasesPct}%` }} />
+                <div
+                  className="h-full bg-brand rounded-full"
+                  style={{
+                    width:
+                      phrasesPct > 0
+                        ? `${phrasesPct}%`
+                        : report.sentences.masteredCount > 0
+                          ? '4px'
+                          : '0%'
+                  }}
+                />
               </div>
 
               {expandedRow === 'phrases' && (

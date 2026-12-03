@@ -16,6 +16,22 @@
   --warn-soft: var(--warningSoft);
 }
 
+:root[data-jp-font="klee"] {
+  --f-jp: 'Klee One', 'BIZ UDPGothic', sans-serif;
+}
+
+:root[data-jp-font="ud"] {
+  --f-jp: 'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', sans-serif;
+}
+
+:root[data-jp-font="mincho"] {
+  --f-jp: 'Shippori Mincho', 'Hiragino Mincho ProN', serif;
+}
+
+:root[data-jp-scale="large"] {
+  --jp-font-size: 32px;
+}
+
 @theme inline {
   --font-sans: var(--f-ui);
   --font-display: var(--f-display);
@@ -302,6 +318,16 @@
   box-shadow: var(--s-overlay);
 }
 
+/* Animación de trazo SVG para orden de trazos */
+@keyframes shirube-stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -310,5 +336,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .shirube-stroke-draw,
+  [style*="shirube-stroke-draw"] {
+    animation: none !important;
+    stroke-dashoffset: 0;
   }
 }

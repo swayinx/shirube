@@ -1,12 +1,10 @@
 # Shirube — estado vigente
 
-**PARADO POR ORDEN DEL USUARIO — 2026-10-24.** Goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b` confirmado `paused`. No reanudar automáticamente ni abrir otro goal/chat. C00–C06 siguen cerradas localmente; C07 incompleta.
+**Fundamentos (`F.01`–`F.20`) completado al 100 % — 2026-11-14.** Cobertura íntegra verificada de los 20/20 capítulos y 138/138 subtemas de Fundamentos (`implemented-in-demo` en `src/content/curriculum-disposition.json`), con 64 lecciones `ready`, 64/64 portadas únicas de lección + 10/10 portadas de unidad, y 454 archivos WAV locales (`public/audio/*.wav`) generados con **VOICEVOX `九州そら` (Normal · `speaker_id=16`, 48 kHz, `-3.0 dBFS`)** (incluidos los 22 nuevos activos `F.15`–`F.20` en estado `sin revisar`). La entrega `C07` permanece abierta (`in_progress`) para completar y revisar `N5`.
 
-Punto de parada: HEAD anterior a esta constancia `d997f28eeb1f`; 341 rutas de producto con cambios sin commit, preservadas en raíz. Copia del diff binario y de archivos nuevos, hashes y listado exacto: [checkpoint](../output/verification/stop-20261024/state.json). No resetear ni confirmar todo el árbol: hay ocho informes ajenos preservados.
+Histórico del punto de parada anterior (2026-10-24): HEAD previo `d997f28eeb1f` y checkpoint en [checkpoint](../output/verification/stop-20261024/state.json).
 
-Último build de UI corregido: exit0, `output/verification/c07-f10-context-build-ui.log`. F01 navegador pasó; F10 abierta quedó en timeout esperando «Empezar práctica», sin diagnóstico final: `output/playwright/c07-f01-20261024/f10-open-result.txt` y `f10-open-diagnostic.txt`. La integración de fuentes/77 portadas/F01/medios/contrato compartido sigue sin commit de producto. El hijo F09 quedó `interrupted` en `/home/chris/.t3/worktrees/shirube/t3-2bd93b7b`, HEAD `32dff647e056`, con trabajo conservado y no aprobado. VOICEVOX, servidores QA y navegadores de esta tarea se detuvieron. Solo una nueva orden del usuario autoriza continuar.
-
-**Actualizado:** 2026-10-24. **Situación anterior al paro:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C06 cerradas localmente; C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-11-14. **Situación actual:** C00–C06 cerradas localmente; C07 completó la etapa Fundamentos (`F.01–F.20` al 100 %) como mapa de referencia para `N5–N1` y continúa con `N5`. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 

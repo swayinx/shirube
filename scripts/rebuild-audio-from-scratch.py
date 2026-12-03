@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -38,6 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEGACY_AUDIO_DIR = ROOT / 'prototipo-ui/assets/audio'
 PUBLIC_AUDIO_DIR = ROOT / 'public/audio'
 MANIFEST_PATH = ROOT / 'src/audio/manifest.json'
+PROSODY_PATH = ROOT / 'src/audio/prosody-index.json'
 
 VV_ORT_PATH = Path('/tmp/vv/core/onnxruntime/lib/libvoicevox_onnxruntime.so.1.17.3')
 VV_DICT_PATH = Path('/tmp/vv/core/dict/open_jtalk_dic_utf_8-1.11')
@@ -130,8 +132,42 @@ def postprocess_wav(raw_bytes: bytes, out_path: Path, tmp_dir: Path, tag: str) -
     return int(round(len(out_pcm) / sr * 1000))
 
 
-def build_audio_query(synth: Synthesizer, asset_id: str, text: str, post_pad: float) -> Any:
+def apply_kanjium_accent(
+    synth: Synthesizer,
+    aq: Any,
+    prosody_entry: dict[str, Any] | None,
+) -> None:
+    """Inyecta accentKernel de Kanjium en accent_phrases y recalcula F0 de moras."""
+    if not prosody_entry or prosody_entry.get('source') != 'kanjium':
+        return
+    kernel = prosody_entry.get('accentKernel')
+    if kernel is None or not isinstance(kernel, int) or kernel < 0:
+        return
+    if len(aq.accent_phrases) != 1:
+        return
+    ap = aq.accent_phrases[0]
+    n_moras = len(ap.moras)
+    if n_moras < 2 or kernel > n_moras:
+        return
+    # En VOICEVOX Core, ap.accent es NonZeroUsize (>= 1); heiban (kernel=0) en palabra aislada usa n_moras
+    target_accent = n_moras if kernel == 0 else kernel
+    if ap.accent != target_accent:
+        ap.accent = target_accent
+        if hasattr(synth, 'replace_mora_pitch'):
+            aq.accent_phrases = synth.replace_mora_pitch(aq.accent_phrases, SPEAKER_ID)
+        elif hasattr(synth, 'replace_mora_data'):
+            aq.accent_phrases = synth.replace_mora_data(aq.accent_phrases, SPEAKER_ID)
+
+
+def build_audio_query(
+    synth: Synthesizer,
+    asset_id: str,
+    text: str,
+    post_pad: float,
+    prosody_entry: dict[str, Any] | None = None,
+) -> Any:
     aq = synth.create_audio_query(text, SPEAKER_ID)
+    apply_kanjium_accent(synth, aq, prosody_entry)
     aq.speed_scale = SPEED_SCALE
     aq.pitch_scale = PITCH_SCALE
     aq.pre_phoneme_length = PRE_PHONEME_LEN
@@ -156,6 +192,43 @@ def build_audio_query(synth: Synthesizer, asset_id: str, text: str, post_pad: fl
     return aq
 
 
+def synthesize_kana_ke(synth: Synthesizer, post_pad: float) -> bytes:
+    """Extrae la 2ª mora de 'けけ' para evitar el ataque ambiguo de 'け' aislada en Kyushu Sora."""
+    aq = synth.create_audio_query('けけ', SPEAKER_ID)
+    aq.speed_scale = 1.0
+    aq.pitch_scale = PITCH_SCALE
+    aq.intonation_scale = 1.0
+    aq.pre_phoneme_length = 0.05
+    aq.post_phoneme_length = post_pad
+    m0 = aq.accent_phrases[0].moras[0]
+    t_m0 = aq.pre_phoneme_length + (m0.consonant_length or 0.0) + m0.vowel_length
+    raw_bytes = synth.synthesis(aq, SPEAKER_ID)
+    with wave.open(io.BytesIO(raw_bytes), 'rb') as wf:
+        sr = wf.getframerate()
+        pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+    center = int(t_m0 * sr)
+    win_start = max(0, center - int(0.030 * sr))
+    win_end = min(len(pcm), center + int(0.030 * sr))
+    best_i = center
+    best_e = 1e9
+    step = max(1, int(0.005 * sr))
+    for i in range(win_start, win_end - step, max(1, int(0.001 * sr))):
+        e = float(np.mean(pcm[i:i + step] ** 2))
+        if e < best_e:
+            best_e = e
+            best_i = i
+    cut = pcm[best_i:].copy()
+    pad = np.zeros(int(0.050 * sr), dtype=np.float32)
+    out_pcm = np.clip(np.round(np.concatenate([pad, cut]) * 32767.0), -32767, 32767).astype(np.int16)
+    buf = io.BytesIO()
+    with wave.open(buf, 'wb') as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(out_pcm.tobytes())
+    return buf.getvalue()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description='Regenerar biblioteca WAV con VOICEVOX Kyushu Sora Estudio Cálida.')
     parser.add_argument('--wipe', action='store_true', help='Borrar WAVs previos antes de regenerar')
@@ -167,6 +240,11 @@ def main() -> None:
 
     manifest = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
     entries: dict[str, dict[str, Any]] = manifest.get('entries', {})
+    prosody_entries: dict[str, dict[str, Any]] = (
+        json.loads(PROSODY_PATH.read_text(encoding='utf-8')).get('entries', {})
+        if PROSODY_PATH.exists()
+        else {}
+    )
 
     if args.wipe:
         if LEGACY_AUDIO_DIR.exists():
@@ -204,8 +282,11 @@ def main() -> None:
             sha256 = ''
             duration_ms = 0
             for attempt in range(8):
-                aq = build_audio_query(synth, asset_id, text, post_pad)
-                raw_bytes = synth.synthesis(aq, SPEAKER_ID)
+                if asset_id == 'kana-ke':
+                    raw_bytes = synthesize_kana_ke(synth, post_pad)
+                else:
+                    aq = build_audio_query(synth, asset_id, text, post_pad, prosody_entries.get(asset_id))
+                    raw_bytes = synth.synthesis(aq, SPEAKER_ID)
                 duration_ms = postprocess_wav(raw_bytes, out_wav, tmp_dir, f'{asset_id}_{attempt}')
                 sha256 = hashlib.sha256(out_wav.read_bytes()).hexdigest()
                 if sha256 not in seen_hashes:

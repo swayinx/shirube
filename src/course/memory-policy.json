@@ -54,5 +54,15 @@
       "10m"
     ]
   },
+  "recoveryRetention": 0.86,
+  "backlogFreezeNewThreshold": 25,
+  "siblingBuryWindowHours": 20,
+  "fire": {
+    "decayDepth1": 0.4,
+    "decayDepth2": 0.16,
+    "minRetrievability": 0.55,
+    "maxRetrievability": 0.95,
+    "maxDepth": 2
+  },
   "independentEventRule": "first-valid-attempt-by-timestamp-and-id-per-lesson-task-evidence-revision-round"
 }

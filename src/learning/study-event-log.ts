@@ -1,4 +1,9 @@
-import { createEmptyCard, fsrs, generatorParameters, Rating, type Card } from 'ts-fsrs';
+import { createEmptyCard, Rating, type Card } from 'ts-fsrs';
+import {
+  applySiblingBurying,
+  orderBacklogByDescendingRetrievability
+} from '../course/fire-propagation';
+import { createShirubeScheduler, MEMORY_POLICY } from '../course/fsrs-scheduler';
 import { itemFor, items, lessons, type Item, type Lesson, type StageId } from '../course/catalog';
 import reviewPolicy from '../course/review-policy.json';
 import { buildReviewQueue } from '../course/reviews';
@@ -181,14 +186,48 @@ export interface ExportedStudyLogPayload {
   events: StudyLogEvent[];
 }
 
-const scheduler = fsrs(
-  generatorParameters({
-    request_retention: reviewPolicy.fsrsRequestRetention,
-    maximum_interval: reviewPolicy.maximumIntervalDays,
-    enable_fuzz: false,
-    enable_short_term: true
-  })
-);
+export const FSRS_RECOVERY_MODE_STORAGE_KEY = 'shirube:fsrs-recovery-mode';
+
+function resolveLocalStorageSafe(): Storage | null {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage;
+    }
+    if (typeof localStorage !== 'undefined') {
+      return localStorage;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function getFsrsRecoveryMode(): boolean {
+  const storage = resolveLocalStorageSafe();
+  if (!storage) return false;
+  try {
+    return storage.getItem(FSRS_RECOVERY_MODE_STORAGE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function setFsrsRecoveryMode(enabled: boolean): void {
+  const storage = resolveLocalStorageSafe();
+  if (!storage) return;
+  try {
+    storage.setItem(FSRS_RECOVERY_MODE_STORAGE_KEY, enabled ? 'true' : 'false');
+  } catch {
+    // Ignorar errores de almacenamiento restringido
+  }
+}
+
+const normalScheduler = createShirubeScheduler(reviewPolicy.fsrsRequestRetention);
+const recoveryScheduler = createShirubeScheduler(MEMORY_POLICY.recoveryRetention);
+
+export function getActiveStudyScheduler(recoveryMode: boolean = getFsrsRecoveryMode()) {
+  return recoveryMode ? recoveryScheduler : normalScheduler;
+}
 
 /**
  * Clasifica si un evento de intento es un evento antiguo de copia ('legacy-copy').
@@ -1151,11 +1190,83 @@ export function buildAdaptiveBatchDeck(
     }
   }
 
-  // 2. Repasos vencidos FSRS (hasta maxReviews)
+  // 2. Repasos vencidos FSRS ordenados por Descending Retrievability y con sibling burying diario
+  const nowMs = Date.now();
   const reviewQueue = buildReviewQueue(session);
+  const overdueItemIds = new Set<string>();
+  for (const group of reviewQueue.groups) {
+    for (const st of group.items) {
+      if (st.status === 'overdue') {
+        overdueItemIds.add(st.item.id);
+      }
+    }
+  }
+  const totalOverdueCount = Math.max(reviewQueue.dueNow.length, overdueItemIds.size);
+  const backlogFreezeNew =
+    totalOverdueCount >= MEMORY_POLICY.backlogFreezeNewThreshold;
+
+  const studiedRecentlyByItem: Record<string, number> = {};
+  for (const att of session.attempts) {
+    const attMs = Date.parse(att.at);
+    if (!Number.isFinite(attMs)) continue;
+    const prevItemMs = studiedRecentlyByItem[att.itemId];
+    if (prevItemMs === undefined || attMs > prevItemMs) {
+      studiedRecentlyByItem[att.itemId] = attMs;
+    }
+    const attItem = itemFor(att.itemId);
+    if (attItem?.jp) {
+      const prevLemmaMs = studiedRecentlyByItem[attItem.jp];
+      if (prevLemmaMs === undefined || attMs > prevLemmaMs) {
+        studiedRecentlyByItem[attItem.jp] = attMs;
+      }
+    }
+  }
+
+  const orderedDue = orderBacklogByDescendingRetrievability(
+    reviewQueue.dueNow.map((rev) => {
+      const dueAtMs = rev.dueAt ? Date.parse(rev.dueAt) : nowMs;
+      const lastMs = rev.lastReviewedAt ? Date.parse(rev.lastReviewedAt) : NaN;
+      const elapsedDays = Number.isFinite(lastMs)
+        ? Math.max(0, (nowMs - lastMs) / 86_400_000)
+        : 0;
+      const retrievability =
+        rev.stabilityDays > 0 && Number.isFinite(lastMs)
+          ? Math.max(
+              0,
+              Math.min(
+                1,
+                Math.pow(
+                  1 + (19 / 81) * (elapsedDays / Math.max(0.1, rev.stabilityDays)),
+                  -0.5
+                )
+              )
+            )
+          : 0;
+      return {
+        rev,
+        itemId: rev.item.id,
+        lemmaKey: rev.item.jp,
+        retrievability,
+        dueAtMs: Number.isFinite(dueAtMs) ? dueAtMs : nowMs
+      };
+    })
+  );
+
+  const { active: activeDueReviews } = applySiblingBurying(
+    orderedDue,
+    studiedRecentlyByItem,
+    nowMs,
+    MEMORY_POLICY.siblingBuryWindowHours
+  );
+
+  const effectiveMaxReviews = backlogFreezeNew
+    ? Math.max(maxReviews, reviewPolicy.maxDailyRecommendedReviews ?? 12)
+    : maxReviews;
+
   const dueReviewCards: AdaptiveDeckCard[] = [];
-  for (const rev of reviewQueue.dueNow) {
-    if (dueReviewCards.length >= maxReviews) break;
+  for (const entry of activeDueReviews) {
+    if (dueReviewCards.length >= effectiveMaxReviews) break;
+    const rev = entry.rev;
     const it = rev.item;
     if (!it || seenItemIds.has(it.id)) continue;
     seenItemIds.add(it.id);
@@ -1181,7 +1292,9 @@ export function buildAdaptiveBatchDeck(
 
   // 3. Ítems del paso actual (lesson.itemIds) con dosificación por micro-oleadas progresivas
   const cleanTitle = lesson.title.trim();
-  const unexposedIds = lesson.itemIds.filter((id) => !exposedIds.has(id));
+  const unexposedIds = backlogFreezeNew
+    ? []
+    : lesson.itemIds.filter((id) => !exposedIds.has(id));
   const alreadyExposedIds = lesson.itemIds.filter((id) => exposedIds.has(id));
   const hasTeaching = unexposedIds.length > 0;
 
@@ -1224,7 +1337,17 @@ export function buildAdaptiveBatchDeck(
     rng,
     3
   );
-  const spiralBridgeCards: AdaptiveDeckCard[] = bridgeSelection.map((entry, idx) => {
+  const { active: activeBridgeSelection } = applySiblingBurying(
+    bridgeSelection.map((entry) => ({
+      entry,
+      itemId: entry.item.id,
+      lemmaKey: entry.item.jp
+    })),
+    studiedRecentlyByItem,
+    nowMs,
+    MEMORY_POLICY.siblingBuryWindowHours
+  );
+  const spiralBridgeCards: AdaptiveDeckCard[] = activeBridgeSelection.map(({ entry }, idx) => {
     seenItemIds.add(entry.item.id);
     return {
       key: `bridge-${entry.item.id}`,
@@ -1246,6 +1369,11 @@ export function buildAdaptiveBatchDeck(
   const extraCards = [...weakCards, ...dueReviewCards, ...spiralBridgeCards];
   const shuffledExtra = shufflePracticeCardsAntiSerial(extraCards, lesson.itemIds, null, rng);
   let extraIdx = 0;
+
+  // Cuando hay backlog alto (>= backlogFreezeNewThreshold), congelar tarjetas nuevas y priorizar repasos
+  if (backlogFreezeNew) {
+    return shuffledExtra;
+  }
 
   // Cuando todos los ítems ya fueron expuestos, mantener modo repaso mixto de 3 rondas intercaladas
   if (!hasTeaching) {
@@ -1589,7 +1717,8 @@ export function replayStudyEventsToState(
     const existing = rawCards.get(ev.itemId);
     const baseCard = existing ? existing.card : createEmptyCard(reviewDate);
     const rating = toTsFsrsRating(derivedRating);
-    const outcome = scheduler.next(baseCard, reviewDate, rating);
+    const activeScheduler = getActiveStudyScheduler();
+    const outcome = activeScheduler.next(baseCard, reviewDate, rating);
     rawCards.set(ev.itemId, {
       card: outcome.card,
       lastRating: derivedRating,

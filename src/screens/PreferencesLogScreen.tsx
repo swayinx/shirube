@@ -6,11 +6,13 @@ import profileContract from '../learning/profile-contract.json';
 import type { ProfileRegistry } from '../learning/profile-store';
 import {
   clearAllStudyEvents,
+  getFsrsRecoveryMode,
   importStudyLogFromJson,
   readLegacyLocalStorageDump,
   replayStudyEventsToState,
   resolveDefaultProfileId,
   serializeStudyLogToJson,
+  setFsrsRecoveryMode,
   type ReplayedStudyState,
   StudyLogEvent
 } from '../learning/study-event-log';
@@ -19,7 +21,27 @@ import {
   type StudySyncResult
 } from '../learning/study-sync';
 import TopContextBar from '../ui/TopContextBar';
+import Jp from '../ui/Jp';
+import {
+  getJpFontPreference,
+  getJpScalePreference,
+  setJpFontPreference,
+  setJpScalePreference,
+  type JpFontId,
+  type JpScaleId
+} from '../learning/jp-typography';
 import type { ScreenId } from './TodayScreen';
+
+const JP_FONT_OPTIONS: Array<{ id: JpFontId; label: string }> = [
+  { id: 'klee', label: 'Escolar · Klee One' },
+  { id: 'ud', label: 'Universal · BIZ UDPGothic' },
+  { id: 'mincho', label: 'Editorial · Shippori Mincho' }
+];
+
+const JP_SCALE_OPTIONS: Array<{ id: JpScaleId; label: string }> = [
+  { id: 'normal', label: 'Normal' },
+  { id: 'large', label: 'Grande' }
+];
 
 export interface PreferencesLogScreenProps {
   themes: ThemeDefinition[];
@@ -33,9 +55,11 @@ export interface PreferencesLogScreenProps {
   replayedState?: ReplayedStudyState;
   reviewQueue?: ReviewQueueSummary;
   lastSyncResult?: StudySyncResult | null;
+  authenticatedEmail?: string | null;
   onSwitchProfile?: (profileId: string) => void;
   onCreateProfile?: (name: string) => void;
   onSyncNow?: (endpointOverride?: string) => Promise<StudySyncResult>;
+  onSignOut?: () => void | Promise<void>;
   onNavigate: (screen: ScreenId) => void;
   onPreloadScreen?: (screen: ScreenId) => void;
 }
@@ -52,9 +76,11 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   replayedState,
   reviewQueue,
   lastSyncResult,
+  authenticatedEmail = null,
   onSwitchProfile,
   onCreateProfile,
   onSyncNow,
+  onSignOut,
   onNavigate,
   onPreloadScreen
 }) => {
@@ -63,6 +89,10 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [newProfileName, setNewProfileName] = useState('');
   const [isSyncing, setIsSyncing] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState<boolean>(() => getFsrsRecoveryMode());
+  const [jpFont, setJpFont] = useState<JpFontId>(() => getJpFontPreference());
+  const [jpScale, setJpScale] = useState<JpScaleId>(() => getJpScalePreference());
   const legacyDump = readLegacyLocalStorageDump();
 
   const activeProfileId =
@@ -175,6 +205,37 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
     }
   };
 
+  const handleSignOut = async () => {
+    if (!onSignOut) return;
+    setIsSigningOut(true);
+    try {
+      await onSignOut();
+    } finally {
+      setIsSigningOut(false);
+    }
+  };
+
+  const handleToggleRecoveryMode = () => {
+    const next = !recoveryMode;
+    setFsrsRecoveryMode(next);
+    setRecoveryMode(next);
+    setStatusMessage(
+      next
+        ? 'Modo recuperación FSRS (0.86) activado.'
+        : 'Modo recuperación FSRS desactivado.'
+    );
+  };
+
+  const handleSelectJpFont = (font: JpFontId) => {
+    setJpFontPreference(font);
+    setJpFont(font);
+  };
+
+  const handleSelectJpScale = (scale: JpScaleId) => {
+    setJpScalePreference(scale);
+    setJpScale(scale);
+  };
+
   return (
     <div className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
       <TopContextBar
@@ -192,7 +253,37 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
             <h1 className="text-xl font-bold text-ink">Ajustes</h1>
           </header>
 
-          <section aria-label="Tema visual" className="pb-8 border-b border-line">
+          <section aria-label="Cuenta y sesión" className="pb-8 border-b border-line space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-base font-bold text-ink">Cuenta y sesión</h2>
+              <span className="text-xs text-muted">
+                {authenticatedEmail ? `Sesión activa: ${authenticatedEmail}` : 'Modo local en este dispositivo'}
+              </span>
+            </div>
+            {onSignOut && configuredEndpoint ? (
+              <>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    disabled={isSigningOut}
+                    onClick={handleSignOut}
+                    className="px-4 py-2 bg-paper text-warn border border-line hover:border-warn text-sm rounded-[var(--r-sm)] cursor-pointer disabled:opacity-50"
+                  >
+                    {isSigningOut ? 'Cerrando sesión…' : 'Cerrar sesión'}
+                  </button>
+                </div>
+                <p className="text-xs text-muted">
+                  Cierra tu sesión de acceso en este navegador sin borrar tu progreso guardado.
+                </p>
+              </>
+            ) : (
+              <p className="text-xs text-muted">
+                Tu progreso se guarda automáticamente en este dispositivo.
+              </p>
+            )}
+          </section>
+
+          <section aria-label="Tema visual" className="py-8 border-b border-line">
             <h2 className="text-base font-bold text-ink mb-4">Tema</h2>
             <div className="flex flex-wrap gap-3">
               {themes.map((theme) => {
@@ -213,6 +304,59 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                   </button>
                 );
               })}
+            </div>
+          </section>
+
+          <section aria-label="Tipografía japonesa" className="py-8 border-b border-line space-y-4">
+            <h2 className="text-base font-bold text-ink">Tipografía japonesa</h2>
+
+            <div className="flex flex-wrap gap-3">
+              {JP_FONT_OPTIONS.map((option) => {
+                const isSelected = option.id === jpFont;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => handleSelectJpFont(option.id)}
+                    aria-pressed={isSelected}
+                    className={`px-4 py-2 border rounded-[var(--r-sm)] text-sm transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-brand text-brand-ink border-brand font-semibold'
+                        : 'bg-paper text-ink border-line hover:border-ink'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs text-muted">Tamaño</span>
+              {JP_SCALE_OPTIONS.map((option) => {
+                const isSelected = option.id === jpScale;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => handleSelectJpScale(option.id)}
+                    aria-pressed={isSelected}
+                    className={`px-3.5 py-1.5 border rounded-[var(--r-sm)] text-xs transition-colors cursor-pointer ${
+                      isSelected
+                        ? 'bg-brand text-brand-ink border-brand font-semibold'
+                        : 'bg-paper text-ink border-line hover:border-ink'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="p-4 border border-line bg-paper rounded-[var(--r-sm)]">
+              <Jp as="p" className="text-ink leading-snug" style={{ fontSize: 'var(--jp-font-size)' }}>
+                あいうえお・漢字・<span className="whitespace-nowrap">日本語</span>
+              </Jp>
             </div>
           </section>
 
@@ -273,6 +417,30 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
 
           <section aria-label="Memoria y repasos" className="py-8 border-b border-line space-y-3">
             <h2 className="text-base font-bold text-ink">Tu memoria y repasos</h2>
+            <div className="p-4 border border-line bg-paper rounded-[var(--r-sm)] flex items-center justify-between gap-4">
+              <div className="space-y-0.5">
+                <div className="text-sm font-semibold text-ink">
+                  Modo recuperación suave
+                </div>
+                <p className="text-xs text-muted">
+                  Reduce la carga diaria de repasos ante atrasos.
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={recoveryMode}
+                aria-label="Modo recuperación suave"
+                onClick={handleToggleRecoveryMode}
+                className={`shrink-0 px-3 py-1.5 border rounded-[var(--r-sm)] text-xs font-semibold transition-colors cursor-pointer ${
+                  recoveryMode
+                    ? 'bg-brand text-brand-ink border-brand'
+                    : 'bg-canvas text-ink border-line hover:border-ink'
+                }`}
+              >
+                {recoveryMode ? 'Activado' : 'Desactivado'}
+              </button>
+            </div>
             {events.length === 0 ? (
               <p className="text-sm text-muted">
                 Aún no hay práctica registrada en este perfil.
@@ -287,7 +455,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                 </div>
                 <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
                   <div className="text-muted">Por repasar hoy</div>
-                  <div className="text-base font-bold text-brand font-mono mt-0.5 tabular-nums">
+                  <div className="text-base font-bold text-ink font-mono mt-0.5 tabular-nums">
                     {stats.dueNowCount}
                   </div>
                 </div>
@@ -311,7 +479,11 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                 </div>
                 <div className="p-3 border border-line bg-paper rounded-[var(--r-sm)]">
                   <div className="text-muted">Pasos completados</div>
-                  <div className="text-base font-bold text-ok font-mono mt-0.5 tabular-nums">
+                  <div
+                    className={`text-base font-bold font-mono mt-0.5 tabular-nums ${
+                      stats.completedLessonsCount > 0 ? 'text-ok' : 'text-ink'
+                    }`}
+                  >
                     {stats.completedLessonsCount}
                   </div>
                 </div>
@@ -342,7 +514,11 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                   type="button"
                   disabled={isSyncing}
                   onClick={handleTriggerSync}
-                  className="px-4 py-2 bg-brand hover:bg-brand-hover text-brand-ink font-semibold text-sm rounded-[var(--r-sm)] cursor-pointer disabled:opacity-50"
+                  className={`px-4 py-2 text-sm rounded-[var(--r-sm)] cursor-pointer disabled:opacity-50 ${
+                    lastSyncResult?.mode === 'synced'
+                      ? 'bg-paper text-ink border border-line hover:border-ink'
+                      : 'bg-brand hover:bg-brand-hover text-brand-ink font-semibold'
+                  }`}
                 >
                   {isSyncing ? 'Sincronizando…' : 'Sincronizar ahora'}
                 </button>
@@ -378,6 +554,10 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                   Rescatar datos anteriores
                 </button>
               )}
+            </div>
+
+            <div className="pt-4 mt-2 border-t border-line flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-muted">Zona de peligro</span>
               {!confirmingReset ? (
                 <button
                   type="button"

@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { items } from '../course/catalog';
 import {
   computeAreaConfidenceSummaries,
   formatLocationWithinLevel,
@@ -36,6 +35,8 @@ import {
   deriveVersionedAttemptRating,
   detectConfusedItem,
   detectWeakPoints,
+  FSRS_RECOVERY_MODE_STORAGE_KEY,
+  getFsrsRecoveryMode,
   importStudyLogFromJson,
   latencyBucketKey,
   replayStudyEventsToState,
@@ -43,12 +44,13 @@ import {
   resolveCardBadgeLabel,
   sanitizeAttemptLatencies,
   serializeStudyLogToJson,
+  setFsrsRecoveryMode,
   STUDY_LOG_SCHEMA_VERSION,
   type StudyLogEvent
 } from './study-event-log';
 
-test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (3,993 items across Lotes 1–7) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', () => {
-  assert.equal(items.length, 3993, 'El catálogo activo debe tener exactamente 3993 ítems tras Lotes 1–7');
+test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (4,465 items across Lotes 1–9) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', () => {
+  assert.equal(items.length, 4465, 'El catálogo activo debe tener exactamente 4465 ítems tras Lotes 1–9');
 
   for (const item of items) {
     let prevExType: ExerciseType | null = null;
@@ -673,15 +675,15 @@ test('replaying the append-only event log reconstructs FSRS 4-rating state, Easy
 });
 
 test('PARTE 3: honest level labels and 20 seeded Spanish glosses', () => {
-  assert.equal(formatLocationWithinLevel(lessons[0]!), 'Fundamentos · Paso 1 de 60');
+  assert.equal(formatLocationWithinLevel(lessons[0]!), 'Fundamentos · Paso 1 de 64');
 
   const n4Status = getLevelHonestStatus('N4', 0);
   assert.equal(n4Status.isInitialContent, false);
-  assert.equal(n4Status.labelEs, '0/86 pasos · 581 ítems');
+  assert.equal(n4Status.labelEs, '0/102 pasos · 677 ítems');
 
   const n3Status = getLevelHonestStatus('N3', 0);
   assert.equal(n3Status.isInitialContent, false);
-  assert.equal(n3Status.labelEs, '0/78 pasos · 533 ítems');
+  assert.equal(n3Status.labelEs, '0/83 pasos · 561 ítems');
 
   const sample20 = sampleOfficialSpanishGlossWords(20, 20261108);
   assert.equal(sample20.length, 20);
@@ -745,9 +747,9 @@ test('UI-ESTUDIO-OPT-01: badgeLabelEs sin códigos internos (P1)-(P6), scriptBad
   );
 });
 
-test('GRAMMAR-UI-01: resolveCardBadgeLabel y esquemas Leipzig cubren los 15 ítems gramaticales sin clasificarlos como Palabra', () => {
+test('GRAMMAR-UI-01: resolveCardBadgeLabel y esquemas Leipzig cubren los 250 ítems gramaticales sin clasificarlos como Palabra', () => {
   const grammarItems = items.filter((it) => it.kind === 'grammar');
-  assert.equal(grammarItems.length, 15);
+  assert.equal(grammarItems.length, 250);
   assert.equal(GRAMMAR_BLOCK_INTRO.disguises.length, 3);
 
   for (const item of grammarItems) {
@@ -800,13 +802,13 @@ test('GRAMMAR-UI-01: resolveCardBadgeLabel y esquemas Leipzig cubren los 15 íte
   // Cada oración gramatical apunta a un único archivo WAV dedicado de oración completa (no a palabras concatenadas)
   assert.ok(GRAMMAR_BLOCK_INTRO.demoExamples.length >= 4, 'Intro debe ofrecer al menos 4 ejemplos interactivos');
   for (const demoEx of GRAMMAR_BLOCK_INTRO.demoExamples) {
+    const sentenceAudioId = demoEx.sentenceAudioAssetId;
+    if (!sentenceAudioId || !sentenceAudioId.startsWith('gram-sent-')) {
+      assert.fail(`El ejemplo "${demoEx.translationEs}" debe usar un audio dedicado gram-sent-*`);
+    }
     assert.ok(
-      demoEx.sentenceAudioAssetId?.startsWith('gram-sent-'),
-      `El ejemplo "${demoEx.translationEs}" debe usar un audio dedicado gram-sent-*`
-    );
-    assert.ok(
-      AUDIO_MANIFEST.entries[demoEx.sentenceAudioAssetId],
-      `Audio de oración faltante en manifest: ${demoEx.sentenceAudioAssetId}`
+      AUDIO_MANIFEST.entries[sentenceAudioId],
+      `Audio de oración faltante en manifest: ${sentenceAudioId}`
     );
     const assetIds = resolveExampleAudioAssetIds(demoEx.tokens);
     assert.equal(assetIds.length, demoEx.tokens.length);
@@ -821,11 +823,11 @@ test('GRAMMAR-UI-01: resolveCardBadgeLabel y esquemas Leipzig cubren los 15 íte
   }
   for (const schema of Object.values(GRAMMAR_SCHEMAS)) {
     for (const ex of schema.examples) {
-      assert.ok(
-        ex.sentenceAudioAssetId?.startsWith('gram-sent-'),
-        `${schema.itemId} ("${ex.translationEs}") debe tener sentenceAudioAssetId dedicado`
-      );
-      assert.ok(AUDIO_MANIFEST.entries[ex.sentenceAudioAssetId]);
+      const exAudioId = ex.sentenceAudioAssetId;
+      if (!exAudioId || !exAudioId.startsWith('gram-sent-')) {
+        assert.fail(`${schema.itemId} ("${ex.translationEs}") debe tener sentenceAudioAssetId dedicado`);
+      }
+      assert.ok(AUDIO_MANIFEST.entries[exAudioId]);
     }
     if (schema.orthographyContrast) {
       const connId = schema.orthographyContrast.asConnector.audioAssetId;
@@ -840,5 +842,173 @@ test('GRAMMAR-UI-01: resolveCardBadgeLabel y esquemas Leipzig cubren los 15 íte
     const sc = GRAMMAR_SCHEMAS[pid]!;
     assert.ok(sc.examples.length >= 3, `${pid} debe tener al menos 3 ejemplos`);
   }
+});
+
+test('FSRS-RECOVERY-01: getFsrsRecoveryMode / setFsrsRecoveryMode son seguros en SSR/Node, persisten en localStorage y ajustan la retención a 0.86', () => {
+  const originalLocalStorage = (globalThis as { localStorage?: Storage }).localStorage;
+  try {
+    // Sin localStorage (entorno SSR/Node puro)
+    delete (globalThis as { localStorage?: Storage }).localStorage;
+    assert.equal(getFsrsRecoveryMode(), false);
+    assert.doesNotThrow(() => setFsrsRecoveryMode(true));
+    assert.equal(getFsrsRecoveryMode(), false);
+
+    // Con localStorage simulado
+    const store = new Map<string, string>();
+    (globalThis as { localStorage?: Storage }).localStorage = {
+      get length() {
+        return store.size;
+      },
+      clear: () => store.clear(),
+      getItem: (key: string) => store.get(key) ?? null,
+      key: (index: number) => Array.from(store.keys())[index] ?? null,
+      removeItem: (key: string) => {
+        store.delete(key);
+      },
+      setItem: (key: string, value: string) => {
+        store.set(key, String(value));
+      }
+    };
+
+    assert.equal(getFsrsRecoveryMode(), false);
+    setFsrsRecoveryMode(true);
+    assert.equal(store.get(FSRS_RECOVERY_MODE_STORAGE_KEY), 'true');
+    assert.equal(getFsrsRecoveryMode(), true);
+
+    const sampleEvents: StudyLogEvent[] = [
+      {
+        id: 'rec-ev-1',
+        kind: 'attempt',
+        schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+        profileId: 'p1',
+        itemId: 'a',
+        pieceType: 'kana',
+        lessonId: 'lesson-f01-vocales',
+        phase: 'practice',
+        at: '2026-10-01T10:00:00.000Z',
+        rawGiven: 'a',
+        normalizedGiven: 'a',
+        expected: 'a',
+        correct: true,
+        usedReveal: false,
+        attemptNumber: 1,
+        derivedRating: 'Good',
+        confusedWithItemId: null,
+        exerciseType: 'P4',
+        cueKind: 'kana',
+        expectedScript: 'romaji',
+        conversionOn: false
+      },
+      {
+        id: 'rec-ev-2',
+        kind: 'attempt',
+        schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+        profileId: 'p1',
+        itemId: 'a',
+        pieceType: 'kana',
+        lessonId: 'lesson-f01-vocales',
+        phase: 'review',
+        at: '2026-10-02T10:00:00.000Z',
+        rawGiven: 'a',
+        normalizedGiven: 'a',
+        expected: 'a',
+        correct: true,
+        usedReveal: false,
+        attemptNumber: 2,
+        derivedRating: 'Good',
+        confusedWithItemId: null,
+        exerciseType: 'P4',
+        cueKind: 'kana',
+        expectedScript: 'romaji',
+        conversionOn: false
+      }
+    ];
+
+    setFsrsRecoveryMode(false);
+    const normalState = replayStudyEventsToState(sampleEvents);
+    setFsrsRecoveryMode(true);
+    const recoveryState = replayStudyEventsToState(sampleEvents);
+
+    const normalDueMs = Date.parse(normalState.fsrsCards['a']!.dueIso);
+    const recoveryDueMs = Date.parse(recoveryState.fsrsCards['a']!.dueIso);
+    assert.ok(
+      recoveryDueMs > normalDueMs,
+      `El modo recuperación (0.86) debe espaciar más el próximo repaso (${recoveryState.fsrsCards['a']!.dueIso}) que el modo normal (${normalState.fsrsCards['a']!.dueIso})`
+    );
+
+    setFsrsRecoveryMode(false);
+    assert.equal(getFsrsRecoveryMode(), false);
+  } finally {
+    if (originalLocalStorage === undefined) {
+      delete (globalThis as { localStorage?: Storage }).localStorage;
+    } else {
+      (globalThis as { localStorage?: Storage }).localStorage = originalLocalStorage;
+    }
+  }
+});
+
+test('ANTI-BURNOUT-01: buildAdaptiveBatchDeck congela tarjetas nuevas ante >= 25 repasos vencidos y aplica sibling burying diario', () => {
+  // Tomamos 26 ítems antiguos (hace 30 días) para superar backlogFreezeNewThreshold (25)
+  // y 1 ítem reciente (hace 2 horas) que debe quedar enterrado por sibling burying.
+  const oldIso = new Date(Date.now() - 30 * 24 * 3600_000).toISOString();
+  const recentIso = new Date(Date.now() - 2 * 3600_000).toISOString();
+
+  const candidateIds = Array.from(
+    new Set(lessons.slice(0, 6).flatMap((l) => l.itemIds))
+  ).slice(0, 27);
+  const candidateItems = candidateIds
+    .map((id) => items.find((it) => it.id === id))
+    .filter((it): it is NonNullable<typeof it> => Boolean(it));
+  assert.ok(candidateItems.length === 27, 'Se requieren 27 ítems de lecciones iniciales');
+
+  const targetLesson =
+    lessons.find((l) => !l.itemIds.some((id) => candidateIds.includes(id))) ??
+    lessons[lessons.length - 1]!;
+
+  const events: StudyLogEvent[] = candidateItems.map((it, idx) => ({
+    id: `ab-ev-${idx}`,
+    kind: 'attempt',
+    schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+    profileId: 'p1',
+    itemId: it.id,
+    pieceType: classifyPieceType(it),
+    lessonId: lessons[0]!.id,
+    phase: 'practice',
+    at: idx === 26 ? recentIso : oldIso,
+    rawGiven: it.romaji ?? it.jp,
+    normalizedGiven: it.romaji ?? it.jp,
+    expected: it.romaji ?? it.jp,
+    correct: true,
+    usedReveal: false,
+    attemptNumber: 1,
+    derivedRating: 'Good',
+    confusedWithItemId: null,
+    exerciseType: 'P4',
+    cueKind: 'kana',
+    expectedScript: 'romaji',
+    conversionOn: false
+  }));
+
+  const state = replayStudyEventsToState(events);
+  const deck = buildAdaptiveBatchDeck(state.session, targetLesson, state.weakPoints, {
+    exposedItemIds: state.exposedItemIds,
+    shuffleSeed: 7
+  });
+
+  // 1. Con >= 25 tarjetas vencidas, no debe haber tarjetas nuevas ni de enseñanza
+  assert.equal(
+    deck.some((c) => c.phase === 'teaching' || c.reason === 'nuevo'),
+    false,
+    'No deben introducirse tarjetas nuevas cuando hay >= 25 repasos vencidos'
+  );
+  assert.ok(deck.length > 0, 'Debe mantenerse la cola de repasos para vaciar el backlog');
+
+  // 2. El ítem estudiado hace 2 horas debe estar enterrado por sibling burying (ventana 20h)
+  const recentItemId = candidateItems[26]!.id;
+  assert.equal(
+    deck.some((c) => c.item.id === recentItemId),
+    false,
+    `El ítem reciente (${recentItemId}) debe quedar pospuesto por sibling burying`
+  );
 });
 

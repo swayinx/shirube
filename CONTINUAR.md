@@ -14,8 +14,8 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: abd1b152b7e1a9417e9b5116f22e6af32af623f7b21b63d0dcec9f0b9dc0470f -->
-**Actualización:** 2026-11-14T03:55:14.483Z. **Base Git anterior a esta generación:** `d2771f0`.
+<!-- inputs-sha256: 98dc3d658e5f76dac0439a252a06f87fe05cc9ce73f4dc63f6a1164f3c9064e3 -->
+**Actualización:** 2026-11-15T04:21:10.647Z. **Base Git anterior a esta generación:** `d00f58b`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
@@ -81,8 +81,8 @@ Siguiente acción: Reutilizar en C14; repetir solo controles afectados por cambi
 Últimos commits: `e7c200d`, `1656d17`.
 Evidencia reciente: `output/verification/c06-native-probe-20261024/firefox-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/webkit-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/firefox-coordinate-check.json`.
 
-**C07 — Reparar y completar F más N5.** C00–C06 conservadas done locales; C07 fuente integrada sin commit de esta pieza:77 portadas nuevas/321 SVG globales,10 pendientes F/N5 heredadas+7 F01. F01 aporta6 lecciones/6 objetivos/28 tareas y6 modelos TTS; conocimiento de escrituras separado de habilidades y presupuesto léxico. Validación común fuente/runtime unificada con red→green;5 pruebas/typecheck/prefijos432-81-20922 pasan. Primer build UI y navegador F01 pasan; contexto F10 corregido que adelantaba acción y segunda compilación/escucha abierta final pendientes.208 clips N5 previos completados,1727refs N5 verificadas.12 F10 y3 pausa F09 generados;22 F09 aún planned. Humanos144381 preservados como candidato:6 grabaciones/8refs preparadas,14faltan; contar moras no cierra ritmoF09.6. Quedan72 IDs F planned; nuevo hijo restaura objetivo acústico y completa controles. PARADA EXPRESA: goal pausado, hijo F09 interrumpido sin hijos pendientes, servidores/VOICEVOX detenidos. Último build corregido pasa; navegación F10 abierta no concluyó (timeout esperando Empezar práctica). No continuar depuración ni implementación hasta nueva orden.
-Siguiente acción: Solo tras nueva orden del usuario: leer checkpoint de parada, conservar fuentes sucias y revisar trabajo interrumpido F09; diagnosticar el timeout GUI F10, terminar integración/commit C07 y seguir alcance pendiente.
+**C07 — Reparar y completar F más N5.** C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1: 20/20 capítulos y 138/138 subtemas F.* promovidos a implemented-in-demo en curriculum-disposition.json, 64 lecciones ready de Fundamentos, 64/64 portadas SVG únicas de lección + 10/10 portadas de unidad, 4015 ítems totales en el catálogo, y 454 WAV únicos en public/audio/ con VOICEVOX 九州そら (speaker_id=16, 48 kHz, -3.0 dBFS), incluidos los 22 nuevos clips F.15–F.20 con reviewStatus 'sin revisar'. C07 permanece in_progress para completar la parte de N5.
+Siguiente acción: Revisar pronunciación de los clips nuevos F.15–F.20 ('sin revisar' -> revisado), confirmar commit de cierre de Fundamentos en C07 y continuar la consolidación de N5 en C07 antes de pasar a C08 (N4).
 Últimos commits: `94ea5e4`, `e7c200d`, `1656d17`.
 Evidencia reciente: `output/verification/c07-f10-context-build-ui.log`; `output/playwright/c07-f01-20261024/f10-open-result.txt`; `output/verification/stop-20261024/state.json`.
 
@@ -371,18 +371,18 @@ Inspeccionar `git status --short` antes de integrar; nunca usar `git add .`.
 
 ## Última medición de inventario (no porcentaje global de producto)
 
-Medición del 2026-10-24: `node scripts/metrics.mjs`, exit 0, 0,79 s; anterior a
-las últimas integraciones de C07. Reutilizada, sin ejecutar métricas en el hook.
+Medición del 2026-11-14: `node scripts/metrics.mjs` + `node scripts/check-global-course.mjs`. Reutilizada desde fuentes del cierre de Fundamentos (`F.01–F.20` al 100 %), sin ejecutar métricas en el hook.
 
 | Magnitud | Inventario medido / mínimo final | Proporción |
 |---|---:|---:|
-| Lemas únicos globales | 1.678 / 9.000 | 18,6 % |
-| Patrones | 294 / 630 | 46,7 % |
+| Subtemas Fundamentos (`F.01–F.20`) | 138 / 138 `implemented-in-demo` | 100,0 % |
+| Lemas únicos globales | 1.738 / 9.000 | 19,3 % |
+| Patrones | 295 / 630 | 46,8 % |
 | Pasajes de lectura | 56 / 228 | 24,6 % |
+| Audio VOICEVOX (`public/audio/`) | 454 WAV únicos (48 kHz, `-3.0 dBFS`) | F completo (22 nuevos `sin revisar`) |
 | Lecciones N2 y N1 | 0 en ambos niveles | Sin producción en ese corte |
 
-411 lecciones curriculares y 85 repasos inventariados no acreditan cobertura
-pedagógica. No sumar lemas por nivel para fingir únicos globales. Al cerrar un
+440 lecciones curriculares y 105 repasos inventariados (`64` pasos `ready` en Fundamentos, `4.015` ítems en catálogo). No sumar lemas por nivel para fingir únicos globales. Al cerrar un
 nivel, el coordinador reemplaza esta medición con el resultado fechado del
 script; si cambió contenido entretanto, se conserva la fecha y no se vende como
 un contador en vivo. La proporción de entregas de arriba sí se recalcula desde

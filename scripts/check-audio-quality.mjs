@@ -22,11 +22,14 @@ export function checkAudioQuality() {
 
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
   const entries = manifest.entries || {};
+  const wavEntries = Object.values(entries).filter(
+    (entry) => entry && typeof entry.file === 'string' && entry.file.toLowerCase().endsWith('.wav')
+  );
   const wavFiles = fs.readdirSync(AUDIO_DIR).filter((f) => f.endsWith('.wav'));
 
-  if (wavFiles.length !== Object.keys(entries).length) {
+  if (wavFiles.length !== wavEntries.length) {
     throw new Error(
-      `Discrepancia de archivos: ${wavFiles.length} en disco vs ${Object.keys(entries).length} en manifest`
+      `Discrepancia de archivos WAV: ${wavFiles.length} en disco vs ${wavEntries.length} entradas WAV en manifest`
     );
   }
 

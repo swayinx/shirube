@@ -4,6 +4,9 @@ export interface KanjivgStroke {
   d: string;
   startX: number;
   startY: number;
+  kvgType?: string;
+  terminationHint?: string;
+  median?: Array<[number, number]>;
 }
 
 export interface KanjivgGlyph {
@@ -11,51 +14,21 @@ export interface KanjivgGlyph {
   codeHex: string;
   strokes: KanjivgStroke[];
   isSmallVariant?: boolean;
+  elements?: string[];
+  printDiffNote?: string;
 }
 
-let hiraganaRaw: Record<string, string> = {};
-try {
-  hiraganaRaw = import.meta.glob('../../prototipo-ui/assets/sources/kanjivg-hiragana/*.svg', {
-    eager: true,
-    query: '?raw',
-    import: 'default'
-  });
-} catch {
-  hiraganaRaw = {};
-}
+const PRINT_DIFF_NOTES: Record<string, string> = {
+  き: 'En escritura a mano (Kyōkashotai), el trazo 3 y el lazo inferior (trazo 4) quedan separados.',
+  さ: 'En escritura a mano (Kyōkashotai), el trazo 2 y la curva inferior (trazo 3) van separados.',
+  そ: 'Se escribe de un solo trazo continuo en zigzag antes de la curva inferior.',
+  り: 'Se escribe con dos trazos claramente separados (el primero termina con hane corto, el segundo con harai).',
+  ふ: 'En manuscrito los cuatro trazos están separados, aunque algunas fuentes los unan.',
+  ら: 'El punto superior va claramente separado de la curva inferior.'
+};
 
-let katakanaRaw: Record<string, string> = {};
-try {
-  katakanaRaw = import.meta.glob('../../prototipo-ui/assets/sources/kanjivg-katakana/*.svg', {
-    eager: true,
-    query: '?raw',
-    import: 'default'
-  });
-} catch {
-  katakanaRaw = {};
-}
-
-let kanjiRaw: Record<string, string> = {};
-try {
-  kanjiRaw = import.meta.glob('../../prototipo-ui/assets/sources/kanjivg-kanji/*.svg', {
-    eager: true,
-    query: '?raw',
-    import: 'default'
-  });
-} catch {
-  kanjiRaw = {};
-}
-
-const RAW_SVG_BY_HEX: Record<string, string> = {};
-for (const bundle of [hiraganaRaw, katakanaRaw, kanjiRaw]) {
-  for (const [filePath, svgText] of Object.entries(bundle)) {
-    const fileName = filePath.split('/').pop() ?? '';
-    const hex = fileName.replace(/\.svg$/i, '').toLowerCase();
-    if (hex && typeof svgText === 'string') {
-      RAW_SVG_BY_HEX[hex] = svgText;
-    }
-  }
-}
+const shardCache = new Map<string, Record<string, KanjivgGlyph>>();
+const inflightShards = new Map<string, Promise<Record<string, KanjivgGlyph>>>();
 
 const SMALL_TO_NORMAL_KANA: Record<string, string> = {
   ぁ: 'あ',
@@ -118,6 +91,7 @@ export function parseKanjivgSvg(
     if (!dMatch) continue;
     const d = dMatch[1].trim();
     if (!d) continue;
+    const typeMatch = tag.match(/\bkvg:type="([^"]+)"/i);
     const moveMatch = d.match(/^[Mm]\s*(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)/);
     const startX = moveMatch ? clampCoord(Number(moveMatch[1])) : 54;
     const startY = moveMatch ? clampCoord(Number(moveMatch[2])) : 54;
@@ -125,12 +99,14 @@ export function parseKanjivgSvg(
       index: strokes.length + 1,
       d,
       startX,
-      startY
+      startY,
+      kvgType: typeMatch ? typeMatch[1] : undefined
     });
   }
 
   if (strokes.length === 0) return null;
-  return { char, codeHex, strokes };
+  const printDiffNote = PRINT_DIFF_NOTES[char];
+  return printDiffNote ? { char, codeHex, strokes, printDiffNote } : { char, codeHex, strokes };
 }
 
 function resolveCharGlyph(
@@ -185,21 +161,91 @@ function resolveCharGlyph(
   return null;
 }
 
+export function extractStrokeChars(text: string): string[] {
+  return Array.from(text.trim()).filter(
+    (c) => c && !/[\s・、。「」『』（）()／/!?！？ー〜～0-9a-zA-Z]/.test(c)
+  );
+}
+
+function getShardName(char: string): string | null {
+  const cp = char.codePointAt(0);
+  if (cp === undefined) return null;
+  return cp >= 0x3040 && cp <= 0x30ff
+    ? 'kana.json'
+    : `kanji-${(cp % 32).toString(16).padStart(2, '0')}.json`;
+}
+
+function resolveGlyphFromShard(
+  rawChar: string,
+  shard: Record<string, KanjivgGlyph>
+): KanjivgGlyph | null {
+  const direct = shard[rawChar];
+  if (direct) return direct;
+
+  const smallBase = SMALL_TO_NORMAL_KANA[rawChar];
+  if (smallBase && shard[smallBase]) {
+    return {
+      ...shard[smallBase],
+      char: rawChar,
+      isSmallVariant: true
+    };
+  }
+
+  const decomposed = Array.from(rawChar.normalize('NFD'));
+  if (decomposed.length >= 2) {
+    const baseChar = decomposed[0];
+    const mark = decomposed[1];
+    const baseGlyph = shard[baseChar];
+    if (baseGlyph) {
+      const extraMarks =
+        mark === '\u3099'
+          ? DAKUTEN_STROKES
+          : mark === '\u309a'
+            ? [HANDAKUTEN_STROKE]
+            : [];
+      if (extraMarks.length > 0) {
+        const combined = [...baseGlyph.strokes];
+        for (const extra of extraMarks) {
+          combined.push({
+            index: combined.length + 1,
+            d: extra.d,
+            startX: extra.startX,
+            startY: extra.startY
+          });
+        }
+        return {
+          ...baseGlyph,
+          char: rawChar,
+          codeHex: toCodeHex(rawChar),
+          strokes: combined
+        };
+      }
+    }
+  }
+
+  return null;
+}
+
 /** Obtiene la lista ordenada de glifos con trazos KanjiVG para una palabra, kana o compuesto. */
 export function getStrokesForText(
   text: string,
   customLookup?: Record<string, string>
 ): KanjivgGlyph[] {
-  const lookup = customLookup ?? RAW_SVG_BY_HEX;
   const glyphs: KanjivgGlyph[] = [];
   const seenChars = new Set<string>();
 
-  for (const rawChar of Array.from(text.trim())) {
-    if (!rawChar || /[\s・、。「」『』（）()／/!?！？ー〜～0-9a-zA-Z]/.test(rawChar)) {
-      continue;
-    }
+  for (const rawChar of extractStrokeChars(text)) {
     if (seenChars.has(rawChar)) continue;
-    const glyph = resolveCharGlyph(rawChar, lookup);
+    let glyph: KanjivgGlyph | null = null;
+    if (customLookup) {
+      glyph = resolveCharGlyph(rawChar, customLookup);
+    } else {
+      const shardName = getShardName(rawChar);
+      const shard = shardName ? shardCache.get(shardName) : undefined;
+      if (shard) {
+        glyph = resolveGlyphFromShard(rawChar, shard);
+      }
+    }
     if (glyph) {
       seenChars.add(rawChar);
       glyphs.push(glyph);
@@ -207,4 +253,37 @@ export function getStrokesForText(
   }
 
   return glyphs;
+}
+
+/** Carga perezosa de un glifo desde `/strokes/kana.json` o `/strokes/kanji-XX.json` con caché. */
+export async function loadGlyphStrokes(char: string): Promise<KanjivgGlyph | null> {
+  const shardName = getShardName(char);
+  if (!shardName) return null;
+
+  let shard = shardCache.get(shardName);
+  if (!shard) {
+    let pending = inflightShards.get(shardName);
+    if (!pending) {
+      pending = (async () => {
+        if (typeof fetch !== 'function') return {};
+        try {
+          const resp = await fetch(`/strokes/${shardName}`);
+          if (resp.ok) {
+            return (await resp.json()) as Record<string, KanjivgGlyph>;
+          }
+        } catch {
+          // Fall back to empty shard on network/parse error
+        }
+        return {};
+      })().then((loaded) => {
+        shardCache.set(shardName, loaded);
+        inflightShards.delete(shardName);
+        return loaded;
+      });
+      inflightShards.set(shardName, pending);
+    }
+    shard = await pending;
+  }
+
+  return resolveGlyphFromShard(char, shard);
 }

@@ -240,6 +240,9 @@ export default defineConfig({
           if (normalized.endsWith('/src/generated/completeness-batches.json')) {
             return 'course-catalog-data';
           }
+          if (normalized.endsWith('/src/audio/manifest.json')) {
+            return 'audio-manifest-data';
+          }
           return undefined;
         }
       }
