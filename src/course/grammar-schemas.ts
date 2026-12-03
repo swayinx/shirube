@@ -48,6 +48,20 @@ export interface OrthographyContrastSpec {
   };
 }
 
+export interface WordTransformSpec {
+  anchorJp: string;
+  anchorReading: string;
+  anchorMeaningEs: string;
+  transformedExample: InterlinearExample;
+  roleShiftEs: string;
+  contrastWithPrevious?: {
+    previousConnectorJp: string;
+    previousSentenceJp: string;
+    previousMeaningEs: string;
+    differenceEs: string;
+  };
+}
+
 export interface GrammarTeachingSchema {
   itemId: string;
   badgeTypeEs: 'Partícula' | 'Conector';
@@ -57,6 +71,7 @@ export interface GrammarTeachingSchema {
   oneLineCoreEs: string;
   formulaSegments: FormulaSegment[];
   orthographyContrast?: OrthographyContrastSpec;
+  wordTransform?: WordTransformSpec;
   examples: InterlinearExample[];
 }
 
@@ -253,9 +268,9 @@ const INTRO_DEMO_EXAMPLES: InterlinearExample[] = [
 
 export const GRAMMAR_BLOCK_INTRO: GrammarBlockIntroData = {
   eyebrowEs: 'Nuevo bloque · Conectores',
-  titleEs: 'Conectores principales en japonés',
+  titleEs: 'Cómo se unen las palabras que ya sabes',
   leadEs:
-    'En japonés los conectores van detrás de cada palabra para indicar su función en la oración. Estos tres cambian de sonido al unir palabras; ahora los verás uno por uno.',
+    'En japonés el conector va detrás de la palabra para cambiar su papel en la frase. Verás los 5 uno por uno, empezando por el primero.',
   spanishOrderHintEs: 'Ir a la estación',
   demoSentence: INTRO_DEMO_EXAMPLES[0]!,
   demoExamples: INTRO_DEMO_EXAMPLES,
@@ -291,7 +306,7 @@ export const GRAMMAR_BLOCK_INTRO: GrammarBlockIntroData = {
       exampleAudioAssetId: 'gram-sent-ie-e-iku'
     }
   ],
-  ctaLabelEs: 'Ver el primero'
+  ctaLabelEs: 'Empezar con は'
 };
 
 export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
@@ -315,7 +330,7 @@ export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
         wordJp: 'はい',
         reading: 'hai',
         meaningEs: 'sí',
-        noteEs: 'Sílaba normal al formar palabras.',
+        noteEs: 'Sílaba normal al formar palabras futuras.',
         audioAssetId: 'word-hai'
       },
       asConnector: {
@@ -329,6 +344,21 @@ export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
         audioAssetId: 'gram-frag-ie-wa',
         noteEs: 'Escrito siempre con は, nunca con わ.'
       }
+    },
+    wordTransform: {
+      anchorJp: 'いえ',
+      anchorReading: 'ie',
+      anchorMeaningEs: 'casa (palabra suelta)',
+      transformedExample: {
+        tokens: [
+          { jp: 'いえ', reading: 'ie', glossEs: 'casa', roleTagEs: 'tema', role: 'noun', audioAssetId: 'word-ie' },
+          { jp: 'は', reading: 'wa', keyboardHint: 'ha', glossEs: 'en cuanto a', roleTagEs: 'conector', role: 'connector', audioAssetId: 'word-wa-particle' },
+          { jp: 'おおきい', reading: 'ookii', glossEs: 'grande', roleTagEs: 'adjetivo', role: 'modifier', audioAssetId: 'word-ookii' }
+        ],
+        translationEs: 'En cuanto a la casa, es grande.',
+        sentenceAudioAssetId: 'gram-sent-ie-wa-ookii'
+      },
+      roleShiftEs: 'Con は detrás, いえ deja de ser una palabra suelta y pasa a ser el tema del que hablas.'
     },
     examples: [
       {
@@ -397,6 +427,27 @@ export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
         noteEs: 'を no forma palabras; solo marca el objeto.'
       }
     },
+    wordTransform: {
+      anchorJp: 'いえ',
+      anchorReading: 'ie',
+      anchorMeaningEs: 'casa (palabra suelta)',
+      transformedExample: {
+        tokens: [
+          { jp: 'いえ', reading: 'ie', glossEs: 'casa', roleTagEs: 'objeto', role: 'noun', audioAssetId: 'word-ie' },
+          { jp: 'を', reading: 'o', keyboardHint: 'wo', glossEs: 'objeto', roleTagEs: 'conector', role: 'connector', audioAssetId: 'word-wo-particle' },
+          { jp: 'かく', reading: 'kaku', glossEs: 'dibujar', roleTagEs: 'acción', role: 'verb', audioAssetId: 'word-kaku' }
+        ],
+        translationEs: 'Dibujar una casa.',
+        sentenceAudioAssetId: 'gram-sent-ie-o-kaku'
+      },
+      roleShiftEs: 'Con を detrás, いえ pasa a ser lo que recibe directamente la acción del verbo.',
+      contrastWithPrevious: {
+        previousConnectorJp: 'は',
+        previousSentenceJp: 'いえは おおきい',
+        previousMeaningEs: 'la casa es grande',
+        differenceEs: 'Con は era el tema del que hablas; con を es el objeto sobre el que actúas.'
+      }
+    },
     examples: [
       {
         tokens: [
@@ -448,7 +499,7 @@ export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
         wordJp: 'へや',
         reading: 'heya',
         meaningEs: 'habitación',
-        noteEs: 'Dentro de palabras conserva el sonido he.',
+        noteEs: 'Dentro de palabras futuras conserva el sonido he.',
         audioAssetId: 'fund-f12-heya-kana'
       },
       asConnector: {
@@ -462,6 +513,27 @@ export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
         keyboardKey: 'he',
         audioAssetId: 'gram-sent-koko-e-iku',
         noteEs: 'Se pronuncia e, pero en teclado escribes he.'
+      }
+    },
+    wordTransform: {
+      anchorJp: 'いえ',
+      anchorReading: 'ie',
+      anchorMeaningEs: 'casa (palabra suelta)',
+      transformedExample: {
+        tokens: [
+          { jp: 'いえ', reading: 'ie', glossEs: 'casa', roleTagEs: 'destino', role: 'noun', audioAssetId: 'word-ie' },
+          { jp: 'へ', reading: 'e', keyboardHint: 'he', glossEs: 'hacia', roleTagEs: 'conector', role: 'connector', audioAssetId: 'word-he-particle' },
+          { jp: 'いく', reading: 'iku', glossEs: 'ir', roleTagEs: 'acción', role: 'verb', audioAssetId: 'word-iku' }
+        ],
+        translationEs: 'Ir a casa.',
+        sentenceAudioAssetId: 'gram-sent-ie-e-iku'
+      },
+      roleShiftEs: 'Con へ detrás, いえ pasa a ser el destino hacia el que te mueves.',
+      contrastWithPrevious: {
+        previousConnectorJp: 'を',
+        previousSentenceJp: 'いえを かく',
+        previousMeaningEs: 'dibujar una casa',
+        differenceEs: 'Con を era lo que dibujas; con へ es el lugar hacia donde vas.'
       }
     },
     examples: [
@@ -531,6 +603,27 @@ export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
         noteEs: 'Dos sustantivos siempre se enlazan con の.'
       }
     },
+    wordTransform: {
+      anchorJp: 'いえ',
+      anchorReading: 'ie',
+      anchorMeaningEs: 'casa (palabra suelta)',
+      transformedExample: {
+        tokens: [
+          { jp: 'いえ', reading: 'ie', glossEs: 'casa', roleTagEs: 'base', role: 'noun', audioAssetId: 'word-ie' },
+          { jp: 'の', reading: 'no', keyboardHint: 'no', glossEs: 'de', roleTagEs: 'conector', role: 'connector', audioAssetId: 'word-no-particle' },
+          { jp: 'うえ', reading: 'ue', glossEs: 'arriba', roleTagEs: 'núcleo', role: 'noun', audioAssetId: 'word-ue' }
+        ],
+        translationEs: 'Encima de la casa.',
+        sentenceAudioAssetId: 'gram-sent-ie-no-ue'
+      },
+      roleShiftEs: 'Con の detrás, いえ concreta o ubica al sustantivo siguiente (la parte de arriba, de la casa).',
+      contrastWithPrevious: {
+        previousConnectorJp: 'へ',
+        previousSentenceJp: 'いえへ いく',
+        previousMeaningEs: 'ir a casa',
+        differenceEs: 'へ une un lugar con un verbo; の une dos sustantivos entre sí (adjetivos en -い van sin の).'
+      }
+    },
     examples: [
       {
         tokens: [
@@ -575,6 +668,28 @@ export const GRAMMAR_SCHEMAS: Record<string, GrammarTeachingSchema> = {
       { labelEs: 'Atributo', role: 'noun' },
       { labelEs: 'Cierre cortés', role: 'connector', sampleJp: 'です', sampleReading: 'desu' }
     ],
+    wordTransform: {
+      anchorJp: 'ここは えき',
+      anchorReading: 'koko wa eki',
+      anchorMeaningEs: 'aquí, la estación (sin cierre)',
+      transformedExample: {
+        tokens: [
+          { jp: 'ここ', reading: 'koko', glossEs: 'aquí', roleTagEs: 'tema', role: 'noun', audioAssetId: 'word-koko' },
+          { jp: 'は', reading: 'wa', keyboardHint: 'ha', glossEs: 'en cuanto a', roleTagEs: 'conector', role: 'connector', audioAssetId: 'word-wa-particle' },
+          { jp: 'えき', reading: 'eki', glossEs: 'estación', roleTagEs: 'atributo', role: 'noun', audioAssetId: 'word-eki' },
+          { jp: 'です', reading: 'desu', glossEs: 'es', roleTagEs: 'cierre', role: 'connector', audioAssetId: 'word-desu-copula' }
+        ],
+        translationEs: 'Aquí es la estación.',
+        sentenceAudioAssetId: 'gram-sent-koko-wa-eki-desu'
+      },
+      roleShiftEs: 'Al poner です al final, el enunciado se convierte en una afirmación cortés completa (es o está).',
+      contrastWithPrevious: {
+        previousConnectorJp: 'の',
+        previousSentenceJp: 'いえの うえ',
+        previousMeaningEs: 'encima de la casa',
+        differenceEs: 'の conecta dos sustantivos en medio; です cierra toda la oración al final.'
+      }
+    },
     examples: [
       {
         tokens: [

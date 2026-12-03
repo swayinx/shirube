@@ -228,6 +228,7 @@ export default function StudyStageScreen({
   );
   const [grammarIntroDismissed, setGrammarIntroDismissed] = useState(false);
   const [forceShowGrammarIntro, setForceShowGrammarIntro] = useState(false);
+  const [grammarTeachStep, setGrammarTeachStep] = useState<0 | 1 | 2>(0);
 
   // Congelar activeLesson durante una tanda activa para que la consolidación del paso
   // en el padre no aborte una ficha evaluada antes de que el usuario pulse Siguiente.
@@ -405,6 +406,7 @@ export default function StudyStageScreen({
       initialMode: cardInitialMode
     });
     setPracticeModality('keyboard');
+    setGrammarTeachStep(0);
 
     cardShownAtRef.current =
       typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -499,6 +501,16 @@ export default function StudyStageScreen({
   function handleAcknowledgeTeachingExposure() {
     if (!activeCard) return;
     const item = activeCard.item;
+    const grammarSchema = getGrammarTeachingSchema(item);
+    if (grammarSchema) {
+      const maxStep: 0 | 1 | 2 = grammarSchema.wordTransform ? 2 : 1;
+      if (grammarTeachStep < maxStep) {
+        stopAnyActiveAudio();
+        clearPendingAutoplay();
+        setGrammarTeachStep((prev) => Math.min(maxStep, prev + 1) as 0 | 1 | 2);
+        return;
+      }
+    }
     const pieceType = classifyPieceType(item);
 
     onRecordExposureEvent({
@@ -1334,6 +1346,23 @@ export default function StudyStageScreen({
   if (isTeachingExposureCard) {
     const pieceType = classifyPieceType(activeCard.item);
     const grammarSchema = getGrammarTeachingSchema(activeCard.item);
+    const grammarMaxStep: 0 | 1 | 2 = grammarSchema?.wordTransform ? 2 : 1;
+    const grammarStepLabelEs = !grammarSchema
+      ? null
+      : grammarTeachStep === 0
+        ? `Paso 1/${grammarMaxStep + 1} · Símbolo`
+        : grammarTeachStep === 1 && grammarSchema.wordTransform
+          ? `Paso 2/${grammarMaxStep + 1} · Cómo transforma`
+          : `Paso ${grammarMaxStep + 1}/${grammarMaxStep + 1} · Ejemplos`;
+    const teachingCtaLabelEs = !grammarSchema
+      ? 'Entendido'
+      : grammarTeachStep === 0
+        ? grammarSchema.wordTransform
+          ? 'Ver cómo cambia una palabra'
+          : 'Ver patrón y ejemplos'
+        : grammarTeachStep === 1 && grammarSchema.wordTransform
+          ? 'Ver patrón y ejemplos'
+          : 'Practicar este conector';
     const meaningEs = cleanDisplayEs(
       activeCard.item.meaning ?? `Sonido ${activeCard.item.romaji}`
     );
@@ -1452,7 +1481,11 @@ export default function StudyStageScreen({
                     </span>
                   )}
 
-                  {activeCard.waveLabelEs ? (
+                  {grammarStepLabelEs ? (
+                    <span className="px-1.5 py-0.5 text-[11px] font-medium text-muted shrink-0">
+                      {grammarStepLabelEs}
+                    </span>
+                  ) : activeCard.waveLabelEs ? (
                     <span className="px-1.5 py-0.5 text-[11px] font-medium text-muted shrink-0">
                       {activeCard.waveLabelEs}
                     </span>
@@ -1509,6 +1542,7 @@ export default function StudyStageScreen({
                   jp={activeCard.item.jp}
                   meaningEs={meaningEs}
                   schema={grammarSchema}
+                  step={grammarTeachStep}
                   canPlaySymbolAudio={canPlayItemAudio(activeCard.item)}
                   onPlaySymbolAudio={() => playUnifiedItemAudio(activeCard.item, { force: true })}
                 />
@@ -1696,7 +1730,7 @@ export default function StudyStageScreen({
               onClick={handleAcknowledgeTeachingExposure}
               className="w-full sm:w-auto px-7 py-2.5 text-sm sm:text-base bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer transition-colors shadow-sm"
             >
-              Entendido
+              {teachingCtaLabelEs}
             </button>
             <span className="text-xs sm:text-sm text-muted">
               Observa y escucha

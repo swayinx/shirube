@@ -1420,9 +1420,17 @@ export function buildAdaptiveBatchDeck(
   const allUnexposedAreKana =
     unexposedItems.length > 0 &&
     unexposedItems.every((it) => classifyPieceType(it) === 'kana');
-  const waveSize = allUnexposedAreKana
-    ? Math.max(2, reviewPolicy.teachingWaveSizeKana ?? 3)
-    : Math.max(2, reviewPolicy.teachingWaveSizeWord ?? 2);
+  const allUnexposedAreGrammar =
+    unexposedItems.length > 0 &&
+    unexposedItems.every((it) => it.kind === 'grammar');
+  const waveSize = allUnexposedAreGrammar
+    ? Math.max(
+        1,
+        (reviewPolicy as { teachingWaveSizeGrammar?: number }).teachingWaveSizeGrammar ?? 1
+      )
+    : allUnexposedAreKana
+      ? Math.max(2, reviewPolicy.teachingWaveSizeKana ?? 3)
+      : Math.max(2, reviewPolicy.teachingWaveSizeWord ?? 2);
 
   const waves: Item[][] = [];
   for (let i = 0; i < unexposedItems.length; i += waveSize) {
@@ -1488,17 +1496,30 @@ export function buildAdaptiveBatchDeck(
       );
       pushPracticeWithExtras([...waveR1, ...waveR2], 3);
     } else if (waveItems.length === 1) {
-      // Para ola final de 1 pieza: intercalar puente si hay disponible antes de pedir slot 1 y diferir slot 2 a consolidación final
-      if (extraIdx < shuffledExtra.length) {
-        deck.push(shuffledExtra[extraIdx]!);
-        lastPracticeItemId = shuffledExtra[extraIdx]!.item.id;
-        extraIdx++;
-      }
       const single = waveItems[0]!;
-      const card1 = makePracticeCard(single, 1, waveLabel);
-      deck.push(card1);
-      lastPracticeItemId = single.id;
-      deferredPracticeCards.push(makePracticeCard(single, 2, waveLabel));
+      if (allUnexposedAreGrammar) {
+        deck.push(makePracticeCard(single, 1, waveLabel));
+        if (extraIdx < shuffledExtra.length) {
+          deck.push(shuffledExtra[extraIdx]!);
+          extraIdx++;
+          deck.push(makePracticeCard(single, 2, waveLabel));
+          lastPracticeItemId = single.id;
+        } else {
+          lastPracticeItemId = single.id;
+          deferredPracticeCards.push(makePracticeCard(single, 2, waveLabel));
+        }
+      } else {
+        // Para ola final de 1 pieza: intercalar puente si hay disponible antes de pedir slot 1 y diferir slot 2 a consolidación final
+        if (extraIdx < shuffledExtra.length) {
+          deck.push(shuffledExtra[extraIdx]!);
+          lastPracticeItemId = shuffledExtra[extraIdx]!.item.id;
+          extraIdx++;
+        }
+        const card1 = makePracticeCard(single, 1, waveLabel);
+        deck.push(card1);
+        lastPracticeItemId = single.id;
+        deferredPracticeCards.push(makePracticeCard(single, 2, waveLabel));
+      }
     }
   }
 

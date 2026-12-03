@@ -9,7 +9,8 @@ import {
   type InterlinearExample,
   type InterlinearToken,
   type OrthographyContrastSpec,
-  type SyntaxRole
+  type SyntaxRole,
+  type WordTransformSpec
 } from '../course/grammar-schemas';
 import { renderMixedJpText } from '../screens/TodayScreen';
 import Jp from './Jp';
@@ -335,16 +336,65 @@ export function OrthographyContrastBlock({
   );
 }
 
+function WordTransformCard({ transform }: { transform: WordTransformSpec }) {
+  return (
+    <div className="py-1 sm:py-2 flex flex-col items-center text-center space-y-4">
+      <div className="w-full max-w-xl grid grid-cols-1 sm:grid-cols-[auto_auto_1fr] items-center gap-3 sm:gap-4 px-4 py-3 bg-canvas border border-line rounded-[var(--r-sm)]">
+        <div className="flex flex-col items-center text-center px-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-muted">
+            Palabra sola
+          </span>
+          <Jp className="text-2xl sm:text-3xl font-bold text-ink leading-tight mt-1">
+            {transform.anchorJp}
+          </Jp>
+          <span className="font-mono text-xs text-muted">{transform.anchorReading}</span>
+          <span className="text-xs font-semibold text-ink mt-0.5">
+            {transform.anchorMeaningEs}
+          </span>
+        </div>
+
+        <span aria-hidden="true" className="font-mono text-lg text-syntax-connector font-bold">
+          ⟶
+        </span>
+
+        <div className="flex flex-col items-center">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-syntax-connector mb-1">
+            Con el conector
+          </span>
+          <InterlinearSentenceCard example={transform.transformedExample} />
+        </div>
+      </div>
+
+      <p className="text-sm sm:text-base text-ink leading-relaxed max-w-xl">
+        {renderMixedJpText(transform.roleShiftEs)}
+      </p>
+
+      {transform.contrastWithPrevious ? (
+        <p className="text-xs sm:text-sm text-muted leading-snug max-w-xl pt-3 border-t border-line/70">
+          <span className="font-semibold text-ink">
+            Frente a {transform.contrastWithPrevious.previousConnectorJp}
+          </span>{' '}
+          ({renderMixedJpText(transform.contrastWithPrevious.previousSentenceJp)} ·{' '}
+          {transform.contrastWithPrevious.previousMeaningEs}):{' '}
+          {renderMixedJpText(transform.contrastWithPrevious.differenceEs)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export function GrammarTeachingBody({
   jp,
   meaningEs,
   schema,
+  step,
   canPlaySymbolAudio = false,
   onPlaySymbolAudio
 }: {
   jp?: string;
   meaningEs?: string;
   schema: GrammarTeachingSchema;
+  step?: 0 | 1 | 2;
   canPlaySymbolAudio?: boolean;
   onPlaySymbolAudio?: () => void;
 }) {
@@ -352,6 +402,23 @@ export function GrammarTeachingBody({
     jp ?? schema.formulaSegments.find((seg) => Boolean(seg.sampleJp))?.sampleJp ?? '';
   const cleanMeaning = (meaningEs ?? '').replace(/\s*\(partícula[^)]*\)/gi, '').trim();
   const displayTitle = cleanMeaning || schema.categoryLabelEs;
+
+  if (step === 1 && schema.wordTransform) {
+    return <WordTransformCard transform={schema.wordTransform} />;
+  }
+
+  if (step === 2 || (step === 1 && !schema.wordTransform)) {
+    return (
+      <div className="py-1 sm:py-2 flex flex-col items-center text-center space-y-4">
+        <SyntaxFormulaStrip segments={schema.formulaSegments} />
+        {schema.examples.length > 0 ? (
+          <div className="w-full pt-3 border-t border-line/70">
+            <InterlinearSentenceCard examples={schema.examples} />
+          </div>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div className="py-1 sm:py-2 flex flex-col items-center text-center space-y-4">
@@ -400,7 +467,13 @@ export function GrammarTeachingBody({
         </p>
       </div>
 
-      {schema.examples.length > 0 ? (
+      {step === 0 && schema.orthographyContrast ? (
+        <div className="w-full">
+          <OrthographyContrastBlock contrast={schema.orthographyContrast} />
+        </div>
+      ) : null}
+
+      {step === undefined && schema.examples.length > 0 ? (
         <div className="w-full pt-4 border-t border-line/70">
           <InterlinearSentenceCard examples={schema.examples} />
         </div>
@@ -431,28 +504,8 @@ export function GrammarBridgeIntroView({
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-start justify-center gap-6 sm:gap-12 py-2">
-            {data.disguises.map((d) => (
-              <button
-                key={d.jp}
-                type="button"
-                onPointerDown={() => clearPendingAutoplay()}
-                onClick={() => playAudioAssetById(d.particleAudioAssetId)}
-                className="group inline-flex flex-col items-center text-center space-y-2 cursor-pointer transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand rounded-[var(--r-sm)] px-2 py-1"
-                aria-label={`Escuchar conector ${d.jp}, suena ${d.spokenEs}: ${d.roleEs}`}
-              >
-                <Jp className="text-6xl sm:text-7xl font-bold text-syntax-connector leading-none">
-                  {d.jp}
-                </Jp>
-                <span className="inline-flex items-center gap-1.5 text-base sm:text-lg font-mono font-bold text-ink">
-                  <span>suena {d.spokenEs}</span>
-                  <Volume2 className="w-4 h-4 text-brand shrink-0" />
-                </span>
-                <span className="text-xs sm:text-sm text-muted leading-snug">
-                  {d.roleEs}
-                </span>
-              </button>
-            ))}
+          <div className="py-2">
+            <InterlinearSentenceCard example={data.demoSentence} />
           </div>
 
           <div className="pt-4 border-t border-line/70">

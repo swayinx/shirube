@@ -841,6 +841,12 @@ test('GRAMMAR-UI-01: resolveCardBadgeLabel y esquemas Leipzig cubren los 250 ít
   for (const pid of ['wa-particle', 'wo-particle', 'he-particle', 'no-particle', 'desu-copula']) {
     const sc = GRAMMAR_SCHEMAS[pid]!;
     assert.ok(sc.examples.length >= 3, `${pid} debe tener al menos 3 ejemplos`);
+    assert.ok(sc.wordTransform, `${pid} debe definir wordTransform`);
+    const wtAudio = sc.wordTransform.transformedExample.sentenceAudioAssetId;
+    assert.ok(
+      wtAudio && AUDIO_MANIFEST.entries[wtAudio],
+      `${pid}.wordTransform debe apuntar a un audio válido en AUDIO_MANIFEST`
+    );
   }
 });
 
@@ -1010,5 +1016,53 @@ test('ANTI-BURNOUT-01: buildAdaptiveBatchDeck congela tarjetas nuevas ante >= 25
     false,
     `El ítem reciente (${recentItemId}) debe quedar pospuesto por sibling burying`
   );
+});
+
+test('F03-GRAMMAR-PACING-01: buildAdaptiveBatchDeck dosifica lesson-f03-particulas en 5 oleadas 1-a-1 sin juntar teaching consecutivos', () => {
+  const f03Lesson = lessons.find((l) => l.id === 'lesson-f03-particulas')!;
+  const emptySession = replayStudyEventsToState([]).session;
+  const deck = buildAdaptiveBatchDeck(emptySession, f03Lesson, [], { shuffleSeed: 11 });
+
+  const teachIndices = deck
+    .map((card, idx) => ({ card, idx }))
+    .filter(({ card }) => card.phase === 'teaching');
+
+  assert.equal(teachIndices.length, 5, 'Debe haber exactamente 5 exposiciones teaching en F03');
+  for (let i = 0; i < teachIndices.length; i++) {
+    const { card, idx } = teachIndices[i]!;
+    assert.equal(card.waveLabelEs, `Ola ${i + 1}/5`);
+    const nextCard = deck[idx + 1];
+    assert.ok(nextCard, `Debe haber práctica inmediatamente después de ${card.item.id}`);
+    assert.equal(nextCard.phase, 'practice', `No debe haber dos teaching seguidos tras ${card.item.id}`);
+    assert.equal(nextCard.item.id, card.item.id, `prac1 inmediato debe corresponder a ${card.item.id}`);
+    assert.equal(nextCard.exerciseSlotNumber, 1);
+  }
+});
+
+test('F03-GRAMMAR-EXERCISES-01: conectores de F03 usan secuencia P5 -> P6 -> P1 (nunca P2) y rotan ejemplos sin copia', () => {
+  const f03Ids = ['wa-particle', 'wo-particle', 'he-particle', 'no-particle', 'desu-copula'];
+  for (const id of f03Ids) {
+    const item = items.find((it) => it.id === id)!;
+    assert.equal(chooseExerciseType(item, 1, { audioAvailable: true }), 'P5');
+    assert.equal(chooseExerciseType(item, 2, { audioAvailable: true, lastExerciseType: 'P5' }), 'P6');
+    assert.equal(chooseExerciseType(item, 3, { audioAvailable: true, lastExerciseType: 'P6' }), 'P1');
+
+    const ex1 = buildExerciseForItem(item, 1, { forceExerciseType: 'P5' });
+    const ex2 = buildExerciseForItem(item, 2, { forceExerciseType: 'P5' });
+    const ex3 = buildExerciseForItem(item, 3, { forceExerciseType: 'P5' });
+
+    assert.equal(ex1.exerciseType, 'P5');
+    assert.ok(ex1.cuePrimaryText.includes('［ ＿＿ ］'));
+    assert.notEqual(ex1.cuePrimaryText, ex2.cuePrimaryText);
+    assert.notEqual(ex2.cuePrimaryText, ex3.cuePrimaryText);
+
+    for (const ex of [ex1, ex2, ex3]) {
+      assert.equal(
+        doesCueContainAnswer([ex.cuePrimaryText, ex.cueSecondaryText], ex.acceptedAnswers).violates,
+        false,
+        `P5 de ${id} no debe filtrar la respuesta en ${ex.cuePrimaryText}`
+      );
+    }
+  }
 });
 

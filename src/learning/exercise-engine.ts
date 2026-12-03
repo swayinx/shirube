@@ -1,5 +1,6 @@
 import { getAudioManifestEntry, hasAudioAsset } from '../audio/index';
 import { type Item } from '../course/catalog';
+import { GRAMMAR_SCHEMAS } from '../course/grammar-schemas';
 import reviewPolicy from '../course/review-policy.json';
 import {
   convertRomajiIncremental,
@@ -426,12 +427,29 @@ export function buildAcceptedAnswers(
  */
 export function buildClozeSentenceForItem(
   item: Item,
-  acceptedAnswers: string[]
+  acceptedAnswers: string[],
+  attemptNumber = 1
 ): { clozeJp: string; translationEs: string } {
-  const baseSentence = item.contextSentence || `${item.jp}。`;
-  const rawTranslation = (item.contextTranslation || item.meaning || '')
+  const grammarExamples =
+    item.kind === 'grammar' ? GRAMMAR_SCHEMAS[item.id]?.examples : undefined;
+  let baseSentence = item.contextSentence || `${item.jp}。`;
+  let rawTranslation = (item.contextTranslation || item.meaning || '')
     .replace(/\(.*?\)/g, '')
     .trim();
+
+  if (grammarExamples && grammarExamples.length > 0) {
+    const safeAttempt = Math.max(1, Math.floor(attemptNumber));
+    const chosenExample = grammarExamples[(safeAttempt - 1) % grammarExamples.length]!;
+    const joined = chosenExample.tokens
+      .map((tok) =>
+        tok.role === 'connector' && tok.jp === item.jp ? '［ ＿＿ ］' : tok.jp
+      )
+      .join(' ');
+    if (joined.includes('［ ＿＿ ］')) {
+      baseSentence = `${joined}。`;
+      rawTranslation = chosenExample.translationEs;
+    }
+  }
 
   // Formas a enmascarar dentro de la oración japonesa
   const tokensToMask = new Set<string>([
@@ -507,6 +525,14 @@ export function chooseExerciseType(
     seq = audioOk ? ['P4', 'P2'] : ['P4', 'P4'];
   } else if (pieceType === 'frase') {
     seq = ['P6', 'P5', 'P1'];
+  } else if (item.kind === 'grammar') {
+    const configuredGrammar = (
+      reviewPolicy as { grammarExerciseSequence?: ExerciseType[] }
+    ).grammarExerciseSequence;
+    seq =
+      Array.isArray(configuredGrammar) && configuredGrammar.length > 0
+        ? configuredGrammar
+        : ['P5', 'P6', 'P1'];
   } else {
     // 'palabra'
     if (!audioOk) {
@@ -702,7 +728,8 @@ export function buildExerciseForItem(
     );
     const { clozeJp, translationEs } = buildClozeSentenceForItem(
       item,
-      acceptedAnswers
+      acceptedAnswers,
+      attemptNumber
     );
     return {
       itemId: item.id,
@@ -716,7 +743,10 @@ export function buildExerciseForItem(
       cuePrimaryText: clozeJp,
       cuePrimaryIsJp: true,
       cueSecondaryText: translationEs,
-      inputInstructionEs: 'Escribe la palabra que falta en hiragana (kana)',
+      inputInstructionEs:
+        item.kind === 'grammar'
+          ? 'Escribe el conector que falta en hiragana'
+          : 'Escribe la palabra que falta en hiragana (kana)',
       placeholderEs: 'Tu respuesta',
       expectedAnswer,
       acceptedAnswers,
