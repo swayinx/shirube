@@ -73,9 +73,10 @@ describe('texts-loader', () => {
     const single = await loadTextPassageById('text.n3.d01.invitation-dialogue');
     expect(single?.id).toBe('text.n3.d01.invitation-dialogue');
     expect(single?.turns).toHaveLength(4);
-    // Honest audio state: none of the passage turns are currently in src/audio/manifest.json
-    expect(single?.hasAudio).toBe(false);
-    expect(single?.missingAudioRefs).toHaveLength(4);
+    // Real multivoice audio synthesized by Frente A (all 4 turns present in src/audio/manifest.json)
+    expect(single?.hasAudio).toBe(true);
+    expect(single?.availableAudioRefs).toHaveLength(4);
+    expect(single?.missingAudioRefs).toHaveLength(0);
 
     const nonexistent = await loadTextPassages({ domainId: 'domain-does-not-exist' });
     expect(nonexistent).toEqual([]);

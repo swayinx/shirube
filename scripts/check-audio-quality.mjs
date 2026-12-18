@@ -37,6 +37,7 @@ export function checkAudioQuality() {
   const MAX_ALLOWED_PEAK = 29205; // -1.0 dBFS sobre 32767
   const MIN_ALLOWED_DURATION_MS = 120;
   const MAX_ALLOWED_DURATION_MS = 5500;
+  const MAX_MULTIVOICE_DURATION_MS = 45000;
 
   let totalChecked = 0;
   let maxObservedPeak = 0;
@@ -55,8 +56,12 @@ export function checkAudioQuality() {
     const numSamples = Math.floor(dataSize / 2);
     const durationMs = Math.round((numSamples / sampleRate) * 1000);
 
-    if (durationMs < MIN_ALLOWED_DURATION_MS || durationMs > MAX_ALLOWED_DURATION_MS) {
-      errors.push(`${file}: duración anormal (${durationMs} ms)`);
+    const isMultivoiceDialogue = file.startsWith('audio.n') || file.startsWith('jlpt-');
+    const maxDurationMs = isMultivoiceDialogue
+      ? MAX_MULTIVOICE_DURATION_MS
+      : MAX_ALLOWED_DURATION_MS;
+    if (durationMs < MIN_ALLOWED_DURATION_MS || durationMs > maxDurationMs) {
+      errors.push(`${file}: duración anormal (${durationMs} ms, límite ${maxDurationMs} ms)`);
     }
 
     let filePeak = 0;

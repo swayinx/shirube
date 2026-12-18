@@ -14,17 +14,17 @@ import {
   lessons
 } from '../src/course/catalog.ts';
 
-test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (4.015 ítems, 602 pasos, 39 unidades, 454 WAV únicos)', () => {
+test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (5.627 ítems, 877 pasos, 48 unidades, 516 WAV únicos)', () => {
   assert.equal(AUDIO_MANIFEST.apiCallsCount, 0, 'Cero llamadas a APIs externas');
   assert.equal(
     AUDIO_MANIFEST.filesGeneratedCount,
-    454,
-    '454 archivos WAV generados localmente (405 base + 27 oraciones gramaticales + 22 Fundamentos F.15–F.20)'
+    516,
+    '516 archivos WAV generados localmente (454 base/oraciones + 56 turnos escucha + 6 JLPT N5–N3)'
   );
   assert.equal(
     AUDIO_MANIFEST.entriesCount,
-    4496,
-    '4.496 IDs en src/audio/manifest.json (454 WAV locales + MP3 en bundles N5–N1 + extras.tar)'
+    4558,
+    '4.558 IDs en src/audio/manifest.json (516 WAV locales + MP3 en bundles N5–N1 + extras.tar)'
   );
   const audioDir = path.resolve('public/audio');
   const wavFilesOnDisk = fs
@@ -36,7 +36,7 @@ test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (4.0
     'El número de archivos WAV en disco debe coincidir 1 a 1 con manifest.filesGeneratedCount'
   );
 
-  // Verificar que los 454 WAV no estén vacíos ni duplicados en SHA-256
+  // Verificar que los 516 WAV no estén vacíos ni duplicados en SHA-256
   const wavHashes = new Map();
   for (const wavFile of wavFilesOnDisk) {
     const fullPath = path.join(audioDir, wavFile);

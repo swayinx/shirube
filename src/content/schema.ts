@@ -516,12 +516,17 @@ function checkTextBatch(value: unknown, file: string, issues: ContentIssue[]): v
       if (task.evidenceRevision !== undefined && (typeof task.evidenceRevision !== 'number' || !Number.isSafeInteger(task.evidenceRevision) || task.evidenceRevision < 1)) issue(issues, file, `${t}.evidenceRevision`, 'debe ser un entero positivo');
       if (task.mode !== 'independent') issue(issues, file, `${t}.mode`, 'debe ser independent');
       if (passage.kind === 'reading') {
-        if (task.kind !== 'open-response') issue(issues, file, `${t}.kind`, 'reading requiere open-response');
-        requiredText(task.rubricRef, file, `${t}.rubricRef`, issues);
-        requiredText(task.modelAnswer, file, `${t}.modelAnswer`, issues);
-        const criteria = textList(task.selfCheckCriteria, file, `${t}.selfCheckCriteria`, issues, 3);
-        if (Array.isArray(task.selfCheckCriteria) && criteria.length !== 3) issue(issues, file, `${t}.selfCheckCriteria`, 'debe declarar exactamente tres criterios');
-        if (task.acceptedAnswers !== undefined) issue(issues, file, `${t}.acceptedAnswers`, 'open-response no admite respuestas cerradas');
+        if (task.kind === 'short-answer') {
+          textList(task.acceptedAnswers, file, `${t}.acceptedAnswers`, issues);
+        } else if (task.kind === 'open-response') {
+          requiredText(task.rubricRef, file, `${t}.rubricRef`, issues);
+          requiredText(task.modelAnswer, file, `${t}.modelAnswer`, issues);
+          const criteria = textList(task.selfCheckCriteria, file, `${t}.selfCheckCriteria`, issues, 3);
+          if (Array.isArray(task.selfCheckCriteria) && criteria.length !== 3) issue(issues, file, `${t}.selfCheckCriteria`, 'debe declarar exactamente tres criterios');
+          if (task.acceptedAnswers !== undefined) issue(issues, file, `${t}.acceptedAnswers`, 'open-response no admite respuestas cerradas');
+        } else {
+          issue(issues, file, `${t}.kind`, 'reading requiere open-response o short-answer');
+        }
       } else {
         if (task.kind !== 'short-answer') issue(issues, file, `${t}.kind`, 'listening requiere short-answer');
         textList(task.acceptedAnswers, file, `${t}.acceptedAnswers`, issues);
