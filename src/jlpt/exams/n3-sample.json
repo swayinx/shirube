@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jlpt-n3-sample-v1",
+  "level": "N3",
+  "titleEs": "Simulacro JLPT N3 — Muestra",
+  "subtitleEs": "10 reactivos que cubren los formatos Mondai principales de N3",
+  "isSample": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation.",
+  "sections": [
+    {
+      "id": "vocabulary",
+      "titleEs": "Vocabulario y kanji",
+      "titleJp": "文字・語彙",
+      "timeLimitSeconds": 240,
+      "officialDurationMinutes": 30,
+      "instructionsEs": "Selecciona la lectura, ortografía o expresión más natural en cada caso.",
+      "questions": [
+        {
+          "id": "n3-v-01",
+          "section": "vocabulary",
+          "mondai": "kanji-reading",
+          "promptEs": "¿Cómo se lee la palabra 困難 en la siguiente oración?",
+          "promptJp": "彼女は どんな 困難にも 立ち向かう 強さが ある。",
+          "options": [
+            {
+              "id": "a",
+              "text": "こんなん",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "こうなん",
+              "textLang": "ja",
+              "whyWrongEs": "困 no tiene vocal larga こう; su lectura on es こん."
+            },
+            {
+              "id": "c",
+              "text": "こんらん",
+              "textLang": "ja",
+              "whyWrongEs": "こんらん (混乱) significa confusión o caos, con un segundo kanji distinto."
+            },
+            {
+              "id": "d",
+              "text": "こなん",
+              "textLang": "ja",
+              "whyWrongEs": "Omite la mora nasal ん de 困 (こん)."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "困難 se lee こんなん y significa dificultad u obstáculo."
+        },
+        {
+          "id": "n3-v-02",
+          "section": "vocabulary",
+          "mondai": "orthography",
+          "promptEs": "¿Qué palabra en kanji corresponde a つごう en la oración?",
+          "promptJp": "来週は ちょっと つごうが 悪いんです。",
+          "options": [
+            {
+              "id": "a",
+              "text": "都会",
+              "textLang": "ja",
+              "whyWrongEs": "都会 se lee とかい y significa ciudad o urbe."
+            },
+            {
+              "id": "b",
+              "text": "都市",
+              "textLang": "ja",
+              "whyWrongEs": "都市 se lee とし y significa ciudad grande."
+            },
+            {
+              "id": "c",
+              "text": "都合",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "首都",
+              "textLang": "ja",
+              "whyWrongEs": "首都 se lee しゅと y significa capital de un país."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "都合が悪い (つごうがわるい) es la expresión estándar para decir que no te viene bien o no tienes disponibilidad."
+        },
+        {
+          "id": "n3-v-03",
+          "section": "vocabulary",
+          "mondai": "context-vocab",
+          "promptEs": "Elige la expresión que corresponde al matiz de gratitud y resultado positivo.",
+          "promptJp": "何度も 練習した（　）、試合で 勝つ ことが できた。",
+          "options": [
+            {
+              "id": "a",
+              "text": "せいで",
+              "textLang": "ja",
+              "whyWrongEs": "せいで atribuye la culpa de un resultado negativo; aquí el resultado es ganar el partido."
+            },
+            {
+              "id": "b",
+              "text": "おかげで",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "くせに",
+              "textLang": "ja",
+              "whyWrongEs": "くせに expresa reproche o crítica ante una contradicción (a pesar de que)."
+            },
+            {
+              "id": "d",
+              "text": "かわりに",
+              "textLang": "ja",
+              "whyWrongEs": "かわりに expresa sustitución o compensación (en lugar de), no causa positiva."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "おかげで expresa que un buen resultado se produjo gracias a una causa previa favorable."
+        },
+        {
+          "id": "n3-v-04",
+          "section": "vocabulary",
+          "mondai": "paraphrase",
+          "promptEs": "Elige la oración que conserva mejor el significado de la original.",
+          "promptJp": "この 薬は 食後に 飲む ことになって います。",
+          "options": [
+            {
+              "id": "a",
+              "text": "食事の まえに 飲む はずです。",
+              "textLang": "ja",
+              "whyWrongEs": "食後 significa después de comer, no antes de la comida."
+            },
+            {
+              "id": "b",
+              "text": "ときどき 飲んでも いいです。",
+              "textLang": "ja",
+              "whyWrongEs": "Transforma una regla establecida en permiso opcional."
+            },
+            {
+              "id": "c",
+              "text": "飲まなくても かまいません。",
+              "textLang": "ja",
+              "whyWrongEs": "Indica que no es necesario tomarla, lo opuesto a ～ことになっています."
+            },
+            {
+              "id": "d",
+              "text": "食事の あとで 飲む 決まりです。",
+              "textLang": "ja"
+            }
+          ],
+          "correctIndex": 3,
+          "explanationEs": "La construcción ～ことになっています expresa una norma, regla o indicación establecida (決まりです)."
+        }
+      ]
+    },
+    {
+      "id": "grammar_reading",
+      "titleEs": "Gramática y lectura",
+      "titleJp": "文法・読解",
+      "timeLimitSeconds": 420,
+      "officialDurationMinutes": 70,
+      "instructionsEs": "Responde las preguntas de gramática, orden sintáctico y comprensión lectora.",
+      "questions": [
+        {
+          "id": "n3-g-01",
+          "section": "grammar_reading",
+          "mondai": "grammar-choice",
+          "promptEs": "Elige la expresión que introduce una razón objetiva y conocida.",
+          "promptJp": "駅前の 新しい パン屋は、安くて おいしい（　）、いつも 混んで いる。",
+          "options": [
+            {
+              "id": "a",
+              "text": "ことから",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "わりに",
+              "textLang": "ja",
+              "whyWrongEs": "わりに expresa desproporción inesperada (para ser X, resulta Y), no causa directa."
+            },
+            {
+              "id": "c",
+              "text": "くせに",
+              "textLang": "ja",
+              "whyWrongEs": "くせに introduce crítica o reproche; no encaja con una explicación neutral de por qué está llena la panadería."
+            },
+            {
+              "id": "d",
+              "text": "ばかりに",
+              "textLang": "ja",
+              "whyWrongEs": "ばかりに se usa para un resultado lamentable causado únicamente por un hecho; aquí es positivo."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "ことから señala un hecho concreto a partir del cual se explica una consecuencia o fama (por ser barata y deliciosa, siempre está llena)."
+        },
+        {
+          "id": "n3-g-02",
+          "section": "grammar_reading",
+          "mondai": "star-reorder",
+          "promptEs": "Ordena los cuatro bloques para formar una oración natural e indica qué bloque va en la posición ★.",
+          "starReorder": {
+            "prefix": "この計画は ",
+            "suffix": "。",
+            "fragments": ["限らない", "とは", "うまく", "いく"],
+            "starPosition": 2,
+            "correctOrder": [2, 3, 1, 0]
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "限らない",
+              "textLang": "ja",
+              "whyWrongEs": "限らない cierra la expresión fija ～とは限らない en la cuarta ranura."
+            },
+            {
+              "id": "b",
+              "text": "とは",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "うまく",
+              "textLang": "ja",
+              "whyWrongEs": "うまく modifica al verbo いく y ocupa la primera ranura."
+            },
+            {
+              "id": "d",
+              "text": "いく",
+              "textLang": "ja",
+              "whyWrongEs": "いく completa うまくいく en la segunda ranura, justo antes de とは."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La estructura fija es うまく いく とは 限らない (no necesariamente saldrá bien). En la tercera ranura ★ va とは."
+        },
+        {
+          "id": "n3-g-03",
+          "section": "grammar_reading",
+          "mondai": "reading-short",
+          "promptEs": "¿Cuál es la idea principal del texto?",
+          "passageTitleJp": "在宅勤務について",
+          "passageJp": "在宅勤務は 通勤の 時間が なくなるので、朝に 余裕が 持てるという 利点が ある。しかし、仕事と 休憩の 切り替えが 難しく、気づかないうちに 長く 働いてしまう ことも 少なくない。そのため、自分で 始める 時間と 終わる 時間を 決め、意識的に 休憩を とる ことが 大切だ。",
+          "options": [
+            {
+              "id": "a",
+              "text": "El teletrabajo debe prohibirse porque reduce la productividad",
+              "textLang": "es",
+              "whyWrongEs": "El autor no propone prohibir el teletrabajo ni habla de menor productividad."
+            },
+            {
+              "id": "b",
+              "text": "Al teletrabajar nunca hay tiempo libre por las mañanas",
+              "textLang": "es",
+              "whyWrongEs": "Al contrario: destaca que ahorrar el trayecto da más margen por la mañana."
+            },
+            {
+              "id": "c",
+              "text": "Para aprovechar el teletrabajo conviene fijar horarios y hacer pausas conscientes",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Es imposible separar trabajo y descanso en casa",
+              "textLang": "es",
+              "whyWrongEs": "Dice que resulta difícil (難しい), no imposible, y da una estrategia para gestionarlo."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Tras そのため, el autor resume su recomendación: decidir horarios propios de inicio y fin y tomar descansos de forma consciente."
+        },
+        {
+          "id": "n3-g-04",
+          "section": "grammar_reading",
+          "mondai": "reading-info",
+          "promptEs": "Según el aviso del taller, ¿cuál condición sobre inscripción o cancelación es correcta?",
+          "passageTitleJp": "地域リサイクル・ワークショップ案内",
+          "passageJp": "日時：5月20日（土）13:30〜15:30\n定員：15名（先着順）\n申込締切：5月10日（水）17:00\n参加費：1,000円（当日現金払い）\nキャンセル：開催日の 3日前までは 無料。それ以降は 半額を いただきます。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Se puede cancelar sin coste hasta 3 días antes del evento",
+              "textLang": "es"
+            },
+            {
+              "id": "b",
+              "text": "El pago se realiza obligatoriamente por transferencia el 10 de mayo",
+              "textLang": "es",
+              "whyWrongEs": "El 10 de mayo es la fecha límite de inscripción; el pago es en efectivo el día del taller."
+            },
+            {
+              "id": "c",
+              "text": "Todos los inscritos son elegidos por sorteo",
+              "textLang": "es",
+              "whyWrongEs": "El aviso especifica 先着順 (por orden de llegada), no sorteo."
+            },
+            {
+              "id": "d",
+              "text": "Si se cancela el día anterior no hay ningún cargo",
+              "textLang": "es",
+              "whyWrongEs": "Después de los 3 días previos se cobra la mitad del coste (半額をいただきます)."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "La última línea establece claramente: cancelación gratuita hasta 3 días antes (3日前までは無料)."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "titleEs": "Comprensión auditiva",
+      "titleJp": "聴解",
+      "timeLimitSeconds": 180,
+      "officialDurationMinutes": 40,
+      "instructionsEs": "En modo examen real solo se permite una reproducción sin transcripción. Si el banco aún no dispone de audio multi-voz, revisa el aviso en pantalla y consulta la transcripción en la revisión final.",
+      "questions": [
+        {
+          "id": "n3-l-01",
+          "section": "listening",
+          "mondai": "listening-immediate",
+          "promptEs": "Escucha el aviso de un cliente sobre un presupuesto y elige la respuesta apropiada.",
+          "transcriptJp": "さっき 送って もらった 見積書、金額が 違って いたようなんですが。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "どういたしまして。また いつでも どうぞ。",
+              "textLang": "ja",
+              "whyWrongEs": "Es una respuesta a un agradecimiento, inapropiada ante un error en un presupuesto."
+            },
+            {
+              "id": "b",
+              "text": "おめでとうございます。うまく いきましたね。",
+              "textLang": "ja",
+              "whyWrongEs": "Es una felicitación completamente fuera de lugar frente a una incidencia."
+            },
+            {
+              "id": "c",
+              "text": "申し訳ありません。すぐに 確認して 送り直します。",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "いいえ、あしたの 会議は 中止です。",
+              "textLang": "ja",
+              "whyWrongEs": "Responde sobre una reunión cancelada en vez de atender el error en el importe."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Ante la notificación de un error en un documento laboral, corresponde disculparse y ofrecer revisarlo y reenviarlo de inmediato."
+        },
+        {
+          "id": "n3-l-02",
+          "section": "listening",
+          "mondai": "listening-task",
+          "promptEs": "Escucha la indicación de la supervisora. ¿Qué debe entregar el empleado hoy antes de las 4?",
+          "transcriptJp": "上司：金曜日の 発表資料、確認しました。内容の データは いいですね。\n部下：ありがとうございます。直す ところは ありますか。\n上司：いま 25枚 ありますが、時間内に おさめるために 15枚くらいに 減らして ください。あと、費用の 表を 1枚 足して、今日 4時までに 下書きを 送って もらえますか。\n部下：承知しました。すぐ 取りかかります。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ampliar la presentación a 35 diapositivas",
+              "textLang": "es",
+              "whyWrongEs": "La supervisora pide reducirlas de 25 a unas 15 diapositivas, no aumentarlas."
+            },
+            {
+              "id": "b",
+              "text": "Un borrador reducido a unas 15 diapositivas con una tabla de costes",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Solo los datos originales sin cambios",
+              "textLang": "es",
+              "whyWrongEs": "Aunque aprueba los datos, solicita reducir el número de diapositivas y añadir una tabla de costes."
+            },
+            {
+              "id": "d",
+              "text": "Reservar la sala de reuniones para el viernes",
+              "textLang": "es",
+              "whyWrongEs": "No se menciona ninguna reserva de sala en la conversación."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La supervisora pide reducir de 25 a unas 15 diapositivas, añadir una tabla de costes (費用の表を1枚足して) y enviar el borrador antes de las 4 de hoy."
+        }
+      ]
+    }
+  ]
+}

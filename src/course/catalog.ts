@@ -4517,7 +4517,7 @@ export const COURSE_DIALOGUES: CourseDialogueEntry[] = [
     turns: (m.ja ?? []).map((lineJp, idx) => ({
       speaker: idx % 2 === 0 ? 'A' : 'B',
       jp: lineJp,
-      es: idx === 0 ? (m.es ?? '') : (m.novedad ?? '')
+      es: idx === 0 ? (m.es ?? '') : ''
     }))
   })),
   ...(

@@ -9,6 +9,10 @@ import {
 import { evaluateLessonEligibility, itemMasterySummary } from './eligibility';
 import { reviewSummaryForItem } from './reviews';
 import { independent, type Session } from './session';
+import reviewPolicy from './review-policy.json';
+
+export const MIN_MASTERY_STABILITY_DAYS =
+  (reviewPolicy as { minMasteryStabilityDays?: number }).minMasteryStabilityDays ?? 7;
 
 export type ConfidenceTier = 'mastered' | 'learning' | 'introduced' | 'unseen';
 
@@ -132,7 +136,7 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
 
   let tier: ConfidenceTier = 'introduced';
   let tierLabelEs = `Iniciado (${percentage}%)`;
-  if (percentage >= 80) {
+  if (percentage >= 80 && stabilityDays >= MIN_MASTERY_STABILITY_DAYS) {
     tier = 'mastered';
     tierLabelEs = `Confiable (${percentage}%)`;
   } else if (percentage >= 45) {
@@ -193,7 +197,7 @@ export function computeGroupConfidence(
   let tier: ConfidenceTier = 'unseen';
   let tierLabelEs = `Pendiente (0%)`;
 
-  if (percentage >= 80) {
+  if (percentage >= 80 && maxStability >= MIN_MASTERY_STABILITY_DAYS) {
     tier = 'mastered';
     tierLabelEs = `Confiable (${percentage}%)`;
   } else if (percentage >= 45) {
@@ -1514,7 +1518,7 @@ export interface ClearMemoryStatus {
 }
 
 export function getClearMemoryStatus(conf: ConfidenceMetric): ClearMemoryStatus {
-  if (conf.independentHits >= 3) {
+  if (conf.independentHits >= 3 && conf.stabilityDays >= MIN_MASTERY_STABILITY_DAYS) {
     return {
       hits: 3,
       targetHits: 3,
@@ -1522,7 +1526,18 @@ export function getClearMemoryStatus(conf: ConfidenceMetric): ClearMemoryStatus 
       labelEs: 'Dominada (sabida de memoria)',
       shortBadgeEs: 'Dominada · 3/3',
       badgeEs: '3/3 · Dominada',
-      actionHintEs: 'Sabida de memoria sin pistas'
+      actionHintEs: `Retención espaciada ≥${MIN_MASTERY_STABILITY_DAYS}d`
+    };
+  }
+  if (conf.independentHits >= 3) {
+    return {
+      hits: 2,
+      targetHits: 3,
+      stageCode: 'step2',
+      labelEs: 'Fijada (falta espaciado)',
+      shortBadgeEs: 'Fijada · falta espaciado',
+      badgeEs: '2/3 · Fijada',
+      actionHintEs: `Repasar en días distintos (estabilidad ${conf.stabilityDays.toFixed(1)}/${MIN_MASTERY_STABILITY_DAYS}d)`
     };
   }
   if (conf.independentHits === 2 || (conf.independentHits === 0 && conf.percentage >= 80)) {

@@ -1,9 +1,18 @@
 {
-  "version": "shirube-review-policy-v4",
+  "version": "shirube-review-policy-v5",
   "fsrsRequestRetention": 0.9,
   "maximumIntervalDays": 365,
   "urgentWindowHours": 24,
-  "maxDailyRecommendedReviews": 12,
+  "maxDailyRecommendedReviews": 30,
+  "dailyReviewQuotaByLoad": {
+    "ligera": 15,
+    "estandar": 30,
+    "intensiva": 60,
+    "sin_limite": 500
+  },
+  "defaultReviewLoad": "estandar",
+  "minMasteryStabilityDays": 7,
+  "minMasteryDistinctDays": 2,
   "maxTeachingChunkSize": 5,
   "teachingWaveSizeWord": 2,
   "teachingWaveSizeKana": 3,

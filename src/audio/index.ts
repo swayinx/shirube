@@ -9,7 +9,7 @@ export interface AudioManifestEntry {
   romaji: string;
   durationMs: number;
   sha256: string;
-  origin: 'archivo' | 'voz-verificada' | 'ninguno';
+  origin: 'archivo' | 'voz-verificada' | 'sintesis-local' | 'ninguno';
   reviewStatus: 'revisado-fuente' | 'sin revisar';
   license: string;
   bundleUrl?: string;

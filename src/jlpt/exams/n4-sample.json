@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jlpt-n4-sample-v1",
+  "level": "N4",
+  "titleEs": "Simulacro JLPT N4 — Muestra",
+  "subtitleEs": "10 reactivos que cubren los formatos Mondai principales de N4",
+  "isSample": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation.",
+  "sections": [
+    {
+      "id": "vocabulary",
+      "titleEs": "Vocabulario y kanji",
+      "titleJp": "文字・語彙",
+      "timeLimitSeconds": 240,
+      "officialDurationMinutes": 25,
+      "instructionsEs": "Selecciona la lectura, ortografía o expresión más natural en cada caso.",
+      "questions": [
+        {
+          "id": "n4-v-01",
+          "section": "vocabulary",
+          "mondai": "kanji-reading",
+          "promptEs": "¿Cómo se lee la palabra 出席 en la siguiente oración?",
+          "promptJp": "来週の 会議に 出席します。",
+          "options": [
+            {
+              "id": "a",
+              "text": "しゅせき",
+              "textLang": "ja",
+              "whyWrongEs": "Omite la geminación consonántica っ; no es la lectura correcta de 出席."
+            },
+            {
+              "id": "b",
+              "text": "しゅつせき",
+              "textLang": "ja",
+              "whyWrongEs": "Aunque 出 puede leerse しゅつ, delante de せ se asimila a っ (sokuon): しゅっせき."
+            },
+            {
+              "id": "c",
+              "text": "しゅっせき",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "じゅっせき",
+              "textLang": "ja",
+              "whyWrongEs": "La sílaba inicial no lleva dakuten (じゅ); 出 no se sonoriza en esta palabra."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "出席 se lee しゅっせき (asistir a una reunión o clase), con asimilación しゅつ＋せき → しゅっせき."
+        },
+        {
+          "id": "n4-v-02",
+          "section": "vocabulary",
+          "mondai": "orthography",
+          "promptEs": "¿Qué palabra en kanji corresponde a いけん en la oración?",
+          "promptJp": "みんなの まえで いけんを つたえました。",
+          "options": [
+            {
+              "id": "a",
+              "text": "意味",
+              "textLang": "ja",
+              "whyWrongEs": "意味 se lee いみ y significa significado, no opinión."
+            },
+            {
+              "id": "b",
+              "text": "意外",
+              "textLang": "ja",
+              "whyWrongEs": "意外 se lee いがい y significa inesperado o sorprendente."
+            },
+            {
+              "id": "c",
+              "text": "以降",
+              "textLang": "ja",
+              "whyWrongEs": "以降 se lee いこう y significa a partir de o en adelante."
+            },
+            {
+              "id": "d",
+              "text": "意見",
+              "textLang": "ja"
+            }
+          ],
+          "correctIndex": 3,
+          "explanationEs": "意見 (いけん) significa opinión o punto de vista."
+        },
+        {
+          "id": "n4-v-03",
+          "section": "vocabulary",
+          "mondai": "context-vocab",
+          "promptEs": "Elige la forma verbal que completa mejor la oración.",
+          "promptJp": "雨が 降りそうですから、せんたくものを へやの 中に（　）おきました。",
+          "options": [
+            {
+              "id": "a",
+              "text": "入れて",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "あけて",
+              "textLang": "ja",
+              "whyWrongEs": "あける significa abrir; no tiene sentido abrir la ropa dentro de la habitación."
+            },
+            {
+              "id": "c",
+              "text": "つけて",
+              "textLang": "ja",
+              "whyWrongEs": "つける significa encender o pegar, incompatible con guardar la ropa lavada."
+            },
+            {
+              "id": "d",
+              "text": "かけて",
+              "textLang": "ja",
+              "whyWrongEs": "Si bien かける significa colgar, se usa para perchas o llamadas; para meter la ropa desde fuera hacia dentro se usa 入れる."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "へやの 中に 入れて おきました expresa que metió la ropa adentro como precaución porque parece que va a llover."
+        },
+        {
+          "id": "n4-v-04",
+          "section": "vocabulary",
+          "mondai": "paraphrase",
+          "promptEs": "Elige la oración equivalente en significado.",
+          "promptJp": "この 本は むずかしすぎて 読めません。",
+          "options": [
+            {
+              "id": "a",
+              "text": "すこし むずかしいですが、読めます。",
+              "textLang": "ja",
+              "whyWrongEs": "Contradice la original: aquí afirma que sí se puede leer."
+            },
+            {
+              "id": "b",
+              "text": "とても むずかしいので、読めません。",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "かんたんなので、もう 読みました。",
+              "textLang": "ja",
+              "whyWrongEs": "Invierte completamente la dificultad del libro y el resultado."
+            },
+            {
+              "id": "d",
+              "text": "まだ 読んで いませんが、きっと おもしろいです。",
+              "textLang": "ja",
+              "whyWrongEs": "Introduce una opinión sobre si será interesante que no aparece en la frase original."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "El sufijo ～すぎて indica exceso con consecuencia negativa, equivalente a とても ～ので ～ない."
+        }
+      ]
+    },
+    {
+      "id": "grammar_reading",
+      "titleEs": "Gramática y lectura",
+      "titleJp": "文法・読解",
+      "timeLimitSeconds": 360,
+      "officialDurationMinutes": 55,
+      "instructionsEs": "Responde las preguntas de gramática, orden sintáctico y comprensión lectora.",
+      "questions": [
+        {
+          "id": "n4-g-01",
+          "section": "grammar_reading",
+          "mondai": "grammar-choice",
+          "promptEs": "Elige la opción gramatical más natural para expresar apariencia inminente y causa.",
+          "promptJp": "会議の じかんに（　）、急いで 駅まで 走りました。",
+          "options": [
+            {
+              "id": "a",
+              "text": "遅れるように",
+              "textLang": "ja",
+              "whyWrongEs": "～ように expresa propósito; correr para llegar tarde no tiene sentido."
+            },
+            {
+              "id": "b",
+              "text": "遅れたのに",
+              "textLang": "ja",
+              "whyWrongEs": "～のに expresa contraste o queja sobre algo ya ocurrido, no la razón de apurarse."
+            },
+            {
+              "id": "c",
+              "text": "遅れそうで",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "遅れながら",
+              "textLang": "ja",
+              "whyWrongEs": "～ながら expresa dos acciones simultáneas; no se usa para indicar riesgo de retraso."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "La raíz verbal + そうで (遅れそうで) indica apariencia de que algo está a punto de pasar como causa de la siguiente acción."
+        },
+        {
+          "id": "n4-g-02",
+          "section": "grammar_reading",
+          "mondai": "star-reorder",
+          "promptEs": "Ordena los cuatro bloques para formar una oración natural e indica qué bloque va en la posición ★.",
+          "starReorder": {
+            "prefix": "母が ",
+            "suffix": " は、とても おいしいです。",
+            "fragments": ["作って", "ケーキ", "くれた", "わたしに"],
+            "starPosition": 2,
+            "correctOrder": [3, 0, 2, 1]
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "作って",
+              "textLang": "ja",
+              "whyWrongEs": "作って va en la segunda ranura, antes de くれた, formando la construcción de favor 作ってくれた."
+            },
+            {
+              "id": "b",
+              "text": "ケーキ",
+              "textLang": "ja",
+              "whyWrongEs": "ケーキ es el sustantivo modificado y debe ir en la cuarta ranura, justo antes de は."
+            },
+            {
+              "id": "c",
+              "text": "くれた",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "わたしに",
+              "textLang": "ja",
+              "whyWrongEs": "わたしに marca el receptor y va al inicio de la cláusula (primera ranura)."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "La cláusula relativa completa es わたしに 作って くれた ケーキ (el pastel que mamá me preparó). En ★ va くれた."
+        },
+        {
+          "id": "n4-g-03",
+          "section": "grammar_reading",
+          "mondai": "reading-short",
+          "promptEs": "Según el correo, ¿por qué se cambió el lugar de la reunión?",
+          "passageTitleJp": "リンさんへの メール",
+          "passageJp": "リンさん、こんにちは。あしたの 食事会の ことで 連絡します。天気予報では 夕方から 強い 雨が 降るそうです。ですから、駅の 北口に ある 店ではなく、南口から 歩いて 1分の 喫茶店に 変えました。時間は 6じの ままです。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque el primer local cerró temporalmente",
+              "textLang": "es",
+              "whyWrongEs": "El correo no menciona ningún cierre del local de la salida norte."
+            },
+            {
+              "id": "b",
+              "text": "Porque el pronóstico anuncia lluvia fuerte desde la tarde",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Porque la hora se adelantó una hora",
+              "textLang": "es",
+              "whyWrongEs": "El texto aclara explícitamente que la hora sigue siendo las 6 (時間は6じのままです)."
+            },
+            {
+              "id": "d",
+              "text": "Porque Rin pidió cambiar de barrio",
+              "textLang": "es",
+              "whyWrongEs": "No se menciona ninguna petición previa de Rin."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La razón aparece antes de ですから: se espera lluvia fuerte desde la tarde y por eso se eligió un café a un minuto de la salida sur."
+        },
+        {
+          "id": "n4-g-04",
+          "section": "grammar_reading",
+          "mondai": "reading-info",
+          "promptEs": "De acuerdo con las normas de la piscina, ¿cuál de estas afirmaciones es correcta?",
+          "passageTitleJp": "市民プールの お知らせ",
+          "passageJp": "・プールに 入るときは、かならず ぼうしを かぶって ください。\n・6さい 未満の お子様は、おとなと いっしょに 入って ください。\n・休み：まいしゅう げつようび\n・料金：おとな 400円／こども 200円",
+          "options": [
+            {
+              "id": "a",
+              "text": "No hace falta llevar gorro si se sabe nadar",
+              "textLang": "es",
+              "whyWrongEs": "La regla indica かならず (obligatoriamente) sin excepciones."
+            },
+            {
+              "id": "b",
+              "text": "Un niño de 5 años puede entrar solo",
+              "textLang": "es",
+              "whyWrongEs": "Los menores de 6 años (6さい未満) deben entrar acompañados de un adulto."
+            },
+            {
+              "id": "c",
+              "text": "Es obligatorio usar gorro al entrar a la piscina",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "La piscina cierra los martes",
+              "textLang": "es",
+              "whyWrongEs": "El día de descanso indicado es el lunes (まいしゅう げつようび)."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "La primera línea exige sin excepciones llevar gorro al entrar en la piscina (かならず ぼうしを かぶって ください)."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "titleEs": "Comprensión auditiva",
+      "titleJp": "聴解",
+      "timeLimitSeconds": 180,
+      "officialDurationMinutes": 35,
+      "instructionsEs": "En modo examen real solo se permite una reproducción sin transcripción. Si el banco aún no dispone de audio multi-voz, revisa el aviso en pantalla y consulta la transcripción en la revisión final.",
+      "questions": [
+        {
+          "id": "n4-l-01",
+          "section": "listening",
+          "mondai": "listening-immediate",
+          "promptEs": "Escucha la pregunta en la oficina y elige la respuesta adecuada.",
+          "transcriptJp": "あ、山田さん、しりょうの コピー、もう 終わりましたか。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "はい、かいぎは 3じからです。",
+              "textLang": "ja",
+              "whyWrongEs": "Indica la hora de la reunión, pero no informa si las copias están listas."
+            },
+            {
+              "id": "b",
+              "text": "すみません、あと 5分ほど かかります。",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "ええ、きのう 買いに 行きました。",
+              "textLang": "ja",
+              "whyWrongEs": "Habla de ir de compras ayer, sin relación con fotocopiar documentos."
+            },
+            {
+              "id": "d",
+              "text": "いいえ、コピーきは あの へやです。",
+              "textLang": "ja",
+              "whyWrongEs": "Dice dónde está la fotocopiadora, no responde si terminó la tarea."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La respuesta natural cuando una tarea aún no ha terminado es disculparse y dar el tiempo restante (あと5分ほどかかります)."
+        },
+        {
+          "id": "n4-l-02",
+          "section": "listening",
+          "mondai": "listening-task",
+          "promptEs": "Escucha la conversación entre dos estudiantes. ¿Qué hará la mujer primero?",
+          "transcriptJp": "男：もうすぐ 先生が 来るね。じゅんびしよう。\n女：うん。いすを ならべるのと、水を 持ってくるのと、エアコンを つけるのが 必要だね。\n男：じゃ、ぼくが いすを ならべるよ。\n女：ありがとう。じゃあ、わたしは まず エアコンを つけてから、水を 持ってくるね。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ordenar las sillas del aula",
+              "textLang": "es",
+              "whyWrongEs": "Eso es lo que se ofrece a hacer el estudiante varón."
+            },
+            {
+              "id": "b",
+              "text": "Traer el agua antes que nada",
+              "textLang": "es",
+              "whyWrongEs": "La mujer dice que traerá el agua después de encender el aire acondicionado."
+            },
+            {
+              "id": "c",
+              "text": "Salir a buscar al profesor",
+              "textLang": "es",
+              "whyWrongEs": "En ningún momento dicen que saldrán a buscar al profesor."
+            },
+            {
+              "id": "d",
+              "text": "Encender el aire acondicionado",
+              "textLang": "es"
+            }
+          ],
+          "correctIndex": 3,
+          "explanationEs": "La expresión まず エアコンを つけてから、水を 持ってくる indica claramente que encender el aire acondicionado va primero."
+        }
+      ]
+    }
+  ]
+}

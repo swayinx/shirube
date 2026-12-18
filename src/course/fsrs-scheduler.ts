@@ -4,6 +4,7 @@ import memoryPolicy from './memory-policy.json';
 export interface ShirubeMemoryPolicy {
   recoveryRetention: number;
   backlogFreezeNewThreshold: number;
+  backlogFreezeThresholdByBand?: Record<string, number>;
   siblingBuryWindowHours: number;
   fire: {
     decayDepth1: number;

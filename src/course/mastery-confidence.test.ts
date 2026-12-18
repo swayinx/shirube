@@ -44,8 +44,23 @@ test('computeItemConfidence and getClearMemoryStatus track 0/3 to 3/3 written re
 
   const afterTwoHits = computeItemConfidence(session, 'a');
   assert.ok(afterTwoHits.percentage >= 80, `Expected >= 80%, got ${afterTwoHits.percentage}%`);
-  assert.equal(afterTwoHits.tier, 'mastered');
+  assert.equal(afterTwoHits.tier, 'learning');
   assert.equal(getClearMemoryStatus(afterTwoHits).hits, 2);
+  assert.equal(getClearMemoryStatus(afterTwoHits).stageCode, 'step2');
+
+  // Even 3 independent hits without stability >= 7 days must NOT claim 'mastered'
+  const massedThree = getClearMemoryStatus({
+    ...afterTwoHits,
+    independentHits: 3,
+    stabilityDays: 2
+  });
+  assert.equal(massedThree.stageCode, 'step2');
+  const spacedThree = getClearMemoryStatus({
+    ...afterTwoHits,
+    independentHits: 3,
+    stabilityDays: 7
+  });
+  assert.equal(spacedThree.stageCode, 'mastered');
 });
 
 test('KANA_MATRIX_ROWS and ENHANCED_KANJI_CATALOG cover Hiragana, Katakana, and Kanji with linked course items', () => {

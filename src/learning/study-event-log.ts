@@ -1,7 +1,10 @@
 import { createEmptyCard, Rating, type Card } from 'ts-fsrs';
 import {
   applySiblingBurying,
-  orderBacklogByDescendingRetrievability
+  computeFireImplicitCredits,
+  orderBacklogByDescendingRetrievability,
+  type FireEdge,
+  type FireModality
 } from '../course/fire-propagation';
 import { createShirubeScheduler, MEMORY_POLICY } from '../course/fsrs-scheduler';
 import { itemFor, items, lessons, type Item, type Lesson, type StageId } from '../course/catalog';
@@ -165,9 +168,40 @@ export interface AdaptiveDeckCard {
   waveLabelEs?: string;
 }
 
+export type FsrsModalityKey =
+  | 'production'
+  | 'listening'
+  | 'kanji-reading'
+  | 'kana-reading'
+  | 'grammar-cloze'
+  | 'reading-meaning';
+
+export function exerciseTypeToFsrsModality(exType: ExerciseType): FsrsModalityKey {
+  switch (exType) {
+    case 'P1':
+      return 'production';
+    case 'P2':
+      return 'listening';
+    case 'P3':
+      return 'kanji-reading';
+    case 'P4':
+      return 'kana-reading';
+    case 'P5':
+      return 'grammar-cloze';
+    case 'P6':
+      return 'reading-meaning';
+  }
+}
+
+export function modalityCardKey(itemId: string, modality: FsrsModalityKey): string {
+  return `${itemId}::${modality}`;
+}
+
 export interface ReplayedStudyState {
   session: Session;
   fsrsCards: Record<string, ReplayedFsrsCardState>;
+  fsrsCardsByItemModality: Record<string, ReplayedFsrsCardState>;
+  fireImplicitCredits: Record<string, number>;
   attemptCountsByItem: Record<string, number>;
   lastExerciseByItem: Record<string, ExerciseType>;
   exposedItemIds: Record<string, boolean>;
@@ -175,6 +209,58 @@ export interface ReplayedStudyState {
   weakPoints: WeakPointEntry[];
   validLatenciesByType: Record<StudyPieceType, number[]>;
   validLatenciesByExercise: Record<string, number[]>;
+}
+
+let fireEdgesCache: FireEdge[] | null = null;
+let fireEdgesLoadPromise: Promise<FireEdge[]> | null = null;
+
+/**
+ * Carga diferida y cacheada de `fire-edges.generated.json` (2.601 aristas)
+ * para mantener el chunk inicial <= 200 KiB gzip.
+ */
+export function ensureFireEdgesLoaded(): Promise<FireEdge[]> {
+  if (fireEdgesCache !== null) {
+    return Promise.resolve(fireEdgesCache);
+  }
+  if (!fireEdgesLoadPromise) {
+    fireEdgesLoadPromise = import('../course/fire-edges.generated.json')
+      .then((mod) => {
+        const raw = mod as {
+          default?: { edges?: FireEdge[] };
+          edges?: FireEdge[];
+        };
+        const edges = raw.default?.edges ?? raw.edges ?? [];
+        fireEdgesCache = edges;
+        return edges;
+      })
+      .catch(() => {
+        fireEdgesCache = [];
+        return fireEdgesCache;
+      });
+  }
+  return fireEdgesLoadPromise;
+}
+
+export function getLoadedFireEdges(): FireEdge[] {
+  return fireEdgesCache ?? [];
+}
+
+function fsrsModalityToFireModality(mod: FsrsModalityKey): FireModality | null {
+  if (mod === 'reading-meaning' || mod === 'kanji-reading' || mod === 'kana-reading') {
+    return 'reading';
+  }
+  return null;
+}
+
+export function getFsrsStateForItem(
+  state: Pick<ReplayedStudyState, 'fsrsCards' | 'fsrsCardsByItemModality'>,
+  itemId: string,
+  modality?: FsrsModalityKey
+): ReplayedFsrsCardState | undefined {
+  if (modality) {
+    return state.fsrsCardsByItemModality[modalityCardKey(itemId, modality)];
+  }
+  return state.fsrsCards[itemId];
 }
 
 export interface ExportedStudyLogPayload {
@@ -349,9 +435,9 @@ export function computeMedian(values: number[]): number | null {
 }
 
 /**
- * Calificación determinista versionada (Parte 2):
- * - Again: fallo (!correct).
- * - Hard: acierto con "Ver respuesta" (usedReveal) o acierto en el segundo intento (isSecondAttemptInCard).
+ * Calificación determinista versionada (v5):
+ * - Again: fallo (!correct), acierto tras "Ver respuesta" (usedReveal) o segundo intento tras corrección
+ *   (isSecondAttemptInCard). Ninguna pista o corrección avanza la estabilidad FSRS como Hard.
  * - Easy: acierto sin ayuda con latencia válida <= 0,6 × mediana personal de las últimas 20 latencias
  *   válidas del par (pieceType, exerciseType), y con al menos 5 muestras válidas previas.
  * - Good: cualquier otro acierto sin ayuda. Lo lento NUNCA baja la calificación.
@@ -374,7 +460,7 @@ export function deriveVersionedAttemptRating(params: {
   } = params;
 
   if (!correct) return 'Again';
-  if (usedReveal || isSecondAttemptInCard) return 'Hard';
+  if (usedReveal || isSecondAttemptInCard) return 'Again';
 
   if (versionPolitica === 'shirube-review-policy-v1') {
     return 'Good';
@@ -1202,8 +1288,12 @@ export function buildAdaptiveBatchDeck(
     }
   }
   const totalOverdueCount = Math.max(reviewQueue.dueNow.length, overdueItemIds.size);
-  const backlogFreezeNew =
-    totalOverdueCount >= MEMORY_POLICY.backlogFreezeNewThreshold;
+  const stageBand =
+    lesson.stage === 'Fundamentos' ? 'F' : (lesson.stage ?? 'F');
+  const freezeThreshold =
+    MEMORY_POLICY.backlogFreezeThresholdByBand?.[stageBand] ??
+    MEMORY_POLICY.backlogFreezeNewThreshold;
+  const backlogFreezeNew = totalOverdueCount >= freezeThreshold;
 
   const studiedRecentlyByItem: Record<string, number> = {};
   for (const att of session.attempts) {
@@ -1575,15 +1665,24 @@ export function replayStudyEventsToState(
     session.currentLessonId = initialLessonId;
   }
 
-  const rawCards = new Map<
+  const rawCardsByModality = new Map<
     string,
-    { card: Card; lastRating: DerivedFsrsRating; lastAt: string }
+    {
+      itemId: string;
+      modality: FsrsModalityKey;
+      card: Card;
+      lastRating: DerivedFsrsRating;
+      lastAt: string;
+      directIndependentReps: number;
+    }
   >();
   const attemptsByItem = new Map<string, StudyAttemptEvent[]>();
   const attemptCountsByItem: Record<string, number> = {};
   const lastExerciseByItem: Record<string, ExerciseType> = {};
   const exposedItemIds: Record<string, boolean> = {};
   const lastConfusedByItem: Record<string, string> = {};
+  const fireImplicitCredits: Record<string, number> = {};
+  const activeScheduler = getActiveStudyScheduler();
   const presentedSet = new Set<string>();
   const completedLessonsSet = new Set<string>(session.completedLessonIds);
   const validLatenciesByType: Record<StudyPieceType, number[]> = {
@@ -1612,10 +1711,7 @@ export function replayStudyEventsToState(
         const requiredIndep = targetLesson
           ? Math.max(1, Math.ceil(targetLesson.itemIds.length * 0.8))
           : 1;
-        if (
-          (ev.action === 'complete' && lessonAttempts.length === 0) ||
-          indepItems.size >= requiredIndep
-        ) {
+        if (indepItems.size >= requiredIndep) {
           completedLessonsSet.add(ev.lessonId);
           const currentIdx = lessons.findIndex((l) => l.id === ev.lessonId);
           if (currentIdx >= 0 && currentIdx + 1 < lessons.length) {
@@ -1733,18 +1829,70 @@ export function replayStudyEventsToState(
     };
     session.attempts.push(attempt);
 
-    // Actualizar tarjeta FSRS determinista con las 4 calificaciones (Again, Hard, Good, Easy)
+    // Actualizar tarjeta FSRS determinista AISLADA por (itemId, modality).
+    // Los aciertos asistidos (usedReveal) o tras corrección (isSecondAttemptInCard) no avanzan estabilidad:
+    // si no existe tarjeta previa se registra como Again; si ya existe y es reintento asistido se omite el avance positivo.
     const reviewDate = new Date(ev.at);
-    const existing = rawCards.get(ev.itemId);
+    const fsrsModality = exerciseTypeToFsrsModality(exType);
+    const modKey = modalityCardKey(ev.itemId, fsrsModality);
+    const existing = rawCardsByModality.get(modKey);
     const baseCard = existing ? existing.card : createEmptyCard(reviewDate);
-    const rating = toTsFsrsRating(derivedRating);
-    const activeScheduler = getActiveStudyScheduler();
-    const outcome = activeScheduler.next(baseCard, reviewDate, rating);
-    rawCards.set(ev.itemId, {
-      card: outcome.card,
-      lastRating: derivedRating,
-      lastAt: ev.at
-    });
+    const isAssistedOrRetry = ev.usedReveal || Boolean(ev.isSecondAttemptInCard);
+    const isIndependentClean = ev.correct && !isAssistedOrRetry;
+    if (!isAssistedOrRetry || !existing) {
+      const rating = toTsFsrsRating(isAssistedOrRetry ? 'Again' : derivedRating);
+      const outcome = activeScheduler.next(baseCard, reviewDate, rating);
+      rawCardsByModality.set(modKey, {
+        itemId: ev.itemId,
+        modality: fsrsModality,
+        card: outcome.card,
+        lastRating: isAssistedOrRetry ? 'Again' : derivedRating,
+        lastAt: ev.at,
+        directIndependentReps:
+          (existing?.directIndependentReps ?? 0) + (isIndependentClean ? 1 : 0)
+      });
+    }
+
+    // Crédito implícito FIRe (estrictamente aislado a 'reading', nunca cruza hacia 'listening'/'production')
+    const fireEdges = getLoadedFireEdges();
+    const fireMod = fsrsModalityToFireModality(fsrsModality);
+    if (isIndependentClean && fireMod === 'reading' && fireEdges.length > 0) {
+      const ancestorStates: Record<string, { directIndependentReps: number; retrievability: number }> = {};
+      for (const entry of rawCardsByModality.values()) {
+        if (fsrsModalityToFireModality(entry.modality) !== 'reading') continue;
+        const elapsedDays = Math.max(
+          0,
+          (reviewDate.getTime() - Date.parse(entry.lastAt)) / 86_400_000
+        );
+        const r =
+          entry.card.stability > 0
+            ? Math.pow(1 + (19 / 81) * (elapsedDays / Math.max(0.1, entry.card.stability)), -0.5)
+            : 0;
+        const prev = ancestorStates[entry.itemId];
+        if (!prev || entry.directIndependentReps > prev.directIndependentReps) {
+          ancestorStates[entry.itemId] = {
+            directIndependentReps: entry.directIndependentReps,
+            retrievability: r
+          };
+        }
+      }
+      const credits = computeFireImplicitCredits(
+        {
+          itemId: ev.itemId,
+          modality: fireMod,
+          correct: true,
+          assisted: false,
+          correction: false
+        },
+        fireEdges,
+        ancestorStates
+      );
+      for (const [toId, credit] of Object.entries(credits)) {
+        fireImplicitCredits[toId] = Number(
+          Math.min(1, (fireImplicitCredits[toId] ?? 0) + credit).toFixed(4)
+        );
+      }
+    }
   }
 
   for (const lesson of lessons) {
@@ -1766,10 +1914,11 @@ export function replayStudyEventsToState(
 
   session.completedLessonIds = Array.from(completedLessonsSet);
 
+  const fsrsCardsByItemModality: Record<string, ReplayedFsrsCardState> = {};
   const fsrsCards: Record<string, ReplayedFsrsCardState> = {};
-  for (const [itemId, entry] of rawCards.entries()) {
-    fsrsCards[itemId] = {
-      itemId,
+  for (const [modKey, entry] of rawCardsByModality.entries()) {
+    const projected: ReplayedFsrsCardState = {
+      itemId: entry.itemId,
       stabilityDays: Number(entry.card.stability.toFixed(4)),
       difficulty: Number(entry.card.difficulty.toFixed(4)),
       reps: entry.card.reps,
@@ -1778,6 +1927,13 @@ export function replayStudyEventsToState(
       lastReviewIso: entry.lastAt,
       dueIso: entry.card.due.toISOString()
     };
+    fsrsCardsByItemModality[modKey] = projected;
+
+    // Resumen agregado conservador por ítem: mínima estabilidad entre modalidades practicadas (nunca máxima)
+    const prevAgg = fsrsCards[entry.itemId];
+    if (!prevAgg || projected.stabilityDays < prevAgg.stabilityDays) {
+      fsrsCards[entry.itemId] = projected;
+    }
   }
 
   const weakPoints = computeWeakPointsFromAttempts(attemptsByItem);
@@ -1785,6 +1941,8 @@ export function replayStudyEventsToState(
   return {
     session,
     fsrsCards,
+    fsrsCardsByItemModality,
+    fireImplicitCredits,
     attemptCountsByItem,
     lastExerciseByItem,
     exposedItemIds,

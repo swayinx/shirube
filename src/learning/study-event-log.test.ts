@@ -303,8 +303,8 @@ test('deriveVersionedAttemptRating applies Again, Hard, Good, and Easy with pers
   assert.equal(deriveDeterministicRating(false, true), 'Again');
 
   // 2. Acierto con "Ver respuesta" o en el segundo intento -> Hard
-  assert.equal(deriveDeterministicRating(true, true), 'Hard');
-  assert.equal(deriveDeterministicRating(true, false, true), 'Hard');
+  assert.equal(deriveDeterministicRating(true, true), 'Again');
+  assert.equal(deriveDeterministicRating(true, false, true), 'Again');
 
   // 3. Menos de 5 muestras previas -> Good incluso con latencia rápida
   assert.equal(
@@ -660,8 +660,9 @@ test('replaying the append-only event log reconstructs FSRS 4-rating state, Easy
   assert.deepEqual(stateReplayed.attemptCountsByItem, stateFirstRun.attemptCountsByItem);
   assert.equal(stateReplayed.fsrsCards['i']?.lastRating, 'Good');
   assert.equal(stateReplayed.fsrsCards['a']?.lastRating, 'Easy');
-  assert.equal(stateReplayed.fsrsCards['ie']?.lastRating, 'Hard');
-  assert.equal(stateReplayed.fsrsCards['ie']?.reps, 2);
+  // El reintento asistido (usedReveal: true) no promueve la tarjeta a Hard ni suma reps
+  assert.equal(stateReplayed.fsrsCards['ie']?.lastRating, 'Again');
+  assert.equal(stateReplayed.fsrsCards['ie']?.reps, 1);
   assert.ok((stateReplayed.fsrsCards['ie']?.stabilityDays ?? 0) > 0);
   assert.equal(stateReplayed.lastConfusedByItem['ie'], 'iie');
   assert.equal(
@@ -1064,5 +1065,101 @@ test('F03-GRAMMAR-EXERCISES-01: conectores de F03 usan secuencia P5 -> P6 -> P1 
       );
     }
   }
+});
+
+test('FASE-2: FSRS aísla tarjetas por (itemId, modality) sin inflación cruzada y resume por mínimo', () => {
+  const baseEvents: StudyLogEvent[] = [
+    {
+      id: 'mod-p6-1',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'p-mod',
+      itemId: 'ie',
+      pieceType: 'palabra',
+      lessonId: 'lesson-f01-palabras',
+      phase: 'practice',
+      exerciseType: 'P6',
+      cueKind: 'jp_meaning',
+      expectedScript: 'spanish',
+      conversionOn: false,
+      at: '2026-11-01T10:00:00.000Z',
+      rawGiven: 'casa',
+      normalizedGiven: 'casa',
+      expected: 'casa',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: 'mod-p6-2',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'p-mod',
+      itemId: 'ie',
+      pieceType: 'palabra',
+      lessonId: 'lesson-f01-palabras',
+      phase: 'review',
+      exerciseType: 'P6',
+      cueKind: 'jp_meaning',
+      expectedScript: 'spanish',
+      conversionOn: false,
+      at: '2026-11-05T10:00:00.000Z',
+      rawGiven: 'casa',
+      normalizedGiven: 'casa',
+      expected: 'casa',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 2,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: 'mod-p1-fail',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'p-mod',
+      itemId: 'ie',
+      pieceType: 'palabra',
+      lessonId: 'lesson-f01-palabras',
+      phase: 'practice',
+      exerciseType: 'P1',
+      cueKind: 'meaning',
+      expectedScript: 'kana',
+      conversionOn: true,
+      at: '2026-11-05T10:05:00.000Z',
+      rawGiven: 'ai',
+      normalizedGiven: 'あい',
+      expected: 'いえ',
+      correct: false,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Again',
+      confusedWithItemId: 'ai',
+      versionPolitica: CURRENT_POLICY_VERSION
+    }
+  ];
+
+  const replayed = replayStudyEventsToState(baseEvents);
+  const p6Card = replayed.fsrsCardsByItemModality['ie::reading-meaning'];
+  const p1Card = replayed.fsrsCardsByItemModality['ie::production'];
+  const p2Card = replayed.fsrsCardsByItemModality['ie::listening'];
+
+  assert.ok(p6Card, 'Debe existir tarjeta P6');
+  assert.ok(p1Card, 'Debe existir tarjeta P1');
+  assert.equal(p2Card, undefined, 'P2 no debe crearse ni adelantarse por acertar P6');
+  assert.ok(
+    p6Card.stabilityDays > p1Card.stabilityDays,
+    'Acertar P6 no debe inflar la estabilidad de P1'
+  );
+  assert.equal(
+    replayed.fsrsCards['ie']?.stabilityDays,
+    p1Card.stabilityDays,
+    'El resumen agregado fsrsCards[itemId] debe reflejar la mínima estabilidad (conservador)'
+  );
+  assert.equal(typeof replayed.fireImplicitCredits, 'object');
 });
 

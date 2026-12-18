@@ -18,6 +18,7 @@ import {
   cleanDisplayEs,
   cleanItemMeaningEs,
   detectInputModeMismatchHint,
+  ensureAcceptedMeaningsLoaded,
   evaluateExerciseResponse,
   filterDistinctSpanishSynonyms,
   isAudioAvailableForItem,
@@ -49,12 +50,29 @@ import {
 } from '../audio';
 import { isLocalDevPreviewEnabled } from '../learning/dev-preview';
 import Jp from '../ui/Jp';
+import P6EquivalenceNotice, { type P6EquivalencePayload } from '../ui/P6EquivalenceNotice';
 import {
   GrammarBridgeIntroView,
   GrammarTeachingBody,
   InterlinearSentenceCard,
   SyntaxFormulaStrip
 } from '../ui/GrammarBreakdown';
+
+const P6_EQUIVALENCE_FLAGS_KEY = 'shirube.p6-equivalence-flags.v1';
+
+function recordP6EquivalenceFlag(payload: P6EquivalencePayload): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    const raw = window.localStorage.getItem(P6_EQUIVALENCE_FLAGS_KEY);
+    const prev: Array<P6EquivalencePayload & { at: string }> = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(prev) ? prev : [];
+    list.push({ ...payload, at: new Date().toISOString() });
+    const bounded = list.length > 500 ? list.slice(-500) : list;
+    window.localStorage.setItem(P6_EQUIVALENCE_FLAGS_KEY, JSON.stringify(bounded));
+  } catch {
+    // Ignorar errores de almacenamiento restringido; nunca altera study-event-log ni FSRS.
+  }
+}
 import { renderMixedJpText } from './TodayScreen';
 import PitchContourSvg, { type PitchSource } from '../ui/PitchContourSvg';
 
@@ -186,9 +204,20 @@ export default function StudyStageScreen({
   const [prosodyEntries, setProsodyEntries] = useState<Record<string, ProsodyEntry>>(
     () => prosodyEntriesCache ?? {}
   );
+  const [acceptedMeaningsReady, setAcceptedMeaningsReady] = useState(false);
   const [devAudioDebug, setDevAudioDebug] = useState<AudioDebugSnapshot | null>(() =>
     isLocalDevPreviewEnabled() ? getLastAudioDebug() : null
   );
+
+  useEffect(() => {
+    let active = true;
+    void ensureAcceptedMeaningsLoaded().then(() => {
+      if (active) setAcceptedMeaningsReady(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isLocalDevPreviewEnabled()) return;
@@ -347,7 +376,7 @@ export default function StudyStageScreen({
     return buildExerciseForItem(item, slotNum, {
       lastExerciseType: lastEx
     });
-  }, [activeCard, isTeachingExposureCard, localAttemptCounts, localLastExerciseByItem]);
+  }, [activeCard, isTeachingExposureCard, localAttemptCounts, localLastExerciseByItem, acceptedMeaningsReady]);
 
   useEffect(() => {
     cardsCompletedRef.current = 0;
@@ -2214,6 +2243,17 @@ export default function StudyStageScreen({
                 <p className="text-sm text-muted leading-snug">
                   También: {evaluated.acceptedSynonymsEs.join(', ')}
                 </p>
+              ) : null}
+
+              {activeExercise?.expectedScript === 'spanish' ? (
+                <P6EquivalenceNotice
+                  itemId={activeCard.item.id}
+                  given={evaluated.givenText}
+                  expected={evaluated.expectedDisplay}
+                  acceptedMeanings={activeExercise.acceptedAnswers}
+                  promptJp={activeCard.item.jp}
+                  onFlagEquivalent={recordP6EquivalenceFlag}
+                />
               ) : null}
             </>
           )

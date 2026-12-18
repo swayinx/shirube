@@ -1,0 +1,393 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jlpt-n5-sample-v1",
+  "level": "N5",
+  "titleEs": "Simulacro JLPT N5 — Muestra",
+  "subtitleEs": "10 reactivos que cubren los formatos Mondai principales de N5",
+  "isSample": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation.",
+  "sections": [
+    {
+      "id": "vocabulary",
+      "titleEs": "Vocabulario y kanji",
+      "titleJp": "文字・語彙",
+      "timeLimitSeconds": 240,
+      "officialDurationMinutes": 20,
+      "instructionsEs": "Selecciona la lectura, ortografía o expresión más natural en cada caso.",
+      "questions": [
+        {
+          "id": "n5-v-01",
+          "section": "vocabulary",
+          "mondai": "kanji-reading",
+          "promptEs": "¿Cómo se lee la palabra en kanji 天気 en la siguiente oración?",
+          "promptJp": "今日は いい 天気 です。",
+          "options": [
+            {
+              "id": "a",
+              "text": "でんき",
+              "textLang": "ja",
+              "whyWrongEs": "でんき (電気) significa electricidad o luz eléctrica, no el estado del tiempo."
+            },
+            {
+              "id": "b",
+              "text": "てんき",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "げんき",
+              "textLang": "ja",
+              "whyWrongEs": "げんき (元気) significa energía o buena salud; cambia el primer kanji."
+            },
+            {
+              "id": "d",
+              "text": "てき",
+              "textLang": "ja",
+              "whyWrongEs": "Omite la mora nasal ん; てき (敵) significa enemigo y no corresponde a 天気."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "天 se lee てん y 気 se lee き; juntos forman てんき (clima o tiempo atmosférico)."
+        },
+        {
+          "id": "n5-v-02",
+          "section": "vocabulary",
+          "mondai": "orthography",
+          "promptEs": "¿Qué kanji corresponde a こうえん en la oración?",
+          "promptJp": "まいあさ こうえんを さんぽ します。",
+          "options": [
+            {
+              "id": "a",
+              "text": "病院",
+              "textLang": "ja",
+              "whyWrongEs": "病院 se lee びょういん y significa hospital, no parque."
+            },
+            {
+              "id": "b",
+              "text": "銀行",
+              "textLang": "ja",
+              "whyWrongEs": "銀行 se lee ぎんこう y significa banco (institución financiera)."
+            },
+            {
+              "id": "c",
+              "text": "公園",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "図書館",
+              "textLang": "ja",
+              "whyWrongEs": "図書館 se lee としょかん y significa biblioteca."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "公園 (こうえん) significa parque público y encaja con el verbo さんぽします (pasear)."
+        },
+        {
+          "id": "n5-v-03",
+          "section": "vocabulary",
+          "mondai": "context-vocab",
+          "promptEs": "Elige la palabra que completa con sentido natural el espacio.",
+          "promptJp": "へやが くらいですから、（　）を つけましょう。",
+          "options": [
+            {
+              "id": "a",
+              "text": "でんき",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "とけい",
+              "textLang": "ja",
+              "whyWrongEs": "とけい (reloj) no ilumina una habitación oscura ni se combina normalmente con つける."
+            },
+            {
+              "id": "c",
+              "text": "かぎ",
+              "textLang": "ja",
+              "whyWrongEs": "かぎ (llave) sirve para cerrar puertas y no resuelve que el cuarto esté oscuro."
+            },
+            {
+              "id": "d",
+              "text": "まど",
+              "textLang": "ja",
+              "whyWrongEs": "まど (ventana) usa el verbo あける (abrir), no つける (encender)."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "La colocación natural para encender la luz es でんきをつける."
+        },
+        {
+          "id": "n5-v-04",
+          "section": "vocabulary",
+          "mondai": "paraphrase",
+          "promptEs": "Elige la oración más cercana en significado a la dada.",
+          "promptJp": "まいにち 10ぷん くらい あるきます。",
+          "options": [
+            {
+              "id": "a",
+              "text": "かならず 10ぷん あるきます。",
+              "textLang": "ja",
+              "whyWrongEs": "かならず expresa certeza obligatoria (sin falta), mientras que くらい indica aproximación."
+            },
+            {
+              "id": "b",
+              "text": "ちょうど 10ぷん あるきます。",
+              "textLang": "ja",
+              "whyWrongEs": "ちょうど significa exactamente; elimina el matiz aproximado de くらい."
+            },
+            {
+              "id": "c",
+              "text": "ときどき 10ぷん あるきます。",
+              "textLang": "ja",
+              "whyWrongEs": "ときどき (a veces) cambia la frecuencia まいにち (todos los días)."
+            },
+            {
+              "id": "d",
+              "text": "だいたい 10ぷん あるきます。",
+              "textLang": "ja"
+            }
+          ],
+          "correctIndex": 3,
+          "explanationEs": "Después de una cantidad de tiempo, くらい equivale a だいたい (aproximadamente)."
+        }
+      ]
+    },
+    {
+      "id": "grammar_reading",
+      "titleEs": "Gramática y lectura",
+      "titleJp": "文法・読解",
+      "timeLimitSeconds": 360,
+      "officialDurationMinutes": 40,
+      "instructionsEs": "Responde las preguntas de gramática, orden sintáctico y comprensión lectora.",
+      "questions": [
+        {
+          "id": "n5-g-01",
+          "section": "grammar_reading",
+          "mondai": "grammar-choice",
+          "promptEs": "Elige la partícula correcta para indicar el medio de transporte.",
+          "promptJp": "わたしは まいあさ バス（　）がっこうへ いきます。",
+          "options": [
+            {
+              "id": "a",
+              "text": "を",
+              "textLang": "ja",
+              "whyWrongEs": "を marca el objeto directo o un espacio que se atraviesa, no el medio de transporte."
+            },
+            {
+              "id": "b",
+              "text": "で",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "に",
+              "textLang": "ja",
+              "whyWrongEs": "に marca destino o punto de subida (バスにのります), pero no funciona con いきます."
+            },
+            {
+              "id": "d",
+              "text": "へ",
+              "textLang": "ja",
+              "whyWrongEs": "へ indica dirección de desplazamiento (aquí ya está en がっこうへ)."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La partícula で señala el medio o instrumento con el que se realiza una acción (バスで = en autobús)."
+        },
+        {
+          "id": "n5-g-02",
+          "section": "grammar_reading",
+          "mondai": "star-reorder",
+          "promptEs": "Ordena los cuatro bloques para formar una oración natural e indica qué bloque va en la posición ★.",
+          "starReorder": {
+            "prefix": "昨日、デパートへ ",
+            "suffix": "。",
+            "fragments": ["本を", "友達と", "買いました", "一緒に"],
+            "starPosition": 2,
+            "correctOrder": [1, 3, 0, 2]
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "本を",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "友達と",
+              "textLang": "ja",
+              "whyWrongEs": "友達と abre la secuencia de compañía en la primera ranura, no en la tercera."
+            },
+            {
+              "id": "c",
+              "text": "買いました",
+              "textLang": "ja",
+              "whyWrongEs": "El verbo principal 買いました debe cerrar la oración en la cuarta ranura."
+            },
+            {
+              "id": "d",
+              "text": "一緒に",
+              "textLang": "ja",
+              "whyWrongEs": "一緒に sigue inmediatamente a 友達と (segunda ranura) para expresar juntos."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "El orden natural es 友達と 一緒に 本を 買いました (compré un libro junto con un amigo). En la tercera ranura ★ va 本を."
+        },
+        {
+          "id": "n5-g-03",
+          "section": "grammar_reading",
+          "mondai": "reading-short",
+          "promptEs": "Según la nota, ¿a qué hora volverá a casa el autor?",
+          "passageTitleJp": "たなかさんへ",
+          "passageJp": "たなかさん、おはようございます。今日は 図書館へ 勉強に 行きます。昼ごはんは 外で 食べます。5じに 家へ 帰ります。",
+          "options": [
+            {
+              "id": "a",
+              "text": "A las 12 del mediodía",
+              "textLang": "es",
+              "whyWrongEs": "La nota solo dice que almorzará fuera (昼ごはんは外で食べます), sin mencionar las 12."
+            },
+            {
+              "id": "b",
+              "text": "A las 3 de la tarde",
+              "textLang": "es",
+              "whyWrongEs": "El texto no menciona las 3; revisa la última oración donde indica la hora de regreso."
+            },
+            {
+              "id": "c",
+              "text": "A las 5 de la tarde",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "No volverá a casa hoy",
+              "textLang": "es",
+              "whyWrongEs": "La frase final afirma explícitamente que volverá a casa a las 5 (5じに家へ帰ります)."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "La última oración confirma la hora exacta de regreso: 5じに 家へ 帰ります (volveré a casa a las 5)."
+        },
+        {
+          "id": "n5-g-04",
+          "section": "grammar_reading",
+          "mondai": "reading-info",
+          "promptEs": "Según el aviso del café, ¿qué día permanece cerrado?",
+          "passageTitleJp": "さくらカフェの あんない",
+          "passageJp": "げつようび〜きんようび：8:00〜18:00\nどようび・にちようび：9:00〜17:00\nやすみ：かようび\n※かようびは みせが あいて いません。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lunes",
+              "textLang": "es",
+              "whyWrongEs": "El lunes (げつようび) está dentro del rango de apertura de 8:00 a 18:00 (salvo el descanso indicado)."
+            },
+            {
+              "id": "b",
+              "text": "Martes",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Sábado",
+              "textLang": "es",
+              "whyWrongEs": "El sábado (どようび) abre de 9:00 a 17:00."
+            },
+            {
+              "id": "d",
+              "text": "Domingo",
+              "textLang": "es",
+              "whyWrongEs": "El domingo (にちようび) abre de 9:00 a 17:00."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "El aviso señala やすみ：かようび y aclara que el martes no abre."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "titleEs": "Comprensión auditiva",
+      "titleJp": "聴解",
+      "timeLimitSeconds": 180,
+      "officialDurationMinutes": 30,
+      "instructionsEs": "En modo examen real solo se permite una reproducción sin transcripción. Si el banco aún no dispone de audio multi-voz, revisa el aviso en pantalla y consulta la transcripción en la revisión final.",
+      "questions": [
+        {
+          "id": "n5-l-01",
+          "section": "listening",
+          "mondai": "listening-immediate",
+          "promptEs": "Escucha el comentario y elige la respuesta más natural.",
+          "transcriptJp": "すみません、この せきに すわっても いいですか。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ええ、どうぞ。",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "いいえ、きのう みました。",
+              "textLang": "ja",
+              "whyWrongEs": "Responde a una pregunta sobre haber visto algo ayer, no a un permiso para sentarse."
+            },
+            {
+              "id": "c",
+              "text": "あしたの 朝 7じです。",
+              "textLang": "ja",
+              "whyWrongEs": "Da una hora de mañana y no contesta la petición de permiso (てもいいですか)."
+            },
+            {
+              "id": "d",
+              "text": "とても おいしいですね。",
+              "textLang": "ja",
+              "whyWrongEs": "Es un comentario sobre comida, desconectado de preguntar si un asiento está libre."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "Ante すわってもいいですか (¿puedo sentarme aquí?), la respuesta cortés para aceptar es ええ、どうぞ (sí, adelante)."
+        },
+        {
+          "id": "n5-l-02",
+          "section": "listening",
+          "mondai": "listening-task",
+          "promptEs": "Escucha la conversación en una librería. ¿Qué hará la clienta primero?",
+          "transcriptJp": "客：すみません、にほんごの じしょは どこに ありますか。\n店員：2かいに あります。かいだんを あがって ください。\n客：わかりました。おかねは どこで はらいますか。\n店員：1かいの いりぐちの そばです。じしょを えらんでから おりて ください。\n客：はい、ありがとうございます。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pagar en la caja del primer piso",
+              "textLang": "es",
+              "whyWrongEs": "El pago se realiza después de elegir el diccionario en el segundo piso."
+            },
+            {
+              "id": "b",
+              "text": "Salir por la entrada principal",
+              "textLang": "es",
+              "whyWrongEs": "La entrada solo se menciona como referencia de dónde está la caja."
+            },
+            {
+              "id": "c",
+              "text": "Subir al segundo piso para elegir un diccionario",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Llamar a un amigo para preguntarle",
+              "textLang": "es",
+              "whyWrongEs": "No se menciona ninguna llamada ni amigo en el diálogo."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "El empleado indica subir al segundo piso (2かいにあります) y bajar solo después de elegir el diccionario (じしょをえらんでからおりてください)."
+        }
+      ]
+    }
+  ]
+}

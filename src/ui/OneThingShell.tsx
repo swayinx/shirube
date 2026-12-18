@@ -15,9 +15,11 @@ import {
   themes as discoveredThemes,
   type ThemeDefinition
 } from '../theme';
+import { ArrowLeft } from 'lucide-react';
 import { lessonFor, lessons } from '../course/catalog';
-import { buildReviewQueue, type ReviewQueueSummary } from '../course/reviews';
+import { buildReviewQueueFromCards, type ReviewQueueSummary } from '../course/reviews';
 import { freshSession } from '../course/session';
+import type { TextPracticeAttemptInput } from '../course/texts-loader';
 import {
   createLearnerProfile,
   loadProfileRegistry,
@@ -26,6 +28,7 @@ import {
 } from '../learning/profile-store';
 import {
   appendStudyEvent,
+  ensureFireEdgesLoaded,
   loadAllStudyEvents,
   registerPageVisibilityFlush,
   replayStudyEventsToState,
@@ -50,11 +53,39 @@ const loadStudyStageScreen = () => import('../screens/StudyStageScreen');
 const loadRouteTimelineScreen = () => import('../screens/RouteTimelineScreen');
 const loadCoverageBarsScreen = () => import('../screens/CoverageBarsScreen');
 const loadPreferencesLogScreen = () => import('../screens/PreferencesLogScreen');
+const loadTextsPracticeScreen = () => import('../screens/TextsPracticeScreen');
+const loadGrammarLabScreen = () => import('../screens/GrammarLabScreen');
+const loadPitchDiscriminationExercise = () => import('./PitchDiscriminationExercise');
+const loadJlptMockScreen = () => import('../screens/JlptMockScreen');
+const loadGuidedOutputPanel = () => import('./GuidedOutputPanel');
 
 const LazyStudyStageScreen = lazy(loadStudyStageScreen);
 const LazyRouteTimelineScreen = lazy(loadRouteTimelineScreen);
 const LazyCoverageBarsScreen = lazy(loadCoverageBarsScreen);
 const LazyPreferencesLogScreen = lazy(loadPreferencesLogScreen);
+const LazyTextsPracticeScreen = lazy(loadTextsPracticeScreen);
+const LazyGrammarLabScreen = lazy(loadGrammarLabScreen);
+const LazyPitchDiscriminationExercise = lazy(loadPitchDiscriminationExercise);
+const LazyJlptMockScreen = lazy(loadJlptMockScreen);
+const LazyGuidedOutputPanel = lazy(loadGuidedOutputPanel);
+
+export type PracticeSubView = 'none' | 'textos' | 'contrastes' | 'pitch' | 'jlpt' | 'output';
+
+const TEXT_ATTEMPTS_STORAGE_KEY = 'shirube.text-attempts.v1';
+
+function recordTextPracticeAttempt(attempt: TextPracticeAttemptInput): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  try {
+    const raw = window.localStorage.getItem(TEXT_ATTEMPTS_STORAGE_KEY);
+    const prev: Array<TextPracticeAttemptInput & { at: string }> = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(prev) ? prev : [];
+    list.push({ ...attempt, at: new Date().toISOString() });
+    const bounded = list.length > 1000 ? list.slice(-1000) : list;
+    window.localStorage.setItem(TEXT_ATTEMPTS_STORAGE_KEY, JSON.stringify(bounded));
+  } catch {
+    // Registro separado de textos; nunca contamina study-event-log ni FSRS.
+  }
+}
 
 const EMPTY_REVIEW_QUEUE: ReviewQueueSummary = {
   dueNow: [],
@@ -67,6 +98,8 @@ function createEmptyReplayedState(): ReplayedStudyState {
   return {
     session: freshSession(),
     fsrsCards: {},
+    fsrsCardsByItemModality: {},
+    fireImplicitCredits: {},
     attemptCountsByItem: {},
     lastConfusedByItem: {},
     lastExerciseByItem: {},
@@ -460,6 +493,8 @@ export const OneThingShell: FC = () => {
   const themes = discoveredThemes;
   const [activeTheme, setActiveTheme] = useState<ThemeDefinition>(resolveInitialTheme);
   const [screen, setScreen] = useState<ScreenId>(resolveInitialScreenFromUrl);
+  const [activeSubView, setActiveSubView] = useState<PracticeSubView>('none');
+  const [fireEdgesReady, setFireEdgesReady] = useState(false);
   const [weakPointsOnlyMode, setWeakPointsOnlyMode] = useState(false);
   const [profileRegistry, setProfileRegistry] = useState<ProfileRegistry>(loadProfileRegistry);
   const activeProfileId = profileRegistry.activeProfileId;
@@ -472,6 +507,18 @@ export const OneThingShell: FC = () => {
   useEffect(() => {
     applyTheme(activeTheme.id);
   }, [activeTheme]);
+
+  useEffect(() => {
+    let active = true;
+    void ensureFireEdgesLoaded().then((edges) => {
+      if (active && edges.length > 0) {
+        setFireEdgesReady(true);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (!resolveConfiguredSyncEndpoint()) return;
@@ -571,7 +618,7 @@ export const OneThingShell: FC = () => {
       return createEmptyReplayedState();
     }
     return replayStudyEventsToState(events);
-  }, [events]);
+  }, [events, fireEdgesReady]);
 
   const currentLesson = useMemo(() => {
     return lessonFor(replayed.session.currentLessonId) ?? lessons[0]!;
@@ -581,8 +628,8 @@ export const OneThingShell: FC = () => {
     if (isHydrating || replayed.session.attempts.length === 0) {
       return EMPTY_REVIEW_QUEUE;
     }
-    return buildReviewQueue(replayed.session);
-  }, [isHydrating, replayed.session]);
+    return buildReviewQueueFromCards(replayed.session, replayed.fsrsCardsByItemModality);
+  }, [isHydrating, replayed.session, replayed.fsrsCardsByItemModality]);
 
   const dueReviewsCount = reviewQueue.dueNow.length;
 
@@ -590,6 +637,7 @@ export const OneThingShell: FC = () => {
     if (target !== 'estudio') {
       setWeakPointsOnlyMode(false);
     }
+    setActiveSubView('none');
     setScreen(target);
   }, []);
 
@@ -674,6 +722,7 @@ export const OneThingShell: FC = () => {
       setEvents((prev) => [...prev, ev]);
       void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
       setWeakPointsOnlyMode(false);
+      setActiveSubView('none');
       setScreen('estudio');
     },
     [activeProfileId]
@@ -681,6 +730,7 @@ export const OneThingShell: FC = () => {
 
   const handleStartWeakPointsBatch = useCallback(() => {
     setWeakPointsOnlyMode(true);
+    setActiveSubView('none');
     setScreen('estudio');
   }, []);
 
@@ -758,9 +808,65 @@ export const OneThingShell: FC = () => {
   }, []);
 
   return (
-    <ScreenErrorBoundary onRetry={() => handleNavigate('hoy')}>
+    <ScreenErrorBoundary
+      onRetry={() => {
+        setActiveSubView('none');
+        handleNavigate('hoy');
+      }}
+    >
       {isHydrating ? (
         <ScreenSkeleton screen={screen} />
+      ) : activeSubView !== 'none' ? (
+        <Suspense
+          fallback={
+            <div className="min-h-dvh bg-canvas text-ink px-4 py-6 sm:px-6">
+              <div className="mx-auto w-full max-w-2xl">
+                <div className="h-8 w-40 rounded-[var(--r-sm)] skeleton-block" />
+              </div>
+            </div>
+          }
+        >
+          {activeSubView === 'textos' && (
+            <LazyTextsPracticeScreen
+              onBack={() => setActiveSubView('none')}
+              exposedItemIds={replayed.exposedItemIds}
+              onRecordTextAttempt={recordTextPracticeAttempt}
+            />
+          )}
+
+          {activeSubView === 'contrastes' && (
+            <LazyGrammarLabScreen onBack={() => setActiveSubView('none')} />
+          )}
+
+          {activeSubView === 'pitch' && (
+            <div className="min-h-dvh bg-canvas text-ink px-4 py-6 sm:px-6">
+              <div className="mx-auto w-full max-w-2xl space-y-6">
+                <header className="flex items-center justify-between gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setActiveSubView('none')}
+                    className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Volver</span>
+                  </button>
+                </header>
+                <h1 className="text-2xl font-bold text-ink">Acento tonal</h1>
+                <LazyPitchDiscriminationExercise />
+              </div>
+            </div>
+          )}
+
+          {activeSubView === 'jlpt' && (
+            <LazyJlptMockScreen onBack={() => setActiveSubView('none')} />
+          )}
+
+          {activeSubView === 'output' && (
+            <div className="min-h-dvh bg-canvas text-ink px-4 py-6 sm:px-6">
+              <LazyGuidedOutputPanel onBack={() => setActiveSubView('none')} />
+            </div>
+          )}
+        </Suspense>
       ) : (
         <Suspense
           fallback={
@@ -830,6 +936,7 @@ export const OneThingShell: FC = () => {
               onToggleTheme={handleToggleTheme}
               onSelectLesson={handleSelectLessonFromMap}
               onStartWeakPointsBatch={handleStartWeakPointsBatch}
+              onOpenPracticeLab={setActiveSubView}
               onNavigate={handleNavigate}
               onPreloadScreen={preloadScreen}
             />

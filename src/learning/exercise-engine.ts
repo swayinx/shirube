@@ -262,6 +262,46 @@ const SPECIFIC_SPANISH_MEANINGS: Record<string, string[]> = {
   'desu-copula': ['es', 'soy', 'esta', 'ser', 'copula cortes']
 };
 
+interface AcceptedMeaningCatalogEntry {
+  acceptedMeanings?: string[];
+  origin?: string[];
+  reviewStatus?: string;
+}
+
+let acceptedMeaningsCache: Record<string, AcceptedMeaningCatalogEntry> | null = null;
+let acceptedMeaningsLoadPromise: Promise<Record<string, AcceptedMeaningCatalogEntry>> | null = null;
+
+/**
+ * Carga diferida y cacheada de `accepted-meanings.generated.json` (1,3 MB)
+ * para mantener el chunk inicial por debajo del presupuesto gzip.
+ */
+export function ensureAcceptedMeaningsLoaded(): Promise<Record<string, AcceptedMeaningCatalogEntry>> {
+  if (acceptedMeaningsCache !== null) {
+    return Promise.resolve(acceptedMeaningsCache);
+  }
+  if (!acceptedMeaningsLoadPromise) {
+    acceptedMeaningsLoadPromise = import('../content/accepted-meanings.generated.json')
+      .then((mod) => {
+        const raw = mod as {
+          default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+          entries?: Record<string, AcceptedMeaningCatalogEntry>;
+        };
+        const entries = raw.default?.entries ?? raw.entries ?? {};
+        acceptedMeaningsCache = entries;
+        return entries;
+      })
+      .catch(() => {
+        acceptedMeaningsCache = {};
+        return acceptedMeaningsCache;
+      });
+  }
+  return acceptedMeaningsLoadPromise;
+}
+
+export function getEnrichedAcceptedMeanings(itemId: string): string[] {
+  return acceptedMeaningsCache?.[itemId]?.acceptedMeanings ?? [];
+}
+
 /**
  * Extrae respuestas válidas en español para P6 (japonés → español),
  * limpiando transcripciones romaji/kanji entre paréntesis y admitiendo sinónimos declarados.
@@ -294,6 +334,13 @@ export function buildAcceptedSpanishAnswers(item: Item): {
   }
 
   for (const acc of item.acceptedMeanings ?? []) {
+    const cleaned = cleanDisplayEs(acc);
+    if (cleaned && isSafeFromCopy(cleaned)) {
+      candidates.add(cleaned);
+    }
+  }
+
+  for (const acc of getEnrichedAcceptedMeanings(item.id)) {
     const cleaned = cleanDisplayEs(acc);
     if (cleaned && isSafeFromCopy(cleaned)) {
       candidates.add(cleaned);

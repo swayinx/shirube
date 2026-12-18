@@ -92,6 +92,7 @@ export default function RouteTimelineScreen({
   onToggleTheme,
   onSelectLesson,
   onStartWeakPointsBatch,
+  onOpenPracticeLab,
   onNavigate,
   onPreloadScreen
 }: {
@@ -103,6 +104,7 @@ export default function RouteTimelineScreen({
   onToggleTheme?: () => void;
   onSelectLesson: (lessonId: string) => void;
   onStartWeakPointsBatch: () => void;
+  onOpenPracticeLab?: (lab: 'textos' | 'contrastes' | 'pitch' | 'jlpt' | 'output') => void;
   onNavigate: (screen: ScreenId) => void;
   onPreloadScreen?: (screen: ScreenId) => void;
 }) {
@@ -1141,6 +1143,51 @@ export default function RouteTimelineScreen({
 
         {/* Bloques secundarios colapsados por defecto */}
         <section aria-label="Herramientas secundarias" className="space-y-2">
+          {onOpenPracticeLab ? (
+            <div className="border border-line bg-paper rounded-[var(--r-sm)] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-bold text-ink">
+                Práctica complementaria
+              </span>
+              <div className="flex flex-wrap items-center gap-4 text-xs">
+                <button
+                  type="button"
+                  onClick={() => onOpenPracticeLab('textos')}
+                  className="text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Lectura y escucha
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenPracticeLab('contrastes')}
+                  className="text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Contrastes y bloques
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenPracticeLab('pitch')}
+                  className="text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Acento tonal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenPracticeLab('jlpt')}
+                  className="text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Simulacro JLPT
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenPracticeLab('output')}
+                  className="text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Producción con rúbrica
+                </button>
+              </div>
+            </div>
+          ) : null}
+
           {/* Acordeón 2: Resumen de áreas y fórmula */}
           <div className="border border-line bg-paper rounded-[var(--r-sm)] overflow-hidden">
             <button

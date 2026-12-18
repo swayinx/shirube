@@ -1,0 +1,171 @@
+import { describe, expect, it } from 'vitest';
+import rawCatalog from '../src/content/grammar-contrasts.json';
+import {
+  GRAMMAR_CONTRAST_BLANK,
+  splitSentenceAtBlank,
+  type GrammarContrastCatalog
+} from '../src/ui/GrammarContrastCard';
+import {
+  evaluateBlockOrder,
+  isValidPermutation
+} from '../src/ui/SentenceBuilderExercise';
+
+const catalog = rawCatalog as GrammarContrastCatalog;
+const VALID_LEVELS = new Set(['N5', 'N4', 'N3', 'N2']);
+const RAW_SLASH_RE = /(?:^|\s)\/[^/\s][^/]*\/(?:\s|$|[.,;:])/;
+
+describe('grammar-contrasts.json', () => {
+  it('tiene esquema válido, mínimo 12 conjuntos y cubre N5–N2', () => {
+    expect(catalog.schema).toBe('shirube.grammar-contrasts/v1');
+    expect(Array.isArray(catalog.contrasts)).toBe(true);
+    expect(catalog.contrasts.length).toBeGreaterThanOrEqual(12);
+
+    const levels = new Set(catalog.contrasts.map((c) => c.level));
+    for (const lvl of VALID_LEVELS) {
+      expect(levels.has(lvl as 'N5' | 'N4' | 'N3' | 'N2')).toBe(true);
+    }
+  });
+
+  it('mantiene IDs únicos en conjuntos e ítems', () => {
+    const contrastIds = new Set<string>();
+    const itemIds = new Set<string>();
+
+    for (const contrast of catalog.contrasts) {
+      expect(contrast.id.trim().length).toBeGreaterThan(0);
+      expect(contrastIds.has(contrast.id)).toBe(false);
+      contrastIds.add(contrast.id);
+
+      expect(contrast.items.length).toBeGreaterThanOrEqual(2);
+      for (const item of contrast.items) {
+        expect(item.id.trim().length).toBeGreaterThan(0);
+        expect(itemIds.has(item.id)).toBe(false);
+        itemIds.add(item.id);
+      }
+    }
+  });
+
+  it('valida opciones (2–4), inclusión de correctOption y ausencia de fugas o marcas crudas', () => {
+    for (const contrast of catalog.contrasts) {
+      expect(VALID_LEVELS.has(contrast.level)).toBe(true);
+      expect(contrast.options.length).toBeGreaterThanOrEqual(2);
+      expect(contrast.options.length).toBeLessThanOrEqual(4);
+      expect(new Set(contrast.options).size).toBe(contrast.options.length);
+
+      expect(contrast.titleEs).not.toMatch(/[«»]/);
+      expect(contrast.titleEs).not.toMatch(RAW_SLASH_RE);
+
+      for (const opt of contrast.options) {
+        expect(opt.trim().length).toBeGreaterThan(0);
+      }
+
+      for (const item of contrast.items) {
+        expect(contrast.options).toContain(item.correctOption);
+
+        const blankCount = item.sentenceWithBlank.split(GRAMMAR_CONTRAST_BLANK).length - 1;
+        expect(blankCount).toBe(1);
+
+        // El hueco no debe contener la respuesta ni la traducción debe filtrar la opción correcta
+        const { before, after, hasBlank } = splitSentenceAtBlank(item.sentenceWithBlank);
+        expect(hasBlank).toBe(true);
+        expect(before + after).not.toContain(GRAMMAR_CONTRAST_BLANK);
+        expect(item.translationEs.trim().length).toBeGreaterThan(0);
+        expect(item.translationEs).not.toContain(item.correctOption);
+
+        expect(item.translationEs).not.toMatch(/[«»]/);
+        expect(item.translationEs).not.toMatch(RAW_SLASH_RE);
+        expect(item.contrastReasonEs.trim().length).toBeGreaterThan(10);
+        expect(item.contrastReasonEs.length).toBeLessThanOrEqual(170);
+        expect(item.contrastReasonEs).not.toMatch(/[«»]/);
+        expect(item.contrastReasonEs).not.toMatch(RAW_SLASH_RE);
+      }
+    }
+  });
+
+  it('valida integridad y no-trivialidad de todos los ejercicios buildBlocks', () => {
+    const withBlocks = catalog.contrasts.filter((c) => c.buildBlocks !== undefined);
+    expect(withBlocks.length).toBeGreaterThanOrEqual(12);
+
+    for (const contrast of withBlocks) {
+      const bb = contrast.buildBlocks!;
+      const n = bb.orderedBlocks.length;
+      const canonical = Array.from({ length: n }, (_, i) => i);
+
+      expect(n).toBeGreaterThanOrEqual(3);
+      for (const block of bb.orderedBlocks) {
+        expect(block.trim().length).toBeGreaterThan(0);
+      }
+
+      expect(isValidPermutation(bb.shuffledOrder, n)).toBe(true);
+      expect(bb.shuffledOrder).not.toEqual(canonical);
+
+      expect(bb.translationEs.trim().length).toBeGreaterThan(0);
+      expect(bb.translationEs).not.toMatch(/[«»]/);
+      expect(bb.translationEs).not.toMatch(RAW_SLASH_RE);
+
+      if (bb.starIndex !== undefined) {
+        expect(Number.isInteger(bb.starIndex)).toBe(true);
+        expect(bb.starIndex).toBeGreaterThanOrEqual(0);
+        expect(bb.starIndex).toBeLessThan(n);
+      }
+
+      if (bb.acceptedOrders) {
+        for (const alt of bb.acceptedOrders) {
+          expect(isValidPermutation(alt, n)).toBe(true);
+          expect(alt).not.toEqual(canonical);
+        }
+      }
+
+      if (bb.syntaxNoteEs) {
+        expect(bb.syntaxNoteEs).not.toMatch(/[«»]/);
+        expect(bb.syntaxNoteEs).not.toMatch(RAW_SLASH_RE);
+      }
+    }
+  });
+});
+
+describe('lógica pura de bloques y huecos', () => {
+  it('splitSentenceAtBlank divide exactamente en el hueco', () => {
+    const res = splitSentenceAtBlank(`私${GRAMMAR_CONTRAST_BLANK}学生です。`);
+    expect(res).toEqual({ before: '私', after: '学生です。', hasBlank: true });
+
+    const missing = splitSentenceAtBlank('私は学生です。');
+    expect(missing).toEqual({ before: '私は学生です。', after: '', hasBlank: false });
+  });
+
+  it('evaluateBlockOrder acepta orden canónico, alternativas declaradas y rechaza desorden/incompletos', () => {
+    const withAlt = catalog.contrasts.find((c) => c.id === 'n5-ni-vs-de')!.buildBlocks!;
+
+    const canonical = evaluateBlockOrder(withAlt, [0, 1, 2, 3]);
+    expect(canonical.isComplete).toBe(true);
+    expect(canonical.isCorrect).toBe(true);
+    expect(canonical.starMatches).toBe(true);
+    expect(canonical.expectedSentence).toBe(withAlt.orderedBlocks.join(''));
+
+    const alt = evaluateBlockOrder(withAlt, [0, 2, 1, 3]);
+    expect(alt.isComplete).toBe(true);
+    expect(alt.isCorrect).toBe(true);
+    expect(alt.starMatches).toBe(true);
+
+    const wrong = evaluateBlockOrder(withAlt, [1, 0, 2, 3]);
+    expect(wrong.isComplete).toBe(true);
+    expect(wrong.isCorrect).toBe(false);
+    expect(wrong.starMatches).toBe(false);
+
+    const incomplete = evaluateBlockOrder(withAlt, [0, 1]);
+    expect(incomplete.isComplete).toBe(false);
+    expect(incomplete.isCorrect).toBe(false);
+    expect(incomplete.starMatches).toBeNull();
+
+    const duplicate = evaluateBlockOrder(withAlt, [0, 0, 2, 3]);
+    expect(duplicate.isComplete).toBe(false);
+    expect(duplicate.isCorrect).toBe(false);
+  });
+
+  it('isValidPermutation detecta índices fuera de rango, negativos y duplicados', () => {
+    expect(isValidPermutation([2, 0, 1], 3)).toBe(true);
+    expect(isValidPermutation([0, 1], 3)).toBe(false);
+    expect(isValidPermutation([0, 1, 3], 3)).toBe(false);
+    expect(isValidPermutation([-1, 0, 1], 3)).toBe(false);
+    expect(isValidPermutation([1, 1, 0], 3)).toBe(false);
+  });
+});

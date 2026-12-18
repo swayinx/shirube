@@ -43,7 +43,7 @@ function getSpeechRecognitionCtor(): SpeechRecognitionCtor | null {
 function normalizeJaSpeech(text: string): string {
   return text
     .trim()
-    .replace(/[\s\u30fb\u3001\u3002\u300c\u300d\u300e\u300f\uff08\uff09()!?！？\u30fc\u301c\uff5e]/g, '')
+    .replace(/[\s\u30fb\u3001\u3002\u300c\u300d\u300e\u300f\uff08\uff09()!?！？\u301c\uff5e]/g, '')
     .replace(/[\u30a1-\u30f6]/g, (ch) =>
       String.fromCharCode(ch.charCodeAt(0) - 0x60)
     );

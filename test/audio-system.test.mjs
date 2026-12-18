@@ -616,8 +616,8 @@ test('AudioTarBundleCache: reproduce .m4a vía AudioContext.decodeAudioData() y 
     romaji: 'a',
     durationMs: 400,
     sha256: 'abc123def456',
-    origin: 'voz-verificada',
-    reviewStatus: 'revisado-fuente',
+    origin: 'sintesis-local',
+    reviewStatus: 'sin revisar',
     license: 'VOICEVOX',
     bundleUrl: '/audio/bundles/test-bundle.tar',
     bundleEntry: 'test-bundled.m4a'

@@ -56,6 +56,14 @@
   },
   "recoveryRetention": 0.86,
   "backlogFreezeNewThreshold": 25,
+  "backlogFreezeThresholdByBand": {
+    "F": 25,
+    "N5": 35,
+    "N4": 60,
+    "N3": 100,
+    "N2": 140,
+    "N1": 180
+  },
   "siblingBuryWindowHours": 20,
   "fire": {
     "decayDepth1": 0.4,

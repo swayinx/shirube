@@ -1,6 +1,12 @@
 import React, { useMemo, useRef, useState } from 'react';
 import type { Lesson } from '../course/catalog';
-import { buildReviewQueue, type ReviewQueueSummary } from '../course/reviews';
+import {
+  buildReviewQueue,
+  getReviewLoadPreference,
+  setReviewLoadPreference,
+  type ReviewLoadPreset,
+  type ReviewQueueSummary
+} from '../course/reviews';
 import { ThemeDefinition } from '../theme';
 import profileContract from '../learning/profile-contract.json';
 import type { ProfileRegistry } from '../learning/profile-store';
@@ -41,6 +47,13 @@ const JP_FONT_OPTIONS: Array<{ id: JpFontId; label: string }> = [
 const JP_SCALE_OPTIONS: Array<{ id: JpScaleId; label: string }> = [
   { id: 'normal', label: 'Normal' },
   { id: 'large', label: 'Grande' }
+];
+
+const REVIEW_LOAD_OPTIONS: Array<{ id: ReviewLoadPreset; label: string }> = [
+  { id: 'ligera', label: 'Ligera · 15' },
+  { id: 'estandar', label: 'Estándar · 30' },
+  { id: 'intensiva', label: 'Intensiva · 60' },
+  { id: 'sin_limite', label: 'Sin límite' }
 ];
 
 export interface PreferencesLogScreenProps {
@@ -91,6 +104,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   const [isSyncing, setIsSyncing] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [recoveryMode, setRecoveryMode] = useState<boolean>(() => getFsrsRecoveryMode());
+  const [reviewLoad, setReviewLoad] = useState<ReviewLoadPreset>(() => getReviewLoadPreference());
   const [jpFont, setJpFont] = useState<JpFontId>(() => getJpFontPreference());
   const [jpScale, setJpScale] = useState<JpScaleId>(() => getJpScalePreference());
   const legacyDump = readLegacyLocalStorageDump();
@@ -224,6 +238,13 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
         ? 'Modo recuperación FSRS (0.86) activado.'
         : 'Modo recuperación FSRS desactivado.'
     );
+  };
+
+  const handleSelectReviewLoad = (load: ReviewLoadPreset) => {
+    setReviewLoadPreference(load);
+    setReviewLoad(load);
+    const label = REVIEW_LOAD_OPTIONS.find((o) => o.id === load)?.label ?? load;
+    setStatusMessage(`Carga diaria de repasos actualizada (${label} ítems).`);
   };
 
   const handleSelectJpFont = (font: JpFontId) => {
@@ -417,6 +438,37 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
 
           <section aria-label="Memoria y repasos" className="py-8 border-b border-line space-y-3">
             <h2 className="text-base font-bold text-ink">Tu memoria y repasos</h2>
+            <div className="p-4 border border-line bg-paper rounded-[var(--r-sm)] space-y-2.5">
+              <div className="space-y-0.5">
+                <div className="text-sm font-semibold text-ink">
+                  Carga diaria de repasos (en ítems)
+                </div>
+                <p className="text-xs text-muted">
+                  Ajusta el máximo recomendado de tarjetas vencidas por sesión según tu nivel.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {REVIEW_LOAD_OPTIONS.map((option) => {
+                  const isSelected = option.id === reviewLoad;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handleSelectReviewLoad(option.id)}
+                      aria-pressed={isSelected}
+                      className={`px-3 py-1.5 border rounded-[var(--r-sm)] text-xs font-semibold transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'bg-brand text-brand-ink border-brand'
+                          : 'bg-canvas text-ink border-line hover:border-ink'
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="p-4 border border-line bg-paper rounded-[var(--r-sm)] flex items-center justify-between gap-4">
               <div className="space-y-0.5">
                 <div className="text-sm font-semibold text-ink">

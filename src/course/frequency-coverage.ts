@@ -132,7 +132,7 @@ export interface CoverageReport {
     masteredCount: number;
     practicedCount: number;
     bands: BandProgressSummary[];
-    entries: Array<FrequentWordEntry & { hits: number; badgeEs: string }>;
+    entries: Array<FrequentWordEntry & { hits: number; badgeEs: string; mastered: boolean }>;
   };
   sentences: {
     targetTotal: number;
@@ -140,7 +140,7 @@ export interface CoverageReport {
     masteredCount: number;
     practicedCount: number;
     bands: BandProgressSummary[];
-    entries: Array<FrequentSentenceEntry & { hits: number; badgeEs: string }>;
+    entries: Array<FrequentSentenceEntry & { hits: number; badgeEs: string; mastered: boolean }>;
   };
   kanji: {
     joyoOfficialTotal: 2136;
@@ -151,7 +151,7 @@ export interface CoverageReport {
     masteredCount: number;
     practicedCount: number;
     bands: BandProgressSummary[];
-    entries: Array<FrequentKanjiEntry & { hits: number; badgeEs: string }>;
+    entries: Array<FrequentKanjiEntry & { hits: number; badgeEs: string; mastered: boolean }>;
   };
   methodologyLimitsEs: string[];
   realUsageIndicator: {
@@ -417,13 +417,13 @@ export function buildCoverageReport(session: Session): CoverageReport {
   if (cached) return cached;
 
   const evaluateIds = (ids: string[]) => {
-    if (ids.length === 0) return { hits: 0, badgeEs: 'Solo en dato' };
+    if (ids.length === 0) return { hits: 0, badgeEs: 'Solo en dato', mastered: false };
     if (ids.length === 1) {
       const mem = getClearMemoryStatus(computeItemConfidence(session, ids[0]!));
-      return { hits: mem.hits, badgeEs: mem.badgeEs };
+      return { hits: mem.hits, badgeEs: mem.badgeEs, mastered: mem.stageCode === 'mastered' };
     }
     const mem = getClearMemoryStatus(computeGroupConfidence(session, ids));
-    return { hits: mem.hits, badgeEs: mem.badgeEs };
+    return { hits: mem.hits, badgeEs: mem.badgeEs, mastered: mem.stageCode === 'mastered' };
   };
 
   const wordEntries = FREQUENT_WORDS_CORPUS.map((w) => {
@@ -451,8 +451,8 @@ export function buildCoverageReport(session: Session): CoverageReport {
       targetTotal: nf01Entries.length,
       withLessonCount: nf01Entries.filter((w) => w.hasLessonInCourse).length,
       onlyInDataCount: nf01Entries.filter((w) => !w.hasLessonInCourse).length,
-      masteredCount: nf01Entries.filter((w) => w.hits >= 2).length,
-      practicedCount: nf01Entries.filter((w) => w.hits === 1).length
+      masteredCount: nf01Entries.filter((w) => w.mastered).length,
+      practicedCount: nf01Entries.filter((w) => !w.mastered && w.hits >= 1).length
     },
     {
       band: 'nf02',
@@ -460,8 +460,8 @@ export function buildCoverageReport(session: Session): CoverageReport {
       targetTotal: nf02Entries.length,
       withLessonCount: nf02Entries.filter((w) => w.hasLessonInCourse).length,
       onlyInDataCount: nf02Entries.filter((w) => !w.hasLessonInCourse).length,
-      masteredCount: nf02Entries.filter((w) => w.hits >= 2).length,
-      practicedCount: nf02Entries.filter((w) => w.hits === 1).length
+      masteredCount: nf02Entries.filter((w) => w.mastered).length,
+      practicedCount: nf02Entries.filter((w) => !w.mastered && w.hits >= 1).length
     }
   ];
 
@@ -491,8 +491,8 @@ export function buildCoverageReport(session: Session): CoverageReport {
       onlyInDataCount:
         realFrequencyData.counts.kanjiFreq1to500 -
         kBand1.filter((k) => k.hasLessonInCourse).length,
-      masteredCount: kBand1.filter((k) => k.hits >= 2).length,
-      practicedCount: kBand1.filter((k) => k.hits === 1).length
+      masteredCount: kBand1.filter((k) => k.mastered).length,
+      practicedCount: kBand1.filter((k) => !k.mastered && k.hits >= 1).length
     },
     {
       band: 'freq-501-1000',
@@ -502,8 +502,8 @@ export function buildCoverageReport(session: Session): CoverageReport {
       onlyInDataCount:
         realFrequencyData.counts.kanjiFreq501to1000 -
         kBand2.filter((k) => k.hasLessonInCourse).length,
-      masteredCount: kBand2.filter((k) => k.hits >= 2).length,
-      practicedCount: kBand2.filter((k) => k.hits === 1).length
+      masteredCount: kBand2.filter((k) => k.mastered).length,
+      practicedCount: kBand2.filter((k) => !k.mastered && k.hits >= 1).length
     },
     {
       band: 'freq-1001-2500',
@@ -513,8 +513,8 @@ export function buildCoverageReport(session: Session): CoverageReport {
       onlyInDataCount:
         realFrequencyData.counts.kanjiFreq1001to2500 -
         kBand3.filter((k) => k.hasLessonInCourse).length,
-      masteredCount: kBand3.filter((k) => k.hits >= 2).length,
-      practicedCount: kBand3.filter((k) => k.hits === 1).length
+      masteredCount: kBand3.filter((k) => k.mastered).length,
+      practicedCount: kBand3.filter((k) => !k.mastered && k.hits >= 1).length
     }
   ];
 
@@ -525,17 +525,17 @@ export function buildCoverageReport(session: Session): CoverageReport {
       targetTotal: sentenceEntries.length,
       withLessonCount: sentenceEntries.length,
       onlyInDataCount: 0,
-      masteredCount: sentenceEntries.filter((s) => s.hits >= 2).length,
-      practicedCount: sentenceEntries.filter((s) => s.hits === 1).length
+      masteredCount: sentenceEntries.filter((s) => s.mastered).length,
+      practicedCount: sentenceEntries.filter((s) => !s.mastered && s.hits >= 1).length
     }
   ];
 
-  const wordsMastered = wordEntries.filter((e) => e.hits >= 2).length;
-  const wordsPracticed = wordEntries.filter((e) => e.hits === 1).length;
-  const sentencesMastered = sentenceEntries.filter((e) => e.hits >= 2).length;
-  const sentencesPracticed = sentenceEntries.filter((e) => e.hits === 1).length;
-  const kanjiMastered = kanjiEntries.filter((e) => e.hits >= 2).length;
-  const kanjiPracticed = kanjiEntries.filter((e) => e.hits === 1).length;
+  const wordsMastered = wordEntries.filter((e) => e.mastered).length;
+  const wordsPracticed = wordEntries.filter((e) => !e.mastered && e.hits >= 1).length;
+  const sentencesMastered = sentenceEntries.filter((e) => e.mastered).length;
+  const sentencesPracticed = sentenceEntries.filter((e) => !e.mastered && e.hits >= 1).length;
+  const kanjiMastered = kanjiEntries.filter((e) => e.mastered).length;
+  const kanjiPracticed = kanjiEntries.filter((e) => !e.mastered && e.hits >= 1).length;
 
   const criteria: RealUsageCriterion[] = [
     {

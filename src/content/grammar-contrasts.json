@@ -1,0 +1,590 @@
+{
+  "schema": "shirube.grammar-contrasts/v1",
+  "contrasts": [
+    {
+      "id": "n5-wa-vs-ga",
+      "level": "N5",
+      "titleEs": "Tema frente a sujeto nuevo (は y が)",
+      "options": ["は", "が"],
+      "items": [
+        {
+          "id": "n5-wa-vs-ga-1",
+          "sentenceWithBlank": "教室に学生［ ＿＿ ］います。",
+          "translationEs": "Hay estudiantes en el aula.",
+          "correctOption": "が",
+          "contrastReasonEs": "La existencia de un referente nuevo con います exige が. Usar は sugeriría un contraste con otro grupo ya conocido."
+        },
+        {
+          "id": "n5-wa-vs-ga-2",
+          "sentenceWithBlank": "私［ ＿＿ ］会社員です。",
+          "translationEs": "Yo soy empleado de empresa.",
+          "correctOption": "は",
+          "contrastReasonEs": "は presenta el tema conocido antes de describirlo. が sonaría como si respondieras quién de entre varios es empleado."
+        },
+        {
+          "id": "n5-wa-vs-ga-3",
+          "sentenceWithBlank": "どの本［ ＿＿ ］おもしろいですか。",
+          "translationEs": "¿Qué libro es interesante?",
+          "correctOption": "が",
+          "contrastReasonEs": "Los interrogativos como どの, だれ o 何 no pueden marcarse con は. Siempre exigen が para señalar información desconocida."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["あそこに", "白い", "猫が", "います。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Allí hay un gato blanco.",
+        "starIndex": 2,
+        "syntaxNoteEs": "El lugar de existencia va antes del sujeto nuevo con が, y el verbo います cierra la oración."
+      }
+    },
+    {
+      "id": "n5-ni-vs-de",
+      "level": "N5",
+      "titleEs": "Lugar estático o destino frente a escenario (に y で)",
+      "options": ["に", "で"],
+      "items": [
+        {
+          "id": "n5-ni-vs-de-1",
+          "sentenceWithBlank": "図書館［ ＿＿ ］勉強します。",
+          "translationEs": "Estudio en la biblioteca.",
+          "correctOption": "で",
+          "contrastReasonEs": "で marca el escenario donde ocurre una acción activa como estudiar. に solo ubica presencia estática o destino."
+        },
+        {
+          "id": "n5-ni-vs-de-2",
+          "sentenceWithBlank": "机の上［ ＿＿ ］辞書があります。",
+          "translationEs": "Hay un diccionario encima del escritorio.",
+          "correctOption": "に",
+          "contrastReasonEs": "Con verbos de existencia como あります la ubicación estática lleva に. で se reserva para eventos o acciones activas."
+        },
+        {
+          "id": "n5-ni-vs-de-3",
+          "sentenceWithBlank": "明日東京［ ＿＿ ］行きます。",
+          "translationEs": "Mañana voy a Tokio.",
+          "correctOption": "に",
+          "contrastReasonEs": "に marca el destino al que se llega con 行きます. Usar で significaría realizar una acción dentro de Tokio."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["毎日", "駅のカフェで", "日本語を", "勉強します。"],
+        "shuffledOrder": [3, 1, 0, 2],
+        "acceptedOrders": [[0, 2, 1, 3]],
+        "translationEs": "Todos los días estudio japonés en la cafetería de la estación.",
+        "starIndex": 1,
+        "syntaxNoteEs": "で acompaña al lugar donde se estudia; el complemento con で y el objeto con を pueden intercambiarse antes del verbo final."
+      }
+    },
+    {
+      "id": "n5-wo-vs-ni",
+      "level": "N5",
+      "titleEs": "Recorrido o salida frente a contacto (を y に)",
+      "options": ["を", "に"],
+      "items": [
+        {
+          "id": "n5-wo-vs-ni-1",
+          "sentenceWithBlank": "毎朝公園［ ＿＿ ］散歩します。",
+          "translationEs": "Cada mañana paseo por el parque.",
+          "correctOption": "を",
+          "contrastReasonEs": "を marca el espacio que se atraviesa o recorre con verbos de desplazamiento. に fijaría un destino puntual."
+        },
+        {
+          "id": "n5-wo-vs-ni-2",
+          "sentenceWithBlank": "七時に電車［ ＿＿ ］乗ります。",
+          "translationEs": "Me subo al tren a las siete.",
+          "correctOption": "に",
+          "contrastReasonEs": "乗ります exige に porque indica el punto o vehículo en el que entras. を solo se usa al salir o recorrer."
+        },
+        {
+          "id": "n5-wo-vs-ni-3",
+          "sentenceWithBlank": "次の駅でバス［ ＿＿ ］降ります。",
+          "translationEs": "Bajo del autobús en la próxima estación.",
+          "correctOption": "を",
+          "contrastReasonEs": "降ります toma を para señalar el vehículo que abandonas. に se usa con el verbo opuesto, 乗ります."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["次の", "駅で", "電車を", "降ります。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Bajo del tren en la próxima estación.",
+        "starIndex": 2,
+        "syntaxNoteEs": "El lugar del descenso va con で y el transporte que dejas se marca con を justo antes de 降ります."
+      }
+    },
+    {
+      "id": "n5-ni-he-de",
+      "level": "N5",
+      "titleEs": "Destino, dirección y medio (に, へ y で)",
+      "options": ["に", "へ", "で"],
+      "items": [
+        {
+          "id": "n5-ni-he-de-1",
+          "sentenceWithBlank": "会社まで自転車［ ＿＿ ］通います。",
+          "translationEs": "Voy al trabajo en bicicleta.",
+          "correctOption": "で",
+          "contrastReasonEs": "で marca el medio de transporte o instrumento usado. に y へ solo señalan punto de llegada o dirección."
+        },
+        {
+          "id": "n5-ni-he-de-2",
+          "sentenceWithBlank": "来年日本［ ＿＿ ］留学する予定です。",
+          "translationEs": "Planeo ir a estudiar a Japón el próximo año.",
+          "correctOption": "に",
+          "contrastReasonEs": "に fija el destino concreto de estancia o llegada. へ suena más vago y で cambiaría el país a simple escenario."
+        },
+        {
+          "id": "n5-ni-he-de-3",
+          "sentenceWithBlank": "このバスは空港のほう［ ＿＿ ］向かいます。",
+          "translationEs": "Este autobús se dirige hacia el aeropuerto.",
+          "correctOption": "へ",
+          "contrastReasonEs": "へ enfatiza la orientación general del movimiento, natural con のほう y 向かう. で no expresa dirección."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["毎朝", "地下鉄で", "会社に", "行きます。"],
+        "shuffledOrder": [2, 3, 0, 1],
+        "acceptedOrders": [[0, 2, 1, 3]],
+        "translationEs": "Cada mañana voy a la oficina en metro.",
+        "starIndex": 1,
+        "syntaxNoteEs": "で indica el medio de transporte y に el destino final; ambos preceden al verbo de movimiento 行きます."
+      }
+    },
+    {
+      "id": "n4-ageru-kureru-morau",
+      "level": "N4",
+      "titleEs": "Dirección de favores (あげる, くれる y もらう)",
+      "options": ["あげました", "くれました", "もらいました"],
+      "items": [
+        {
+          "id": "n4-ageru-kureru-morau-1",
+          "sentenceWithBlank": "私は弟に英語を教えて［ ＿＿ ］。",
+          "translationEs": "Le enseñé inglés a mi hermano menor.",
+          "correctOption": "あげました",
+          "contrastReasonEs": "El favor sale del hablante hacia otra persona marcada con に. くれる y もらう requieren que el favor venga hacia mí."
+        },
+        {
+          "id": "n4-ageru-kureru-morau-2",
+          "sentenceWithBlank": "先生が私に漢字を教えて［ ＿＿ ］。",
+          "translationEs": "La profesora me enseñó kanji.",
+          "correctOption": "くれました",
+          "contrastReasonEs": "Otra persona (先生) es sujeto y realiza el favor hacia mí. Con もらう el sujeto sería 私, no la profesora."
+        },
+        {
+          "id": "n4-ageru-kureru-morau-3",
+          "sentenceWithBlank": "私は友達に駅まで送って［ ＿＿ ］。",
+          "translationEs": "Un amigo me llevó hasta la estación.",
+          "correctOption": "もらいました",
+          "contrastReasonEs": "El sujeto soy yo como receptor del favor hecho por 友達に. あげる invertiría quién ayuda a quién."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["友達が", "私に", "新しい本を", "貸してくれました。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Un amigo me prestó un libro nuevo.",
+        "starIndex": 1,
+        "syntaxNoteEs": "Con くれる, quien hace el favor lleva が y quien lo recibe (私) lleva に antes del objeto."
+      }
+    },
+    {
+      "id": "n4-shimau-oku-miru",
+      "level": "N4",
+      "titleEs": "Descuido, preparación y prueba (てしまう, ておく y てみる)",
+      "options": ["しまいました", "おきました", "みました"],
+      "items": [
+        {
+          "id": "n4-shimau-oku-miru-1",
+          "sentenceWithBlank": "会議の前に資料を印刷して［ ＿＿ ］。",
+          "translationEs": "Imprimí los documentos antes de la reunión para dejarlos listos.",
+          "correctOption": "おきました",
+          "contrastReasonEs": "ておく expresa preparación anticipada para un uso futuro. てしまう indica cierre o fallo y てみる prueba sin compromiso."
+        },
+        {
+          "id": "n4-shimau-oku-miru-2",
+          "sentenceWithBlank": "うっかり財布を家に忘れて［ ＿＿ ］。",
+          "translationEs": "Olvidé sin querer la cartera en casa.",
+          "correctOption": "しまいました",
+          "contrastReasonEs": "てしまう marca una acción irreversible o lamentable, reforzada por うっかり. おく y みる sonarían intencionales."
+        },
+        {
+          "id": "n4-shimau-oku-miru-3",
+          "sentenceWithBlank": "新しい店だったので一度食べて［ ＿＿ ］。",
+          "translationEs": "Como era una tienda nueva, la probé una vez.",
+          "correctOption": "みました",
+          "contrastReasonEs": "てみる significa intentar o probar para conocer el resultado. おく supondría preparación y しまう arrepentimiento."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["旅行の", "前に", "切符を", "買っておきます。"],
+        "shuffledOrder": [3, 1, 0, 2],
+        "translationEs": "Compraré los billetes con antelación antes del viaje.",
+        "starIndex": 3,
+        "syntaxNoteEs": "El propósito temporal 旅行の前に introduce el objeto con を y el verbo preparado con ておく."
+      }
+    },
+    {
+      "id": "n4-ba-tara-nara-to",
+      "level": "N4",
+      "titleEs": "Condicionales con 行く (ば, たら, なら y と)",
+      "options": ["行けば", "行ったら", "行くなら", "行くと"],
+      "items": [
+        {
+          "id": "n4-ba-tara-nara-to-1",
+          "sentenceWithBlank": "まっすぐ［ ＿＿ ］、右側に郵便局があります。",
+          "translationEs": "Si sigues recto, hay una oficina de correos a la derecha.",
+          "correctOption": "行くと",
+          "contrastReasonEs": "と expresa un hallazgo o resultado automático inevitable al avanzar. なら sugiere intención y ば una regla abstracta."
+        },
+        {
+          "id": "n4-ba-tara-nara-to-2",
+          "sentenceWithBlank": "スーパーへ［ ＿＿ ］、牛乳も買ってきてください。",
+          "translationEs": "Cuando vayas al supermercado, trae también leche.",
+          "correctOption": "行ったら",
+          "contrastReasonEs": "たら encadena una petición (てください) tras completar un evento único. と no admite peticiones en la segunda cláusula."
+        },
+        {
+          "id": "n4-ba-tara-nara-to-3",
+          "sentenceWithBlank": "来週京都へ［ ＿＿ ］、この旅館をおすすめします。",
+          "translationEs": "Si piensas ir a Kioto la próxima semana, te recomiendo esta posada.",
+          "correctOption": "行くなら",
+          "contrastReasonEs": "なら retoma el plan del oyente para aconsejarlo. たら supondría recomendarle la posada recién después de llegar."
+        },
+        {
+          "id": "n4-ba-tara-nara-to-4",
+          "sentenceWithBlank": "昨日いっしょに［ ＿＿ ］よかったです。",
+          "translationEs": "Habría estado bien ir juntos ayer.",
+          "correctOption": "行けば",
+          "contrastReasonEs": "ばよかった es el molde estándar de arrepentimiento por no actuar. と no es gramatical antes de よかった."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["駅に", "着いたら、", "すぐ", "電話してください。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Cuando llegues a la estación, llama enseguida por favor.",
+        "starIndex": 1,
+        "syntaxNoteEs": "La condición completada con たら se coloca primero y habilita la petición final con てください."
+      }
+    },
+    {
+      "id": "n4-kara-vs-node",
+      "level": "N4",
+      "titleEs": "Causa directa frente a motivo objetivo (から y ので)",
+      "options": ["から", "ので"],
+      "items": [
+        {
+          "id": "n4-kara-vs-node-1",
+          "sentenceWithBlank": "雨が降っている［ ＿＿ ］、今日は窓を閉めましょう。",
+          "translationEs": "Como está lloviendo, cerremos hoy la ventana.",
+          "correctOption": "ので",
+          "contrastReasonEs": "ので expone un motivo objetivo y suena cortés en propuestas suaves. から suena más tajante y personal."
+        },
+        {
+          "id": "n4-kara-vs-node-2",
+          "sentenceWithBlank": "危ない［ ＿＿ ］、そこには絶対に入るな。",
+          "translationEs": "Es peligroso, así que no entres nunca ahí.",
+          "correctOption": "から",
+          "contrastReasonEs": "Con órdenes o prohibiciones firmes (入るな) se usa から. El tono conciliador de ので choca con un mandato directo."
+        },
+        {
+          "id": "n4-kara-vs-node-3",
+          "sentenceWithBlank": "電車が遅れた［ ＿＿ ］、約束に間に合いませんでした。",
+          "translationEs": "Debido a que el tren se retrasó, no llegué a tiempo a la cita.",
+          "correctOption": "ので",
+          "contrastReasonEs": "Al dar explicaciones o disculpas, ので presenta el hecho sin parecer una excusa subjetiva. から resulta más brusco."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["頭が", "痛いので、", "今日は", "早く帰ります。"],
+        "shuffledOrder": [3, 1, 0, 2],
+        "translationEs": "Como me duele la cabeza, hoy me marcho temprano.",
+        "starIndex": 1,
+        "syntaxNoteEs": "La cláusula causal terminada en ので precede al desenlace cortés 早く帰ります."
+      }
+    },
+    {
+      "id": "n3-sou-you-rashii",
+      "level": "N3",
+      "titleEs": "Citación, inferencia y rumor (そうだ, ようだ y らしい)",
+      "options": ["そうだ", "ようだ", "らしい"],
+      "items": [
+        {
+          "id": "n3-sou-you-rashii-1",
+          "sentenceWithBlank": "天気予報によると、明日は雪が降る［ ＿＿ ］。",
+          "translationEs": "Según el pronóstico del tiempo, mañana nevará.",
+          "correctOption": "そうだ",
+          "contrastReasonEs": "Con によると se reporta información escuchada o leída directamente mediante そうだ. ようだ expresa deducción propia."
+        },
+        {
+          "id": "n3-sou-you-rashii-2",
+          "sentenceWithBlank": "外から子どもの笑い声が聞こえるから、もう帰ってきた［ ＿＿ ］。",
+          "translationEs": "Se oyen risas de niños fuera, así que parece que ya volvieron.",
+          "correctOption": "ようだ",
+          "contrastReasonEs": "ようだ formula una hipótesis basada en evidencia sensorial directa. そうだ y らしい suponen haberlo oído contar."
+        },
+        {
+          "id": "n3-sou-you-rashii-3",
+          "sentenceWithBlank": "噂では、駅前の古い店が来月閉まる［ ＿＿ ］。",
+          "translationEs": "Según los rumores, la vieja tienda frente a la estación cerrará el próximo mes.",
+          "correctOption": "らしい",
+          "contrastReasonEs": "らしい transmite rumores o habladurías sin citar una fuente oficial. そうだ suele requerir fuente más directa."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["ニュースに", "よると、", "明日は", "晴れるそうだ。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Según las noticias, mañana estará despejado.",
+        "starIndex": 1,
+        "syntaxNoteEs": "La fuente citada con によると abre la frase y cierra obligatoriamente con la marca de reporte そうだ."
+      }
+    },
+    {
+      "id": "n3-hazu-nichigainai-wake",
+      "level": "N3",
+      "titleEs": "Expectativa, convicción y conclusión (はずだ, に違いない y わけだ)",
+      "options": ["はずだ", "に違いない", "わけだ"],
+      "items": [
+        {
+          "id": "n3-hazu-nichigainai-wake-1",
+          "sentenceWithBlank": "彼は二十年も日本に住んでいるから、漢字に詳しい［ ＿＿ ］。",
+          "translationEs": "Lleva veinte años viviendo en Japón, así que debe de dominar los kanji.",
+          "correctOption": "はずだ",
+          "contrastReasonEs": "はずだ señala una expectativa lógica apoyada en datos objetivos. に違いない expresa certeza emocional más fuerte."
+        },
+        {
+          "id": "n3-hazu-nichigainai-wake-2",
+          "sentenceWithBlank": "毎日十時間も勉強したのだから、合格する［ ＿＿ ］。",
+          "translationEs": "Estudió diez horas cada día, así que sin duda aprobará.",
+          "correctOption": "に違いない",
+          "contrastReasonEs": "に違いない enfatiza una convicción subjetiva rotunda. わけだ se usa para explicar algo ya comprobado, no predecir."
+        },
+        {
+          "id": "n3-hazu-nichigainai-wake-3",
+          "sentenceWithBlank": "エアコンが壊れていたのか。道理で部屋が暑い［ ＿＿ ］。",
+          "translationEs": "¿Estaba roto el aire acondicionado? Con razón hace calor en la habitación.",
+          "correctOption": "わけだ",
+          "contrastReasonEs": "Con 道理で se saca una conclusión lógica sobre un hecho ya visible con わけだ. はずだ predice algo aún no confirmado."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["昨日", "送ったので、", "もう", "届いているはずだ。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Como lo envié ayer, ya debería haber llegado.",
+        "starIndex": 3,
+        "syntaxNoteEs": "El dato previo con ので fundamenta la expectativa lógica cerrada con はずだ."
+      }
+    },
+    {
+      "id": "n3-okagede-vs-seide",
+      "level": "N3",
+      "titleEs": "Causa favorable frente a culpa (おかげで y せいで)",
+      "options": ["おかげで", "せいで"],
+      "items": [
+        {
+          "id": "n3-okagede-vs-seide-1",
+          "sentenceWithBlank": "先生の丁寧な指導の［ ＿＿ ］、無事試験に受かりました。",
+          "translationEs": "Gracias a la guía detallada del profesor, aprobé el examen sin problemas.",
+          "correctOption": "おかげで",
+          "contrastReasonEs": "おかげで atribuye un resultado positivo con agradecimiento. せいで culparía al profesor de un resultado negativo."
+        },
+        {
+          "id": "n3-okagede-vs-seide-2",
+          "sentenceWithBlank": "昨夜寝坊した［ ＿＿ ］、朝の会議に遅刻した。",
+          "translationEs": "Por culpa de quedarme dormido, llegué tarde a la reunión matutina.",
+          "correctOption": "せいで",
+          "contrastReasonEs": "せいで explica la causa de un desenlace malo o molesto. おかげで sonaría sarcástico salvo broma intencionada."
+        },
+        {
+          "id": "n3-okagede-vs-seide-3",
+          "sentenceWithBlank": "早く出発した［ ＿＿ ］、渋滞を避けられました。",
+          "translationEs": "Gracias a salir temprano, pudimos evitar el atasco.",
+          "correctOption": "おかげで",
+          "contrastReasonEs": "Evitar un atasco es un efecto favorable; solo おかげで encaja con beneficios. せいで contradice el sentido."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["天気が", "よかった", "おかげで、", "富士山が見えた。"],
+        "shuffledOrder": [3, 1, 0, 2],
+        "translationEs": "Gracias a que hizo buen tiempo, se vio el monte Fuji.",
+        "starIndex": 2,
+        "syntaxNoteEs": "おかげで enlaza la causa favorable en pasado (よかった) con el buen resultado final."
+      }
+    },
+    {
+      "id": "n3-dake-shika-bakari",
+      "level": "N3",
+      "titleEs": "Límite, escasez y repetición (だけ, しか y ばかり)",
+      "options": ["だけ", "しか", "ばかり"],
+      "items": [
+        {
+          "id": "n3-dake-shika-bakari-1",
+          "sentenceWithBlank": "財布の中に五百円［ ＿＿ ］残っていない。",
+          "translationEs": "En la cartera solo quedan quinientos yenes.",
+          "correctOption": "しか",
+          "contrastReasonEs": "しか obliga al verbo en negativo (残っていない) y resalta insuficiencia. だけ y ばかり se combinan con afirmativo."
+        },
+        {
+          "id": "n3-dake-shika-bakari-2",
+          "sentenceWithBlank": "時間がなかったので、名前［ ＿＿ ］書いて提出した。",
+          "translationEs": "Como no tenía tiempo, escribí únicamente el nombre y lo entregué.",
+          "correctOption": "だけ",
+          "contrastReasonEs": "だけ marca un límite neutro con verbo afirmativo. しか exigiría negativo y ばかり implicaría repetir el nombre sin parar."
+        },
+        {
+          "id": "n3-dake-shika-bakari-3",
+          "sentenceWithBlank": "彼は最近、漫画［ ＿＿ ］読んでいて勉強しない。",
+          "translationEs": "Últimamente él no hace más que leer manga y no estudia.",
+          "correctOption": "ばかり",
+          "contrastReasonEs": "ばかり señala repetición excesiva con matiz de queja. だけ es neutro y しか iría junto a la negación del verbo."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["冷蔵庫に", "牛乳しか", "残って", "いません。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "En la nevera solo queda leche.",
+        "starIndex": 1,
+        "syntaxNoteEs": "しか se une directamente al sustantivo escaso (牛乳) y exige siempre el cierre negativo いません."
+      }
+    },
+    {
+      "id": "n2-wake-patterns",
+      "level": "N2",
+      "titleEs": "Matices de わけ (わけにはいかない, わけではない y わけがない)",
+      "options": ["わけにはいかない", "わけではない", "わけがない"],
+      "items": [
+        {
+          "id": "n2-wake-patterns-1",
+          "sentenceWithBlank": "明日は大切な試験があるから、今日ゲームをして遊ぶ［ ＿＿ ］。",
+          "translationEs": "Mañana tengo un examen importante, así que no puedo permitirme jugar hoy.",
+          "correctOption": "わけにはいかない",
+          "contrastReasonEs": "わけにはいかない expresa imposibilidad por deber o responsabilidad. わけがない niega toda probabilidad objetiva."
+        },
+        {
+          "id": "n2-wake-patterns-2",
+          "sentenceWithBlank": "運動が嫌いで歩かない［ ＿＿ ］が、今日は電車を使います。",
+          "translationEs": "No es que no camine por odiar el ejercicio, pero hoy tomo el tren.",
+          "correctOption": "わけではない",
+          "contrastReasonEs": "わけではない hace una negación parcial para evitar malentendidos. わけにはいかない indica obligación moral."
+        },
+        {
+          "id": "n2-wake-patterns-3",
+          "sentenceWithBlank": "あんなに練習した彼が、本番で失敗する［ ＿＿ ］。",
+          "translationEs": "Es imposible que alguien que practicó tanto falle en la función.",
+          "correctOption": "わけがない",
+          "contrastReasonEs": "わけがない descarta por completo que algo suceda según el sentido común. わけではない solo matiza una idea."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["約束を", "した以上、", "途中で", "諦めるわけにはいかない。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Una vez hecha la promesa, no puedo permitirme rendirme a mitad de camino.",
+        "starIndex": 3,
+        "syntaxNoteEs": "La obligación introducida por 以上 culmina naturalmente en la negativa moral わけにはいかない."
+      }
+    },
+    {
+      "id": "n2-kan-tai-totte",
+      "level": "N2",
+      "titleEs": "Asunto, destinatario y punto de vista (に関して, に対して y にとって)",
+      "options": ["に関して", "に対して", "にとって"],
+      "items": [
+        {
+          "id": "n2-kan-tai-totte-1",
+          "sentenceWithBlank": "新しい規則［ ＿＿ ］、いくつか質問があります。",
+          "translationEs": "Tengo varias preguntas respecto al nuevo reglamento.",
+          "correctOption": "に関して",
+          "contrastReasonEs": "に関して introduce el tema o asunto sobre el que se habla o investiga. にとって fija la perspectiva de una persona."
+        },
+        {
+          "id": "n2-kan-tai-totte-2",
+          "sentenceWithBlank": "お客様［ ＿＿ ］、いつも丁寧な言葉で話します。",
+          "translationEs": "Siempre hablo con lenguaje cortés hacia los clientes.",
+          "correctOption": "に対して",
+          "contrastReasonEs": "に対して señala al destinatario hacia quien va dirigida una actitud o trato. に関して no marca trato hacia personas."
+        },
+        {
+          "id": "n2-kan-tai-totte-3",
+          "sentenceWithBlank": "留学生［ ＿＿ ］、敬語の使い方は特に難しい。",
+          "translationEs": "Para los estudiantes extranjeros, usar el lenguaje honorífico es especialmente difícil.",
+          "correctOption": "にとって",
+          "contrastReasonEs": "にとって indica el punto de vista desde el que algo resulta fácil, difícil o valioso. に対して no introduce valoración."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["環境問題", "に関して、", "詳しい", "調査が進んでいる。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Avanza una investigación detallada respecto al problema ambiental.",
+        "starIndex": 1,
+        "syntaxNoteEs": "に関して sigue directo al tema nominal y enmarca el alcance de la oración principal."
+      }
+    },
+    {
+      "id": "n2-concessives",
+      "level": "N2",
+      "titleEs": "Concesiones formales (ものの, にもかかわらず y とはいえ)",
+      "options": ["ものの", "にもかかわらず", "とはいえ"],
+      "items": [
+        {
+          "id": "n2-concessives-1",
+          "sentenceWithBlank": "新しい靴を買った［ ＿＿ ］、まだ一度も履いていない。",
+          "translationEs": "Aunque compré zapatos nuevos, todavía no me los he puesto ni una vez.",
+          "correctOption": "ものの",
+          "contrastReasonEs": "ものの conecta una acción ya cumplida con un resultado que no sigue lo esperado. にもかかわらず es mucho más tajante."
+        },
+        {
+          "id": "n2-concessives-2",
+          "sentenceWithBlank": "強い嵐が来ている［ ＿＿ ］、試合は予定どおり始まった。",
+          "translationEs": "A pesar de que se acerca una fuerte tormenta, el partido empezó según lo previsto.",
+          "correctOption": "にもかかわらず",
+          "contrastReasonEs": "にもかかわらず subraya una contradicción fuerte e inesperada ante un obstáculo claro. とはいえ solo matiza una idea."
+        },
+        {
+          "id": "n2-concessives-3",
+          "sentenceWithBlank": "春になった［ ＿＿ ］、朝晩はまだかなり冷え込む。",
+          "translationEs": "Aunque ya es primavera, por la mañana y la noche todavía hace bastante frío.",
+          "correctOption": "とはいえ",
+          "contrastReasonEs": "とはいえ concede un hecho teórico o nominal antes de matizar la realidad. ものの se usa menos con cambios de estación."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["新しい本を", "買ったものの、", "忙しくて", "読めていない。"],
+        "shuffledOrder": [2, 3, 0, 1],
+        "translationEs": "Aunque compré un libro nuevo, estoy ocupado y no he podido leerlo.",
+        "starIndex": 1,
+        "syntaxNoteEs": "La acción cumplida seguida de ものの precede al motivo y al desenlace inesperado."
+      }
+    },
+    {
+      "id": "n2-niyotte-niotte-niwatatte",
+      "level": "N2",
+      "titleEs": "Agente, marco formal y extensión (によって, において y にわたって)",
+      "options": ["によって", "において", "にわたって"],
+      "items": [
+        {
+          "id": "n2-niyotte-niotte-niwatatte-1",
+          "sentenceWithBlank": "この小説は有名な作家［ ＿＿ ］書かれました。",
+          "translationEs": "Esta novela fue escrita por un autor famoso.",
+          "correctOption": "によって",
+          "contrastReasonEs": "によって introduce al agente de una voz pasiva o al medio. において marca lugar y にわたって duración o alcance."
+        },
+        {
+          "id": "n2-niyotte-niotte-niwatatte-2",
+          "sentenceWithBlank": "明日の会議は本社の大会議室［ ＿＿ ］行われます。",
+          "translationEs": "La reunión de mañana se celebrará en la sala principal de la sede.",
+          "correctOption": "において",
+          "contrastReasonEs": "において es la versión formal escrita de で para indicar lugar o marco. によって no ubica escenarios."
+        },
+        {
+          "id": "n2-niyotte-niotte-niwatatte-3",
+          "sentenceWithBlank": "その工事は三年間［ ＿＿ ］続けられた。",
+          "translationEs": "Esa obra se prolongó a lo largo de tres años.",
+          "correctOption": "にわたって",
+          "contrastReasonEs": "にわたって abarca un lapso continuo o una zona extensa. において señalaría un punto concreto en el tiempo."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["国際会議は", "東京", "において", "開かれた。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "La conferencia internacional se celebró en Tokio.",
+        "starIndex": 2,
+        "syntaxNoteEs": "El sustantivo de lugar seguido de において reemplaza al で coloquial antes del verbo pasivo."
+      }
+    }
+  ]
+}
