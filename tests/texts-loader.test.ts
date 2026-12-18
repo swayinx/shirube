@@ -22,23 +22,23 @@ describe('texts-loader', () => {
     clearTextLoaderCache();
   });
 
-  it('reports real passage counts per JLPT band with N2 and N1 explicitly empty', () => {
+  it('reports real passage counts per JLPT band including initial N2 and N1 reading corpora', () => {
     const summaries = getTextBandSummaries();
     const byLevel = new Map(summaries.map((s) => [s.level, s]));
 
     expect(byLevel.get('N5')).toMatchObject({ readingCount: 24, listeningCount: 1, passageCount: 25 });
     expect(byLevel.get('N4')).toMatchObject({ readingCount: 24, listeningCount: 9, passageCount: 33 });
-    expect(byLevel.get('N3')).toMatchObject({ readingCount: 8, listeningCount: 4, passageCount: 12 });
-    expect(byLevel.get('N2')).toMatchObject({ readingCount: 0, listeningCount: 0, passageCount: 0, domainCount: 0 });
-    expect(byLevel.get('N1')).toMatchObject({ readingCount: 0, listeningCount: 0, passageCount: 0, domainCount: 0 });
+    expect(byLevel.get('N3')).toMatchObject({ readingCount: 12, listeningCount: 4, passageCount: 16 });
+    expect(byLevel.get('N2')).toMatchObject({ readingCount: 4, listeningCount: 0, passageCount: 4, domainCount: 1 });
+    expect(byLevel.get('N1')).toMatchObject({ readingCount: 4, listeningCount: 0, passageCount: 4, domainCount: 1 });
 
     const totalReading = summaries.reduce((acc, s) => acc + s.readingCount, 0);
     const totalListening = summaries.reduce((acc, s) => acc + s.listeningCount, 0);
-    expect(totalReading).toBe(56);
+    expect(totalReading).toBe(68);
     expect(totalListening).toBe(14);
   });
 
-  it('loads real N5, N4 and N3 passages lazily and returns [] for N2 and N1', async () => {
+  it('loads real N5, N4, N3, N2 and N1 passages lazily', async () => {
     const n5 = await loadTextPassages({ level: 'N5' });
     const n4 = await loadTextPassages({ level: 'N4' });
     const n3 = await loadTextPassages({ level: 'N3' });
@@ -47,13 +47,15 @@ describe('texts-loader', () => {
 
     expect(n5).toHaveLength(25);
     expect(n4).toHaveLength(33);
-    expect(n3).toHaveLength(12);
-    expect(n2).toEqual([]);
-    expect(n1).toEqual([]);
+    expect(n3).toHaveLength(16);
+    expect(n2).toHaveLength(4);
+    expect(n1).toHaveLength(4);
 
     expect(n5.every((p) => p.level === 'N5')).toBe(true);
     expect(n4.every((p) => p.level === 'N4')).toBe(true);
     expect(n3.every((p) => p.level === 'N3')).toBe(true);
+    expect(n2.every((p) => p.level === 'N2')).toBe(true);
+    expect(n1.every((p) => p.level === 'N1')).toBe(true);
   });
 
   it('filters by domainId and kind accurately and loads a single passage by id', async () => {
@@ -138,7 +140,7 @@ describe('texts-loader', () => {
 
   it('strictly separates closed short-answer attempts from open-response self-assessment attempts', async () => {
     const all = await loadTextPassages();
-    expect(all).toHaveLength(70);
+    expect(all).toHaveLength(82);
 
     let closedCount = 0;
     let openCount = 0;
@@ -167,8 +169,8 @@ describe('texts-loader', () => {
       }
     }
 
-    expect(closedCount).toBe(36);
-    expect(openCount).toBe(112);
+    expect(closedCount).toBe(60);
+    expect(openCount).toBe(124);
     expect(sampleClosedTask).toBeDefined();
     expect(sampleOpenTask).toBeDefined();
 

@@ -25,7 +25,7 @@
         "status": "draft",
         "note": "Estructura validada automáticamente; revisión lingüística y didáctica pendiente."
       },
-      "body": "あしたのあさ、えきのこうじでいつものいりぐちがつかえません。えきについたら、ひがしぐちからはいってください。でんしゃのはっしゃじこくはかわりませんが、のりばがひとつとなりになります。のりかえにじかんがかかるので、いつもよりじゅっぷんはやくでたほうがいいです。みちがわからなければ、えきいんにきいてください。",
+      "body": "明日の朝、駅の工事でいつもの入り口が使えません。駅に着いたら、東口から入ってください。電車の発車時刻は変わりませんが、乗り場が一つ隣になります。乗り換えに時間がかかるので、いつもより十分早く出たほうがいいです。道が分からなければ、駅員に聞いてください。",
       "tasks": [
         {
           "id": "text.task.n3.d03.route-change.1",
@@ -33,7 +33,7 @@
           "mode": "independent",
           "prompt": "Responde en japonés: ¿por qué entrada deben ingresar mañana?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "ひがしぐちからはいります。",
+          "modelAnswer": "東口から入ります。",
           "selfCheckCriteria": [
             "Menciona la entrada este.",
             "No indica que se use la entrada habitual.",
@@ -47,7 +47,7 @@
           "mode": "independent",
           "prompt": "¿Qué recomienda el aviso para hacer el transbordo? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "いつもよりじゅっぷんはやくでます。",
+          "modelAnswer": "いつもより十分早く出ます。",
           "selfCheckCriteria": [
             "Indica salir diez minutos antes de lo habitual.",
             "Relaciona la recomendación con el tiempo de transbordo.",
@@ -77,7 +77,7 @@
         "status": "draft",
         "note": "Estructura validada automáticamente; revisión lingüística y didáctica pendiente."
       },
-      "body": "りょこうのふつかめから、のどがいたくてせきがでました。ねつはありませんでしたが、よるになるとせきがつづきました。むりにあるかず、やどでやすみました。あさになってもぐあいがもどらなかったので、よやくをへんこうして、ちかくのいりょうきかんにそうだんしました。しょうじょうがつづくときは、はやめにそうだんしたほうがいいです。",
+      "body": "旅行の二日目から、のどが痛くてせきが出ました。熱はありませんでしたが、夜になるとせきが続きました。無理に歩かず、宿で休みました。朝になっても具合がもどらなかったので、予約を変更して、近くのいりょうきかんに相談しました。症状が続くときは、早めに相談したほうがいいです。",
       "tasks": [
         {
           "id": "text.task.n3.d03.symptom-note.1",
@@ -85,7 +85,7 @@
           "mode": "independent",
           "prompt": "¿Qué síntoma continuó por la noche? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "せきがつづきました。",
+          "modelAnswer": "せきが続きました。",
           "selfCheckCriteria": [
             "Identifica la tos.",
             "Indica que continuó durante la noche.",
@@ -98,11 +98,72 @@
           "mode": "independent",
           "prompt": "¿Qué hizo cuando no mejoró por la mañana? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "よやくをへんこうして、いりょうきかんにそうだんしました。",
+          "modelAnswer": "予約を変更して、いりょうきかんに相談しました。",
           "selfCheckCriteria": [
             "Menciona el cambio de la reserva.",
             "Indica que consultó un centro médico.",
             "Responde con información que aparece en el pasaje y no añade una acción no mencionada."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n3.d03.trip-health-medium",
+      "kind": "reading",
+      "lessonId": "batch.n3.d03.l15",
+      "itemId": "pat.n3.d03.tara-condition",
+      "genre": "diario de viaje (中文)",
+      "editorialIds": [
+        "N3.06.2",
+        "N3.07.3",
+        "N3.07.4"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-07",
+        "accessedAt": "2026-12-18"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje 中文 original en kanji gradual; revisión lingüística y didáctica pendiente."
+      },
+      "body": "先週、友だちと三人で山の町へ二泊の旅行に行きました。行くまえは、バスを二回乗り換える予定で、少し時間がかかるとおもっていましたが、駅前の案内所で新しい時刻表をもらったおかげで、おもっていたより早く着くことができました。一日目は天気もよく、道にまようこともなく、きれいな景色を楽しみながら二時間ほど歩きました。しかし、二日目の朝に起きたら、頭が少し重くて、のどにも痛みがありました。たぶん前の日に冷たい風に長く当たったからだとおもいます。友だちは「無理をしないほうがいいよ」と言って、その日の山の計画をやめて、宿の近くの静かなきっさてんや本屋で休む予定に変えてくれました。昼ごはんのあとで温かいお茶を飲んで、午後も早めに部屋で横になったら、夕方にはだいぶ元気になりました。旅行のときは、予定をぎっしり入れるより、休む時間を残しておいたほうが安心だと感じました。",
+      "tasks": [
+        {
+          "id": "text.task.n3.d03.trip-health-medium.1",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Gracias a qué pudieron llegar antes de lo previsto el primer día?",
+          "acceptedAnswers": [
+            "gracias al nuevo horario de la oficina de informacion",
+            "porque consiguieron el nuevo horario en la estacion",
+            "por el nuevo horario que les dieron en la oficina de informacion"
+          ]
+        },
+        {
+          "id": "text.task.n3.d03.trip-health-medium.2",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Qué lección aprendió la narradora sobre organizar viajes?",
+          "acceptedAnswers": [
+            "dejar tiempo para descansar",
+            "es mejor dejar tiempo para descansar",
+            "reservar tiempo libre para descansar"
+          ]
+        },
+        {
+          "id": "text.task.n3.d03.trip-health-medium.3",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Por qué cambiaron el plan del segundo día y qué hicieron en su lugar? Responde en japonés.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "頭の重さとのどの痛みがあったので山の計画をやめ、きっさてんや本屋や部屋で休んで温かいお茶を飲みました。",
+          "selfCheckCriteria": [
+            "Menciona el malestar de la mañana del segundo día.",
+            "Indica que cancelaron el plan de montaña.",
+            "Enumera las actividades tranquilas para recuperarse."
           ]
         }
       ]

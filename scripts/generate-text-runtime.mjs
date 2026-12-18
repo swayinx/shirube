@@ -18,6 +18,7 @@ const mediaById = new Map(mediaCatalog.resources.map(media => [media.id, media])
 const voiceCatalog = JSON.parse(await readFile(path.join(root, 'src/course/audio-voice-catalog.json'), 'utf8'));
 // Generate metadata before constructing the new course. Validate providers against its completed payloads.
 let characterProviders;
+let globalLessonIds = new Set();
 if (check) {
   const payloadIndex = JSON.parse(await readFile(path.join(root, 'src/course/lesson-payloads/index.json'), 'utf8'));
   assert(Array.isArray(payloadIndex.learningPathLessonIds), 'El índice de payloads debe declarar learningPathLessonIds desde la ruta didáctica.');
@@ -29,6 +30,8 @@ if (check) {
     payloadByLesson.set(lessonId, JSON.parse(await readFile(payloadPath, 'utf8')));
   }
   characterProviders = buildTextCharacterProviders(payloadIndex.learningPathLessonIds, payloadByLesson);
+  const completenessBatches = JSON.parse(await readFile(path.join(root, 'src/generated/completeness-batches.json'), 'utf8'));
+  globalLessonIds = new Set((completenessBatches.lessons ?? []).map(lesson => lesson.id).filter(Boolean));
 }
 const characterIssues = [];
 
@@ -50,9 +53,12 @@ for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.j
     assert(Array.isArray(passage.tasks) && passage.tasks.length >= 2, `${passage.id}: requiere al menos dos tareas`);
     if (characterProviders) {
       const targetPosition = characterProviders.lessonPosition.get(passage.lessonId);
-      assert(Number.isInteger(targetPosition), `${passage.id}: lessonId ausente de learningPathLessonIds`);
-      for (const character of missingPresentedCharacters(passage, targetPosition, characterProviders)) {
-        characterIssues.push(`${passage.id}: carácter ${character} sin presentación de lectura previa o simultánea en ruta`);
+      if (Number.isInteger(targetPosition)) {
+        for (const character of missingPresentedCharacters(passage, targetPosition, characterProviders)) {
+          characterIssues.push(`${passage.id}: carácter ${character} sin presentación de lectura previa o simultánea en ruta`);
+        }
+      } else {
+        assert(['N2', 'N1'].includes(table.level) && globalLessonIds.has(passage.lessonId), `${passage.id}: lessonId ausente de learningPathLessonIds y del catálogo global N2/N1`);
       }
     }
     const independent = passage.tasks.filter(task => task.mode === 'independent');
@@ -63,8 +69,14 @@ for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.j
       assert(task.mode === 'independent' && task.prompt?.trim(), `${task.id}: tarea independiente y consigna requeridas`);
       if (passage.kind === 'reading') {
         assert(passage.body?.trim(), `${passage.id}: lectura sin cuerpo`);
-        assert(task.kind === 'open-response' && task.rubricRef?.trim() && task.modelAnswer?.trim(), `${task.id}: lectura abierta requiere rúbrica y respuesta modelo`);
-        assert(Array.isArray(task.selfCheckCriteria) && task.selfCheckCriteria.length && task.acceptedAnswers === undefined, `${task.id}: checklist sin respuestas cerradas`);
+        if (task.kind === 'open-response') {
+          assert(task.rubricRef?.trim() && task.modelAnswer?.trim(), `${task.id}: lectura abierta requiere rúbrica y respuesta modelo`);
+          assert(Array.isArray(task.selfCheckCriteria) && task.selfCheckCriteria.length && task.acceptedAnswers === undefined, `${task.id}: checklist sin respuestas cerradas`);
+        } else if (task.kind === 'short-answer') {
+          assert(Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length, `${task.id}: lectura corta requiere respuestas declaradas`);
+        } else {
+          assert.fail(`${task.id}: kind inválido en lectura (${task.kind})`);
+        }
       } else {
         assert(task.kind === 'short-answer' && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length, `${task.id}: escucha requiere respuesta declarada`);
       }

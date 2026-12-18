@@ -26,7 +26,7 @@
         "status": "draft",
         "note": "Texto y tareas originales; revisión lingüística y didáctica pendiente."
       },
-      "body": "らいげつから、にかいのあきべやをしゅうりします。さぎょうはげつようびからきんようびまで、あさくじからごごさんじまでです。さぎょうのあいだ、にかいのろうかはとおれません。げんかんからはいって、ひだりのかいだんをつかってください。こうじのおとがきこえることがあります。よるはさぎょうをしません。ひっこしやへやのそうだんは、かんりまどぐちへれんらくしてください。",
+      "body": "来月から、二階のあき部屋を修理します。作業は月曜日から金曜日まで、朝九時から午後三時までです。作業の間、二階のろうかは通れません。玄関から入って、左の階段を使ってください。工事の音が聞こえることがあります。夜は作業をしません。引っ越しや部屋の相談は、管理窓口へ連絡してください。",
       "tasks": [
         {
           "id": "text.task.n3.d02.moving-notice.1",
@@ -34,7 +34,7 @@
           "mode": "independent",
           "prompt": "Responde en japonés: ¿en qué horario se realizarán las reparaciones?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "げつようびからきんようびまで、あさくじからごごさんじまでです。",
+          "modelAnswer": "月曜日から金曜日まで、朝九時から午後三時までです。",
           "selfCheckCriteria": [
             "Menciona los días laborables de lunes a viernes.",
             "Indica el horario de nueve de la mañana a tres de la tarde.",
@@ -48,7 +48,7 @@
           "mode": "independent",
           "prompt": "¿Qué recorrido deben usar los residentes mientras se trabaja? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "げんかんからはいって、ひだりのかいだんをつかいます。",
+          "modelAnswer": "玄関から入って、左の階段を使います。",
           "selfCheckCriteria": [
             "Indica que se entra por la entrada principal.",
             "Menciona la escalera de la izquierda.",
@@ -79,7 +79,7 @@
         "status": "draft",
         "note": "Texto y tareas originales; revisión lingüística y didáctica pendiente."
       },
-      "body": "きょうどうしつをつかうひとは、まどぐちでとうろくしてください。もうしこみには、なまえ、へやばんごう、れんらくさきがひつようです。しょるいをていしゅつしたあと、うけつけでばんごうをうけとります。けっかはらいしゅうのげつようびまでに、ゆうびんでつうちされます。しめきりをすぎたもうしこみは、つぎのつきにうけつけます。",
+      "body": "共同室を使う人は、窓口で登録してください。申し込みには、名前、部屋番号、連絡先が必要です。書類を提出したあと、受付で番号を受け取ります。けっかは来週の月曜日までに、郵便で通知されます。しめきりをすぎた申し込みは、つぎの月に受け付けます。",
       "tasks": [
         {
           "id": "text.task.n3.d02.registration-guide.1",
@@ -87,7 +87,7 @@
           "mode": "independent",
           "prompt": "Responde en japonés: ¿qué datos deben incluirse en la solicitud?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "なまえとへやばんごうとれんらくさきです。",
+          "modelAnswer": "名前と部屋番号と連絡先です。",
           "selfCheckCriteria": [
             "Incluye el nombre.",
             "Incluye el número de habitación y un contacto.",
@@ -101,11 +101,72 @@
           "mode": "independent",
           "prompt": "¿Cuándo y cómo se comunica el resultado? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "らいしゅうのげつようびまでに、ゆうびんでつうちされます。",
+          "modelAnswer": "来週の月曜日までに、郵便で通知されます。",
           "selfCheckCriteria": [
             "Indica el límite temporal del próximo lunes.",
             "Menciona el correo postal.",
             "No presenta el aviso como una llamada telefónica."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n3.d02.community-letter-long",
+      "kind": "reading",
+      "lessonId": "batch.n3.d02.l15",
+      "itemId": "pat.n3.d02.you-ni-naru",
+      "genre": "carta comunitaria (長文)",
+      "editorialIds": [
+        "N3.04.3",
+        "N3.05.2",
+        "N3.05.4"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-04",
+        "accessedAt": "2026-12-18"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje 長文 original en kanji gradual; revisión lingüística y didáctica pendiente."
+      },
+      "body": "住民のみなさまへ。いつもこの建物の共同室と中庭を大切に使っていただき、ありがとうございます。さいきん、春から新しく引っ越しをしてきた人がふえた一方で、ごみの出し方や夜の音について、いくつかの相談が管理窓口にとどくようになりました。そこで、来月のだい一土曜日に、一階の共同室で短い住民会議を開くことにしました。会議では、まずごみ置き場の表示を見直し、かんやびん、プラスチックの分け方を分かりやすくする案を説明します。つぎに、夜十時いこうの共同室の使い方と、ろうかや玄関に荷物を置かないためのルールをみんなで確認したいと考えています。また、さいきんは自転車の数もふえてきたため、置き場の線を引き直す作業も予定しています。この作業の間は、東側の入口から自転車を出していただくことになりますが、工事は一日で終わる予定です。もし当日、仕事や用事で参加できない方は、来週の金曜日までに管理窓口の箱にメモを入れてください。メモには名前を書かなくてもかまいません。いただいた意見は、会議の中で必ずしょうかいし、けっかは来月の十日までに掲示板と郵便でお知らせします。さらに、年をとった住民や小さい子どものいる家族が安心してくらせるように、階段の手すりや夜のあかりのてんけんも行う予定です。建物のことで気が付いたことがあれば、どんな小さなことでも早めに教えていただけると助かります。みんなの工夫と協力によって、今よりもっと住みやすい場所を作っていきたいとおもいます。当日の飲み物は管理側で用意します。お時間が合えば、ぜひ気軽にご参加ください。よろしくおねがいします。なお、雨が強い場合でも、会議は一階の室内で行うため、予定どおり朝十時から始めます。一時間ほどで終わる予定です。",
+      "tasks": [
+        {
+          "id": "text.task.n3.d02.community-letter-long.1",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Cuándo y a qué hora comenzará la reunión de vecinos?",
+          "acceptedAnswers": [
+            "el primer sabado del proximo mes a las diez de la manana",
+            "primer sabado del proximo mes a las 10",
+            "el primer sabado del mes que viene a las diez"
+          ]
+        },
+        {
+          "id": "text.task.n3.d02.community-letter-long.2",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Cuándo y por qué medios se comunicarán los resultados de la reunión?",
+          "acceptedAnswers": [
+            "antes del dia diez del proximo mes en el tablon y por correo",
+            "hasta el dia diez del proximo mes por el tablon y correo postal",
+            "el dia diez del proximo mes en el tablon de anuncios y por correo"
+          ]
+        },
+        {
+          "id": "text.task.n3.d02.community-letter-long.3",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "Resume en japonés los temas principales de la reunión y qué deben hacer quienes no puedan asistir.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "ごみの分け方や夜の共同室の使い方、自転車置き場の線の引き直し、階段や夜のあかりのてんけんについて話し合い、参加できない人は金曜日までにメモを箱に入れます。",
+          "selfCheckCriteria": [
+            "Incluye al menos tres de los temas anunciados para la reunión.",
+            "Explica la opción del buzón de notas (anónimo) para ausentes.",
+            "No contradice que la reunión se mantiene incluso si llueve."
           ]
         }
       ]

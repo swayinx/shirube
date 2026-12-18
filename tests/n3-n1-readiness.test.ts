@@ -158,12 +158,12 @@ describe('src/content/grammar-schemas modularización', () => {
       }
     }
 
-    // 15 entradas base de src/course/grammar-schemas.ts + 40 entradas de n2-n1-grammar.json
+    // 15 entradas base de src/course/grammar-schemas.ts + 76 entradas de n2-n1-grammar.json
     expect(counts['F-N5']).toBe(5);
     expect(counts.N4).toBe(4);
     expect(counts.N3).toBe(2);
-    expect(counts.N2).toBe(22);
-    expect(counts.N1).toBe(22);
-    expect(seenIds.size).toBe(55);
+    expect(counts.N2).toBe(40);
+    expect(counts.N1).toBe(40);
+    expect(seenIds.size).toBe(91);
   });
 });

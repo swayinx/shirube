@@ -3,7 +3,7 @@ import { Check, X } from 'lucide-react';
 import { renderMixedJpText } from '../screens/TodayScreen';
 import Jp from './Jp';
 
-export type GrammarContrastLevel = 'N5' | 'N4' | 'N3' | 'N2';
+export type GrammarContrastLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 
 export interface GrammarContrastItem {
   id: string;

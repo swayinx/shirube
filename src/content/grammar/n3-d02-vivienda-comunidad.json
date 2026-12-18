@@ -780,6 +780,98 @@
         "status": "draft",
         "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
       }
+    },
+    {
+      "id": "pat.n3.d02.te-oku",
+      "lessonId": "batch.n3.d02.l15",
+      "editorialIds": ["N3.10.3"],
+      "pattern": "Vて + おく",
+      "reading": "どうしておおく",
+      "functionEs": "Indica que una acción se realiza con antelación como preparación o se deja así intencionalmente.",
+      "structure": "Verbo en forma て + おく.",
+      "level": "N3",
+      "prerequisiteIds": ["kana.te", "kana.o", "kana.ku"],
+      "explanationEs": ["Presenta la acción como medida preventiva para facilitar un paso posterior.", "En habla cotidiana suele contraerse a とく."],
+      "contrastNoteEs": "てある describe el estado resultante; ておく enfoca la acción preparatoria.",
+      "examples": [
+        { "id": "ex.pat.n3.d02.te-oku.1", "ja": "会議の前に資料を配っておきます。", "reading": "かいぎのまえにしりょうをくばっておきます。", "segments": ["会議の前に資料を", "配っておきます。"], "es": "Dejaré repartidos los materiales antes de la reunión." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d02.te-oku.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que dejarás el documento listo antes de mañana.", "stimulus": "Preparar documento antes de mañana.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["あしたまでにしょるいをじゅんびしておきます"] }
+      ],
+      "source": { "reference": "temario-03-n3.md#N3-10", "accessedAt": "2026-12-18", "author": "Shirube" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana." }
+    },
+    {
+      "id": "pat.n3.d02.te-shimau",
+      "lessonId": "batch.n3.d02.l15",
+      "editorialIds": ["N3.10.3", "N3.32.4"],
+      "pattern": "Vて + しまう",
+      "reading": "どうしてしまい",
+      "functionEs": "Expresa que una acción se completa totalmente o que ocurrió con resultado lamentado.",
+      "structure": "Verbo en forma て + しまう.",
+      "level": "N3",
+      "prerequisiteIds": ["kana.te", "kana.shi", "kana.ma", "kana.u"],
+      "explanationEs": ["Marca culminación completa o matiz de arrepentimiento/contratiempo según el contexto."],
+      "contrastNoteEs": "En conversación informal suele contraerse a ちゃう o じゃう.",
+      "examples": [
+        { "id": "ex.pat.n3.d02.te-shimau.1", "ja": "締め切りを忘れてしまいました。", "reading": "しめきりをわすれてしまいました。", "segments": ["締め切りを", "忘れてしまいました。"], "es": "Por desgracia olvidé la fecha límite." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d02.te-shimau.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que perdiste la llave por descuido.", "stimulus": "Perder la llave.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["かぎをなくしてしまいました"] }
+      ],
+      "source": { "reference": "temario-03-n3.md#N3-32", "accessedAt": "2026-12-18", "author": "Shirube" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana." }
+    },
+    {
+      "id": "pat.n3.d02.tame-ni",
+      "lessonId": "batch.n3.d02.l15",
+      "editorialIds": ["N3.03.2", "N3.34.1"],
+      "pattern": "V辞書形／Nの + ために",
+      "reading": "どうしじしょけいためにおよびめいしのために",
+      "functionEs": "Expresa finalidad deliberada o causa formal según el predicado previo.",
+      "structure": "V-diccionario / Nの + ために (finalidad); forma simple / Nの + ために (causa).",
+      "level": "N3",
+      "prerequisiteIds": ["kana.ta", "kana.me", "kana.ni"],
+      "explanationEs": ["En avisos comunitarios introduce la causa objetiva de una obra o suspensión."],
+      "contrastNoteEs": "Frente a ように (estado buscado no siempre controlable), ために implica intención directa o causa formal.",
+      "examples": [
+        { "id": "ex.pat.n3.d02.tame-ni.1", "ja": "工事のために、明日はエレベーターが使えません。", "reading": "こうじのために、あしたはえれべーたーがつかえません。", "segments": ["工事のために、", "明日はエレベーターが使えません。"], "es": "Debido a las obras, mañana no se podrá usar el ascensor." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d02.tame-ni.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que te levantas temprano para llegar a la reunión.", "stimulus": "Propósito: llegar a la reunión.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["しゅうかいにまにあうためにはやくおきます"] }
+      ],
+      "source": { "reference": "temario-03-n3.md#N3-34", "accessedAt": "2026-12-18", "author": "Shirube" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana." }
+    },
+    {
+      "id": "pat.n3.d02.okage-de",
+      "lessonId": "batch.n3.d02.l15",
+      "editorialIds": ["N3.03.2", "N3.34.2"],
+      "pattern": "Forma simple／Nの + おかげで",
+      "reading": "ふつうけいおかげで",
+      "functionEs": "Atribuye un resultado favorable a una persona, ayuda o circunstancia.",
+      "structure": "Forma simple / Nの / Adj-な + おかげで.",
+      "level": "N3",
+      "prerequisiteIds": ["kana.o", "kana.ka", "kana.ge", "kana.de"],
+      "explanationEs": ["Expresa agradecimiento o reconocimiento hacia la causa positiva."],
+      "contrastNoteEs": "せいで se usa para resultados negativos o quejas.",
+      "examples": [
+        { "id": "ex.pat.n3.d02.okage-de.1", "ja": "近所の人の協力のおかげで、掃除が早く終わりました。", "reading": "きんじょのひとのきょうりょくのおかげで、そうじがはやくおわりました。", "segments": ["近所の人の協力のおかげで、", "掃除が早く終わりました。"], "es": "Gracias a la cooperación del vecindario, la limpieza terminó pronto." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d02.okage-de.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que encontraste la oficina gracias al mapa.", "stimulus": "Gracias al mapa.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["ちずのおかげでまどぐちがみつかりました"] }
+      ],
+      "source": { "reference": "temario-03-n3.md#N3-34", "accessedAt": "2026-12-18", "author": "Shirube" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana." }
     }
   ]
 }

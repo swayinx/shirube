@@ -11,18 +11,18 @@ import {
 } from '../src/ui/SentenceBuilderExercise';
 
 const catalog = rawCatalog as GrammarContrastCatalog;
-const VALID_LEVELS = new Set(['N5', 'N4', 'N3', 'N2']);
+const VALID_LEVELS = new Set(['N5', 'N4', 'N3', 'N2', 'N1']);
 const RAW_SLASH_RE = /(?:^|\s)\/[^/\s][^/]*\/(?:\s|$|[.,;:])/;
 
 describe('grammar-contrasts.json', () => {
-  it('tiene esquema válido, mínimo 12 conjuntos y cubre N5–N2', () => {
+  it('tiene esquema válido, mínimo 16 conjuntos y cubre N5–N1', () => {
     expect(catalog.schema).toBe('shirube.grammar-contrasts/v1');
     expect(Array.isArray(catalog.contrasts)).toBe(true);
-    expect(catalog.contrasts.length).toBeGreaterThanOrEqual(12);
+    expect(catalog.contrasts.length).toBeGreaterThanOrEqual(16);
 
     const levels = new Set(catalog.contrasts.map((c) => c.level));
     for (const lvl of VALID_LEVELS) {
-      expect(levels.has(lvl as 'N5' | 'N4' | 'N3' | 'N2')).toBe(true);
+      expect(levels.has(lvl as 'N5' | 'N4' | 'N3' | 'N2' | 'N1')).toBe(true);
     }
   });
 

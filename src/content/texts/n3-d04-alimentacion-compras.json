@@ -25,7 +25,7 @@
         "status": "draft",
         "note": "Estructura validada automáticamente; revisión lingüística y didáctica pendiente."
       },
-      "body": "あたらしいなべをさがすため、ふたつのみせでねだんとおおきさをくらべました。えきまえのみせはすこしこうかでしたが、ほしょうがながく、ふたもついていました。もうひとつのみせはやすく、いろあいもすきでした。ただし、こちらはそうりょうがべつにかかります。つかうかずととどくひをかんがえて、ちかくのみせでしょうひんをえらびました。",
+      "body": "新しいなべをさがすため、二つの店で値段と大きさを比べました。駅前の店は少し高価でしたが、ほしょうが長く、ふたも付いていました。もう一つの店は安く、色合いも好きでした。ただし、こちらは送料が別にかかります。使う数ととどく日を考えて、近くの店で商品を選びました。",
       "tasks": [
         {
           "id": "text.task.n3.d04.market-comparison.1",
@@ -33,7 +33,7 @@
           "mode": "independent",
           "prompt": "¿Qué diferencias encontró entre las dos tiendas? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "えきまえのみせはほしょうがながくふたもついていましたが、もうひとつのみせはやすくていろあいもすきでした。",
+          "modelAnswer": "駅前の店はほしょうが長くふたも付いていましたが、もう一つの店は安くて色合いも好きでした。",
           "selfCheckCriteria": [
             "Menciona una ventaja de la tienda cercana a la estación.",
             "Menciona una característica favorable de la otra tienda.",
@@ -47,7 +47,7 @@
           "mode": "independent",
           "prompt": "¿Por qué eligió el producto de la tienda cercana? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "つかうかずととどくひをかんがえたからです。",
+          "modelAnswer": "使う数ととどく日を考えたからです。",
           "selfCheckCriteria": [
             "Incluye la cantidad que necesita usar.",
             "Incluye el día de entrega como criterio.",
@@ -77,7 +77,7 @@
         "status": "draft",
         "note": "Estructura validada automáticamente; revisión lingüística y didáctica pendiente."
       },
-      "body": "ともだちとしょくじにいくまえに、つかえないざいりょうをみせにつたえました。わたしはこむぎをひかえているので、しょうひんのひょうじをよくみます。てんいんは、りょうりにこむぎこがはいっているかをちょうりにんにかくにんしました。そのりょうりはこむぎをつかわずにつくられていますが、おなじあぶらでべつのしょくひんをあげるそうです。せつめいをきいてから、べつのめにゅーをえらびました。",
+      "body": "友だちと食事に行く前に、使えない材料を店に伝えました。わたしは小麦をひかえているので、商品の表示をよく見ます。店員は、料理にこむぎこが入っているかを調理人に確認しました。その料理は小麦を使わずに作られていますが、同じ油で別の食品をあげるそうです。説明を聞いてから、別のメニューを選びました。",
       "tasks": [
         {
           "id": "text.task.n3.d04.dietary-request.1",
@@ -85,7 +85,7 @@
           "mode": "independent",
           "prompt": "¿Qué ingrediente evita la persona? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "こむぎをひかえています。",
+          "modelAnswer": "小麦をひかえています。",
           "selfCheckCriteria": [
             "Identifica el trigo.",
             "Indica que la persona lo evita o limita.",
@@ -99,11 +99,72 @@
           "mode": "independent",
           "prompt": "¿Por qué eligió otro menú aunque el plato no llevaba trigo? Responde en japonés.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "おなじあぶらでべつのしょくひんをあげるときいたからです。",
+          "modelAnswer": "同じ油で別の食品をあげると聞いたからです。",
           "selfCheckCriteria": [
             "Menciona que se usa el mismo aceite.",
             "Explica que también se fríen otros alimentos en él.",
             "No dice que el plato incluya trigo directamente."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n3.d04.market-comparison-long",
+      "kind": "reading",
+      "lessonId": "batch.n3.d04.l15",
+      "itemId": "pat.n3.d04.yori-comparison",
+      "genre": "columna de consumo (長文)",
+      "editorialIds": [
+        "N3.09.1",
+        "N3.09.2",
+        "N3.09.4"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-09",
+        "accessedAt": "2026-12-18"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje 長文 original en kanji gradual; revisión lingüística y didáctica pendiente."
+      },
+      "body": "この春から一人でせいかつを始めたので、週末に近くの大きなスーパーと駅前の小さな商店を比べてみました。まず、スーパーは商品の数がとても多く、やさいや肉、魚だけでなく、毎日のせいかつに必要な日用品も同じ場所でまとめて買うことができます。値段も全体的にお手ごろで、夕方の六時をすぎると、おべんとうやそうざいが安くなる時間があります。ただ、土日の午後はレジの前にながい列ができやすく、買い物に三十分以上かかることもめずらしくありません。また、いちどのりょうが多くて、一人ぐらしでは使い切れないままのこしてしまうことがあります。一方で、駅前の小さな商店は、店の人の目がとどいて、分からないことを気軽に聞けるのが大きなよい点です。たとえば、魚を料理するときに「この魚はどんな作り方が合いますか」とたずねると、下ごしらえの方法や合う調味料までていねいに教えてくれます。ただし、えいぎょう時間が夜七時までなので、仕事や授業がおそくなった日は寄りにくいのが困るところです。さらに、しょうひんによってはスーパーより少し高いものもあります。一か月ほど両方を使ってみて、わたしは買うものによって店を使い分けるようにしました。重いものやほぞんできる食品は、週末にスーパーでまとめ買いします。ぎゃくに、その日に食べたいしんせんな魚や少りょうのやさいは、へいじつの帰り道に小さな商店で買うことにしました。また、買う前に家にある材料をメモしておくことで、むだな買い物が前よりずっとへりました。どちらの店もそれぞれにちがった良さがあり、今のせいかつには両方とも必要だと感じています。同じ町にあるお店でも、自分の時間や食べるりょうに合わせてえらぶことで、お金も時間も大切に使えるようになりました。これからも季節の食べ物を楽しみながら、上手に買い物を続けていきたいとおもいます。",
+      "tasks": [
+        {
+          "id": "text.task.n3.d04.market-comparison-long.1",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Hasta qué hora abre la pequeña tienda frente a la estación?",
+          "acceptedAnswers": [
+            "hasta las siete de la noche",
+            "las siete de la noche",
+            "hasta las 19"
+          ]
+        },
+        {
+          "id": "text.task.n3.d04.market-comparison-long.2",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Qué hábito redujo las compras innecesarias de la narradora?",
+          "acceptedAnswers": [
+            "anotar los ingredientes que ya tiene en casa antes de comprar",
+            "hacer una nota de los ingredientes en casa",
+            "apuntar antes los ingredientes que hay en casa"
+          ]
+        },
+        {
+          "id": "text.task.n3.d04.market-comparison-long.3",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Cómo decidió repartir sus compras entre el supermercado y la tienda pequeña? Responde en japonés.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "重いものやほぞんできる食品は週末にスーパーで買い、しんせんな魚や少りょうの野菜はへいじつの帰り道に小さな商店で買うように使い分けています。",
+          "selfCheckCriteria": [
+            "Indica qué productos compra en el supermercado y cuándo.",
+            "Indica qué compra en la tienda pequeña y cuándo.",
+            "Refleja que valora ambos comercios según su estilo de vida."
           ]
         }
       ]

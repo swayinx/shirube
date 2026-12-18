@@ -774,6 +774,98 @@
         "status": "draft",
         "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
       }
+    },
+    {
+      "id": "pat.n3.d03.uchini",
+      "lessonId": "batch.n3.d03.l15",
+      "editorialIds": ["N3.31.1"],
+      "pattern": "Vる／Vている／Vない／Nの + うちに",
+      "reading": "どうしじしょけいうちに",
+      "functionEs": "Indica realizar una acción antes de que cambie una condición o estado actual.",
+      "structure": "Forma simple / Nの + うちに.",
+      "level": "N3",
+      "prerequisiteIds": ["kana.u", "kana.chi", "kana.ni"],
+      "explanationEs": ["Destaca la oportunidad de actuar mientras la situación siga favorable o antes de que empeore."],
+      "contrastNoteEs": "間に se limita a señalar un suceso dentro de un intervalo sin exigir cambio inminente.",
+      "examples": [
+        { "id": "ex.pat.n3.d03.uchini.1", "ja": "熱が上がらないうちに、宿へ戻りました。", "reading": "ねつがあがらないうちに、やどへもどりました。", "segments": ["熱が上がらないうちに、", "宿へ戻りました。"], "es": "Volví al alojamiento antes de que subiera la fiebre." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d03.uchini.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que saliste antes de que lloviera.", "stimulus": "Antes de que empiece a llover.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["あめがふらないうちにでかけました"] }
+      ],
+      "source": { "author": "Shirube", "reference": "temario-03-n3.md#N3-31", "accessedAt": "2026-12-18" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana." }
+    },
+    {
+      "id": "pat.n3.d03.aidani",
+      "lessonId": "batch.n3.d03.l15",
+      "editorialIds": ["N3.31.1", "N3.31.2"],
+      "pattern": "Vている／Nの + 間に",
+      "reading": "どうしているあいだに",
+      "functionEs": "Ubica un acontecimiento puntual dentro de la duración de otra situación.",
+      "structure": "V-ている / Nの + 間に.",
+      "level": "N3",
+      "prerequisiteIds": ["kana.a", "kana.i", "kana.da", "kana.ni"],
+      "explanationEs": ["La acción principal ocurre en algún momento dentro del periodo indicado."],
+      "contrastNoteEs": "間 sin に expresa dos estados que duran exactamente lo mismo.",
+      "examples": [
+        { "id": "ex.pat.n3.d03.aidani.1", "ja": "電車を待っている間に、雨が降り始めました。", "reading": "でんしゃをまっているあいだに、あめがふりはじめました。", "segments": ["電車を待っている間に、", "雨が降り始めました。"], "es": "Mientras esperaba el tren, empezó a llover." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d03.aidani.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que te dormiste mientras viajabas en autobús.", "stimulus": "Dormirse durante el trayecto en autobús.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["ばすにのっているあいだにねてしまいました"] }
+      ],
+      "source": { "author": "Shirube", "reference": "temario-03-n3.md#N3-31", "accessedAt": "2026-12-18" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana." }
+    },
+    {
+      "id": "pat.n3.d03.tokoro-da",
+      "lessonId": "batch.n3.d03.l15",
+      "editorialIds": ["N3.31.3"],
+      "pattern": "Vる／Vている／Vた + ところだ",
+      "reading": "どうしところだ",
+      "functionEs": "Precisa si una acción está a punto de empezar, en curso o recién terminada.",
+      "structure": "V-diccionario (inminente), V-ている (en curso) o V-た (recién concluida) + ところだ.",
+      "level": "N3",
+      "prerequisiteIds": ["kana.to", "kana.ko", "kana.ro", "kana.da"],
+      "explanationEs": ["Sitúa el punto exacto dentro de la secuencia temporal de una acción."],
+      "contrastNoteEs": "たばかり expresa proximidad subjetiva más larga; たところ indica inmediatez objetiva.",
+      "examples": [
+        { "id": "ex.pat.n3.d03.tokoro-da.1", "ja": "ちょうど駅に着いたところです。", "reading": "ちょうどえきについたところです。", "segments": ["ちょうど駅に", "着いたところです。"], "es": "Acabo de llegar justo ahora a la estación." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d03.tokoro-da.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que estás a punto de salir de casa.", "stimulus": "A punto de salir.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["いまからいえをでるところです"] }
+      ],
+      "source": { "author": "Shirube", "reference": "temario-03-n3.md#N3-31", "accessedAt": "2026-12-18" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana." }
+    },
+    {
+      "id": "pat.n3.d03.ta-bakari",
+      "lessonId": "batch.n3.d03.l15",
+      "editorialIds": ["N3.31.4"],
+      "pattern": "Vた + ばかりだ",
+      "reading": "どうしたばかりだ",
+      "functionEs": "Indica que el hablante percibe una acción como muy reciente.",
+      "structure": "V-た + ばかりだ／ばかりの + N.",
+      "level": "N3",
+      "prerequisiteIds": ["kana.ba", "kana.ka", "kana.ri"],
+      "explanationEs": ["Admite lapsos más amplios (días o semanas) si el hablante los siente cercanos."],
+      "contrastNoteEs": "たところだ se limita a unos instantes tras terminar la acción.",
+      "examples": [
+        { "id": "ex.pat.n3.d03.ta-bakari.1", "ja": "薬を飲んだばかりなので、少し休みます。", "reading": "くすりをのんだばかりなので、すこしやすみます。", "segments": ["薬を飲んだばかりなので、", "少し休みます。"], "es": "Como acabo de tomar la medicina, descansaré un poco." }
+      ],
+      "drills": [
+        { "id": "drill.pat.n3.d03.ta-bakari.guided", "mode": "guided", "kind": "short-answer", "modality": "written-production", "dimension": "written-structure-retrieval", "prompt": "Di que acabas de regresar del viaje.", "stimulus": "Regresar recién del viaje.", "responseSpec": { "language": "ja", "system": "hiragana", "input": "keyboard" }, "acceptedAnswers": ["りょこうからかえったばかりです"] }
+      ],
+      "source": { "author": "Shirube", "reference": "temario-03-n3.md#N3-31", "accessedAt": "2026-12-18" },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": { "status": "draft", "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana." }
     }
   ]
 }
