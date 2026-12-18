@@ -22,12 +22,16 @@ REGLAS DE DISEÑO:
 from __future__ import annotations
 
 import argparse
+import array
 import datetime
 import hashlib
 import io
 import json
 import os
+import re
+import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -39,6 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VOICE_CONFIG_PATH = ROOT / "src/audio/voice.json"
 DIALOGOS_PATH = ROOT / "docs/material/dialogos.json"
 TEXTS_DIR = ROOT / "src/content/texts"
+JLPT_EXAMS_DIR = ROOT / "src/jlpt/exams"
 DEFAULT_OUT_DIR = ROOT / "output/multivoice-audio"
 DEFAULT_VOICEVOX_URL = "http://127.0.0.1:50021"
 
@@ -47,8 +52,15 @@ MAX_SPEED_SCALE = 1.18
 DEFAULT_SPEED_SCALE = 1.00
 DEFAULT_PRE_PHONEME_LENGTH = 0.10
 DEFAULT_POST_PHONEME_LENGTH = 0.14
+DEFAULT_TURN_GAP_MS = 450
+TARGET_SAMPLE_RATE = 48000
+TARGET_PEAK_LINEAR = 10 ** (-3.0 / 20.0)  # -3.0 dBFS
 MAX_MALE_VOICES = 2
 MAX_FEMALE_VOICES = 2
+
+# Voces humanas naturales preferidas dentro de los hablantes realmente devueltos por /speakers.
+PREFERRED_MALE_SPEAKER_NAMES = ("玄野武宏", "青山龍星", "白上虎太郎", "剣崎雌雄")
+PREFERRED_FEMALE_SPEAKER_NAMES = ("四国めたん", "春日部つむぎ", "雨晴はう", "冥鳴ひまり", "もち子さん", "No.7")
 
 # Heurística de clasificación SOLO sobre hablantes realmente devueltos por GET /speakers.
 # Nunca genera ni asume IDs que no estén presentes en la respuesta del motor.
@@ -213,11 +225,19 @@ def select_dialogue_cast(
     female: list[dict[str, Any]] = []
     used_ids: set[int] = set()
 
-    # Priorizar hablantes distintos de la voz canónica aislada para dar variedad al diálogo.
-    ordered = sorted(
-        discovered,
-        key=lambda sp: (1 if sp["speakerId"] == canonical_speaker_id else 0, sp["speakerId"]),
-    )
+    # Priorizar hablantes humanos naturales distintos de la voz canónica aislada.
+    def _rank(sp: dict[str, Any]) -> tuple[int, int, int]:
+        is_canonical = 1 if sp["speakerId"] == canonical_speaker_id else 0
+        bname = sp["baseName"]
+        if bname in PREFERRED_MALE_SPEAKER_NAMES:
+            pref = PREFERRED_MALE_SPEAKER_NAMES.index(bname)
+        elif bname in PREFERRED_FEMALE_SPEAKER_NAMES:
+            pref = PREFERRED_FEMALE_SPEAKER_NAMES.index(bname)
+        else:
+            pref = 99
+        return (is_canonical, pref, sp["speakerId"])
+
+    ordered = sorted(discovered, key=_rank)
 
     for sp in ordered:
         sid = sp["speakerId"]
@@ -236,13 +256,107 @@ def select_dialogue_cast(
     return {"male": male, "female": female, "unclassified": unclassified}
 
 
-def load_dialogue_items(
-    dialogos_path: Path = DIALOGOS_PATH, texts_dir: Path = TEXTS_DIR
+SPEAKER_LINE_RE = re.compile(r"^([^：:]{1,16})[：:]\s*(.+)$")
+
+
+def _infer_jlpt_speaker_gender(speaker_label: str, prompt_es: str, is_single_turn: bool) -> str | None:
+    label = speaker_label.strip()
+    low_prompt = prompt_es.lower()
+    if label in {"男", "男性", "父", "兄", "弟", "夫", "少年"}:
+        return "male"
+    if label in {"女", "女性", "母", "姉", "妹", "妻", "少女"}:
+        return "female"
+    if label == "客":
+        if "clienta" in low_prompt or "mujer" in low_prompt:
+            return "female"
+        if "cliente" in low_prompt or "hombre" in low_prompt:
+            return "male"
+    if label == "上司":
+        if "supervisora" in low_prompt or "jefa" in low_prompt:
+            return "female"
+        if "supervisor" in low_prompt or "jefe" in low_prompt:
+            return "male"
+    if is_single_turn:
+        if "clienta" in low_prompt or "mujer" in low_prompt or "supervisora" in low_prompt:
+            return "female"
+        if "cliente" in low_prompt or "hombre" in low_prompt or "supervisor" in low_prompt:
+            return "male"
+    return None
+
+
+def load_jlpt_listening_items(
+    jlpt_dir: Path = JLPT_EXAMS_DIR, levels: set[str] | None = None
 ) -> list[dict[str, Any]]:
-    """Extrae turnos reales desde docs/material/dialogos.json y src/content/texts/*.json."""
+    """Extrae preguntas de escucha de src/jlpt/exams/*-sample.json preservando turnos."""
+    items: list[dict[str, Any]] = []
+    if not jlpt_dir.exists():
+        return items
+
+    for exam_path in sorted(jlpt_dir.glob("*-sample.json")):
+        data = json.loads(exam_path.read_text(encoding="utf-8"))
+        level = str(data.get("level") or "").strip().upper()
+        if levels and level not in levels:
+            continue
+        rel_path = str(exam_path.relative_to(ROOT))
+        for section in data.get("sections", []):
+            if section.get("id") != "listening":
+                continue
+            for q in section.get("questions", []):
+                qid = str(q.get("id") or "").strip()
+                transcript = str(q.get("transcriptJp") or "").strip()
+                if not qid or not transcript:
+                    continue
+                prompt_es = str(q.get("promptEs") or "")
+                raw_lines = [ln.strip() for ln in transcript.splitlines() if ln.strip()]
+                parsed_turns: list[dict[str, Any]] = []
+                for idx, line in enumerate(raw_lines, start=1):
+                    m = SPEAKER_LINE_RE.match(line)
+                    if m:
+                        spk = m.group(1).strip()
+                        txt = m.group(2).strip()
+                    else:
+                        spk = "N" if len(raw_lines) == 1 else ("A" if idx % 2 == 1 else "B")
+                        txt = line
+                    parsed_turns.append(
+                        {
+                            "turnIndex": idx,
+                            "speakerLabel": spk,
+                            "text": txt,
+                            "genderHint": _infer_jlpt_speaker_gender(spk, prompt_es, len(raw_lines) == 1),
+                        }
+                    )
+                if not parsed_turns:
+                    continue
+                items.append(
+                    {
+                        "id": f"jlpt-{qid}",
+                        "questionId": qid,
+                        "level": level,
+                        "sourceType": "jlpt-listening",
+                        "sourceFile": rel_path,
+                        "parentId": qid,
+                        "turnIndex": 1,
+                        "speakerLabel": parsed_turns[0]["speakerLabel"],
+                        "text": transcript,
+                        "cleanText": " / ".join(t["text"] for t in parsed_turns),
+                        "dialogueTurns": parsed_turns,
+                    }
+                )
+    return items
+
+
+def load_dialogue_items(
+    dialogos_path: Path = DIALOGOS_PATH,
+    texts_dir: Path = TEXTS_DIR,
+    jlpt_dir: Path = JLPT_EXAMS_DIR,
+    sources: set[str] | None = None,
+    jlpt_levels: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Extrae turnos reales desde dialogos.json, src/content/texts/*.json y src/jlpt/exams/*-sample.json."""
+    active = sources or {"dialogos", "texts", "jlpt"}
     items: list[dict[str, Any]] = []
 
-    if dialogos_path.exists():
+    if "dialogos" in active and dialogos_path.exists():
         dj = json.loads(dialogos_path.read_text(encoding="utf-8"))
         for micro in dj.get("microinteracciones", []):
             parent_id = str(micro.get("id") or "").strip()
@@ -284,7 +398,7 @@ def load_dialogue_items(
                     }
                 )
 
-    if texts_dir.exists():
+    if "texts" in active and texts_dir.exists():
         for txt_path in sorted(texts_dir.glob("*.json")):
             data = json.loads(txt_path.read_text(encoding="utf-8"))
             rel_path = str(txt_path.relative_to(ROOT))
@@ -310,6 +424,9 @@ def load_dialogue_items(
                         }
                     )
 
+    if "jlpt" in active:
+        items.extend(load_jlpt_listening_items(jlpt_dir=jlpt_dir, levels=jlpt_levels))
+
     return items
 
 
@@ -328,42 +445,91 @@ def assign_voices_to_items(
 
     per_parent_map: dict[tuple[str, str], dict[str, Any]] = {}
     per_parent_cursor: dict[str, int] = {}
+    single_turn_cursor = 0
     planned: list[dict[str, Any]] = []
+
+    def _pick_voice(
+        parent: str,
+        label: str,
+        explicit_gender: str | None = None,
+        prefer_alternate_global: bool = False,
+    ) -> dict[str, Any] | None:
+        nonlocal single_turn_cursor
+        if not pool:
+            return None
+        key = (parent, label)
+        if key in per_parent_map:
+            return per_parent_map[key]
+
+        low_label = label.lower()
+        cursor = single_turn_cursor if prefer_alternate_global else per_parent_cursor.get(parent, 0)
+        if prefer_alternate_global:
+            single_turn_cursor += 1
+        else:
+            per_parent_cursor[parent] = cursor + 1
+        used_in_parent = {
+            v["speakerId"] for (p, _), v in per_parent_map.items() if p == parent
+        }
+
+        if explicit_gender == "female" or any(hint in low_label for hint in FEMALE_LABEL_HINTS):
+            candidates = female_pool + pool
+        elif explicit_gender == "male" or any(hint in low_label for hint in MALE_LABEL_HINTS):
+            candidates = male_pool + pool
+        else:
+            candidates = (
+                (female_pool if cursor % 2 == 0 else male_pool)
+                + (male_pool if cursor % 2 == 0 else female_pool)
+                + pool
+            )
+
+        picked = next(
+            (c for c in candidates if c["speakerId"] not in used_in_parent),
+            candidates[cursor % len(candidates)],
+        )
+        per_parent_map[key] = picked
+        return picked
 
     for item in items:
         parent = item["parentId"]
-        label = item["speakerLabel"]
-        key = (parent, label)
-
-        assigned: dict[str, Any] | None = None
-        if pool:
-            if key not in per_parent_map:
-                low_label = label.lower()
-                cursor = per_parent_cursor.get(parent, 0)
-                per_parent_cursor[parent] = cursor + 1
-                used_in_parent = {
-                    v["speakerId"] for (p, _), v in per_parent_map.items() if p == parent
-                }
-
-                if any(hint in low_label for hint in FEMALE_LABEL_HINTS):
-                    candidates = female_pool + pool
-                elif any(hint in low_label for hint in MALE_LABEL_HINTS):
-                    candidates = male_pool + pool
-                else:
-                    # Alternancia femenina/masculina cuando la etiqueta es neutra (A/B).
-                    candidates = (
-                        (female_pool if cursor % 2 == 0 else male_pool)
-                        + (male_pool if cursor % 2 == 0 else female_pool)
-                        + pool
-                    )
-
-                picked = next(
-                    (c for c in candidates if c["speakerId"] not in used_in_parent),
-                    candidates[cursor % len(candidates)],
+        dialogue_turns = item.get("dialogueTurns")
+        if dialogue_turns:
+            is_single = len(dialogue_turns) == 1
+            assigned_turns: list[dict[str, Any]] = []
+            for dt in dialogue_turns:
+                picked = _pick_voice(
+                    parent,
+                    dt["speakerLabel"],
+                    explicit_gender=dt.get("genderHint"),
+                    prefer_alternate_global=is_single,
                 )
-                per_parent_map[key] = picked
-            assigned = per_parent_map[key]
+                assigned_turns.append(
+                    {
+                        "turnIndex": dt["turnIndex"],
+                        "speakerLabel": dt["speakerLabel"],
+                        "text": dt["text"],
+                        "speakerId": picked["speakerId"] if picked else None,
+                        "speakerName": picked["speakerName"] if picked else None,
+                    }
+                )
+            unique_names: list[str] = []
+            for t in assigned_turns:
+                if t["speakerName"] and t["speakerName"] not in unique_names:
+                    unique_names.append(t["speakerName"])
+            first = assigned_turns[0]
+            planned.append(
+                {
+                    **item,
+                    "dialogueTurns": assigned_turns,
+                    "speakerId": first["speakerId"],
+                    "speakerName": " / ".join(unique_names) if unique_names else None,
+                    "speedScale": speed_scale,
+                    "origin": "sintesis-local",
+                    "reviewStatus": "sin revisar",
+                }
+            )
+            continue
 
+        assigned = _pick_voice(parent, item["speakerLabel"])
         planned.append(
             {
                 **item,
@@ -404,6 +570,112 @@ def synthesize_turn(
         return resp.read()
 
 
+def concat_wav_bytes(wav_chunks: list[bytes], gap_ms: int = DEFAULT_TURN_GAP_MS) -> bytes:
+    """Concatena uno o más WAV mono PCM16 con silencio configurable entre turnos."""
+    if len(wav_chunks) == 1:
+        return wav_chunks[0]
+    frames_out = bytearray()
+    sample_rate = 24000
+    sampwidth = 2
+    nchannels = 1
+    for idx, chunk in enumerate(wav_chunks):
+        with wave.open(io.BytesIO(chunk), "rb") as wf:
+            if idx == 0:
+                sample_rate = wf.getframerate()
+                sampwidth = wf.getsampwidth()
+                nchannels = wf.getnchannels()
+            elif (wf.getframerate(), wf.getsampwidth(), wf.getnchannels()) != (
+                sample_rate,
+                sampwidth,
+                nchannels,
+            ):
+                raise ValueError("Incompatibilidad de formato WAV entre turnos del mismo diálogo.")
+            frames_out.extend(wf.readframes(wf.getnframes()))
+        if idx < len(wav_chunks) - 1 and gap_ms > 0:
+            gap_frames = int(round(sample_rate * gap_ms / 1000.0))
+            frames_out.extend(b"\x00" * (gap_frames * nchannels * sampwidth))
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(nchannels)
+        wf.setsampwidth(sampwidth)
+        wf.setframerate(sample_rate)
+        wf.writeframes(bytes(frames_out))
+    return buf.getvalue()
+
+
+def postprocess_wav_pcm16(raw_bytes: bytes) -> bytes:
+    """Masteriza a 48 kHz mono PCM16, EQ cálido, fade 6ms/20ms y pico -3.0 dBFS con cabecera canónica."""
+    with tempfile.TemporaryDirectory(prefix="shirube-mv-") as tmp:
+        tmp_in = Path(tmp) / "in.wav"
+        tmp_out = Path(tmp) / "out.wav"
+        tmp_in.write_bytes(raw_bytes)
+        af = (
+            "highpass=f=75,"
+            "equalizer=f=280:t=q:w=1.2:g=1.2,"
+            "equalizer=f=6800:t=q:w=1.8:g=-1.5,"
+            f"aresample={TARGET_SAMPLE_RATE}:resampler=soxr"
+        )
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-y",
+                "-loglevel",
+                "error",
+                "-i",
+                str(tmp_in),
+                "-af",
+                af,
+                "-ar",
+                str(TARGET_SAMPLE_RATE),
+                "-ac",
+                "1",
+                "-c:a",
+                "pcm_s16le",
+                str(tmp_out),
+            ],
+            check=True,
+        )
+        with wave.open(str(tmp_out), "rb") as wf:
+            sr = wf.getframerate()
+            raw_pcm = wf.readframes(wf.getnframes())
+
+    samples = array.array("h")
+    samples.frombytes(raw_pcm)
+    if sys.byteorder != "little":
+        samples.byteswap()
+    n = len(samples)
+    if n == 0:
+        return raw_bytes
+
+    peak = max(abs(s) for s in samples)
+    gain = (TARGET_PEAK_LINEAR * 32767.0 / peak) if peak > 0 else 1.0
+    fi = min(int(sr * 0.006), max(1, n // 8))
+    fo = min(int(sr * 0.020), max(1, n // 4))
+
+    out_samples = array.array("h", [0] * n)
+    for i, s in enumerate(samples):
+        val = s * gain
+        if i < fi and fi > 1:
+            val *= i / (fi - 1)
+        elif i >= n - fo and fo > 1:
+            val *= (n - 1 - i) / (fo - 1)
+        if val > 29200:
+            val = 29200
+        elif val < -29200:
+            val = -29200
+        out_samples[i] = int(round(val))
+
+    if sys.byteorder != "little":
+        out_samples.byteswap()
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(out_samples.tobytes())
+    return buf.getvalue()
+
+
 def measure_wav_duration_ms(wav_bytes: bytes) -> int:
     with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
         frames = wf.getnframes()
@@ -431,6 +703,27 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         type=Path,
         default=DEFAULT_OUT_DIR,
         help="Directorio de salida para WAVs y manifest en modo --execute.",
+    )
+    parser.add_argument(
+        "--sources",
+        default="all",
+        help="Fuentes separadas por coma: all, dialogos, texts, jlpt (default: all).",
+    )
+    parser.add_argument(
+        "--jlpt-levels",
+        default="",
+        help="Niveles JLPT separados por coma, ej. N5,N4,N3 (vacío = todos los *-sample.json).",
+    )
+    parser.add_argument(
+        "--merge-manifest",
+        type=Path,
+        default=None,
+        help="Fusiona las entradas sintetizadas en un src/audio/manifest.json existente sin borrar entradas previas.",
+    )
+    parser.add_argument(
+        "--no-postprocess",
+        action="store_true",
+        help="Omite el masterizado ffmpeg a 48 kHz / -3 dBFS.",
     )
     parser.add_argument(
         "--filter",
@@ -474,8 +767,21 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
+    raw_sources = {s.strip().lower() for s in args.sources.split(",") if s.strip()}
+    if not raw_sources or "all" in raw_sources:
+        selected_sources = {"dialogos", "texts", "jlpt"}
+    else:
+        valid_sources = {"dialogos", "texts", "jlpt"}
+        invalid = raw_sources - valid_sources
+        if invalid:
+            print(f"Error: fuentes inválidas {sorted(invalid)}. Usa: all, dialogos, texts, jlpt.", file=sys.stderr)
+            return 2
+        selected_sources = raw_sources
+
+    jlpt_levels = {lv.strip().upper() for lv in args.jlpt_levels.split(",") if lv.strip()} or None
+
     canonical = load_canonical_voice()
-    items = load_dialogue_items()
+    items = load_dialogue_items(sources=selected_sources, jlpt_levels=jlpt_levels)
     if args.item_filter:
         needle = args.item_filter.strip()
         items = [
@@ -501,47 +807,135 @@ def main(argv: list[str] | None = None) -> int:
         if not planned:
             print("Error: no hay turnos que coincidan con el filtro indicado.", file=sys.stderr)
             return 1
-        if any(entry["speakerId"] is None or entry["speakerName"] is None for entry in planned):
+        if any(
+            entry["speakerId"] is None
+            or entry["speakerName"] is None
+            or any(
+                t["speakerId"] is None or t["speakerName"] is None
+                for t in entry.get("dialogueTurns", [])
+            )
+            for entry in planned
+        ):
             print(
                 "Error: faltan voces descubiertas para asignar todos los turnos. Abortando.",
                 file=sys.stderr,
             )
             return 1
 
+        merge_path: Path | None = args.merge_manifest
+        existing_manifest: dict[str, Any] | None = None
+        existing_entries: dict[str, Any] = {}
+        if merge_path is not None:
+            existing_manifest = json.loads(merge_path.read_text(encoding="utf-8"))
+            existing_entries = dict(existing_manifest.get("entries") or {})
+            for entry in planned:
+                prev = existing_entries.get(entry["id"])
+                if prev is not None and not prev.get("speakerId"):
+                    print(
+                        f"Error: negativa de sobrescritura sobre entrada existente no multi-voz '{entry['id']}'.",
+                        file=sys.stderr,
+                    )
+                    return 1
+
         out_dir: Path = args.out_dir
         out_dir.mkdir(parents=True, exist_ok=True)
         generated_entries: list[dict[str, Any]] = []
         for entry in planned:
-            wav_bytes = synthesize_turn(
-                args.voicevox_url,
-                entry["text"],
-                int(entry["speakerId"]),
-                float(entry["speedScale"]),
-            )
+            if entry.get("dialogueTurns"):
+                chunks: list[bytes] = []
+                for turn in entry["dialogueTurns"]:
+                    chunks.append(
+                        synthesize_turn(
+                            args.voicevox_url,
+                            turn["text"],
+                            int(turn["speakerId"]),
+                            float(entry["speedScale"]),
+                        )
+                    )
+                raw_wav = concat_wav_bytes(chunks)
+            else:
+                raw_wav = synthesize_turn(
+                    args.voicevox_url,
+                    entry["text"],
+                    int(entry["speakerId"]),
+                    float(entry["speedScale"]),
+                )
+
+            wav_bytes = raw_wav if args.no_postprocess else postprocess_wav_pcm16(raw_wav)
             wav_path = out_dir / f"{entry['id']}.wav"
             wav_path.write_bytes(wav_bytes)
             digest = hashlib.sha256(wav_bytes).hexdigest()
             duration_ms = measure_wav_duration_ms(wav_bytes)
-            generated_entries.append(
-                {
-                    "id": entry["id"],
-                    "sourceType": entry["sourceType"],
-                    "sourceFile": entry["sourceFile"],
-                    "parentId": entry["parentId"],
-                    "turnIndex": entry["turnIndex"],
-                    "speakerLabel": entry["speakerLabel"],
-                    "text": entry["text"],
-                    "file": str(wav_path),
-                    "sha256": digest,
-                    "durationMs": duration_ms,
-                    "speakerId": entry["speakerId"],
-                    "speakerName": entry["speakerName"],
-                    "speedScale": entry["speedScale"],
-                    "origin": "sintesis-local",
-                    "reviewStatus": "sin revisar",
-                    "license": f"VOICEVOX:{entry['speakerName']} · local offline",
-                }
+            rel_file = (
+                str(wav_path.resolve().relative_to(ROOT))
+                if wav_path.resolve().is_relative_to(ROOT)
+                else str(wav_path)
             )
+            clean_jp = entry.get("cleanText") or entry["text"]
+            gen_entry: dict[str, Any] = {
+                "id": entry["id"],
+                "file": rel_file,
+                "jp": clean_jp,
+                "reading": clean_jp,
+                "romaji": "",
+                "sourceType": entry["sourceType"],
+                "sourceFile": entry["sourceFile"],
+                "parentId": entry["parentId"],
+                "turnIndex": entry["turnIndex"],
+                "speakerLabel": entry["speakerLabel"],
+                "sha256": digest,
+                "durationMs": duration_ms,
+                "speakerId": entry["speakerId"],
+                "speakerName": entry["speakerName"],
+                "speedScale": entry["speedScale"],
+                "origin": "sintesis-local",
+                "reviewStatus": "sin revisar",
+                "license": f"VOICEVOX:{entry['speakerName']} · local offline",
+                "generatorNote": (
+                    f"VOICEVOX multi-voz ({entry['speakerName']}) · speed={entry['speedScale']}x"
+                    + (" · raw" if args.no_postprocess else " · 48kHz PCM -3 dBFS")
+                ),
+            }
+            if entry.get("dialogueTurns"):
+                gen_entry["dialogueTurns"] = entry["dialogueTurns"]
+            if entry.get("questionId"):
+                gen_entry["questionId"] = entry["questionId"]
+            generated_entries.append(gen_entry)
+
+        if existing_manifest is not None and merge_path is not None:
+            for gen_entry in generated_entries:
+                existing_entries[gen_entry["id"]] = gen_entry
+            wav_count = sum(
+                1
+                for v in existing_entries.values()
+                if isinstance(v, dict) and str(v.get("file", "")).lower().endswith(".wav")
+            )
+            existing_manifest["generatedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            existing_manifest["entries"] = existing_entries
+            existing_manifest["entriesCount"] = len(existing_entries)
+            existing_manifest["filesGeneratedCount"] = wav_count
+            existing_manifest["newlyWrittenInLastRun"] = len(generated_entries)
+            merge_path.write_text(
+                json.dumps(existing_manifest, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            manifest_report = {
+                "schema": "shirube.multivoice-audio.merge.v1",
+                "manifest": str(merge_path),
+                "addedOrUpdated": len(generated_entries),
+                "entriesCount": len(existing_entries),
+                "wavFilesCount": wav_count,
+                "selectedCast": cast,
+                "entries": generated_entries,
+            }
+            if args.json:
+                print(json.dumps(manifest_report, ensure_ascii=False, indent=2))
+            else:
+                print(
+                    f"OK: {len(generated_entries)} entradas sintetizadas en {out_dir} y fusionadas en {merge_path} "
+                    f"(total entries={len(existing_entries)}, wavs={wav_count}, origin=sintesis-local, reviewStatus=sin revisar)."
+                )
+            return 0
 
         manifest = {
             "schema": "shirube.multivoice-audio.v1",
@@ -588,6 +982,7 @@ def main(argv: list[str] | None = None) -> int:
             "microinteraccion": sum(1 for x in planned if x["sourceType"] == "microinteraccion"),
             "dialogo": sum(1 for x in planned if x["sourceType"] == "dialogo"),
             "listeningPassage": sum(1 for x in planned if x["sourceType"] == "listening-passage"),
+            "jlptListening": sum(1 for x in planned if x["sourceType"] == "jlpt-listening"),
             "assignedTurns": sum(1 for x in planned if x["speakerId"] is not None),
             "unassignedTurns": sum(1 for x in planned if x["speakerId"] is None),
         },
@@ -613,7 +1008,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"Turnos planificados: {s['totalTurns']} "
             f"(micro={s['microinteraccion']}, dialogos={s['dialogo']}, "
-            f"listening={s['listeningPassage']}, asignados={s['assignedTurns']}, "
+            f"listening={s['listeningPassage']}, jlpt={s['jlptListening']}, asignados={s['assignedTurns']}, "
             f"sin_asignar={s['unassignedTurns']})."
         )
         print(
