@@ -9,7 +9,7 @@ import {
 
 export type StudyPieceType = 'kana' | 'palabra' | 'kanji' | 'frase';
 export type ExerciseType = 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
-export type LoggedExerciseType = ExerciseType | 'legacy-copy';
+export type LoggedExerciseType = ExerciseType | 'HW' | 'legacy-copy';
 export type CueKind = 'meaning' | 'audio' | 'kanji' | 'kana' | 'cloze' | 'jp_meaning';
 export type ExpectedScript = 'kana' | 'romaji' | 'spanish';
 export type ScriptBadgeTone = 'brand' | 'info' | 'neutral';

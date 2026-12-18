@@ -1,4 +1,4 @@
-import { createEmptyCard, Rating, State, type Card as FsrsCard } from 'ts-fsrs';
+import { createEmptyCard, Rating, type Card as FsrsCard } from 'ts-fsrs';
 import { createShirubeScheduler, MEMORY_POLICY } from './fsrs-scheduler';
 import reviewPolicy from './review-policy.json';
 import {
@@ -157,47 +157,111 @@ function buildReviewTask(item: Item, objective: Objective): Task {
   };
 }
 
-function replayAttemptsWithFsrs(
-  itemAttempts: Attempt[],
-  referenceNow: Date,
-  recoveryMode: boolean
-): {
-  card: FsrsCard;
-  lastReviewedAt: string | null;
-} {
+function attemptFsrsModality(att: Attempt): string {
+  if (att.exerciseType === 'P1') return 'production';
+  if (att.exerciseType === 'P2') return 'listening';
+  if (att.exerciseType === 'P3') return 'kanji-reading';
+  if (att.exerciseType === 'P4') return 'kana-reading';
+  if (att.exerciseType === 'P5') return 'grammar-cloze';
+  if (att.exerciseType === 'P6') return 'reading-meaning';
+  if (att.exerciseType === 'HW') return 'handwriting';
+  if (att.modality === 'handwriting') return 'handwriting';
+  if (att.modality === 'listening') return 'listening';
+  if (att.modality === 'reading') return 'reading-meaning';
+  if (att.modality === 'speaking') return 'speaking';
+  return 'production';
+}
+
+function objectiveModalityToCardKeys(itemId: string, modality: Modality): string[] {
+  if (modality === 'listening') return [`${itemId}::listening`];
+  if (modality === 'handwriting') return [`${itemId}::handwriting`];
+  if (modality === 'speaking') return [`${itemId}::speaking`];
+  if (modality === 'production' || modality === 'keyboard') {
+    return [`${itemId}::production`, `${itemId}::grammar-cloze`];
+  }
+  return [`${itemId}::reading-meaning`, `${itemId}::kanji-reading`, `${itemId}::kana-reading`];
+}
+
+function attemptMatchesObjectiveModality(att: Attempt, objectiveModality: Modality): boolean {
+  const fsrsMod = attemptFsrsModality(att);
+  if (objectiveModality === 'listening') return fsrsMod === 'listening';
+  if (objectiveModality === 'handwriting') return fsrsMod === 'handwriting';
+  if (objectiveModality === 'speaking') return fsrsMod === 'speaking';
+  if (objectiveModality === 'production' || objectiveModality === 'keyboard') {
+    return fsrsMod === 'production' || fsrsMod === 'grammar-cloze';
+  }
+  return (
+    fsrsMod === 'reading-meaning' ||
+    fsrsMod === 'kanji-reading' ||
+    fsrsMod === 'kana-reading'
+  );
+}
+
+/**
+ * Proyecta tarjetas FSRS aisladas por (itemId, modality) a partir de `session.attempts`
+ * usando la misma política que `replayStudyEventsToState`:
+ * - `!correct` o `usedReveal` (`assisted && !correction`) SIEMPRE actualizan la tarjeta con `Rating.Again`.
+ * - Reintentos limpios reencolados (`correct && correction`) no avanzan estabilidad positiva.
+ */
+export function projectCardsByModalityFromSession(
+  session: Session,
+  recoveryMode: boolean = readActiveRecoveryMode()
+): Record<string, PrecomputedFsrsCard> {
   const scheduler = getReviewScheduler(recoveryMode);
-  const sorted = [...itemAttempts].sort(
+  const sorted = [...session.attempts].sort(
     (a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()
   );
-  const firstAt = sorted[0] ? new Date(sorted[0].at) : referenceNow;
-  let card: FsrsCard = createEmptyCard(firstAt);
+  const raw = new Map<
+    string,
+    { itemId: string; card: FsrsCard; lastRating: string; lastAt: string }
+  >();
 
   for (const att of sorted) {
     const attemptDate = new Date(att.at);
-    // Los aciertos asistidos o tras corrección no avanzan estabilidad ni simulan dominio independiente
-    if (att.correct && (att.assisted || att.correction)) {
-      continue;
+    const mod = attemptFsrsModality(att);
+    const key = `${att.itemId}::${mod}`;
+    const existing = raw.get(key);
+    const baseCard = existing ? existing.card : createEmptyCard(attemptDate);
+
+    const isRequeuedCleanRetry = att.correct && att.correction;
+    const isRevealOrFailure = !att.correct || (att.assisted && !att.correction);
+
+    if (isRevealOrFailure || !isRequeuedCleanRetry || !existing) {
+      let rating = Rating.Again;
+      let lastRating = 'Again';
+      if (!isRevealOrFailure && !isRequeuedCleanRetry && independent(att)) {
+        if (att.rating === 'Easy') {
+          rating = Rating.Easy;
+          lastRating = 'Easy';
+        } else {
+          rating = Rating.Good;
+          lastRating = 'Good';
+        }
+      }
+      const outcome = scheduler.next(baseCard, attemptDate, rating);
+      raw.set(key, {
+        itemId: att.itemId,
+        card: outcome.card,
+        lastRating,
+        lastAt: att.at
+      });
     }
-    let rating = Rating.Again;
-    if (att.rating === 'Easy' && independent(att)) {
-      rating = Rating.Easy;
-    } else if (att.rating === 'Good' && independent(att)) {
-      rating = Rating.Good;
-    } else if (att.rating === 'Again' || !att.correct) {
-      rating = Rating.Again;
-    } else if (independent(att)) {
-      rating = Rating.Good;
-    } else {
-      continue;
-    }
-    const scheduled = scheduler.repeat(card, attemptDate);
-    card = scheduled[rating].card;
   }
 
-  return {
-    card,
-    lastReviewedAt: sorted.length > 0 ? sorted[sorted.length - 1].at : null
-  };
+  const out: Record<string, PrecomputedFsrsCard> = {};
+  for (const [key, entry] of raw.entries()) {
+    out[key] = {
+      itemId: entry.itemId,
+      stabilityDays: Number(entry.card.stability.toFixed(4)),
+      difficulty: Number(entry.card.difficulty.toFixed(4)),
+      reps: entry.card.reps,
+      lapses: entry.card.lapses,
+      lastRating: entry.lastRating,
+      lastReviewIso: entry.lastAt,
+      dueIso: entry.card.due.toISOString()
+    };
+  }
+  return out;
 }
 
 interface TimedCacheEntry<T> {
@@ -221,14 +285,6 @@ export interface PrecomputedFsrsCard {
   lastRating: string;
   lastReviewIso: string;
   dueIso: string;
-}
-
-function objectiveModalityToCardKeys(itemId: string, modality: Modality): string[] {
-  if (modality === 'listening') return [`${itemId}::listening`];
-  if (modality === 'production' || modality === 'keyboard' || modality === 'handwriting') {
-    return [`${itemId}::production`, `${itemId}::grammar-cloze`];
-  }
-  return [`${itemId}::reading-meaning`, `${itemId}::kanji-reading`, `${itemId}::kana-reading`];
 }
 
 function selectPrecomputedCard(
@@ -299,8 +355,11 @@ export function buildReviewQueueFromCards(
 
       const dueTime = Date.parse(pre.dueIso);
       const hoursUntilDue = (dueTime - nowTime) / (1000 * 60 * 60);
-      const independentCount = itemAttempts.filter(independent).length;
-      const assistedCount = itemAttempts.filter(
+      const modalityAttempts = itemAttempts.filter((a) =>
+        attemptMatchesObjectiveModality(a, objective.modality)
+      );
+      const independentCount = modalityAttempts.filter(independent).length;
+      const assistedCount = modalityAttempts.filter(
         (a) => a.correct && (a.assisted || a.correction)
       ).length;
 
@@ -380,130 +439,9 @@ export function buildReviewQueue(
     const cached = reviewQueueCache.get(session);
     if (cached && cached.bucketKey === bucketKey) return cached.value;
   }
-  const allStates: ItemReviewState[] = [];
-  const seenItemIds = new Set<string>();
 
-  // Pre-index attempts by itemId for O(1) lookup instead of O(N*M) filtering
-  const attemptsByItem = new Map<string, Attempt[]>();
-  for (const att of session.attempts) {
-    const list = attemptsByItem.get(att.itemId);
-    if (list) {
-      list.push(att);
-    } else {
-      attemptsByItem.set(att.itemId, [att]);
-    }
-  }
-
-  for (const objective of objectives) {
-    for (const itemId of objective.itemIds) {
-      const dedupeKey = `${itemId}::${objective.modality}`;
-      if (seenItemIds.has(dedupeKey)) continue;
-      seenItemIds.add(dedupeKey);
-
-      const item = itemFor(itemId);
-      if (!item) continue;
-
-      const itemAttempts = attemptsByItem.get(itemId) ?? [];
-
-      if (itemAttempts.length === 0) {
-        allStates.push({
-          item,
-          objectiveId: objective.id,
-          modality: objective.modality,
-          status: 'unscheduled',
-          dueAt: null,
-          lastReviewedAt: null,
-          stabilityDays: 0,
-          difficulty: 0,
-          reps: 0,
-          lapses: 0,
-          independentCount: 0,
-          assistedCount: 0,
-          recommendedTask: buildReviewTask(item, objective)
-        });
-        continue;
-      }
-
-      const { card, lastReviewedAt } = replayAttemptsWithFsrs(
-        itemAttempts,
-        effectiveNow,
-        recoveryMode
-      );
-      const independentCount = itemAttempts.filter(independent).length;
-      const assistedCount = itemAttempts.filter((a) => a.correct && (a.assisted || a.correction)).length;
-      const lastAttempt = itemAttempts[itemAttempts.length - 1];
-
-      const dueTime = card.due.getTime();
-      const nowTime = effectiveNow.getTime();
-      const hoursUntilDue = (dueTime - nowTime) / (1000 * 60 * 60);
-
-      let status: ReviewStatus = 'stable';
-      if (!lastAttempt.correct || independentCount === 0 || dueTime <= nowTime) {
-        status = 'overdue';
-      } else if (hoursUntilDue <= reviewPolicy.urgentWindowHours || card.state === State.Learning || card.state === State.Relearning) {
-        status = 'due_soon';
-      }
-
-      allStates.push({
-        item,
-        objectiveId: objective.id,
-        modality: objective.modality,
-        status,
-        dueAt: card.due.toISOString(),
-        lastReviewedAt,
-        stabilityDays: Number(card.stability.toFixed(1)),
-        difficulty: Number(card.difficulty.toFixed(1)),
-        reps: card.reps,
-        lapses: card.lapses,
-        independentCount,
-        assistedCount,
-        recommendedTask: buildReviewTask(item, objective)
-      });
-    }
-  }
-
-  const dailyQuota = resolveDailyReviewQuota(reviewLoad);
-  const dueNow = allStates
-    .filter((s) => s.status === 'overdue')
-    .sort((a, b) => (a.dueAt ?? '').localeCompare(b.dueAt ?? ''))
-    .slice(0, dailyQuota);
-
-  const dueSoon = allStates
-    .filter((s) => s.status === 'due_soon')
-    .sort((a, b) => (a.dueAt ?? '').localeCompare(b.dueAt ?? ''));
-
-  const stable = allStates.filter((s) => s.status === 'stable');
-
-  const groups: ObjectiveReviewGroup[] = objectives.map((objective) => {
-    const groupItems = allStates.filter((s) => s.objectiveId === objective.id && s.status !== 'unscheduled');
-    const dueCount = groupItems.filter((s) => s.status === 'overdue' || s.status === 'due_soon').length;
-    const stableCount = groupItems.filter((s) => s.status === 'stable').length;
-
-    let status: ReviewStatus = 'unscheduled';
-    if (groupItems.some((s) => s.status === 'overdue')) {
-      status = 'overdue';
-    } else if (groupItems.some((s) => s.status === 'due_soon')) {
-      status = 'due_soon';
-    } else if (stableCount > 0) {
-      status = 'stable';
-    }
-
-    return {
-      objective,
-      status,
-      dueCount,
-      stableCount,
-      items: groupItems
-    };
-  });
-
-  const result: ReviewQueueSummary = {
-    dueNow,
-    dueSoon,
-    stable,
-    groups,
-    nextRecommendedReview: dueNow[0] ?? dueSoon[0]
-  };
+  const precomputed = projectCardsByModalityFromSession(session, recoveryMode);
+  const result = buildReviewQueueFromCards(session, precomputed, effectiveNow, { reviewLoad });
 
   if (useCache) {
     reviewQueueCache.set(session, { bucketKey, value: result });
@@ -511,7 +449,12 @@ export function buildReviewQueue(
   return result;
 }
 
-export function reviewSummaryForItem(session: Session, itemId: string): ItemReviewState | undefined {
+export function reviewSummaryForItem(
+  session: Session,
+  itemId: string,
+  precomputedCards?: Record<string, PrecomputedFsrsCard>,
+  modality?: Modality
+): ItemReviewState | undefined {
   if (session.attempts.length === 0) return undefined;
 
   const now = new Date();
@@ -519,15 +462,29 @@ export function reviewSummaryForItem(session: Session, itemId: string): ItemRevi
   const reviewLoad = getReviewLoadPreference();
   const bucketKey = makeReviewCacheBucket(now, recoveryMode, reviewLoad);
 
-  const cached = itemReviewCache.get(session);
+  const cached = !precomputedCards && !modality ? itemReviewCache.get(session) : undefined;
   let perSessionMap = cached && cached.bucketKey === bucketKey ? cached.value : undefined;
+
   if (!perSessionMap) {
+    const cards = precomputedCards ?? projectCardsByModalityFromSession(session, recoveryMode);
+    const queue = buildReviewQueueFromCards(session, cards, now, { reviewLoad });
+    const allEntries = [...queue.dueNow, ...queue.dueSoon, ...queue.stable];
+
+    if (modality) {
+      return allEntries.find((e) => e.item.id === itemId && e.modality === modality);
+    }
+
     perSessionMap = new Map<string, ItemReviewState | null>();
-    const queue = buildReviewQueue(session, undefined, { recoveryMode, reviewLoad });
-    for (const entry of queue.dueNow) perSessionMap.set(entry.item.id, entry);
-    for (const entry of queue.dueSoon) perSessionMap.set(entry.item.id, entry);
-    for (const entry of queue.stable) perSessionMap.set(entry.item.id, entry);
-    itemReviewCache.set(session, { bucketKey, value: perSessionMap });
+    for (const entry of allEntries) {
+      const prev = perSessionMap.get(entry.item.id);
+      // Criterio conservador entre modalidades practicadas: estabilidad mínima (nunca última que sobrescribe ni máxima)
+      if (!prev || entry.stabilityDays < prev.stabilityDays) {
+        perSessionMap.set(entry.item.id, entry);
+      }
+    }
+    if (!precomputedCards) {
+      itemReviewCache.set(session, { bucketKey, value: perSessionMap });
+    }
   }
 
   return perSessionMap.get(itemId) ?? undefined;

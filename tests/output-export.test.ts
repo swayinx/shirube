@@ -63,13 +63,13 @@ describe('output-rubrics.json integridad analítica JF/MCER', () => {
     }
   });
 
-  it('incluye al menos 1–2 consignas válidas y sin IDs duplicados por banda', () => {
+  it('incluye al menos 4 consignas válidas y sin IDs duplicados por banda', () => {
     const allIds = outputRubrics.prompts.map((p) => p.id);
     expect(new Set(allIds).size).toBe(allIds.length);
 
     for (const band of OUTPUT_BANDS) {
       const bandPrompts = getPromptsForBand(band as OutputBand);
-      expect(bandPrompts.length).toBeGreaterThanOrEqual(2);
+      expect(bandPrompts.length).toBeGreaterThanOrEqual(4);
       for (const prompt of bandPrompts) {
         expect(['writing', 'speaking']).toContain(prompt.mode);
         expect(prompt.registerEs.trim().length).toBeGreaterThan(0);

@@ -1,4 +1,5 @@
 import selectionPolicy from './selection-policy.json';
+import reviewPolicy from './review-policy.json';
 import {
   lessons,
   objectives,
@@ -7,7 +8,43 @@ import {
   type Lesson,
   type Objective
 } from './catalog';
-import { independent, type Session } from './session';
+import { reviewSummaryForItem } from './reviews';
+import { independent, type Attempt, type Session } from './session';
+
+export const MIN_MASTERY_STABILITY_DAYS =
+  (reviewPolicy as { minMasteryStabilityDays?: number }).minMasteryStabilityDays ?? 7;
+export const MIN_MASTERY_DISTINCT_DAYS =
+  (reviewPolicy as { minMasteryDistinctDays?: number }).minMasteryDistinctDays ?? 2;
+export const MIN_MASTERY_INDEPENDENT_HITS =
+  selectionPolicy.minIndependentAttemptsForMastery ?? 3;
+const MIN_UNLOCK_INDEPENDENT_HITS =
+  (selectionPolicy as { minIndependentAttemptsToUnlock?: number }).minIndependentAttemptsToUnlock ?? 1;
+
+export function countDistinctIndependentDays(attempts: readonly Attempt[]): number {
+  const days = new Set<string>();
+  for (const att of attempts) {
+    if (!independent(att)) continue;
+    if (typeof att.at === 'string' && att.at.length >= 10) {
+      days.add(att.at.slice(0, 10));
+    }
+  }
+  return days.size;
+}
+
+export function isItemMasteredByPolicy(
+  session: Session,
+  itemId: string,
+  requireStability = true
+): boolean {
+  const indepAttempts = session.attempts.filter(
+    (a) => a.itemId === itemId && independent(a)
+  );
+  if (indepAttempts.length < MIN_MASTERY_INDEPENDENT_HITS) return false;
+  if (countDistinctIndependentDays(indepAttempts) < MIN_MASTERY_DISTINCT_DAYS) return false;
+  if (!requireStability) return true;
+  const stabilityDays = reviewSummaryForItem(session, itemId)?.stabilityDays ?? 0;
+  return stabilityDays >= MIN_MASTERY_STABILITY_DAYS;
+}
 
 export type EligibilityStatus = 'mastered' | 'ready' | 'in_progress' | 'locked';
 
@@ -41,6 +78,9 @@ export function evaluateObjectiveEligibility(
   );
   const independentAttempts = attemptsForObjective.filter(independent);
   const distinctItems = new Set(independentAttempts.map((a) => a.itemId));
+  const masteredItemsCount = objective.itemIds.filter((id) =>
+    isItemMasteredByPolicy(session, id, true)
+  ).length;
 
   const missingPrerequisiteIds = objective.prerequisiteObjectiveIds.filter((prereqId) => {
     const prereq = objectives.find((o) => o.id === prereqId);
@@ -48,26 +88,24 @@ export function evaluateObjectiveEligibility(
     const prereqIndependent = session.attempts.filter(
       (a) => (a.objectiveId === prereq.id || prereq.itemIds.includes(a.itemId)) && independent(a)
     );
-    return prereqIndependent.length < selectionPolicy.minIndependentAttemptsForMastery;
+    return prereqIndependent.length < MIN_UNLOCK_INDEPENDENT_HITS;
   });
 
   const requiredItems = Math.max(1, Math.ceil(objective.itemIds.length * 0.6));
-  const isMastered =
-    distinctItems.size >= requiredItems &&
-    independentAttempts.length >= selectionPolicy.minIndependentAttemptsForMastery;
+  const isMastered = masteredItemsCount >= requiredItems;
 
   let status: EligibilityStatus;
   let reason: string;
 
   if (isMastered) {
     status = 'mastered';
-    reason = `Evidencia independiente verificada en ${distinctItems.size}/${objective.itemIds.length} elementos.`;
+    reason = `Dominio espaciado verificado en ${masteredItemsCount}/${objective.itemIds.length} elementos (≥${MIN_MASTERY_INDEPENDENT_HITS} aciertos, ≥${MIN_MASTERY_DISTINCT_DAYS} días y ≥${MIN_MASTERY_STABILITY_DAYS}d FSRS).`;
   } else if (missingPrerequisiteIds.length > 0) {
     status = 'locked';
     reason = `Requiere completar antes ${missingPrerequisiteIds.length} objetivo(s) previo(s).`;
   } else if (attemptsForObjective.length > 0) {
     status = 'in_progress';
-    reason = `En práctica activa (${distinctItems.size}/${objective.itemIds.length} con recuerdo sin pistas).`;
+    reason = `En práctica activa (${masteredItemsCount}/${objective.itemIds.length} dominados · ${distinctItems.size}/${objective.itemIds.length} con recuerdo sin pistas).`;
   } else {
     status = 'ready';
     reason = 'Prerrequisitos cumplidos; listo para aprender y practicar.';
@@ -93,6 +131,9 @@ export function evaluateLessonEligibility(
   const independentItems = new Set(
     lessonAttempts.filter(independent).map((a) => a.itemId)
   );
+  const masteredLessonItemsCount = lesson.itemIds.filter((id) =>
+    isItemMasteredByPolicy(session, id, true)
+  ).length;
   const presentedStepsCount = session.presentations.filter((p) => p.lessonId === lesson.id).length;
 
   const missingPrerequisiteLessonIds = lesson.prerequisiteLessonIds.filter((prereqId) => {
@@ -107,16 +148,17 @@ export function evaluateLessonEligibility(
     return prereqInd.size < Math.ceil(prereq.itemIds.length * 0.6);
   });
 
+  const requiredLessonItems = Math.max(1, Math.ceil(lesson.itemIds.length * 0.8));
   const isCompleted =
     session.completedLessonIds.includes(lesson.id) ||
-    independentItems.size >= Math.max(1, Math.ceil(lesson.itemIds.length * 0.8));
+    masteredLessonItemsCount >= requiredLessonItems;
 
   let status: EligibilityStatus;
   let reason: string;
 
   if (isCompleted) {
     status = 'mastered';
-    reason = `Bloque consolidado (${independentItems.size}/${lesson.itemIds.length} elementos recuperados sin pistas).`;
+    reason = `Bloque consolidado (${masteredLessonItemsCount}/${lesson.itemIds.length} dominados con repaso espaciado).`;
   } else if (missingPrerequisiteLessonIds.length > 0) {
     const names = missingPrerequisiteLessonIds
       .map((id) => lessonFor(id)?.code ?? id)
@@ -125,7 +167,7 @@ export function evaluateLessonEligibility(
     reason = `Completa antes ${names} para asegurar la base necesaria.`;
   } else if (lessonAttempts.length > 0 || presentedStepsCount > 0 || session.currentLessonId === lesson.id) {
     status = 'in_progress';
-    reason = `En curso: ${independentItems.size}/${lesson.itemIds.length} elementos verificados.`;
+    reason = `En curso: ${masteredLessonItemsCount}/${lesson.itemIds.length} dominados (${independentItems.size}/${lesson.itemIds.length} recuperados sin pistas).`;
   } else {
     status = 'ready';
     reason = 'Disponible para iniciar con introducción guiada y práctica escrita.';
@@ -152,6 +194,7 @@ export function itemMasterySummary(session: Session, itemId: string): {
   presented: boolean;
   attempts: number;
   independentHits: number;
+  distinctDays: number;
   assistedHits: number;
   status: 'unseen' | 'introduced' | 'practicing' | 'consolidated';
 } {
@@ -159,10 +202,14 @@ export function itemMasterySummary(session: Session, itemId: string): {
   const presented = session.presentations.some((p) => p.itemId === itemId);
   const itemAttempts = session.attempts.filter((a) => a.itemId === itemId);
   const independentHits = itemAttempts.filter(independent).length;
+  const distinctDays = countDistinctIndependentDays(itemAttempts);
   const assistedHits = itemAttempts.filter((a) => a.correct && (a.assisted || a.correction)).length;
 
   let status: 'unseen' | 'introduced' | 'practicing' | 'consolidated' = 'unseen';
-  if (independentHits >= selectionPolicy.minIndependentAttemptsForMastery) {
+  if (
+    independentHits >= MIN_MASTERY_INDEPENDENT_HITS &&
+    distinctDays >= MIN_MASTERY_DISTINCT_DAYS
+  ) {
     status = 'consolidated';
   } else if (itemAttempts.length > 0) {
     status = 'practicing';
@@ -176,6 +223,7 @@ export function itemMasterySummary(session: Session, itemId: string): {
     presented,
     attempts: itemAttempts.length,
     independentHits,
+    distinctDays,
     assistedHits,
     status
   };

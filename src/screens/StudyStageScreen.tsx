@@ -35,6 +35,7 @@ import {
   requeueCardAfterAgain,
   sanitizeAttemptLatencies,
   type AdaptiveDeckCard,
+  type ReplayedFsrsCardState,
   type StudyAttemptEvent,
   type StudyExposureEvent,
   type StudyPieceType,
@@ -163,6 +164,8 @@ export default function StudyStageScreen({
   lesson,
   weakPoints,
   exposedItemIds,
+  fsrsCardsByItemModality,
+  fireImplicitCredits,
   lastExerciseByItem,
   validLatenciesByExercise,
   validLatenciesByType,
@@ -180,6 +183,8 @@ export default function StudyStageScreen({
   lesson: Lesson;
   weakPoints: WeakPointEntry[];
   exposedItemIds: Record<string, boolean>;
+  fsrsCardsByItemModality?: Record<string, ReplayedFsrsCardState>;
+  fireImplicitCredits?: Record<string, number>;
   lastExerciseByItem: Record<string, ExerciseType>;
   validLatenciesByExercise: Record<string, number[]>;
   validLatenciesByType: Record<StudyPieceType, number[]>;
@@ -249,6 +254,8 @@ export default function StudyStageScreen({
     buildAdaptiveBatchDeck(session, lesson, weakPoints, {
       weakPointsOnly,
       exposedItemIds,
+      fsrsCardsByItemModality,
+      fireImplicitCredits,
       shuffleSeed: Date.now()
     })
   );
@@ -275,6 +282,8 @@ export default function StudyStageScreen({
       buildAdaptiveBatchDeck(session, activeLesson, weakPoints, {
         weakPointsOnly,
         exposedItemIds: localExposedIds,
+        fsrsCardsByItemModality,
+        fireImplicitCredits,
         shuffleSeed: Date.now() + batchSeed * 1000
       })
     );
@@ -815,7 +824,8 @@ export default function StudyStageScreen({
     const confusedItem = confusedId ? itemFor(confusedId) : undefined;
 
     const pieceType = activeExercise.pieceType;
-    const isSecondAttemptInCard = (activeCard.requeuedCount ?? 0) > 0;
+    const isRequeuedInSameBatch = (activeCard.requeuedCount ?? 0) > 0;
+    const isSecondAttemptInCard = isRequeuedInSameBatch && !usedReveal;
     const nextAttemptNum = (localAttemptCounts[item.id] ?? 0) + 1;
 
     // Parte 2: La mediana de latencia para "Easy" se calcula por (pieceType, exerciseType), nunca mezclando tipos de ejercicio
@@ -2059,16 +2069,34 @@ export default function StudyStageScreen({
               targetText={activeCard.item.jp}
               strokeHint={activeCard.item.strokeHint}
               onSelfChecked={(outcome) => {
-                if (outcome === 'ok') {
-                  onRecordExposureEvent({
-                    kind: 'exposure',
-                    itemId: activeCard.item.id,
-                    pieceType: classifyPieceType(activeCard.item),
-                    lessonId: activeCard.lessonId,
-                    phase: 'teaching',
-                    versionPolitica: CURRENT_POLICY_VERSION
-                  });
-                }
+                const isOk = outcome === 'ok';
+                const pieceType = classifyPieceType(activeCard.item);
+                const nextAttemptNum = (localAttemptCounts[activeCard.item.id] ?? 0) + 1;
+                onRecordAttemptEvent({
+                  kind: 'attempt',
+                  itemId: activeCard.item.id,
+                  pieceType,
+                  lessonId: activeCard.lessonId,
+                  phase: activeCard.phase === 'teaching' ? 'practice' : activeCard.phase,
+                  exerciseType: 'HW',
+                  cueKind: pieceType === 'kanji' ? 'kanji' : 'kana',
+                  expectedScript: 'kana',
+                  conversionOn: false,
+                  rawGiven: isOk ? activeCard.item.jp : '',
+                  normalizedGiven: isOk ? activeCard.item.jp : '',
+                  expected: activeCard.item.jp,
+                  correct: isOk,
+                  usedReveal: false,
+                  attemptNumber: nextAttemptNum,
+                  derivedRating: isOk ? 'Good' : 'Again',
+                  confusedWithItemId: null,
+                  versionPolitica: CURRENT_POLICY_VERSION,
+                  isSecondAttemptInCard: false
+                });
+                setLocalAttemptCounts((prev) => ({
+                  ...prev,
+                  [activeCard.item.id]: nextAttemptNum
+                }));
               }}
             />
           </Suspense>

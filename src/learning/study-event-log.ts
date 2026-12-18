@@ -9,7 +9,15 @@ import {
 import { createShirubeScheduler, MEMORY_POLICY } from '../course/fsrs-scheduler';
 import { itemFor, items, lessons, type Item, type Lesson, type StageId } from '../course/catalog';
 import reviewPolicy from '../course/review-policy.json';
-import { buildReviewQueue } from '../course/reviews';
+import {
+  countDistinctIndependentDays,
+  MIN_MASTERY_DISTINCT_DAYS,
+  MIN_MASTERY_INDEPENDENT_HITS
+} from '../course/eligibility';
+import {
+  buildReviewQueueFromCards,
+  projectCardsByModalityFromSession
+} from '../course/reviews';
 import { freshSession, type Attempt, type PresentationRecord, type Session } from '../course/session';
 import {
   chooseExerciseType,
@@ -43,7 +51,7 @@ const IDB_STORE_NAME = 'events';
 export type StudyPhaseKind = 'teaching' | 'practice' | 'review';
 export type DerivedFsrsRating = 'Again' | 'Hard' | 'Good' | 'Easy';
 
-const VALID_EXERCISE_TYPES = new Set<string>(['P1', 'P2', 'P3', 'P4', 'P5', 'P6']);
+const VALID_EXERCISE_TYPES = new Set<string>(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'HW']);
 
 export interface StudyAttemptEvent {
   id: string;
@@ -174,9 +182,10 @@ export type FsrsModalityKey =
   | 'kanji-reading'
   | 'kana-reading'
   | 'grammar-cloze'
-  | 'reading-meaning';
+  | 'reading-meaning'
+  | 'handwriting';
 
-export function exerciseTypeToFsrsModality(exType: ExerciseType): FsrsModalityKey {
+export function exerciseTypeToFsrsModality(exType: ExerciseType | 'HW'): FsrsModalityKey {
   switch (exType) {
     case 'P1':
       return 'production';
@@ -190,6 +199,8 @@ export function exerciseTypeToFsrsModality(exType: ExerciseType): FsrsModalityKe
       return 'grammar-cloze';
     case 'P6':
       return 'reading-meaning';
+    case 'HW':
+      return 'handwriting';
   }
 }
 
@@ -1173,6 +1184,8 @@ export function buildAdaptiveBatchDeck(
     weakPointsOnly?: boolean;
     exposedItemIds?: Record<string, boolean>;
     shuffleSeed?: number;
+    fsrsCardsByItemModality?: Record<string, ReplayedFsrsCardState>;
+    fireImplicitCredits?: Record<string, number>;
   }
 ): AdaptiveDeckCard[] {
   const rng = createBatchRng(options?.shuffleSeed);
@@ -1276,9 +1289,12 @@ export function buildAdaptiveBatchDeck(
     }
   }
 
-  // 2. Repasos vencidos FSRS ordenados por Descending Retrievability y con sibling burying diario
+  // 2. Repasos vencidos FSRS por (itemId, modality) ordenados por Descending Retrievability y con sibling burying diario
   const nowMs = Date.now();
-  const reviewQueue = buildReviewQueue(session);
+  const modalityCards =
+    options?.fsrsCardsByItemModality ??
+    projectCardsByModalityFromSession(session, getFsrsRecoveryMode());
+  const reviewQueue = buildReviewQueueFromCards(session, modalityCards);
   const overdueItemIds = new Set<string>();
   for (const group of reviewQueue.groups) {
     for (const st of group.items) {
@@ -1319,7 +1335,7 @@ export function buildAdaptiveBatchDeck(
       const elapsedDays = Number.isFinite(lastMs)
         ? Math.max(0, (nowMs - lastMs) / 86_400_000)
         : 0;
-      const retrievability =
+      const baseRetrievability =
         rev.stabilityDays > 0 && Number.isFinite(lastMs)
           ? Math.max(
               0,
@@ -1332,6 +1348,13 @@ export function buildAdaptiveBatchDeck(
               )
             )
           : 0;
+      // Crédito implícito FIRe acotado EXCLUSIVAMENTE a modalidad 'reading' como desempate suave de cola
+      // (máx. +0.08 de recuperabilidad efectiva; nunca omite repasos ni muta estabilidad/reps/modalidades).
+      const fireBoost =
+        rev.modality === 'reading'
+          ? Math.min(0.08, Math.max(0, options?.fireImplicitCredits?.[rev.item.id] ?? 0) * 0.08)
+          : 0;
+      const retrievability = Math.min(1, baseRetrievability + fireBoost);
       return {
         rev,
         itemId: rev.item.id,
@@ -1700,18 +1723,20 @@ export function replayStudyEventsToState(
       session.currentLessonId = ev.lessonId;
       if (ev.action === 'complete' || ev.action === 'exit_midway') {
         const targetLesson = lessons.find((l) => l.id === ev.lessonId);
-        const lessonAttempts = session.attempts.filter(
-          (a) => a.lessonId === ev.lessonId || targetLesson?.itemIds.includes(a.itemId)
-        );
-        const indepItems = new Set(
-          lessonAttempts
-            .filter((a) => a.correct && !a.assisted && !a.correction)
-            .map((a) => a.itemId)
-        );
+        const lessonItemIds = targetLesson?.itemIds ?? [];
+        const masteredCount = lessonItemIds.filter((itemId) => {
+          const indepAtts = session.attempts.filter(
+            (a) => a.itemId === itemId && a.correct && !a.assisted && !a.correction
+          );
+          return (
+            indepAtts.length >= MIN_MASTERY_INDEPENDENT_HITS &&
+            countDistinctIndependentDays(indepAtts) >= MIN_MASTERY_DISTINCT_DAYS
+          );
+        }).length;
         const requiredIndep = targetLesson
           ? Math.max(1, Math.ceil(targetLesson.itemIds.length * 0.8))
           : 1;
-        if (indepItems.size >= requiredIndep) {
+        if (masteredCount >= requiredIndep) {
           completedLessonsSet.add(ev.lessonId);
           const currentIdx = lessons.findIndex((l) => l.id === ev.lessonId);
           if (currentIdx >= 0 && currentIdx + 1 < lessons.length) {
@@ -1751,33 +1776,40 @@ export function replayStudyEventsToState(
       attemptsByItem.set(ev.itemId, [ev]);
     }
 
-    const exType = ev.exerciseType as ExerciseType;
+    const exType = ev.exerciseType as ExerciseType | 'HW';
+    const isHandwriting = exType === 'HW';
     session.currentLessonId = ev.lessonId;
     exposedItemIds[ev.itemId] = true;
     attemptCountsByItem[ev.itemId] = (attemptCountsByItem[ev.itemId] ?? 0) + 1;
-    lastExerciseByItem[ev.itemId] = exType;
+    if (!isHandwriting) {
+      lastExerciseByItem[ev.itemId] = exType;
+    }
 
     // Sanitizar latencia cruda según reglas de la Parte 4.1
-    const sanitizedLatency = sanitizeAttemptLatencies(
-      ev.msHastaPrimeraTecla,
-      ev.msEscritura,
-      ev.pestañaOcultaDurante
-    );
+    const sanitizedLatency = isHandwriting
+      ? { msHastaPrimeraTecla: null, msEscritura: null, totalValidLatencyMs: null }
+      : sanitizeAttemptLatencies(
+          ev.msHastaPrimeraTecla,
+          ev.msEscritura,
+          ev.pestañaOcultaDurante
+        );
 
-    // Parte 2: La mediana de latencia para "Easy" se calcula por (pieceType, exerciseType)
-    const bucketKey = latencyBucketKey(ev.pieceType, exType);
+    // Parte 2: La mediana de latencia para "Easy" se calcula por (pieceType, exerciseType); HW no usa latencia para Easy
+    const bucketKey = isHandwriting ? `${ev.pieceType}:HW` : latencyBucketKey(ev.pieceType, exType);
     const priorForExercise = validLatenciesByExercise[bucketKey] ?? [];
 
-    const derivedRating = deriveVersionedAttemptRating({
-      correct: ev.correct,
-      usedReveal: ev.usedReveal,
-      isSecondAttemptInCard: Boolean(ev.isSecondAttemptInCard),
-      totalValidLatencyMs: sanitizedLatency.totalValidLatencyMs,
-      priorValidLatenciesForType: priorForExercise,
-      versionPolitica: ev.versionPolitica ?? CURRENT_POLICY_VERSION
-    });
+    const derivedRating = isHandwriting
+      ? (!ev.correct || ev.usedReveal || ev.isSecondAttemptInCard ? 'Again' : 'Good')
+      : deriveVersionedAttemptRating({
+          correct: ev.correct,
+          usedReveal: ev.usedReveal,
+          isSecondAttemptInCard: Boolean(ev.isSecondAttemptInCard),
+          totalValidLatencyMs: sanitizedLatency.totalValidLatencyMs,
+          priorValidLatenciesForType: priorForExercise,
+          versionPolitica: ev.versionPolitica ?? CURRENT_POLICY_VERSION
+        });
 
-    if (ev.correct && sanitizedLatency.totalValidLatencyMs !== null) {
+    if (!isHandwriting && ev.correct && sanitizedLatency.totalValidLatencyMs !== null) {
       priorForExercise.push(sanitizedLatency.totalValidLatencyMs);
       validLatenciesByExercise[bucketKey] = priorForExercise;
       validLatenciesByType[ev.pieceType]?.push(sanitizedLatency.totalValidLatencyMs);
@@ -1785,7 +1817,7 @@ export function replayStudyEventsToState(
 
     if (ev.confusedWithItemId) {
       lastConfusedByItem[ev.itemId] = ev.confusedWithItemId;
-    } else if (ev.correct && !ev.usedReveal) {
+    } else if (ev.correct && !ev.usedReveal && !ev.isSecondAttemptInCard) {
       delete lastConfusedByItem[ev.itemId];
     }
 
@@ -1808,14 +1840,20 @@ export function replayStudyEventsToState(
       lessonId: ev.lessonId,
       objectiveId: `obj-${ev.lessonId}`,
       kind:
-        ev.expectedScript === 'romaji'
-          ? 'romaji'
-          : ev.expectedScript === 'spanish'
-            ? 'meaning'
-            : ev.pieceType === 'frase'
-              ? 'sentence'
-              : 'kana',
-      modality: ev.cueKind === 'audio' ? 'listening' : 'keyboard',
+        isHandwriting
+          ? 'kana'
+          : ev.expectedScript === 'romaji'
+            ? 'romaji'
+            : ev.expectedScript === 'spanish'
+              ? 'meaning'
+              : ev.pieceType === 'frase'
+                ? 'sentence'
+                : 'kana',
+      modality: isHandwriting
+        ? 'handwriting'
+        : ev.cueKind === 'audio'
+          ? 'listening'
+          : 'keyboard',
       prompt: ev.expected,
       answer: ev.normalizedGiven,
       expected: ev.expected,
@@ -1830,23 +1868,28 @@ export function replayStudyEventsToState(
     session.attempts.push(attempt);
 
     // Actualizar tarjeta FSRS determinista AISLADA por (itemId, modality).
-    // Los aciertos asistidos (usedReveal) o tras corrección (isSecondAttemptInCard) no avanzan estabilidad:
-    // si no existe tarjeta previa se registra como Again; si ya existe y es reintento asistido se omite el avance positivo.
+    // - Si !correct o usedReveal === true: SIEMPRE ejecutar scheduler.next con Rating.Again,
+    //   incluso si la tarjeta ya existe, para registrar el lapso y evitar estabilidad fantasma.
+    // - Si es un reintento limpio reencolado en la misma tanda (isSecondAttemptInCard && correct && !usedReveal):
+    //   se separa de usedReveal y no avanza estabilidad positiva (solo inicializa en Again si no existía).
     const reviewDate = new Date(ev.at);
     const fsrsModality = exerciseTypeToFsrsModality(exType);
     const modKey = modalityCardKey(ev.itemId, fsrsModality);
     const existing = rawCardsByModality.get(modKey);
     const baseCard = existing ? existing.card : createEmptyCard(reviewDate);
-    const isAssistedOrRetry = ev.usedReveal || Boolean(ev.isSecondAttemptInCard);
-    const isIndependentClean = ev.correct && !isAssistedOrRetry;
-    if (!isAssistedOrRetry || !existing) {
-      const rating = toTsFsrsRating(isAssistedOrRetry ? 'Again' : derivedRating);
+    const isRequeuedCleanRetry = ev.correct && !ev.usedReveal && Boolean(ev.isSecondAttemptInCard);
+    const mustRecordAgain = !ev.correct || ev.usedReveal;
+    const isIndependentClean = ev.correct && !ev.usedReveal && !ev.isSecondAttemptInCard;
+    if (mustRecordAgain || !isRequeuedCleanRetry || !existing) {
+      const rating = toTsFsrsRating(
+        mustRecordAgain || isRequeuedCleanRetry ? 'Again' : derivedRating
+      );
       const outcome = activeScheduler.next(baseCard, reviewDate, rating);
       rawCardsByModality.set(modKey, {
         itemId: ev.itemId,
         modality: fsrsModality,
         card: outcome.card,
-        lastRating: isAssistedOrRetry ? 'Again' : derivedRating,
+        lastRating: mustRecordAgain || isRequeuedCleanRetry ? 'Again' : derivedRating,
         lastAt: ev.at,
         directIndependentReps:
           (existing?.directIndependentReps ?? 0) + (isIndependentClean ? 1 : 0)
@@ -1896,18 +1939,16 @@ export function replayStudyEventsToState(
   }
 
   for (const lesson of lessons) {
-    const indepItems = new Set(
-      session.attempts
-        .filter(
-          (a) =>
-            lesson.itemIds.includes(a.itemId) &&
-            a.correct &&
-            !a.assisted &&
-            !a.correction
-        )
-        .map((a) => a.itemId)
-    );
-    if (indepItems.size >= Math.max(1, Math.ceil(lesson.itemIds.length * 0.8))) {
+    const masteredCount = lesson.itemIds.filter((itemId) => {
+      const indepAtts = session.attempts.filter(
+        (a) => a.itemId === itemId && a.correct && !a.assisted && !a.correction
+      );
+      return (
+        indepAtts.length >= MIN_MASTERY_INDEPENDENT_HITS &&
+        countDistinctIndependentDays(indepAtts) >= MIN_MASTERY_DISTINCT_DAYS
+      );
+    }).length;
+    if (masteredCount >= Math.max(1, Math.ceil(lesson.itemIds.length * 0.8))) {
       completedLessonsSet.add(lesson.id);
     }
   }

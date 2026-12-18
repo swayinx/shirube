@@ -378,11 +378,49 @@ test('Al pulsar Salir (exit_midway), si el bloque cumplió los requisitos se con
     }
   ];
 
-  const state = replayStudyEventsToState(exitMidwayEvents);
+  const singleDayState = replayStudyEventsToState(exitMidwayEvents);
+  assert.equal(
+    singleDayState.session.completedLessonIds.includes('lesson-f01-vocales'),
+    false,
+    'Con 1 solo acierto en 1 día no debe consolidar el paso (exige >=3 aciertos en >=2 días distintos)'
+  );
+
+  // Añadir 2 aciertos limpios más en un día distinto por cada ítem completado (a, i, u, e)
+  const spacedExitEvents = [
+    ...exitMidwayEvents.slice(0, -1),
+    ...['a', 'i', 'u', 'e'].flatMap((itemId, idx) => [
+      {
+        ...exitMidwayEvents[0],
+        id: `att-m-${itemId}-2`,
+        itemId,
+        rawGiven: itemId,
+        normalizedGiven: itemId,
+        expected: itemId,
+        attemptNumber: 2,
+        at: `2026-11-11T10:0${idx}:00.000Z`
+      },
+      {
+        ...exitMidwayEvents[0],
+        id: `att-m-${itemId}-3`,
+        itemId,
+        rawGiven: itemId,
+        normalizedGiven: itemId,
+        expected: itemId,
+        attemptNumber: 3,
+        at: `2026-11-11T10:1${idx}:00.000Z`
+      }
+    ]),
+    {
+      ...exitMidwayEvents[exitMidwayEvents.length - 1],
+      at: '2026-11-11T10:20:00.000Z'
+    }
+  ];
+
+  const state = replayStudyEventsToState(spacedExitEvents);
   assert.equal(
     state.session.completedLessonIds.includes('lesson-f01-vocales'),
     true,
-    'Al alcanzar >= 80% y pulsar Salir (exit_midway), el paso queda consolidado'
+    'Al alcanzar >= 80% con >=3 aciertos en >=2 días y pulsar Salir (exit_midway), el paso queda consolidado'
   );
   assert.equal(state.session.currentLessonId, 'lesson-f01-palabras');
 });
@@ -491,11 +529,48 @@ test('Consolidación de paso: no salta al siguiente paso con <80% de ítems reco
     }
   ];
 
-  const fullState = replayStudyEventsToState(fullEvents);
+  const singleDayFullState = replayStudyEventsToState(fullEvents);
+  assert.equal(
+    singleDayFullState.session.completedLessonIds.includes('lesson-f01-vocales'),
+    false,
+    'Con 1 solo acierto por ítem el mismo día no debe consolidar el paso'
+  );
+
+  const spacedFullEvents = [
+    ...fullEvents.slice(0, -1),
+    ...['a', 'i', 'u', 'e'].flatMap((itemId, idx) => [
+      {
+        ...partialEvents[0],
+        id: `att-sp-${itemId}-2`,
+        itemId,
+        rawGiven: itemId,
+        normalizedGiven: itemId,
+        expected: itemId,
+        attemptNumber: 2,
+        at: `2026-11-10T10:0${idx}:00.000Z`
+      },
+      {
+        ...partialEvents[0],
+        id: `att-sp-${itemId}-3`,
+        itemId,
+        rawGiven: itemId,
+        normalizedGiven: itemId,
+        expected: itemId,
+        attemptNumber: 3,
+        at: `2026-11-10T10:1${idx}:00.000Z`
+      }
+    ]),
+    {
+      ...fullEvents[fullEvents.length - 1],
+      at: '2026-11-10T10:20:00.000Z'
+    }
+  ];
+
+  const fullState = replayStudyEventsToState(spacedFullEvents);
   assert.equal(
     fullState.session.completedLessonIds.includes('lesson-f01-vocales'),
     true,
-    'Al alcanzar >=80% (4 de 5 ítems con recuerdo independiente) consolida el paso'
+    'Al alcanzar >=80% (4 de 5 ítems con >=3 aciertos en >=2 días distintos) consolida el paso'
   );
   assert.equal(fullState.session.currentLessonId, 'lesson-f01-palabras');
 });

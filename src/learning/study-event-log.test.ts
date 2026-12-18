@@ -660,7 +660,8 @@ test('replaying the append-only event log reconstructs FSRS 4-rating state, Easy
   assert.deepEqual(stateReplayed.attemptCountsByItem, stateFirstRun.attemptCountsByItem);
   assert.equal(stateReplayed.fsrsCards['i']?.lastRating, 'Good');
   assert.equal(stateReplayed.fsrsCards['a']?.lastRating, 'Easy');
-  // El reintento asistido (usedReveal: true) no promueve la tarjeta a Hard ni suma reps
+  // ev-att-2 (P1 -> production) y ev-att-3 (P2 -> listening) son tarjetas aisladas por modalidad;
+  // ambas quedan en Again con reps=1 (el caso same-modality en tarjeta madura se prueba en AUDIT-FIXES)
   assert.equal(stateReplayed.fsrsCards['ie']?.lastRating, 'Again');
   assert.equal(stateReplayed.fsrsCards['ie']?.reps, 1);
   assert.ok((stateReplayed.fsrsCards['ie']?.stabilityDays ?? 0) > 0);
@@ -972,33 +973,38 @@ test('ANTI-BURNOUT-01: buildAdaptiveBatchDeck congela tarjetas nuevas ante >= 25
     lessons.find((l) => !l.itemIds.some((id) => candidateIds.includes(id))) ??
     lessons[lessons.length - 1]!;
 
-  const events: StudyLogEvent[] = candidateItems.map((it, idx) => ({
-    id: `ab-ev-${idx}`,
-    kind: 'attempt',
-    schemaVersion: STUDY_LOG_SCHEMA_VERSION,
-    profileId: 'p1',
-    itemId: it.id,
-    pieceType: classifyPieceType(it),
-    lessonId: lessons[0]!.id,
-    phase: 'practice',
-    at: idx === 26 ? recentIso : oldIso,
-    rawGiven: it.romaji ?? it.jp,
-    normalizedGiven: it.romaji ?? it.jp,
-    expected: it.romaji ?? it.jp,
-    correct: true,
-    usedReveal: false,
-    attemptNumber: 1,
-    derivedRating: 'Good',
-    confusedWithItemId: null,
-    exerciseType: 'P4',
-    cueKind: 'kana',
-    expectedScript: 'romaji',
-    conversionOn: false
-  }));
+  const events: StudyLogEvent[] = candidateItems.map((it, idx) => {
+    const pType = classifyPieceType(it);
+    const exType: ExerciseType = pType === 'kana' ? 'P4' : 'P1';
+    return {
+      id: `ab-ev-${idx}`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'p1',
+      itemId: it.id,
+      pieceType: pType,
+      lessonId: lessons[0]!.id,
+      phase: 'practice',
+      at: idx === 26 ? recentIso : oldIso,
+      rawGiven: pType === 'kana' ? (it.romaji ?? it.jp) : it.jp,
+      normalizedGiven: pType === 'kana' ? (it.romaji ?? it.jp) : it.jp,
+      expected: pType === 'kana' ? (it.romaji ?? it.jp) : it.jp,
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      exerciseType: exType,
+      cueKind: pType === 'kana' ? 'kana' : 'meaning',
+      expectedScript: pType === 'kana' ? 'romaji' : 'kana',
+      conversionOn: pType !== 'kana'
+    };
+  });
 
   const state = replayStudyEventsToState(events);
   const deck = buildAdaptiveBatchDeck(state.session, targetLesson, state.weakPoints, {
     exposedItemIds: state.exposedItemIds,
+    fsrsCardsByItemModality: state.fsrsCardsByItemModality,
     shuffleSeed: 7
   });
 
@@ -1161,5 +1167,120 @@ test('FASE-2: FSRS aísla tarjetas por (itemId, modality) sin inflación cruzada
     'El resumen agregado fsrsCards[itemId] debe reflejar la mínima estabilidad (conservador)'
   );
   assert.equal(typeof replayed.fireImplicitCredits, 'object');
+});
+
+test('AUDIT-FIXES: usedReveal resetea estabilidad en tarjeta madura y HW crea tarjeta handwriting aislada', () => {
+  const matureEvents: StudyLogEvent[] = [
+    {
+      id: 'af-1',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: 'ie',
+      pieceType: 'palabra',
+      lessonId: 'lesson-f01-palabras',
+      phase: 'practice',
+      exerciseType: 'P6',
+      cueKind: 'jp_meaning',
+      expectedScript: 'spanish',
+      conversionOn: false,
+      at: '2026-10-01T10:00:00.000Z',
+      rawGiven: 'casa',
+      normalizedGiven: 'casa',
+      expected: 'casa',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: 'af-2',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: 'ie',
+      pieceType: 'palabra',
+      lessonId: 'lesson-f01-palabras',
+      phase: 'review',
+      exerciseType: 'P6',
+      cueKind: 'jp_meaning',
+      expectedScript: 'spanish',
+      conversionOn: false,
+      at: '2026-10-06T10:00:00.000Z',
+      rawGiven: 'casa',
+      normalizedGiven: 'casa',
+      expected: 'casa',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 2,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: 'af-3',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: 'ie',
+      pieceType: 'palabra',
+      lessonId: 'lesson-f01-palabras',
+      phase: 'review',
+      exerciseType: 'P6',
+      cueKind: 'jp_meaning',
+      expectedScript: 'spanish',
+      conversionOn: false,
+      at: '2026-10-20T10:00:00.000Z',
+      rawGiven: 'casa',
+      normalizedGiven: 'casa',
+      expected: 'casa',
+      correct: true,
+      usedReveal: true,
+      attemptNumber: 3,
+      derivedRating: 'Again',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: 'af-4',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: 'ie',
+      pieceType: 'palabra',
+      lessonId: 'lesson-f01-palabras',
+      phase: 'practice',
+      exerciseType: 'HW',
+      cueKind: 'kana',
+      expectedScript: 'kana',
+      conversionOn: false,
+      at: '2026-10-21T10:00:00.000Z',
+      rawGiven: 'いえ',
+      normalizedGiven: 'いえ',
+      expected: 'いえ',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 4,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    }
+  ];
+
+  const beforeReveal = replayStudyEventsToState(matureEvents.slice(0, 2));
+  const afterReveal = replayStudyEventsToState(matureEvents);
+  const p6Before = beforeReveal.fsrsCardsByItemModality['ie::reading-meaning']!;
+  const p6After = afterReveal.fsrsCardsByItemModality['ie::reading-meaning']!;
+  const hwCard = afterReveal.fsrsCardsByItemModality['ie::handwriting']!;
+
+  assert.ok(p6After.stabilityDays < p6Before.stabilityDays, 'usedReveal debe reducir estabilidad en tarjeta madura');
+  assert.equal(p6After.lastRating, 'Again');
+  assert.ok(p6After.lapses >= 1, 'usedReveal debe registrar un lapso en FSRS');
+  assert.ok(hwCard, 'HW debe crear una tarjeta FSRS aislada bajo ::handwriting');
+  assert.equal(hwCard.reps, 1);
+  assert.equal(hwCard.lastRating, 'Good');
+  assert.equal(afterReveal.fireImplicitCredits['ie'], undefined, 'HW no debe emitir crédito FIRe');
 });
 

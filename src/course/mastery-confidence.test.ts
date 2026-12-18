@@ -48,16 +48,25 @@ test('computeItemConfidence and getClearMemoryStatus track 0/3 to 3/3 written re
   assert.equal(getClearMemoryStatus(afterTwoHits).hits, 2);
   assert.equal(getClearMemoryStatus(afterTwoHits).stageCode, 'step2');
 
-  // Even 3 independent hits without stability >= 7 days must NOT claim 'mastered'
+  // Even 3 independent hits without stability >= 7 days or distinctDays >= 2 must NOT claim 'mastered'
   const massedThree = getClearMemoryStatus({
     ...afterTwoHits,
     independentHits: 3,
+    distinctDays: 1,
     stabilityDays: 2
   });
   assert.equal(massedThree.stageCode, 'step2');
+  const sameDayHighStability = getClearMemoryStatus({
+    ...afterTwoHits,
+    independentHits: 3,
+    distinctDays: 1,
+    stabilityDays: 7
+  });
+  assert.equal(sameDayHighStability.stageCode, 'step2');
   const spacedThree = getClearMemoryStatus({
     ...afterTwoHits,
     independentHits: 3,
+    distinctDays: 2,
     stabilityDays: 7
   });
   assert.equal(spacedThree.stageCode, 'mastered');

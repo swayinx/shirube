@@ -894,6 +894,8 @@ export const OneThingShell: FC = () => {
               dueReviewsCount={dueReviewsCount}
               weakPoints={replayed.weakPoints}
               exposedItemIds={replayed.exposedItemIds}
+              fsrsCardsByItemModality={replayed.fsrsCardsByItemModality}
+              fireImplicitCredits={replayed.fireImplicitCredits}
               activeThemeId={activeTheme.id}
               onToggleTheme={handleToggleTheme}
               onStartStudy={() => {
@@ -911,6 +913,8 @@ export const OneThingShell: FC = () => {
               lesson={currentLesson}
               weakPoints={replayed.weakPoints}
               exposedItemIds={replayed.exposedItemIds}
+              fsrsCardsByItemModality={replayed.fsrsCardsByItemModality}
+              fireImplicitCredits={replayed.fireImplicitCredits}
               lastExerciseByItem={replayed.lastExerciseByItem}
               validLatenciesByExercise={replayed.validLatenciesByExercise}
               validLatenciesByType={replayed.validLatenciesByType}

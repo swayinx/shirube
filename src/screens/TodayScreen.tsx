@@ -10,6 +10,7 @@ import { cleanDisplayEs } from '../learning/exercise-engine';
 import {
   buildAdaptiveBatchDeck,
   type AdaptiveDeckCard,
+  type ReplayedFsrsCardState,
   type WeakPointEntry
 } from '../learning/study-event-log';
 import Jp from '../ui/Jp';
@@ -41,6 +42,8 @@ export default function TodayScreen({
   weakPoints,
   dueReviewsCount,
   exposedItemIds,
+  fsrsCardsByItemModality,
+  fireImplicitCredits,
   activeThemeId,
   onToggleTheme,
   onStartStudy,
@@ -52,6 +55,8 @@ export default function TodayScreen({
   weakPoints: WeakPointEntry[];
   dueReviewsCount: number;
   exposedItemIds?: Record<string, boolean>;
+  fsrsCardsByItemModality?: Record<string, ReplayedFsrsCardState>;
+  fireImplicitCredits?: Record<string, number>;
   activeThemeId?: string;
   onToggleTheme?: () => void;
   onStartStudy: () => void;
@@ -80,9 +85,11 @@ export default function TodayScreen({
   const previewDeck = useMemo(
     () =>
       buildAdaptiveBatchDeck(session, lesson, weakPoints, {
-        exposedItemIds
+        exposedItemIds,
+        fsrsCardsByItemModality,
+        fireImplicitCredits
       }),
-    [session, lesson, weakPoints, exposedItemIds]
+    [session, lesson, weakPoints, exposedItemIds, fsrsCardsByItemModality, fireImplicitCredits]
   );
 
   const groupedByTheme = useMemo(() => {

@@ -84,11 +84,45 @@ function expandGenderedSlash(token) {
   return [stem];
 }
 
-function sanitizeSingleGloss(raw) {
-  let s = String(raw ?? '')
+function splitOutsideParens(input, delimiters) {
+  const parts = [];
+  let current = '';
+  let depth = 0;
+
+  for (let i = 0; i < input.length; i += 1) {
+    const ch = input[i];
+    if (ch === '(' || ch === '[') {
+      depth += 1;
+      current += ch;
+    } else if (ch === ')' || ch === ']') {
+      depth = Math.max(0, depth - 1);
+      current += ch;
+    } else if (depth === 0 && delimiters.has(ch)) {
+      parts.push(current);
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  parts.push(current);
+  return parts;
+}
+
+const PRIMARY_DELIMITERS = new Set([';', ',']);
+const SLASH_DELIMITERS = new Set(['/']);
+
+function stripParentheticals(raw) {
+  return String(raw ?? '')
     .replace(/[«»]/g, '')
     .replace(/\([^)]*\)/g, '')
     .replace(/\[[^\]]*\]/g, '')
+    .replace(/\([^)]*$/g, '')
+    .replace(/\[[^\]]*$/g, '')
+    .replace(/[()[\]]/g, '');
+}
+
+function sanitizeSingleGloss(raw) {
+  let s = stripParentheticals(raw)
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -104,13 +138,10 @@ function sanitizeSingleGloss(raw) {
 
 /**
  * Extrae glosas limpias desde un significado compuesto (separadores `/`, `;`, `,`)
- * preservando formas flexionadas como `niño/a` → `niño`, `niña`.
+ * respetando paréntesis/corchetes y preservando formas flexionadas como `niño/a` → `niño`, `niña`.
  */
 function extractGlosses(raw, { allowWholeSlash = false } = {}) {
-  const input = String(raw ?? '')
-    .replace(/[«»]/g, '')
-    .replace(/\([^)]*\)/g, '')
-    .replace(/\[[^\]]*\]/g, '')
+  const input = stripParentheticals(raw)
     .replace(/^kanji\s+/i, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -118,7 +149,7 @@ function extractGlosses(raw, { allowWholeSlash = false } = {}) {
   if (!input) return [];
 
   const results = [];
-  const primaryParts = input.split(/[;,]/);
+  const primaryParts = splitOutsideParens(input, PRIMARY_DELIMITERS);
 
   for (const part of primaryParts) {
     const trimmedPart = part.trim();
@@ -133,7 +164,7 @@ function extractGlosses(raw, { allowWholeSlash = false } = {}) {
         }
         continue;
       }
-      const slashParts = trimmedPart.split('/');
+      const slashParts = splitOutsideParens(trimmedPart, SLASH_DELIMITERS);
       for (const sp of slashParts) {
         const subGendered = expandGenderedSlash(sp);
         if (subGendered) {
@@ -505,6 +536,19 @@ function formatStats(stats) {
   ].join('\n');
 }
 
+function hasUnbalancedParens(text) {
+  let depth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === '(') depth += 1;
+    else if (ch === ')') {
+      depth -= 1;
+      if (depth < 0) return true;
+    }
+  }
+  return depth !== 0;
+}
+
 function main() {
   const { checkOnly, jmdictPath } = parseArgs(process.argv.slice(2));
   const { payload, stats } = buildAcceptedMeaningsPayload({ jmdictPath });
@@ -516,6 +560,26 @@ function main() {
       process.exit(1);
     }
     const existing = fs.readFileSync(OUTPUT_PATH, 'utf8');
+    let parsedExistingCheck = null;
+    try {
+      parsedExistingCheck = JSON.parse(existing);
+    } catch {
+      parsedExistingCheck = null;
+    }
+    if (parsedExistingCheck?.entries) {
+      const unbalanced = [];
+      for (const [k, v] of Object.entries(parsedExistingCheck.entries)) {
+        if ((v?.acceptedMeanings ?? []).some((m) => hasUnbalancedParens(String(m)))) {
+          unbalanced.push(k);
+        }
+      }
+      if (unbalanced.length > 0) {
+        console.error(
+          `FALLÓ --check: ${unbalanced.length} entradas con paréntesis desbalanceados: ${unbalanced.slice(0, 10).join(', ')}`
+        );
+        process.exit(1);
+      }
+    }
     if (existing !== serialized) {
       if (!jmdictPath) {
         let parsedExisting = null;

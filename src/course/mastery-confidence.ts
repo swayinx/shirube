@@ -6,13 +6,21 @@ import {
   type Lesson,
   type StageId
 } from './catalog';
-import { evaluateLessonEligibility, itemMasterySummary } from './eligibility';
+import {
+  evaluateLessonEligibility,
+  itemMasterySummary,
+  MIN_MASTERY_DISTINCT_DAYS,
+  MIN_MASTERY_INDEPENDENT_HITS,
+  MIN_MASTERY_STABILITY_DAYS
+} from './eligibility';
 import { reviewSummaryForItem } from './reviews';
 import { independent, type Session } from './session';
-import reviewPolicy from './review-policy.json';
 
-export const MIN_MASTERY_STABILITY_DAYS =
-  (reviewPolicy as { minMasteryStabilityDays?: number }).minMasteryStabilityDays ?? 7;
+export {
+  MIN_MASTERY_DISTINCT_DAYS,
+  MIN_MASTERY_INDEPENDENT_HITS,
+  MIN_MASTERY_STABILITY_DAYS
+};
 
 export type ConfidenceTier = 'mastered' | 'learning' | 'introduced' | 'unseen';
 
@@ -21,6 +29,7 @@ export interface ConfidenceMetric {
   tier: ConfidenceTier;
   tierLabelEs: string;
   independentHits: number;
+  distinctDays: number;
   assistedHits: number;
   totalAttempts: number;
   stabilityDays: number;
@@ -88,6 +97,7 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
       tier: 'unseen',
       tierLabelEs: 'Pendiente (0%)',
       independentHits: 0,
+      distinctDays: 0,
       assistedHits: 0,
       totalAttempts: 0,
       stabilityDays: 0,
@@ -103,6 +113,7 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
       tier: 'introduced',
       tierLabelEs: 'Ficha vista (25%)',
       independentHits: 0,
+      distinctDays: 0,
       assistedHits: 0,
       totalAttempts: 0,
       stabilityDays: 0,
@@ -136,7 +147,12 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
 
   let tier: ConfidenceTier = 'introduced';
   let tierLabelEs = `Iniciado (${percentage}%)`;
-  if (percentage >= 80 && stabilityDays >= MIN_MASTERY_STABILITY_DAYS) {
+  if (
+    percentage >= 80 &&
+    summary.independentHits >= MIN_MASTERY_INDEPENDENT_HITS &&
+    summary.distinctDays >= MIN_MASTERY_DISTINCT_DAYS &&
+    stabilityDays >= MIN_MASTERY_STABILITY_DAYS
+  ) {
     tier = 'mastered';
     tierLabelEs = `Confiable (${percentage}%)`;
   } else if (percentage >= 45) {
@@ -146,7 +162,7 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
 
   const detailEs =
     summary.independentHits > 0
-      ? `${summary.independentHits} acierto(s) sin pistas de ${summary.attempts} intento(s)${
+      ? `${summary.independentHits} acierto(s) sin pistas en ${summary.distinctDays} día(s) de ${summary.attempts} intento(s)${
           stabilityDays > 0 ? ` · FSRS ${stabilityDays}d` : ''
         }`
       : `${summary.assistedHits} con apoyo de ${summary.attempts} intento(s) · requiere recuerdo sin pista`;
@@ -156,6 +172,7 @@ export function computeItemConfidence(session: Session, itemId: string): Confide
     tier,
     tierLabelEs,
     independentHits: summary.independentHits,
+    distinctDays: summary.distinctDays,
     assistedHits: summary.assistedHits,
     totalAttempts: summary.attempts,
     stabilityDays,
@@ -179,6 +196,7 @@ export function computeGroupConfidence(
       tier: 'unseen',
       tierLabelEs: 'Pendiente (0%)',
       independentHits: 0,
+      distinctDays: 0,
       assistedHits: 0,
       totalAttempts: 0,
       stabilityDays: 0,
@@ -192,12 +210,19 @@ export function computeGroupConfidence(
   const independentHits = metrics.reduce((acc, m) => acc + m.independentHits, 0);
   const assistedHits = metrics.reduce((acc, m) => acc + m.assistedHits, 0);
   const totalAttempts = metrics.reduce((acc, m) => acc + m.totalAttempts, 0);
-  const maxStability = Math.max(...metrics.map((m) => m.stabilityDays), 0);
+  // Criterio conservador de grupo: estabilidad mínima y días distintos mínimos (nunca Math.max)
+  const minStability = Math.min(...metrics.map((m) => m.stabilityDays));
+  const minDistinctDays = Math.min(...metrics.map((m) => m.distinctDays));
+  const masteredCount = metrics.filter((m) => m.tier === 'mastered').length;
 
   let tier: ConfidenceTier = 'unseen';
   let tierLabelEs = `Pendiente (0%)`;
 
-  if (percentage >= 80 && maxStability >= MIN_MASTERY_STABILITY_DAYS) {
+  if (
+    masteredCount === uniqueIds.length &&
+    minStability >= MIN_MASTERY_STABILITY_DAYS &&
+    minDistinctDays >= MIN_MASTERY_DISTINCT_DAYS
+  ) {
     tier = 'mastered';
     tierLabelEs = `Confiable (${percentage}%)`;
   } else if (percentage >= 45) {
@@ -215,10 +240,11 @@ export function computeGroupConfidence(
     tier,
     tierLabelEs,
     independentHits,
+    distinctDays: minDistinctDays,
     assistedHits,
     totalAttempts,
-    stabilityDays: maxStability,
-    detailEs: `${practicedCount}/${uniqueIds.length} piezas activas · ${independentHits} aciertos sin pistas`
+    stabilityDays: minStability,
+    detailEs: `${masteredCount}/${uniqueIds.length} dominadas · ${practicedCount}/${uniqueIds.length} piezas activas · ${independentHits} aciertos sin pistas`
   };
 }
 
@@ -1518,7 +1544,11 @@ export interface ClearMemoryStatus {
 }
 
 export function getClearMemoryStatus(conf: ConfidenceMetric): ClearMemoryStatus {
-  if (conf.independentHits >= 3 && conf.stabilityDays >= MIN_MASTERY_STABILITY_DAYS) {
+  if (
+    conf.independentHits >= MIN_MASTERY_INDEPENDENT_HITS &&
+    conf.distinctDays >= MIN_MASTERY_DISTINCT_DAYS &&
+    conf.stabilityDays >= MIN_MASTERY_STABILITY_DAYS
+  ) {
     return {
       hits: 3,
       targetHits: 3,
@@ -1526,10 +1556,10 @@ export function getClearMemoryStatus(conf: ConfidenceMetric): ClearMemoryStatus 
       labelEs: 'Dominada (sabida de memoria)',
       shortBadgeEs: 'Dominada · 3/3',
       badgeEs: '3/3 · Dominada',
-      actionHintEs: `Retención espaciada ≥${MIN_MASTERY_STABILITY_DAYS}d`
+      actionHintEs: `Retención espaciada ≥${MIN_MASTERY_STABILITY_DAYS}d en ≥${MIN_MASTERY_DISTINCT_DAYS} días`
     };
   }
-  if (conf.independentHits >= 3) {
+  if (conf.independentHits >= MIN_MASTERY_INDEPENDENT_HITS) {
     return {
       hits: 2,
       targetHits: 3,
@@ -1537,7 +1567,7 @@ export function getClearMemoryStatus(conf: ConfidenceMetric): ClearMemoryStatus 
       labelEs: 'Fijada (falta espaciado)',
       shortBadgeEs: 'Fijada · falta espaciado',
       badgeEs: '2/3 · Fijada',
-      actionHintEs: `Repasar en días distintos (estabilidad ${conf.stabilityDays.toFixed(1)}/${MIN_MASTERY_STABILITY_DAYS}d)`
+      actionHintEs: `Repasar en días distintos (${conf.distinctDays}/${MIN_MASTERY_DISTINCT_DAYS} días · estabilidad ${conf.stabilityDays.toFixed(1)}/${MIN_MASTERY_STABILITY_DAYS}d)`
     };
   }
   if (conf.independentHits === 2 || (conf.independentHits === 0 && conf.percentage >= 80)) {
@@ -1699,7 +1729,7 @@ export function computeStageCorpusMetrics(
   let kanjiInPractice = 0;
   for (const k of stageKanji) {
     const c = computeGroupConfidence(session, k.linkedItemIds);
-    if (c.independentHits >= 2 || c.percentage >= 75) kanjiMastered += 1;
+    if (c.tier === 'mastered') kanjiMastered += 1;
     else if (c.percentage > 0) kanjiInPractice += 1;
   }
 
@@ -1716,7 +1746,7 @@ export function computeStageCorpusMetrics(
   let core1000InPractice = 0;
   for (const id of stageWordIds) {
     const c = computeItemConfidence(session, id);
-    if (c.independentHits >= 1 || c.percentage >= 65) core1000Mastered += 1;
+    if (c.tier === 'mastered') core1000Mastered += 1;
     else if (c.percentage > 0) core1000InPractice += 1;
   }
 
@@ -1747,7 +1777,7 @@ export function computeGlobalCorpusSummary(session: Session): {
   let practicedCore1000Words = 0;
   for (const id of allCoreIds) {
     const c = computeItemConfidence(session, id);
-    if (c.independentHits >= 1 || c.percentage >= 65) masteredCore1000Words += 1;
+    if (c.tier === 'mastered') masteredCore1000Words += 1;
     else if (c.percentage > 0) practicedCore1000Words += 1;
   }
 
@@ -1755,7 +1785,7 @@ export function computeGlobalCorpusSummary(session: Session): {
   let practicedKanji = 0;
   for (const k of ENHANCED_KANJI_CATALOG) {
     const c = computeGroupConfidence(session, k.linkedItemIds);
-    if (c.independentHits >= 2 || c.percentage >= 75) masteredKanji += 1;
+    if (c.tier === 'mastered') masteredKanji += 1;
     else if (c.percentage > 0) practicedKanji += 1;
   }
 

@@ -7,6 +7,7 @@ import {
   FileJson,
   FileText,
   Mic,
+  Save,
   Square,
   Trash2
 } from 'lucide-react';
@@ -22,6 +23,14 @@ import {
   type OutputBand,
   type OutputSubmission
 } from '../learning/output-export';
+import {
+  buildPortfolioExportJson,
+  buildPortfolioExportMarkdown,
+  deleteOutputSubmission,
+  loadOutputSubmissions,
+  saveOutputSubmission,
+  type StoredOutputSubmission
+} from '../learning/output-store';
 import Jp from './Jp';
 
 export interface GuidedOutputPanelProps {
@@ -84,6 +93,18 @@ export default function GuidedOutputPanel({
   const [recordedAudio, setRecordedAudio] = useState<RecordedAudioState | null>(null);
   const [recordingError, setRecordingError] = useState<string | null>(null);
   const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const [portfolio, setPortfolio] = useState<StoredOutputSubmission[]>([]);
+  const [portfolioOpen, setPortfolioOpen] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void loadOutputSubmissions().then((rows) => {
+      if (active) setPortfolio(rows);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
@@ -284,6 +305,59 @@ export default function GuidedOutputPanel({
     setExportStatus(
       ok
         ? 'Archivo JSON exportado sin puntuación automática.'
+        : 'La descarga no está disponible en este entorno.'
+    );
+  }
+
+  async function handleSaveToPortfolio() {
+    const submission = buildSubmission();
+    if (!submission) return;
+    const record: StoredOutputSubmission = {
+      ...submission,
+      audioBlob: recordedAudio?.blob ?? null
+    };
+    try {
+      await saveOutputSubmission(record);
+      const updated = await loadOutputSubmissions();
+      setPortfolio(updated);
+      setPortfolioOpen(true);
+      setExportStatus('Entrega guardada en tu portafolio local (IndexedDB). No altera FSRS.');
+    } catch {
+      setExportStatus('No se pudo guardar la entrega en almacenamiento local.');
+    }
+  }
+
+  async function handleDeleteFromPortfolio(id: string) {
+    try {
+      await deleteOutputSubmission(id);
+      setPortfolio((prev) => prev.filter((item) => item.id !== id));
+    } catch {
+      setExportStatus('No se pudo eliminar la entrega guardada.');
+    }
+  }
+
+  function handleExportPortfolioJson() {
+    const ok = downloadTextFile(
+      'shirube-portafolio-output.json',
+      buildPortfolioExportJson(portfolio),
+      'application/json;charset=utf-8'
+    );
+    setExportStatus(
+      ok
+        ? `Portafolio exportado en JSON (${portfolio.length} entregas).`
+        : 'La descarga no está disponible en este entorno.'
+    );
+  }
+
+  function handleExportPortfolioMarkdown() {
+    const ok = downloadTextFile(
+      'shirube-portafolio-output.md',
+      buildPortfolioExportMarkdown(portfolio),
+      'text/markdown;charset=utf-8'
+    );
+    setExportStatus(
+      ok
+        ? `Portafolio exportado en Markdown (${portfolio.length} entregas).`
         : 'La descarga no está disponible en este entorno.'
     );
   }
@@ -590,8 +664,20 @@ export default function GuidedOutputPanel({
           <button
             type="button"
             disabled={!hasContent}
-            onClick={handleExportMarkdown}
+            onClick={() => {
+              void handleSaveToPortfolio();
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold bg-brand text-brand-ink rounded-[var(--r-sm)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <Save className="w-4 h-4" />
+            <span>Guardar en portafolio</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={!hasContent}
+            onClick={handleExportMarkdown}
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold border border-line bg-paper text-ink hover:border-brand rounded-[var(--r-sm)] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <FileText className="w-4 h-4" />
             <span>Exportar Markdown</span>
@@ -610,7 +696,7 @@ export default function GuidedOutputPanel({
 
         {!hasContent ? (
           <p className="text-xs text-muted">
-            Escribe tu respuesta o graba un audio local para habilitar la exportación.
+            Escribe tu respuesta o graba un audio local para guardar o exportar.
           </p>
         ) : null}
 
@@ -618,6 +704,88 @@ export default function GuidedOutputPanel({
           <p className="text-xs text-ok font-bold" role="status">
             {exportStatus}
           </p>
+        ) : null}
+      </div>
+
+      <div className="border border-line bg-paper rounded-[var(--r-card)]">
+        <button
+          type="button"
+          aria-expanded={portfolioOpen}
+          onClick={() => setPortfolioOpen((prev) => !prev)}
+          className="w-full flex items-center justify-between gap-2 px-4 py-3 text-left text-sm font-bold text-ink cursor-pointer"
+        >
+          <span>Portafolio guardado localmente ({portfolio.length})</span>
+          {portfolioOpen ? (
+            <ChevronUp className="w-4 h-4 text-muted" />
+          ) : (
+            <ChevronDown className="w-4 h-4 text-muted" />
+          )}
+        </button>
+
+        {portfolioOpen ? (
+          <div className="px-4 pb-4 space-y-3 border-t border-line pt-4">
+            {portfolio.length === 0 ? (
+              <p className="text-xs text-muted">
+                Aún no tienes entregas guardadas en este navegador.
+              </p>
+            ) : (
+              <>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={handleExportPortfolioMarkdown}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold border border-line bg-canvas text-ink hover:border-brand rounded-[var(--r-sm)] cursor-pointer"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Exportar todo (MD)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportPortfolioJson}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold border border-line bg-canvas text-ink hover:border-brand rounded-[var(--r-sm)] cursor-pointer"
+                  >
+                    <FileJson className="w-3.5 h-3.5" />
+                    <span>Exportar todo (JSON)</span>
+                  </button>
+                </div>
+
+                <ul className="space-y-2">
+                  {portfolio.map((entry) => (
+                    <li
+                      key={entry.id}
+                      className="flex flex-wrap items-start justify-between gap-2 p-3 border border-line bg-canvas rounded-[var(--r-sm)] text-xs"
+                    >
+                      <div className="space-y-1 min-w-0 flex-1">
+                        <div className="font-bold text-ink">
+                          {entry.prompt.band} · {entry.prompt.mode === 'speaking' ? 'Habla' : 'Escritura'} · {entry.prompt.id}
+                        </div>
+                        <div className="text-muted">
+                          {entry.submittedAt.slice(0, 10)} · {Array.from(entry.writtenResponse).length} caracteres
+                          {entry.hasAudio ? ' · con audio local' : ''}
+                        </div>
+                        {entry.writtenResponse.trim().length > 0 ? (
+                          <div className="text-ink truncate max-w-full">
+                            <Jp>{entry.writtenResponse}</Jp>
+                          </div>
+                        ) : null}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void handleDeleteFromPortfolio(entry.id);
+                        }}
+                        aria-label={`Eliminar entrega ${entry.id}`}
+                        className="inline-flex items-center gap-1 px-2 py-1 border border-line text-danger hover:border-danger rounded-[var(--r-sm)] cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Borrar</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
         ) : null}
       </div>
     </section>

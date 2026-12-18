@@ -28,7 +28,7 @@ export interface Attempt {
   correct: boolean;
   assisted: boolean;
   correction: boolean;
-  exerciseType?: 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
+  exerciseType?: 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6' | 'HW';
   rating?: 'Again' | 'Hard' | 'Good' | 'Easy';
   at: string;
 }

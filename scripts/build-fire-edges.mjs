@@ -27,12 +27,25 @@ const edges = [];
 const seen = new Set();
 const KANJI_RE = /[\u4e00-\u9faf\u3400-\u4dbf]/;
 
+// Compuestos jukujikun / ateji / irregulares cuya lectura no se deduce composicionalmente
+const OPAQUE_COMPOUNDS = new Set([
+  '今日', '明日', '昨日', '今年', '今朝', '今晩', '大人', '友達', '時計', '眼鏡',
+  '部屋', '下手', '上手', '果物', '土産', 'お土産', '田舎', '真面目', '海老', '河童',
+  '寿司', '珈琲', '煙草', '合羽', '草履', '七夕', '梅雨', '紅葉', '相撲', '雪崩',
+  '為替', '行方', '風邪', '仲人', '凸凹', '団扇', '雑魚', '大丈夫', '八百屋', '小豆'
+]);
+const IRREGULAR_READINGS = new Set([
+  '一人', '二人', '一日', '二日', '三日', '四日', '五日', '六日', '七日', '八日', '九日', '十日', '二十日',
+  '二十歳', 'お父さん', 'お母さん', 'お兄さん', 'お姉さん', '叔父', '叔母'
+]);
+
 for (const it of items) {
   if (it.kind !== 'word' && it.kind !== 'phrase') continue;
   const surface = it.jp ?? '';
   const chars = Array.from(surface).filter((ch) => KANJI_RE.test(ch));
   if (chars.length === 0) continue;
-  const isOpaque = Boolean(it.ateji || it.opaqueCompound || it.irregularReading);
+  const isOpaque = Boolean(it.ateji || it.opaqueCompound || OPAQUE_COMPOUNDS.has(surface));
+  const isIrregular = Boolean(it.irregularReading || it.irregular || IRREGULAR_READINGS.has(surface));
   const weight = chars.length === 1 ? 0.8 : Number((1 / chars.length).toFixed(3));
   for (const ch of chars) {
     const targetId = kanjiItemByChar.get(ch);
@@ -45,14 +58,20 @@ for (const it of items) {
       toId: targetId,
       modality: 'reading',
       weight,
-      ...(isOpaque ? { opaqueCompound: true } : {})
+      ...(isOpaque ? { opaqueCompound: true } : {}),
+      ...(isIrregular ? { irregular: true } : {})
     });
   }
 }
 
+const opaqueCount = edges.filter((e) => e.opaqueCompound).length;
+const irregularCount = edges.filter((e) => e.irregular).length;
+
 const payload = {
   schema: 'shirube.fire-edges.v1',
   edgeCount: edges.length,
+  opaqueEdgeCount: opaqueCount,
+  irregularEdgeCount: irregularCount,
   modalities: ['reading'],
   edges
 };
