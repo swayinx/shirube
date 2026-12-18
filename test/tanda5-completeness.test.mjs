@@ -52,13 +52,13 @@ test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (4.0
 
   assert.equal(
     didacticUnits.length,
-    45,
-    'Debe haber 45 unidades temáticas estructuradas (Fundamentos a N1)'
+    48,
+    'Debe haber 48 unidades temáticas estructuradas (Fundamentos a N1, incluyendo léxico promovido N5–N3)'
   );
   assert.equal(baseCatalogItems.length, 70, '70 ítems en el catálogo base');
   assert.equal(baseCatalogLessons.length, 14, '14 pasos en el catálogo base');
-  assert.equal(lessons.length, 672, 'Debe haber 672 pasos ready en el catálogo');
-  assert.equal(items.length, 4465, 'Debe haber 4.465 ítems verificados en el catálogo');
+  assert.equal(lessons.length, 877, 'Debe haber 877 pasos ready en el catálogo tras Lote 10');
+  assert.equal(items.length, 5627, 'Debe haber 5627 ítems verificados en el catálogo tras Lote 10');
   assert.equal(
     COURSE_DIALOGUES.length,
     12,

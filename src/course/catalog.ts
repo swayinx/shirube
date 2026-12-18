@@ -1,4 +1,5 @@
 import completenessBatchesData from '../generated/completeness-batches.json';
+import promotedLexiconData from '../content/promoted-lexicon.generated.json';
 import dialogosRaw from '../../docs/material/dialogos.json';
 import casosRaw from '../../docs/material/casos.json';
 import { hasAudioAsset } from '../audio';
@@ -2389,14 +2390,27 @@ export const n1CoreItems: Item[] = withForm([
   }
 ]);
 
+type RawGeneratedItem = Omit<Item, 'form'> & {
+  form?: string;
+  kanjiExposure?: { char: string; meaningEs: string; readingUsed: string; noteEs?: string };
+};
+
+type RawGeneratedLesson = {
+  id: string;
+  title: string;
+  stage: StageId;
+  chapterId: string;
+  editorialRefs?: string[] | null;
+  summary: string;
+  itemIds: string[];
+  prerequisites: string[];
+  ready: boolean;
+  batchId: string;
+};
+
 const GENERATED_BATCH_ITEMS: Item[] = (
   completenessBatchesData as unknown as {
-    items: Array<
-      Omit<Item, 'form'> & {
-        form?: string;
-        kanjiExposure?: { char: string; meaningEs: string; readingUsed: string; noteEs?: string };
-      }
-    >;
+    items: RawGeneratedItem[];
   }
 ).items.map((raw) => ({
   ...raw,
@@ -2413,6 +2427,39 @@ const GENERATED_BATCH_ITEMS: Item[] = (
       }
     : undefined
 }));
+
+const PROMOTED_LEXICON_ITEMS: Item[] = (
+  promotedLexiconData as unknown as {
+    items: RawGeneratedItem[];
+  }
+).items.map((raw) => ({
+  ...raw,
+  form: raw.form ?? raw.jp,
+  audioAssetId: undefined,
+  kanjiExposure: raw.kanjiExposure
+    ? {
+        char: raw.kanjiExposure.char,
+        meaningEs: raw.kanjiExposure.meaningEs,
+        readingUsed: raw.kanjiExposure.readingUsed,
+        noteEs:
+          raw.kanjiExposure.noteEs ??
+          `Lectura principal en kana: ${raw.kanjiExposure.readingUsed}`
+      }
+    : undefined
+}));
+
+const COMBINED_GENERATED_LESSONS: RawGeneratedLesson[] = [
+  ...(
+    completenessBatchesData as unknown as {
+      lessons: RawGeneratedLesson[];
+    }
+  ).lessons,
+  ...(
+    promotedLexiconData as unknown as {
+      lessons: RawGeneratedLesson[];
+    }
+  ).lessons
+];
 
 export const baseCatalogItems: Item[] = [
   ...vowels,
@@ -2431,7 +2478,11 @@ export const baseCatalogItems: Item[] = [
 const cleanPhoneticTip = (value?: string): string | undefined =>
   value ? value.replace(/\/([a-zɯāīūēō]+)\//gi, '$1') : value;
 
-export const items: Item[] = [...baseCatalogItems, ...GENERATED_BATCH_ITEMS].map((item) =>
+export const items: Item[] = [
+  ...baseCatalogItems,
+  ...GENERATED_BATCH_ITEMS,
+  ...PROMOTED_LEXICON_ITEMS
+].map((item) =>
   item.phoneticTipEs
     ? { ...item, phoneticTipEs: cleanPhoneticTip(item.phoneticTipEs) }
     : item
@@ -2646,22 +2697,7 @@ export const objectives: Objective[] = [
     prerequisiteObjectiveIds: ['obj-n2-01-inferencia'],
     editorialRefs: ['N1.01.1', 'N1.04.1', 'N1.08.1']
   },
-  ...(
-    completenessBatchesData as unknown as {
-      lessons: Array<{
-        id: string;
-        title: string;
-        stage: StageId;
-        chapterId: string;
-        editorialRefs?: string[] | null;
-        summary: string;
-        itemIds: string[];
-        prerequisites: string[];
-        ready: boolean;
-        batchId: string;
-      }>;
-    }
-  ).lessons.map((raw): Objective => ({
+  ...COMBINED_GENERATED_LESSONS.map((raw): Objective => ({
     id: `obj-gen-${raw.id}`,
     title: raw.title,
     summary: raw.summary,
@@ -3224,22 +3260,7 @@ const GENERATED_UNIT_COVER_MAP: Record<string, string> = {
   'Fundamentos:dialogos-y-casos': 'thematic.ud.fund.dialogos-casos'
 };
 
-const GENERATED_BATCH_LESSONS: Lesson[] = (
-  completenessBatchesData as unknown as {
-    lessons: Array<{
-      id: string;
-      title: string;
-      stage: StageId;
-      chapterId: string;
-      editorialRefs?: string[] | null;
-      summary: string;
-      itemIds: string[];
-      prerequisites: string[];
-      ready: boolean;
-      batchId: string;
-    }>;
-  }
-).lessons.map((raw, idx) => {
+const GENERATED_BATCH_LESSONS: Lesson[] = COMBINED_GENERATED_LESSONS.map((raw, idx) => {
   const objectiveId = `obj-gen-${raw.id}`;
   const tasks: Task[] = raw.itemIds.flatMap((itemId): Task[] => {
     const item = itemByIdForTasks.get(itemId);
@@ -3759,7 +3780,12 @@ const GENERATED_UNIT_TITLES: Record<string, string> = {
   'N1:lote-6-gramatica-y-uso': 'Registro crítico y editorial N1: síntesis formal, sintaxis culta y evaluación de evidencia',
   'N1:dialogos-y-casos': 'Síntesis crítica, dictámenes institucionales y registro editorial (N1)',
   'N1:kanji-901-1000': 'Kanji frecuentes N1 · Tramo I (rango 901–1000 de KANJIDIC2)',
-  'N1:lote-7-kanji-1001-2500': 'Kanji frecuentes N1 · Tramo II (rango 1751–2501 de KANJIDIC2)'
+  'N1:lote-7-kanji-1001-2500': 'Kanji frecuentes N1 · Tramo II (rango 1751–2501 de KANJIDIC2)',
+  'N5:lote-10-lexico-promovido': 'Léxico promovido de uso cotidiano (N5)',
+  'N4:lote-10-lexico-promovido': 'Léxico promovido por frecuencia y dominios (N4)',
+  'N3:lote-10-lexico-promovido': 'Léxico promovido intermedio (N3)',
+  'N2:lote-10-lexico-promovido': 'Léxico promovido intermedio-alto (N2)',
+  'N1:lote-10-lexico-promovido': 'Léxico promovido avanzado (N1)'
 };
 
 function classifyGeneratedUnitSubkey(lesson: Lesson): string {

@@ -49,8 +49,8 @@ import {
   type StudyLogEvent
 } from './study-event-log';
 
-test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (4,465 items across Lotes 1–9) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', () => {
-  assert.equal(items.length, 4465, 'El catálogo activo debe tener exactamente 4465 ítems tras Lotes 1–9');
+test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (5,627 items across Lotes 1–10) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', () => {
+  assert.equal(items.length, 5627, 'El catálogo activo debe tener exactamente 5627 ítems tras Lotes 1–10');
 
   for (const item of items) {
     let prevExType: ExerciseType | null = null;
@@ -681,11 +681,11 @@ test('PARTE 3: honest level labels and 20 seeded Spanish glosses', () => {
 
   const n4Status = getLevelHonestStatus('N4', 0);
   assert.equal(n4Status.isInitialContent, false);
-  assert.equal(n4Status.labelEs, '0/102 pasos · 677 ítems');
+  assert.equal(n4Status.labelEs, '0/178 pasos · 1106 ítems');
 
   const n3Status = getLevelHonestStatus('N3', 0);
   assert.equal(n3Status.isInitialContent, false);
-  assert.equal(n3Status.labelEs, '0/83 pasos · 561 ítems');
+  assert.equal(n3Status.labelEs, '0/124 pasos · 796 ítems');
 
   const sample20 = sampleOfficialSpanishGlossWords(20, 20261108);
   assert.equal(sample20.length, 20);
