@@ -1,22 +1,38 @@
 import { hasAudioAsset } from '../audio/index';
 
-export type JlptLevel = 'N5' | 'N4' | 'N3';
+export type JlptLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 
 export type JlptSectionId = 'vocabulary' | 'grammar_reading' | 'listening';
+
+export type JlptScoringBlockId =
+  | 'language_reading'
+  | 'language_knowledge'
+  | 'reading'
+  | 'listening';
 
 export type JlptMondaiFormat =
   | 'kanji-reading'
   | 'orthography'
+  | 'word-formation'
   | 'context-vocab'
   | 'paraphrase'
+  | 'usage'
   | 'grammar-choice'
   | 'star-reorder'
+  | 'text-grammar'
   | 'reading-short'
+  | 'reading-medium'
+  | 'reading-long'
+  | 'reading-integrated'
   | 'reading-info'
+  | 'listening-task'
+  | 'listening-point'
+  | 'listening-gist'
+  | 'listening-utterance'
   | 'listening-immediate'
-  | 'listening-task';
+  | 'listening-integrated';
 
-export const JLPT_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3'];
+export const JLPT_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 export const JLPT_SECTION_IDS: readonly JlptSectionId[] = [
   'vocabulary',
@@ -30,30 +46,224 @@ export const JLPT_SECTION_LABELS_ES: Readonly<Record<JlptSectionId, string>> = {
   listening: 'Comprensión auditiva'
 };
 
+export const JLPT_SCORING_BLOCK_LABELS_ES: Readonly<Record<JlptScoringBlockId, string>> = {
+  language_reading: 'Conocimiento lingüístico y lectura',
+  language_knowledge: 'Conocimiento lingüístico (vocabulario y gramática)',
+  reading: 'Comprensión lectora',
+  listening: 'Comprensión auditiva'
+};
+
 export const JLPT_MONDAI_LABELS_ES: Readonly<Record<JlptMondaiFormat, string>> = {
   'kanji-reading': 'Lectura de kanji',
   orthography: 'Ortografía en kanji',
+  'word-formation': 'Formación de palabras',
   'context-vocab': 'Léxico en contexto',
   paraphrase: 'Paráfrasis cercana',
+  usage: 'Uso contextual',
   'grammar-choice': 'Elección gramatical',
   'star-reorder': 'Orden sintáctico',
+  'text-grammar': 'Gramática en texto',
   'reading-short': 'Lectura breve',
+  'reading-medium': 'Lectura media',
+  'reading-long': 'Lectura extensa',
+  'reading-integrated': 'Lectura comparada',
   'reading-info': 'Localización de información',
+  'listening-task': 'Comprensión de tarea',
+  'listening-point': 'Puntos clave',
+  'listening-gist': 'Comprensión global',
+  'listening-utterance': 'Expresión adecuada',
   'listening-immediate': 'Respuesta inmediata',
-  'listening-task': 'Comprensión de tarea'
+  'listening-integrated': 'Comprensión integrada'
 };
 
 export const JLPT_MONDAI_SECTION: Readonly<Record<JlptMondaiFormat, JlptSectionId>> = {
   'kanji-reading': 'vocabulary',
   orthography: 'vocabulary',
+  'word-formation': 'vocabulary',
   'context-vocab': 'vocabulary',
   paraphrase: 'vocabulary',
+  usage: 'vocabulary',
   'grammar-choice': 'grammar_reading',
   'star-reorder': 'grammar_reading',
+  'text-grammar': 'grammar_reading',
   'reading-short': 'grammar_reading',
+  'reading-medium': 'grammar_reading',
+  'reading-long': 'grammar_reading',
+  'reading-integrated': 'grammar_reading',
   'reading-info': 'grammar_reading',
+  'listening-task': 'listening',
+  'listening-point': 'listening',
+  'listening-gist': 'listening',
+  'listening-utterance': 'listening',
   'listening-immediate': 'listening',
-  'listening-task': 'listening'
+  'listening-integrated': 'listening'
+};
+
+export const JLPT_READING_MONDAI: ReadonlySet<JlptMondaiFormat> = new Set([
+  'text-grammar',
+  'reading-short',
+  'reading-medium',
+  'reading-long',
+  'reading-integrated',
+  'reading-info'
+]);
+
+export const JLPT_READING_SCORING_MONDAI: ReadonlySet<JlptMondaiFormat> = new Set([
+  'reading-short',
+  'reading-medium',
+  'reading-long',
+  'reading-integrated',
+  'reading-info'
+]);
+
+export interface JlptOfficialLevelSpec {
+  level: JlptLevel;
+  structureType: 'two_block_unified' | 'three_block';
+  totalMaxScore: number;
+  totalPassMin: number;
+  officialItemCount: number;
+  officialTotalMinutes: number;
+  blocks: ReadonlyArray<{
+    id: JlptScoringBlockId;
+    labelEs: string;
+    maxScore: number;
+    passMin: number;
+  }>;
+}
+
+/**
+ * Official JLPT scoring structure published by JEES / Japan Foundation.
+ * Item counts are typical reference totals (official forms vary slightly by sitting).
+ */
+export const JLPT_OFFICIAL_SPECS: Readonly<Record<JlptLevel, JlptOfficialLevelSpec>> = {
+  N5: {
+    level: 'N5',
+    structureType: 'two_block_unified',
+    totalMaxScore: 180,
+    totalPassMin: 80,
+    officialItemCount: 67,
+    officialTotalMinutes: 90,
+    blocks: [
+      {
+        id: 'language_reading',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.language_reading,
+        maxScore: 120,
+        passMin: 38
+      },
+      {
+        id: 'listening',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.listening,
+        maxScore: 60,
+        passMin: 19
+      }
+    ]
+  },
+  N4: {
+    level: 'N4',
+    structureType: 'two_block_unified',
+    totalMaxScore: 180,
+    totalPassMin: 90,
+    officialItemCount: 85,
+    officialTotalMinutes: 115,
+    blocks: [
+      {
+        id: 'language_reading',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.language_reading,
+        maxScore: 120,
+        passMin: 38
+      },
+      {
+        id: 'listening',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.listening,
+        maxScore: 60,
+        passMin: 19
+      }
+    ]
+  },
+  N3: {
+    level: 'N3',
+    structureType: 'three_block',
+    totalMaxScore: 180,
+    totalPassMin: 95,
+    officialItemCount: 101,
+    officialTotalMinutes: 140,
+    blocks: [
+      {
+        id: 'language_knowledge',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.language_knowledge,
+        maxScore: 60,
+        passMin: 19
+      },
+      {
+        id: 'reading',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.reading,
+        maxScore: 60,
+        passMin: 19
+      },
+      {
+        id: 'listening',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.listening,
+        maxScore: 60,
+        passMin: 19
+      }
+    ]
+  },
+  N2: {
+    level: 'N2',
+    structureType: 'three_block',
+    totalMaxScore: 180,
+    totalPassMin: 90,
+    officialItemCount: 105,
+    officialTotalMinutes: 155,
+    blocks: [
+      {
+        id: 'language_knowledge',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.language_knowledge,
+        maxScore: 60,
+        passMin: 19
+      },
+      {
+        id: 'reading',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.reading,
+        maxScore: 60,
+        passMin: 19
+      },
+      {
+        id: 'listening',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.listening,
+        maxScore: 60,
+        passMin: 19
+      }
+    ]
+  },
+  N1: {
+    level: 'N1',
+    structureType: 'three_block',
+    totalMaxScore: 180,
+    totalPassMin: 100,
+    officialItemCount: 105,
+    officialTotalMinutes: 165,
+    blocks: [
+      {
+        id: 'language_knowledge',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.language_knowledge,
+        maxScore: 60,
+        passMin: 19
+      },
+      {
+        id: 'reading',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.reading,
+        maxScore: 60,
+        passMin: 19
+      },
+      {
+        id: 'listening',
+        labelEs: JLPT_SCORING_BLOCK_LABELS_ES.listening,
+        maxScore: 60,
+        passMin: 19
+      }
+    ]
+  }
 };
 
 export interface JlptOption {
@@ -105,6 +315,8 @@ export interface JlptExam {
   titleEs: string;
   subtitleEs: string;
   isSample: boolean;
+  officialItemCount: number;
+  strictExamMode: boolean;
   sourceNoteEs: string;
   sections: JlptExamSection[];
 }
@@ -112,6 +324,18 @@ export interface JlptExam {
 export interface JlptValidationIssue {
   path: string;
   message: string;
+}
+
+export function getQuestionScoringBlock(
+  level: JlptLevel,
+  question: Pick<JlptQuestion, 'section' | 'mondai'>
+): JlptScoringBlockId {
+  if (question.section === 'listening') return 'listening';
+  const spec = JLPT_OFFICIAL_SPECS[level];
+  if (spec.structureType === 'two_block_unified') {
+    return 'language_reading';
+  }
+  return JLPT_READING_SCORING_MONDAI.has(question.mondai) ? 'reading' : 'language_knowledge';
 }
 
 export function hasPlayableQuestionAudio(question: Pick<JlptQuestion, 'audioAssetId'>): boolean {
@@ -140,8 +364,23 @@ export function validateJlptExam(exam: JlptExam): JlptValidationIssue[] {
     });
   }
 
+  if (!Number.isInteger(exam.officialItemCount) || exam.officialItemCount <= 0) {
+    issues.push({
+      path: `${exam.id}.officialItemCount`,
+      message: 'officialItemCount debe ser un entero positivo.'
+    });
+  }
+
+  if (typeof exam.strictExamMode !== 'boolean') {
+    issues.push({
+      path: `${exam.id}.strictExamMode`,
+      message: 'strictExamMode debe ser un booleano.'
+    });
+  }
+
   const seenSectionIds = new Set<string>();
   const seenQuestionIds = new Set<string>();
+  let totalQuestions = 0;
 
   for (const section of exam.sections) {
     if (!JLPT_SECTION_IDS.includes(section.id)) {
@@ -173,6 +412,7 @@ export function validateJlptExam(exam: JlptExam): JlptValidationIssue[] {
     }
 
     for (const q of section.questions) {
+      totalQuestions += 1;
       const qPath = `${exam.id}.${q.id}`;
 
       if (!q.id || !q.id.trim()) {
@@ -298,11 +538,11 @@ export function validateJlptExam(exam: JlptExam): JlptValidationIssue[] {
         }
       }
 
-      if (q.mondai === 'reading-short' || q.mondai === 'reading-info') {
+      if (JLPT_READING_MONDAI.has(q.mondai)) {
         if (!q.passageJp || !q.passageJp.trim()) {
           issues.push({
             path: `${qPath}.passageJp`,
-            message: 'Las preguntas de lectura requieren passageJp.'
+            message: `El formato "${q.mondai}" requiere passageJp.`
           });
         }
       }
@@ -338,6 +578,18 @@ export function validateJlptExam(exam: JlptExam): JlptValidationIssue[] {
         message: `Falta la sección obligatoria "${requiredSection}".`
       });
     }
+  }
+
+  if (
+    exam.isSample === false &&
+    Number.isInteger(exam.officialItemCount) &&
+    exam.officialItemCount > 0 &&
+    totalQuestions < exam.officialItemCount
+  ) {
+    issues.push({
+      path: `${exam.id}.isSample`,
+      message: `Un examen no declarado como muestra requiere al menos ${exam.officialItemCount} reactivos (tiene ${totalQuestions}).`
+    });
   }
 
   return issues;

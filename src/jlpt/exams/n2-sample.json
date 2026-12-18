@@ -1,0 +1,711 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jlpt-n2-sample-v1",
+  "level": "N2",
+  "titleEs": "Simulacro JLPT N2 — Muestra",
+  "subtitleEs": "19 reactivos de muestra que cubren los formatos Mondai oficiales de N2",
+  "isSample": true,
+  "officialItemCount": 105,
+  "strictExamMode": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation. En el examen real N2, Vocabulario, Gramática y Lectura se rinden en un único cuadernillo (105 min) seguido de Escucha (50 min), con 3 bloques de puntuación (0–60 cada uno, corte 19) y mínimo global 90/180.",
+  "sections": [
+    {
+      "id": "vocabulary",
+      "titleEs": "Vocabulario y kanji",
+      "titleJp": "文字・語彙",
+      "timeLimitSeconds": 420,
+      "officialDurationMinutes": 35,
+      "instructionsEs": "Selecciona la lectura, ortografía, formación léxica o uso más natural en cada caso.",
+      "questions": [
+        {
+          "id": "n2-v-01",
+          "section": "vocabulary",
+          "mondai": "kanji-reading",
+          "promptEs": "¿Cómo se lee la palabra 把握 en la siguiente oración?",
+          "promptJp": "現場の状況を正確に把握してから、対策を検討する。",
+          "options": [
+            {
+              "id": "a",
+              "text": "はあく",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "はあき",
+              "textLang": "ja",
+              "whyWrongEs": "握 tiene lectura on あく en compuestos, no あき."
+            },
+            {
+              "id": "c",
+              "text": "ばあく",
+              "textLang": "ja",
+              "whyWrongEs": "把 no lleva dakuten en posición inicial; se lee は, no ば."
+            },
+            {
+              "id": "d",
+              "text": "はっく",
+              "textLang": "ja",
+              "whyWrongEs": "Omite la vocal あ de 握 (あく) y añade una geminación っ inexistente."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "把握 se lee はあく y significa comprender con precisión o tener control de una situación."
+        },
+        {
+          "id": "n2-v-02",
+          "section": "vocabulary",
+          "mondai": "orthography",
+          "promptEs": "¿Qué kanji corresponde a せつやく en la oración?",
+          "promptJp": "光熱費をせつやくするために、こまめに電気を消している。",
+          "options": [
+            {
+              "id": "a",
+              "text": "制約",
+              "textLang": "ja",
+              "whyWrongEs": "制約 se lee せいやく y significa restricción o limitación."
+            },
+            {
+              "id": "b",
+              "text": "節約",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "節制",
+              "textLang": "ja",
+              "whyWrongEs": "節制 se lee せっせい y significa moderación (especialmente en comidas o hábitos)."
+            },
+            {
+              "id": "d",
+              "text": "説得",
+              "textLang": "ja",
+              "whyWrongEs": "説得 se lee せっとく y significa persuasión."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "節約 (せつやく) significa ahorrar recursos como dinero, energía o tiempo."
+        },
+        {
+          "id": "n2-v-03",
+          "section": "vocabulary",
+          "mondai": "word-formation",
+          "promptEs": "Elige el prefijo correcto para completar el compuesto en la oración.",
+          "promptJp": "この職種は（　）経験でも応募できますが、基本的なパソコン操作が必要です。",
+          "options": [
+            {
+              "id": "a",
+              "text": "無",
+              "textLang": "ja",
+              "whyWrongEs": "無経験 no es el compuesto natural estándar en japonés; el prefijo idiomático para falta de experiencia es 未."
+            },
+            {
+              "id": "b",
+              "text": "非",
+              "textLang": "ja",
+              "whyWrongEs": "非 se emplea para opuestos conceptuales o negación formal (非常勤, 非公式), no para experiencia laboral."
+            },
+            {
+              "id": "c",
+              "text": "未",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "不",
+              "textLang": "ja",
+              "whyWrongEs": "不経験 no existe; 不 se combina con adjetivos o sustantivos de cualidad (不親切, 不満)."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "El prefijo 未 (aún no) forma el compuesto estándar 未経験 (みけいけん, sin experiencia previa)."
+        },
+        {
+          "id": "n2-v-04",
+          "section": "vocabulary",
+          "mondai": "context-vocab",
+          "promptEs": "Elige la palabra que completa mejor el espacio en un contexto formal.",
+          "promptJp": "新しい制度の導入をめぐって、社員のあいだで意見が（　）いる。",
+          "options": [
+            {
+              "id": "a",
+              "text": "割れて",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "破れて",
+              "textLang": "ja",
+              "whyWrongEs": "破れる se usa para ropa, papel o promesas rotas, no para división de opiniones."
+            },
+            {
+              "id": "c",
+              "text": "崩れて",
+              "textLang": "ja",
+              "whyWrongEs": "崩れる significa derrumbarse (equilibrio, clima, postura), no estar en desacuerdo."
+            },
+            {
+              "id": "d",
+              "text": "折れて",
+              "textLang": "ja",
+              "whyWrongEs": "折れる se refiere a quebrarse algo rígido o ceder en una discusión, no a dividirse las posturas."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "La colocación idiomática es 意見が割れる (las opiniones están divididas)."
+        },
+        {
+          "id": "n2-v-05",
+          "section": "vocabulary",
+          "mondai": "paraphrase",
+          "promptEs": "Elige la expresión más cercana en significado a la palabra marcada.",
+          "promptJp": "彼はどんな困難な状況でも、決してあきらめない頑固な性格ではないが、粘り強い人だ。",
+          "options": [
+            {
+              "id": "a",
+              "text": "すぐ投げ出してしまう",
+              "textLang": "ja",
+              "whyWrongEs": "投げ出す significa rendirse enseguida, exactamente lo opuesto de 粘り強い."
+            },
+            {
+              "id": "b",
+              "text": "根気よく努力を続ける",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "気分が変わりやすい",
+              "textLang": "ja",
+              "whyWrongEs": "Describe inestabilidad emocional o volubilidad, no perseverancia."
+            },
+            {
+              "id": "d",
+              "text": "他人の意見に従いやすい",
+              "textLang": "ja",
+              "whyWrongEs": "Indica docilidad frente a los demás, distinto de constancia ante la dificultad."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "粘り強い (ねばりづよい) significa perseverante y tenaz: 根気よく努力を続ける."
+        },
+        {
+          "id": "n2-v-06",
+          "section": "vocabulary",
+          "mondai": "usage",
+          "promptEs": "Elige la oración que utiliza correctamente la palabra 妥当.",
+          "promptJp": "妥当",
+          "options": [
+            {
+              "id": "a",
+              "text": "今日の昼ごはんはとても妥当だった。",
+              "textLang": "ja",
+              "whyWrongEs": "No se emplea para el sabor o disfrute de una comida."
+            },
+            {
+              "id": "b",
+              "text": "駅前の道が妥当に混雑している。",
+              "textLang": "ja",
+              "whyWrongEs": "No describe la densidad de tráfico o personas."
+            },
+            {
+              "id": "c",
+              "text": "条件や市場価格を踏まえると、その見積もりは妥当な金額だと言える。",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "台風が近づいており、妥当な風が吹いている。",
+              "textLang": "ja",
+              "whyWrongEs": "Para la intensidad del viento corresponden adjetivos como 強い o 激しい, no 妥当."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "妥当 (だとう) significa razonable, adecuado o justificado según criterios objetivos (precio, juicio, plan)."
+        }
+      ]
+    },
+    {
+      "id": "grammar_reading",
+      "titleEs": "Gramática y lectura",
+      "titleJp": "文法・読解",
+      "timeLimitSeconds": 780,
+      "officialDurationMinutes": 70,
+      "instructionsEs": "Responde las preguntas de gramática, texto con huecos y comprensión lectora (breve, media, extensa, comparada y búsqueda de información).",
+      "questions": [
+        {
+          "id": "n2-g-01",
+          "section": "grammar_reading",
+          "mondai": "grammar-choice",
+          "promptEs": "Elige la construcción gramatical que expresa 'independientemente de'.",
+          "promptJp": "経験の有無（　）、意欲のある方を広く募集しています。",
+          "options": [
+            {
+              "id": "a",
+              "text": "を問わず",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "にもかかわらず",
+              "textLang": "ja",
+              "whyWrongEs": "にもかかわらず significa 'a pesar de' sobre un hecho real, no 'sin importar si sí o si no'."
+            },
+            {
+              "id": "c",
+              "text": "に基づいて",
+              "textLang": "ja",
+              "whyWrongEs": "に基づいて significa 'basándose en', lo contrario de no tener en cuenta la experiencia."
+            },
+            {
+              "id": "d",
+              "text": "にあたって",
+              "textLang": "ja",
+              "whyWrongEs": "にあたって significa 'con motivo de' al iniciar un acontecimiento."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "～を問わず sigue a sustantivos con pares opuestos (の有無, 男女, 年齢) para indicar 'sin importar'."
+        },
+        {
+          "id": "n2-g-02",
+          "section": "grammar_reading",
+          "mondai": "star-reorder",
+          "promptEs": "Ordena los cuatro bloques y señala qué fragmento ocupa la posición ★.",
+          "starReorder": {
+            "prefix": "新しい方針は、現場の負担を ",
+            "suffix": " 導入されることになった。",
+            "fragments": ["増やしかねない", "減らす", "ものとして", "どころか、かえって"],
+            "starPosition": 2,
+            "correctOrder": [1, 3, 0, 2]
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "減らす",
+              "textLang": "ja",
+              "whyWrongEs": "減らす va en la primera ranura, inmediatamente después de 負担を."
+            },
+            {
+              "id": "b",
+              "text": "どころか、かえって",
+              "textLang": "ja",
+              "whyWrongEs": "どころか、かえって ocupa la segunda ranura enlazando 減らす con la consecuencia opuesta."
+            },
+            {
+              "id": "c",
+              "text": "増やしかねない",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "ものとして",
+              "textLang": "ja",
+              "whyWrongEs": "ものとして cierra la cláusula en la cuarta ranura antes de 導入される."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "La secuencia natural es 減らす どころか、かえって 増やしかねない ものとして (lejos de reducirla, podría más bien aumentarla). En ★ va 増やしかねない."
+        },
+        {
+          "id": "n2-g-03",
+          "section": "grammar_reading",
+          "mondai": "text-grammar",
+          "promptEs": "Lee el párrafo y elige la expresión correcta para el espacio（ 1 ）.",
+          "passageTitleJp": "都市の緑地と住民生活",
+          "passageJp": "近年、都市部でも屋上緑化や小さなポケットパークを増やす自治体が増えている。緑地が整備されると、夏の気温上昇を抑える効果が期待できる。（ 1 ）、住民が気軽に散歩したり交流したりできる場としても高く評価されている。",
+          "options": [
+            {
+              "id": "a",
+              "text": "それどころか",
+              "textLang": "ja",
+              "whyWrongEs": "それどころか refuta o corrige lo anterior con un extremo opuesto; aquí se suma un beneficio adicional."
+            },
+            {
+              "id": "b",
+              "text": "そればかりか",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "ただ",
+              "textLang": "ja",
+              "whyWrongEs": "ただ introduce una salvedad o restricción, no una ventaja complementaria."
+            },
+            {
+              "id": "d",
+              "text": "とはいえ",
+              "textLang": "ja",
+              "whyWrongEs": "とはいえ introduce una concesión o reserva frente a la afirmación previa."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "そればかりか (no solo eso, sino que además) añade un segundo beneficio positivo al efecto térmico ya mencionado."
+        },
+        {
+          "id": "n2-g-04",
+          "section": "grammar_reading",
+          "mondai": "reading-short",
+          "promptEs": "¿Qué conclusión plantea el autor sobre las herramientas de traducción automática?",
+          "passageTitleJp": "翻訳ツールの使い方",
+          "passageJp": "機械翻訳の精度はここ数年で飛躍的に向上し、海外のニュースや資料の大意をつかむ程度なら、十分に実用レベルに達している。しかし、相手との関係性や行間のニュアンスが問われるビジネスメールでは、自動訳をそのまま送信するのは危険だ。最終的な確認と表現の調整こそ、人間の役割として残る。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ya no es necesario revisar ningún correo traducido automáticamente",
+              "textLang": "es",
+              "whyWrongEs": "Advierte expresamente que enviar la traducción automática sin revisar en correos de negocios es peligroso (危険だ)."
+            },
+            {
+              "id": "b",
+              "text": "Son inútiles incluso para captar la idea general de noticias extranjeras",
+              "textLang": "es",
+              "whyWrongEs": "Reconoce que para captar la idea general (大意をつかむ) ya alcanzan un nivel práctico suficiente."
+            },
+            {
+              "id": "c",
+              "text": "Sirven para entender lo esencial, pero la revisión humana de matices sigue siendo clave",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Deben sustituirse únicamente por diccionarios en papel",
+              "textLang": "es",
+              "whyWrongEs": "No menciona diccionarios en papel ni sugiere dejar de usar la herramienta."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Combina ambos puntos: utilidad para captar la idea general (大意) y necesidad de revisión humana en matices y registro."
+        },
+        {
+          "id": "n2-g-05",
+          "section": "grammar_reading",
+          "mondai": "reading-medium",
+          "promptEs": "¿Por qué las reuniones presenciales breves siguieron siendo valiosas según el ensayo?",
+          "passageTitleJp": "会議のあり方を見直す",
+          "passageJp": "オンライン会議の普及により、移動時間の削減や遠方拠点との連携強化など、多くの利点が生まれた。一方で、画面越しでは参加者の表情の変化やためらいに気づきにくく、定例報告が単なる情報の読み上げに終わってしまう傾向がある。\n筆者の勤務先では、週に一度だけ15分間の対面ミーティングを復活させたところ、議事録に載らない小さな懸念が早い段階で共有されるようになった。全面的に対面へ戻す必要はないが、目的に応じて形式を使い分ける姿勢が不可欠である。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque permitieron eliminar completamente las herramientas en línea",
+              "textLang": "es",
+              "whyWrongEs": "El texto sostiene que no hace falta volver totalmente a lo presencial (全面的に対面へ戻す必要はない)."
+            },
+            {
+              "id": "b",
+              "text": "Porque facilitaron detectar pequeñas inquietudes que no suelen quedar en las actas",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Porque aumentaron la duración de las reuniones para debatir más informes",
+              "textLang": "es",
+              "whyWrongEs": "La reunión presencial dura solo 15 minutos una vez por semana."
+            },
+            {
+              "id": "d",
+              "text": "Porque las sedes lejanas ya no necesitaban coordinarse",
+              "textLang": "es",
+              "whyWrongEs": "Al contrario, el inicio destaca el valor de conectar sedes remotas en línea."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "El segundo párrafo explica que el encuentro breve presencial permitió compartir a tiempo inquietudes pequeñas que no aparecen en las actas (議事録に載らない小さな懸念)."
+        },
+        {
+          "id": "n2-g-06",
+          "section": "grammar_reading",
+          "mondai": "reading-long",
+          "promptEs": "Según el artículo, ¿cuál es el error frecuente al diseñar sistemas de incentivos internos?",
+          "passageTitleJp": "評価指標と本来の目的",
+          "passageJp": "組織が業務効率を高めるため、明確な数値目標を設定するのは有効な手段に見える。ところが、指標そのものが自己目的化すると、現場の行動は思わぬ方向へと歪みやすい。\nたとえば、顧客対応センターで「1件あたりの通話時間を短くする」という目標だけを厳格に評価したケースを考えてみよう。確かに平均通話時間は短縮されたが、オペレーターは複雑な相談を十分に聞かずに切り上げるようになり、結果として再問い合わせや解約が増加した。数値は改善したように見えても、本来の目的である顧客満足は損なわれてしまったのである。\nこのような失敗を防ぐには、単独の指標だけで判断するのではなく、相反する性質を持つ複数の指標を組み合わせて見ることが重要だ。さらに、現場の担当者が数値の背景にある実情を報告できる余地を残さなければ、数字合わせの工夫ばかりが横行しかねない。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Evaluar únicamente una métrica aislada hasta convertirla en un fin en sí misma",
+              "textLang": "es"
+            },
+            {
+              "id": "b",
+              "text": "Combinar múltiples indicadores con objetivos complementarios",
+              "textLang": "es",
+              "whyWrongEs": "Eso es precisamente la solución que recomienda el tercer párrafo para evitar fallos."
+            },
+            {
+              "id": "c",
+              "text": "Permitir que los empleados expliquen el contexto cualitativo de las cifras",
+              "textLang": "es",
+              "whyWrongEs": "También es una medida preventiva propuesta al final del texto."
+            },
+            {
+              "id": "d",
+              "text": "Preocuparse demasiado por la satisfacción del cliente a largo plazo",
+              "textLang": "es",
+              "whyWrongEs": "La satisfacción del cliente es el objetivo real que se vio perjudicado en el ejemplo."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "El artículo alerta sobre 指標そのものが自己目的化する y muestra en el centro de atención cómo optimizar solo la duración de la llamada deteriora el servicio real."
+        },
+        {
+          "id": "n2-g-07",
+          "section": "grammar_reading",
+          "mondai": "reading-integrated",
+          "promptEs": "Compara ambos avisos sobre aprendizaje en biblioteca. ¿En qué coinciden A y B?",
+          "passageTitleJp": "図書館A・Bのサービス案内",
+          "passageJp": "【A：中央図書館】\n・貸出期間：2週間（最大10冊まで）\n・延長：予約が入っていない場合に限り、Webから1回のみ可。\n・自習室：事前予約制（1回2時間）。\n\n【B：東口図書館】\n・貸出期間：3週間（最大5冊まで）\n・延長：次に待っている利用者がいなければ、窓口またはWebで1回延長できる。\n・自習室：先着順（予約不要）。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ambas prestan hasta 10 libros por tres semanas",
+              "textLang": "es",
+              "whyWrongEs": "A presta 10 libros por 2 semanas y B presta 5 libros por 3 semanas."
+            },
+            {
+              "id": "b",
+              "text": "Ambas exigen reserva previa para usar la sala de estudio",
+              "textLang": "es",
+              "whyWrongEs": "B funciona por orden de llegada sin reserva (先着順・予約不要)."
+            },
+            {
+              "id": "c",
+              "text": "Ambas permiten una renovación si nadie ha reservado el libro",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Ambas solo aceptan renovaciones presenciales en ventanilla",
+              "textLang": "es",
+              "whyWrongEs": "A solo permite renovar por web y B ofrece tanto ventanilla como web."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Tanto A (予約が入っていない場合・1回のみ) como B (待っている利用者がいなければ・1回) permiten una única prórroga si no hay lista de espera."
+        },
+        {
+          "id": "n2-g-08",
+          "section": "grammar_reading",
+          "mondai": "reading-info",
+          "promptEs": "Si una estudiante desea un curso sabatino por la tarde con cuota menor a 12.000 yenes, ¿cuál debe elegir?",
+          "passageTitleJp": "市民講座スケジュール一覧",
+          "passageJp": "① プレゼン入門：火・木 19:00〜20:30／受講料 10,000円\n② データ分析基礎：土 10:00〜12:00／受講料 11,500円\n③ 広報文章作成：土 14:00〜16:00／受講料 9,800円\n④ プロジェクト管理：土 14:00〜16:30／受講料 14,000円",
+          "options": [
+            {
+              "id": "a",
+              "text": "① プレゼン入門",
+              "textLang": "ja",
+              "whyWrongEs": "Se imparte martes y jueves por la noche, no los sábados."
+            },
+            {
+              "id": "b",
+              "text": "② データ分析基礎",
+              "textLang": "ja",
+              "whyWrongEs": "Es los sábados, pero por la mañana (10:00–12:00), no por la tarde."
+            },
+            {
+              "id": "c",
+              "text": "③ 広報文章作成",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "④ プロジェクト管理",
+              "textLang": "ja",
+              "whyWrongEs": "Es sábado por la tarde, pero cuesta 14.000 yenes y supera el límite de 12.000."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Solo ③ cumple las tres condiciones: sábado (土), horario de tarde (14:00–16:00) y tarifa inferior a 12.000 yenes (9,800円)."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "titleEs": "Comprensión auditiva",
+      "titleJp": "聴解",
+      "timeLimitSeconds": 480,
+      "officialDurationMinutes": 50,
+      "instructionsEs": "En simulacro estricto solo se permite una pasada de audio sin transcripción. Las transcripciones se abren únicamente en la revisión final.",
+      "questions": [
+        {
+          "id": "n2-l-01",
+          "section": "listening",
+          "mondai": "listening-task",
+          "promptEs": "Escucha la conversación sobre un evento corporativo. ¿Qué debe hacer el empleado primero?",
+          "transcriptJp": "女：来月の研修会なんだけど、会場のレイアウト案、確認した？\n男：はい、見ました。机の配置はいいんですが、後ろの席からスクリーンが見えにくいかもしれません。\n女：じゃあ、まず業者にプロジェクターの位置を変えられるか問い合わせてくれる？参加人数はそれから最終確認するから。\n男：わかりました。すぐ連絡してみます。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confirmar definitivamente el número de participantes",
+              "textLang": "es",
+              "whyWrongEs": "La jefa dice que confirmarán los participantes después (それから最終確認するから)."
+            },
+            {
+              "id": "b",
+              "text": "Consultar al proveedor si se puede mover la posición del proyector",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Cancelar la reserva de la sala actual",
+              "textLang": "es",
+              "whyWrongEs": "No se plantea cancelar ni cambiar de sala."
+            },
+            {
+              "id": "d",
+              "text": "Imprimir de nuevo el plano de mesas",
+              "textLang": "es",
+              "whyWrongEs": "El empleado afirma que la distribución de mesas ya está bien."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La instrucción directa es まず業者にプロジェクターの位置を変えられるか問い合わせてくれる？"
+        },
+        {
+          "id": "n2-l-02",
+          "section": "listening",
+          "mondai": "listening-point",
+          "promptEs": "Escucha la entrevista sobre un cambio de vivienda. ¿Qué factor pesó más al elegir el nuevo departamento?",
+          "transcriptJp": "男：引っ越し、お疲れさま。駅近だから家賃は高かったんじゃない？\n女：うーん、駅からは歩いて12分かかるんだけど、その分、家賃はかなり抑えられたの。日当たりも悪くないけど、決め手は近くに遅くまで開いているスーパーと病院があったことかな。仕事が長引いた日に助かるから。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Que está a dos minutos de la estación",
+              "textLang": "es",
+              "whyWrongEs": "Ella corrige que queda a 12 minutos a pie (歩いて12分)."
+            },
+            {
+              "id": "b",
+              "text": "Que recibe luz solar intensa todo el día",
+              "textLang": "es",
+              "whyWrongEs": "Menciona que la luz no está mal, pero aclara que no fue el factor decisivo."
+            },
+            {
+              "id": "c",
+              "text": "Que tiene cerca un supermercado con horario extendido y un hospital",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Que el alquiler fue muy elevado pero nuevo",
+              "textLang": "es",
+              "whyWrongEs": "Al contrario, logró contener bastante el precio del alquiler (家賃はかなり抑えられた)."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "La palabra clave 決め手 (factor decisivo) apunta al supermercado que abre hasta tarde y al hospital cercanos."
+        },
+        {
+          "id": "n2-l-03",
+          "section": "listening",
+          "mondai": "listening-gist",
+          "promptEs": "Escucha la intervención en un seminario de gestión. ¿Cuál es la tesis principal del ponente?",
+          "transcriptJp": "業務を標準化すると、誰でも一定の品質を保てるようになります。ただし、マニュアルを守ることだけに意識が向くと、予想外のトラブルに対応できない組織になりかねません。マニュアルはあくまで出発点として活用し、現場での判断力を育てる仕組みを並行して持つことが、変化の激しい時代には求められます。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Los manuales deberían eliminarse porque impiden trabajar",
+              "textLang": "es",
+              "whyWrongEs": "Los valora como punto de partida (出発点として活用) para mantener calidad estable."
+            },
+            {
+              "id": "b",
+              "text": "La estandarización es útil, pero debe combinarse con criterio propio ante imprevistos",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Basta con seguir las normas escritas sin dejar margen de decisión",
+              "textLang": "es",
+              "whyWrongEs": "Advierte justamente contra limitarse a obedecer el manual."
+            },
+            {
+              "id": "d",
+              "text": "Solo las empresas grandes necesitan capacitación",
+              "textLang": "es",
+              "whyWrongEs": "No diferencia entre empresas grandes y pequeñas."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "Equilibra la utilidad del manual con la necesidad de desarrollar capacidad de juicio en el terreno (現場での判断力を育てる)."
+        },
+        {
+          "id": "n2-l-04",
+          "section": "listening",
+          "mondai": "listening-immediate",
+          "promptEs": "Escucha el comentario de un superior y elige la respuesta inmediata más adecuada.",
+          "transcriptJp": "さっきの提案書、数字の根拠をもう少し補強しておいたほうがいいんじゃない？",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "はい、ただいま元データを確認して追記します。",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "いいえ、数字は好きではありません。",
+              "textLang": "ja",
+              "whyWrongEs": "Es una respuesta informal y fuera de contexto ante una revisión profesional."
+            },
+            {
+              "id": "c",
+              "text": "ありがとうございます、もう印刷が終わりました。",
+              "textLang": "ja",
+              "whyWrongEs": "Ignora la sugerencia de reforzar el respaldo numérico de la propuesta."
+            },
+            {
+              "id": "d",
+              "text": "そうですね、会議室を予約しておきます。",
+              "textLang": "ja",
+              "whyWrongEs": "Cambia de tema a la reserva de sala en vez de atender la mejora del documento."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "Aceptar la observación y prometer comprobar los datos originales para añadirlos es la respuesta laboral esperada."
+        },
+        {
+          "id": "n2-l-05",
+          "section": "listening",
+          "mondai": "listening-integrated",
+          "promptEs": "Escucha el debate entre un coordinador y dos asistentes sobre dónde celebrar un taller. ¿Qué lugar deciden reservar?",
+          "transcriptJp": "男：候補は三つ。Aは駅から近いけどマイクの貸出がない。Bは音響設備が整っていて安いけど、最大20人まで。Cは35人入れて機材も十分だけど、予算を少しオーバーする。\n女：参加予定は28人だから、Bは狭いね。マイクなしで話すのは厳しいし、今回は追加予算を申請してCにしよう。\n男：わかった。申請書は僕が今日中に出しておくよ。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "La sala A, por su cercanía a la estación",
+              "textLang": "es",
+              "whyWrongEs": "A se descarta porque carece de préstamo de micrófonos."
+            },
+            {
+              "id": "b",
+              "text": "La sala B, por su bajo coste",
+              "textLang": "es",
+              "whyWrongEs": "Solo admite 20 personas y esperan 28 participantes."
+            },
+            {
+              "id": "c",
+              "text": "La sala C, solicitando presupuesto adicional",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Ninguna; pospondrán el taller al mes siguiente",
+              "textLang": "es",
+              "whyWrongEs": "El coordinador entregará la solicitud de presupuesto ese mismo día para reservar C."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Descartan B por aforo (20 < 28) y A por falta de micrófono, y eligen C gestionando una ampliación de presupuesto."
+        }
+      ]
+    }
+  ]
+}

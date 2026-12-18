@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
+  Lock,
   Pause,
   Play,
   RotateCcw,
@@ -16,26 +17,29 @@ import { playAudioAssetById, stopAnyActiveAudio } from '../audio';
 import {
   JLPT_LEVELS,
   JLPT_MONDAI_LABELS_ES,
+  JLPT_OFFICIAL_SPECS,
   hasPlayableQuestionAudio,
   type JlptExam,
   type JlptLevel,
-  type JlptQuestion
+  type JlptQuestion,
+  type JlptSectionId
 } from '../jlpt/exam-schema';
 import {
-  PASS_SECTION_MIN,
-  SECTION_MAX_SCORE,
-  TOTAL_MAX_SCORE,
-  TOTAL_PASS_MIN_BY_LEVEL,
-  scoreJlptExam
+  canPauseInMode,
+  scoreJlptExam,
+  type JlptExamRunMode,
+  type JlptPacingStatus
 } from '../jlpt/exam-scoring';
 import n5SampleData from '../jlpt/exams/n5-sample.json';
 import n4SampleData from '../jlpt/exams/n4-sample.json';
 import n3SampleData from '../jlpt/exams/n3-sample.json';
+import n2SampleData from '../jlpt/exams/n2-sample.json';
+import n1SampleData from '../jlpt/exams/n1-sample.json';
 import Jp from '../ui/Jp';
 
 export interface JlptMockScreenProps {
   onBack: () => void;
-  initialLevel?: 'N5' | 'N4' | 'N3';
+  initialLevel?: JlptLevel;
 }
 
 type MockPhase = 'intro' | 'exam' | 'report';
@@ -44,7 +48,16 @@ type ReviewFilter = 'all' | 'missed';
 const EXAM_BANK: Readonly<Record<JlptLevel, JlptExam>> = {
   N5: n5SampleData as unknown as JlptExam,
   N4: n4SampleData as unknown as JlptExam,
-  N3: n3SampleData as unknown as JlptExam
+  N3: n3SampleData as unknown as JlptExam,
+  N2: n2SampleData as unknown as JlptExam,
+  N1: n1SampleData as unknown as JlptExam
+};
+
+const PACING_LABELS_ES: Readonly<Record<JlptPacingStatus, string>> = {
+  under_pace: 'Por debajo del ritmo',
+  on_pace: 'En ritmo',
+  over_time: 'Tiempo agotado',
+  untracked: 'Sin registro'
 };
 
 const JP_SEGMENT_RE =
@@ -119,24 +132,32 @@ export default function JlptMockScreen({
   initialLevel = 'N5'
 }: JlptMockScreenProps) {
   const [level, setLevel] = useState<JlptLevel>(initialLevel);
+  const [runMode, setRunMode] = useState<JlptExamRunMode>('guided_practice');
   const [phase, setPhase] = useState<MockPhase>('intro');
   const [sectionIndex, setSectionIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const [sectionElapsed, setSectionElapsed] = useState<Partial<Record<JlptSectionId, number>>>({});
   const [isPaused, setIsPaused] = useState(false);
   const [confirmAbandon, setConfirmAbandon] = useState(false);
   const [playedOnceIds, setPlayedOnceIds] = useState<Record<string, boolean>>({});
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
 
   const exam = EXAM_BANK[level];
+  const officialSpec = JLPT_OFFICIAL_SPECS[level];
   const currentSection = exam.sections[sectionIndex];
   const currentQuestion = currentSection?.questions[questionIndex];
+  const pauseAllowed = canPauseInMode(runMode);
+  const isStrictMode = runMode === 'strict_exam';
 
   const report = useMemo(() => {
     if (phase !== 'report') return null;
-    return scoreJlptExam(exam, answers);
-  }, [phase, exam, answers]);
+    return scoreJlptExam(exam, answers, {
+      sectionElapsedSeconds: sectionElapsed,
+      runMode
+    });
+  }, [phase, exam, answers, sectionElapsed, runMode]);
 
   const missingAudioCount = useMemo(() => {
     return exam.sections
@@ -165,33 +186,43 @@ export default function JlptMockScreen({
   }, [exam.sections, sectionIndex]);
 
   useEffect(() => {
-    if (phase !== 'exam' || isPaused) return;
+    if (phase !== 'exam' || (pauseAllowed && isPaused) || !currentSection) return;
     if (secondsLeft <= 0) {
       advanceSectionOrFinish();
       return;
     }
+    const activeSectionId = currentSection.id;
     const timerId = window.setInterval(() => {
       setSecondsLeft((prev) => (prev <= 1 ? 0 : prev - 1));
+      setSectionElapsed((prev) => ({
+        ...prev,
+        [activeSectionId]: (prev[activeSectionId] ?? 0) + 1
+      }));
     }, 1000);
     return () => {
       window.clearInterval(timerId);
     };
-  }, [phase, isPaused, secondsLeft, advanceSectionOrFinish]);
+  }, [phase, pauseAllowed, isPaused, secondsLeft, currentSection, advanceSectionOrFinish]);
 
   const selectOption = useCallback(
     (optionIdx: number) => {
-      if (!currentQuestion || isPaused) return;
+      if (!currentQuestion || (pauseAllowed && isPaused)) return;
       setAnswers((prev) => ({ ...prev, [currentQuestion.id]: optionIdx }));
     },
-    [currentQuestion, isPaused]
+    [currentQuestion, pauseAllowed, isPaused]
   );
 
   useEffect(() => {
-    if (phase !== 'exam' || isPaused || confirmAbandon || !currentQuestion) return;
+    if (phase !== 'exam' || (pauseAllowed && isPaused) || confirmAbandon || !currentQuestion) {
+      return;
+    }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.isComposing) return;
       const target = event.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
+      if (
+        target &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')
+      ) {
         return;
       }
       const num = Number(event.key);
@@ -202,12 +233,17 @@ export default function JlptMockScreen({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [phase, isPaused, confirmAbandon, currentQuestion, selectOption]);
+  }, [phase, pauseAllowed, isPaused, confirmAbandon, currentQuestion, selectOption]);
 
   const startExam = () => {
     stopAnyActiveAudio();
+    const initialElapsed: Partial<Record<JlptSectionId, number>> = {};
+    for (const sec of exam.sections) {
+      initialElapsed[sec.id] = 0;
+    }
     setAnswers({});
     setPlayedOnceIds({});
+    setSectionElapsed(initialElapsed);
     setSectionIndex(0);
     setQuestionIndex(0);
     setSecondsLeft(exam.sections[0].timeLimitSeconds);
@@ -224,11 +260,11 @@ export default function JlptMockScreen({
     setPhase('intro');
   };
 
-  const handlePlayListeningOnce = (question: JlptQuestion) => {
-    if (playedOnceIds[question.id]) return;
+  const handlePlayListening = (question: JlptQuestion) => {
+    if (isStrictMode && playedOnceIds[question.id]) return;
     if (!hasPlayableQuestionAudio(question)) return;
     const started = playAudioAssetById(question.audioAssetId);
-    if (started) {
+    if (started && isStrictMode) {
       setPlayedOnceIds((prev) => ({ ...prev, [question.id]: true }));
     }
   };
@@ -270,7 +306,7 @@ export default function JlptMockScreen({
             </p>
           </header>
 
-          <div className="flex gap-2" role="tablist" aria-label="Nivel JLPT">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Nivel JLPT">
             {JLPT_LEVELS.map((lvl) => {
               const active = lvl === level;
               return (
@@ -296,8 +332,48 @@ export default function JlptMockScreen({
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-h2 text-ink">{exam.titleEs}</h2>
               <span className="text-meta text-muted">
-                {totalQuestions} reactivos · mínimo global {TOTAL_PASS_MIN_BY_LEVEL[level]}/{TOTAL_MAX_SCORE}
+                {exam.isSample
+                  ? `Muestra: ${totalQuestions} de ~${exam.officialItemCount} reactivos oficiales`
+                  : `${totalQuestions} reactivos · mínimo global ${officialSpec.totalPassMin}/${officialSpec.totalMaxScore}`}
               </span>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-meta font-semibold text-muted">Modalidad de ejecución</p>
+              <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Modalidad de simulacro">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={runMode === 'guided_practice'}
+                  onClick={() => setRunMode('guided_practice')}
+                  className={`rounded border px-3.5 py-2.5 text-left text-sm transition-colors ${
+                    runMode === 'guided_practice'
+                      ? 'border-brand bg-brand-soft text-ink'
+                      : 'border-line bg-surface-alt text-ink hover:bg-paper'
+                  }`}
+                >
+                  <p className="font-semibold">Práctica guiada</p>
+                  <p className="text-meta text-muted">Permite pausar y volver a escuchar el audio.</p>
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={runMode === 'strict_exam'}
+                  disabled={!exam.strictExamMode}
+                  onClick={() => setRunMode('strict_exam')}
+                  className={`rounded border px-3.5 py-2.5 text-left text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                    runMode === 'strict_exam'
+                      ? 'border-brand bg-brand-soft text-ink'
+                      : 'border-line bg-surface-alt text-ink hover:bg-paper'
+                  }`}
+                >
+                  <p className="inline-flex items-center gap-1.5 font-semibold">
+                    <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                    Simulacro estricto
+                  </p>
+                  <p className="text-meta text-muted">Sin pausa y audio bloqueado tras una pasada.</p>
+                </button>
+              </div>
             </div>
 
             <div className="divide-y divide-line border-t border-b border-line">
@@ -306,7 +382,7 @@ export default function JlptMockScreen({
                   <div className="min-w-0">
                     <p className="font-semibold text-ink">{sec.titleEs}</p>
                     <p className="text-meta text-muted">
-                      <Jp>{sec.titleJp}</Jp> · {sec.questions.length} preguntas · corte {PASS_SECTION_MIN}/{SECTION_MAX_SCORE}
+                      <Jp>{sec.titleJp}</Jp> · {sec.questions.length} reactivos · oficial {sec.officialDurationMinutes} min
                     </p>
                   </div>
                   <div className="shrink-0 text-right font-mono text-sm text-ink">
@@ -314,6 +390,17 @@ export default function JlptMockScreen({
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="rounded border border-line bg-surface-alt px-3.5 py-2.5 text-meta text-muted space-y-1">
+              <p className="font-semibold text-ink">
+                Estructura oficial de calificación {level} ({officialSpec.totalPassMin}/{officialSpec.totalMaxScore} mínimo global)
+              </p>
+              <p>
+                {officialSpec.blocks
+                  .map((b) => `${b.labelEs}: 0–${b.maxScore} (corte ${b.passMin})`)
+                  .join(' · ')}
+              </p>
             </div>
 
             {missingAudioCount > 0 && (
@@ -328,7 +415,9 @@ export default function JlptMockScreen({
             )}
 
             <p className="text-meta text-muted">
-              Estimación interna lineal: no es puntuación IRT oficial de JEES/Japan Foundation. Este es el único modo de Shirube con temporizador regresivo por sección.
+              {exam.isSample
+                ? 'Por tratarse de una muestra corta, el informe final entrega precisión diagnóstica por Mondai y control de tiempo, sin veredicto de Aprobado/Reprobado.'
+                : 'Estimación interna lineal: no equivale a la puntuación IRT oficial de JEES/Japan Foundation.'}
             </p>
 
             <div className="pt-1">
@@ -338,7 +427,7 @@ export default function JlptMockScreen({
                 className="inline-flex items-center gap-2 rounded bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink hover:opacity-90"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
-                Iniciar simulacro {level}
+                Iniciar {isStrictMode ? 'simulacro estricto' : 'práctica guiada'} {level}
               </button>
             </div>
           </section>
@@ -354,6 +443,7 @@ export default function JlptMockScreen({
     const isListening = currentQuestion.section === 'listening';
     const hasAudio = hasPlayableQuestionAudio(currentQuestion);
     const alreadyPlayed = Boolean(playedOnceIds[currentQuestion.id]);
+    const listeningLocked = isStrictMode && alreadyPlayed;
     const isLowTime = secondsLeft <= 30;
     const answeredInSection = currentSection.questions.filter(
       (q) => answers[q.id] !== undefined
@@ -382,6 +472,12 @@ export default function JlptMockScreen({
             </div>
 
             <div className="flex items-center gap-2">
+              {isStrictMode && (
+                <span className="inline-flex items-center gap-1 rounded border border-line bg-surface-alt px-2 py-1 text-meta text-muted">
+                  <Lock className="h-3 w-3" aria-hidden="true" />
+                  Estricto
+                </span>
+              )}
               <div
                 className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 font-mono text-sm font-semibold ${
                   isLowTime
@@ -394,26 +490,28 @@ export default function JlptMockScreen({
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 {formatCountdown(secondsLeft)}
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  stopAnyActiveAudio();
-                  setIsPaused((prev) => !prev);
-                }}
-                className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-meta text-ink hover:bg-surface-alt"
-              >
-                {isPaused ? (
-                  <>
-                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    Reanudar
-                  </>
-                ) : (
-                  <>
-                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                    Pausar
-                  </>
-                )}
-              </button>
+              {pauseAllowed && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    stopAnyActiveAudio();
+                    setIsPaused((prev) => !prev);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-meta text-ink hover:bg-surface-alt"
+                >
+                  {isPaused ? (
+                    <>
+                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                      Reanudar
+                    </>
+                  ) : (
+                    <>
+                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                      Pausar
+                    </>
+                  )}
+                </button>
+              )}
             </div>
           </div>
 
@@ -443,9 +541,9 @@ export default function JlptMockScreen({
         </header>
 
         <main className="mx-auto max-w-3xl px-4 py-6 space-y-5">
-          {isPaused ? (
+          {pauseAllowed && isPaused ? (
             <section className="rounded-lg border border-line bg-paper p-8 text-center space-y-4">
-              <h2 className="text-h2 text-ink">Simulacro en pausa</h2>
+              <h2 className="text-h2 text-ink">Práctica en pausa</h2>
               <p className="text-body text-muted">
                 El temporizador de {currentSection.titleEs} está detenido y el reactivo permanece oculto.
               </p>
@@ -498,26 +596,30 @@ export default function JlptMockScreen({
                 {isListening && (
                   <div className="rounded border border-line bg-surface-alt p-4 space-y-2.5">
                     {hasAudio ? (
-                      <>
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                          <span className="text-sm text-ink">
-                            Audio de examen: una sola pasada, sin rebobinar ni transcripción.
-                          </span>
-                          <button
-                            type="button"
-                            disabled={alreadyPlayed}
-                            onClick={() => handlePlayListeningOnce(currentQuestion)}
-                            className={`inline-flex items-center gap-2 rounded px-4 py-2 text-sm font-semibold ${
-                              alreadyPlayed
-                                ? 'border border-line bg-paper text-muted cursor-not-allowed'
-                                : 'bg-brand text-brand-ink hover:opacity-90'
-                            }`}
-                          >
-                            <Volume2 className="h-4 w-4" aria-hidden="true" />
-                            {alreadyPlayed ? 'Audio ya reproducido' : 'Reproducir (1 pasada)'}
-                          </button>
-                        </div>
-                      </>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span className="text-sm text-ink">
+                          {isStrictMode
+                            ? 'Audio en simulacro estricto: una sola pasada, sin rebobinar ni transcripción.'
+                            : 'Audio en práctica guiada: puedes reproducirlo de nuevo sin mostrar la transcripción.'}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={listeningLocked}
+                          onClick={() => handlePlayListening(currentQuestion)}
+                          className={`inline-flex items-center gap-2 rounded px-4 py-2 text-sm font-semibold ${
+                            listeningLocked
+                              ? 'border border-line bg-paper text-muted cursor-not-allowed'
+                              : 'bg-brand text-brand-ink hover:opacity-90'
+                          }`}
+                        >
+                          <Volume2 className="h-4 w-4" aria-hidden="true" />
+                          {listeningLocked
+                            ? 'Audio ya reproducido'
+                            : isStrictMode
+                              ? 'Reproducir (1 pasada)'
+                              : 'Reproducir audio'}
+                        </button>
+                      </div>
                     ) : (
                       <div className="flex items-start gap-2.5 text-sm text-ink">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
@@ -611,13 +713,18 @@ export default function JlptMockScreen({
         ? report.questionReviews.filter((r) => !r.isCorrect)
         : report.questionReviews;
 
-    const statusHeadline = report.passed
-      ? 'Aprobado (estimado)'
-      : report.failureReason === 'section_cutoff'
-        ? 'No aprobado por corte de sección'
-        : report.failureReason === 'total_below_min'
-          ? 'No aprobado por puntaje global'
-          : 'No aprobado (corte y puntaje global)';
+    const isDiagnostic = report.evaluationMode === 'diagnostic_sample';
+    const overallPct = Math.round(report.overallAccuracy * 100);
+
+    const statusHeadline = isDiagnostic
+      ? 'Diagnóstico de muestra'
+      : report.passed
+        ? 'Aprobado (estimado)'
+        : report.failureReason === 'section_cutoff'
+          ? 'No aprobado por corte de bloque'
+          : report.failureReason === 'total_below_min'
+            ? 'No aprobado por puntaje global'
+            : 'No aprobado (corte y puntaje global)';
 
     return (
       <div className="min-h-dvh bg-canvas text-ink">
@@ -656,53 +763,103 @@ export default function JlptMockScreen({
             </div>
           </div>
 
-          <section className="rounded-lg border border-line bg-paper p-6 space-y-4">
+          <section className="rounded-lg border border-line bg-paper p-6 space-y-5">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <div>
-                <p className="text-meta text-muted">Resultado del simulacro JLPT {report.level}</p>
-                <h1 className={`text-h1 ${report.passed ? 'text-ok' : 'text-danger'}`}>
+              <div className="space-y-1">
+                <p className="text-meta text-muted">
+                  JLPT {report.level} ·{' '}
+                  {report.runMode === 'strict_exam' ? 'Simulacro estricto' : 'Práctica guiada'}
+                </p>
+                <h1
+                  className={`text-h1 ${
+                    isDiagnostic ? 'text-ink' : report.passed ? 'text-ok' : 'text-danger'
+                  }`}
+                >
                   {statusHeadline}
                 </h1>
               </div>
+
               <div className="text-right">
-                <p className="font-mono text-2xl font-bold text-ink">
-                  {report.totalScaledScore}/{report.totalMaxScore}
-                </p>
-                <p className="text-meta text-muted">
-                  Mínimo global: {report.totalPassMin} · Aciertos: {report.totalCorrect}/{report.totalQuestions}
-                </p>
+                {isDiagnostic ? (
+                  <>
+                    <p className="font-mono text-2xl font-bold text-ink">{overallPct}%</p>
+                    <p className="text-meta text-muted">
+                      Aciertos: {report.totalCorrect}/{report.totalQuestions} · En blanco: {report.totalUnanswered}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-mono text-2xl font-bold text-ink">
+                      {report.totalScaledScore}/{report.totalMaxScore}
+                    </p>
+                    <p className="text-meta text-muted">
+                      Mínimo global: {report.totalPassMin} · Aciertos: {report.totalCorrect}/{report.totalQuestions}
+                    </p>
+                  </>
+                )}
               </div>
             </div>
 
-            {report.failureReason === 'section_cutoff' && (
+            {isDiagnostic && (
+              <div className="rounded border border-line bg-surface-alt px-3.5 py-2.5 text-sm text-ink">
+                Muestra diagnóstica con {report.totalQuestions} de ~{report.officialItemCount} reactivos oficiales. No se muestra veredicto binario de Aprobado/Reprobado ni escala 0–180 para evitar falsas certezas.
+              </div>
+            )}
+
+            {!isDiagnostic && report.failureReason === 'section_cutoff' && (
               <div className="rounded border border-danger bg-danger-soft px-3.5 py-2.5 text-sm text-ink">
-                El total estimado supera el mínimo de {report.totalPassMin} puntos, pero no se alcanzó el corte eliminatorio de {report.passSectionMin}/{SECTION_MAX_SCORE} en una o más secciones.
+                El total estimado supera el mínimo de {report.totalPassMin} puntos, pero no se alcanzó el corte eliminatorio oficial en uno o más bloques.
               </div>
             )}
 
             <div className="space-y-3 border-t border-line pt-4">
-              {report.sectionScores.map((sec) => {
-                const pct = Math.min(100, Math.round((sec.scaledScore / sec.maxScore) * 100));
-                const passPct = Math.round((sec.passMin / sec.maxScore) * 100);
+              <h2 className="text-sm font-semibold text-ink">
+                {isDiagnostic
+                  ? `Precisión por bloque oficial ${report.level}`
+                  : `Puntuación por bloque oficial ${report.level}`}
+              </h2>
+              {report.scoringBlocks.map((block) => {
+                const barPct = isDiagnostic
+                  ? Math.round(block.accuracy * 100)
+                  : Math.min(100, Math.round(((block.scaledScore ?? 0) / block.maxScore) * 100));
+                const passPct = Math.round((block.passMin / block.maxScore) * 100);
                 return (
-                  <div key={sec.sectionId} className="space-y-1.5">
-                    <div className="flex items-baseline justify-between gap-2 text-sm">
-                      <span className="font-semibold text-ink">{sec.labelEs}</span>
-                      <span className={sec.passedSection ? 'text-ok font-mono' : 'text-danger font-mono'}>
-                        {sec.scaledScore}/{sec.maxScore} · {sec.correct}/{sec.total} aciertos
-                        {sec.passedSection ? '' : ` (bajo corte ${sec.passMin})`}
-                      </span>
+                  <div key={block.blockId} className="space-y-1.5">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+                      <span className="font-semibold text-ink">{block.labelEs}</span>
+                      {isDiagnostic ? (
+                        <span className="font-mono text-meta text-muted">
+                          {block.correct}/{block.total} ({barPct}%) · corte oficial {block.passMin}/{block.maxScore}
+                        </span>
+                      ) : (
+                        <span
+                          className={
+                            block.passedBlock ? 'text-ok font-mono' : 'text-danger font-mono'
+                          }
+                        >
+                          {block.scaledScore}/{block.maxScore} · {block.correct}/{block.total} aciertos
+                          {block.passedBlock ? '' : ` (bajo corte ${block.passMin})`}
+                        </span>
+                      )}
                     </div>
-                    <div className="relative h-2.5 w-full overflow-hidden rounded bg-surface-alt border border-line">
+                    <div className="relative h-2.5 w-full overflow-hidden rounded border border-line bg-surface-alt">
                       <div
-                        className={sec.passedSection ? 'h-full bg-ok' : 'h-full bg-danger'}
-                        style={{ width: `${pct}%` }}
+                        className={
+                          isDiagnostic
+                            ? 'h-full bg-brand'
+                            : block.passedBlock
+                              ? 'h-full bg-ok'
+                              : 'h-full bg-danger'
+                        }
+                        style={{ width: `${barPct}%` }}
                       />
-                      <div
-                        className="absolute top-0 bottom-0 w-0.5 bg-ink"
-                        style={{ left: `${passPct}%` }}
-                        title={`Corte ${sec.passMin}/${sec.maxScore}`}
-                      />
+                      {!isDiagnostic && (
+                        <div
+                          className="absolute top-0 bottom-0 w-0.5 bg-ink"
+                          style={{ left: `${passPct}%` }}
+                          title={`Corte ${block.passMin}/${block.maxScore}`}
+                        />
+                      )}
                     </div>
                   </div>
                 );
@@ -710,7 +867,37 @@ export default function JlptMockScreen({
             </div>
 
             <div className="border-t border-line pt-4 space-y-2">
-              <h2 className="text-sm font-semibold text-ink">Desglose por formato Mondai</h2>
+              <h2 className="text-sm font-semibold text-ink">Gestión del tiempo por sección</h2>
+              <div className="space-y-2">
+                {report.timeManagement.map((tm) => (
+                  <div
+                    key={tm.sectionId}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded border border-line bg-surface-alt px-3 py-2 text-sm"
+                  >
+                    <div>
+                      <p className="font-semibold text-ink">{tm.labelEs}</p>
+                      <p className="text-meta text-muted">
+                        {tm.averageSecondsPerQuestion !== null
+                          ? `Promedio ${tm.averageSecondsPerQuestion} s/reactivo · objetivo ${tm.targetSecondsPerQuestion} s/reactivo`
+                          : `Objetivo ${tm.targetSecondsPerQuestion} s/reactivo`}
+                      </p>
+                    </div>
+                    <div className="text-right font-mono text-meta">
+                      <p className="text-ink">
+                        {tm.elapsedSeconds !== null ? formatCountdown(tm.elapsedSeconds) : '--:--'} /{' '}
+                        {formatCountdown(tm.targetSeconds)}
+                      </p>
+                      <p className={tm.pacingStatus === 'over_time' ? 'text-danger' : 'text-muted'}>
+                        {PACING_LABELS_ES[tm.pacingStatus]}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border-t border-line pt-4 space-y-2">
+              <h2 className="text-sm font-semibold text-ink">Precisión por formato Mondai</h2>
               <div className="grid gap-2 sm:grid-cols-2">
                 {report.mondaiBreakdown.map((m) => (
                   <div
@@ -719,7 +906,7 @@ export default function JlptMockScreen({
                   >
                     <span className="text-ink">{m.labelEs}</span>
                     <span className="font-mono text-meta text-muted">
-                      {m.correct}/{m.total}
+                      {m.correct}/{m.total} ({m.accuracyPct}%)
                     </span>
                   </div>
                 ))}

@@ -3,9 +3,11 @@
   "id": "jlpt-n5-sample-v1",
   "level": "N5",
   "titleEs": "Simulacro JLPT N5 — Muestra",
-  "subtitleEs": "10 reactivos que cubren los formatos Mondai principales de N5",
+  "subtitleEs": "14 reactivos de muestra que cubren los formatos Mondai principales de N5",
   "isSample": true,
-  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation.",
+  "officialItemCount": 67,
+  "strictExamMode": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation. Estructura oficial de puntuación N5: bloque unificado Conocimiento lingüístico y lectura (0–120, corte 38) + Escucha (0–60, corte 19); mínimo global 80/180.",
   "sections": [
     {
       "id": "vocabulary",
@@ -157,9 +159,9 @@
       "id": "grammar_reading",
       "titleEs": "Gramática y lectura",
       "titleJp": "文法・読解",
-      "timeLimitSeconds": 360,
+      "timeLimitSeconds": 480,
       "officialDurationMinutes": 40,
-      "instructionsEs": "Responde las preguntas de gramática, orden sintáctico y comprensión lectora.",
+      "instructionsEs": "Responde las preguntas de gramática, orden sintáctico, gramática en texto y comprensión lectora.",
       "questions": [
         {
           "id": "n5-g-01",
@@ -304,6 +306,76 @@
           ],
           "correctIndex": 1,
           "explanationEs": "El aviso señala やすみ：かようび y aclara que el martes no abre."
+        },
+        {
+          "id": "n5-g-05",
+          "section": "grammar_reading",
+          "mondai": "text-grammar",
+          "promptEs": "Lee el breve diario y elige la partícula que completa naturalmente el espacio（ 1 ）.",
+          "passageTitleJp": "にちようびの にっき",
+          "passageJp": "きのうは あめでしたから、いえで おんがくを ききました。きょうは はれです。わたしは いもうと（ 1 ） こうえんへ いきます。おべんとうを たべて、しゃしんを とります。",
+          "options": [
+            {
+              "id": "a",
+              "text": "を",
+              "textLang": "ja",
+              "whyWrongEs": "を marca objeto directo; いもうと no es el objeto al que se dirige la acción de ir."
+            },
+            {
+              "id": "b",
+              "text": "と",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "で",
+              "textLang": "ja",
+              "whyWrongEs": "で marca lugar de acción o medio, no la persona que te acompaña."
+            },
+            {
+              "id": "d",
+              "text": "に",
+              "textLang": "ja",
+              "whyWrongEs": "に marca destino o punto temporal; no expresa compañía junto a いもうと."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La partícula と después de una persona (いもうとと) expresa compañía: ir al parque con mi hermana menor."
+        },
+        {
+          "id": "n5-g-06",
+          "section": "grammar_reading",
+          "mondai": "reading-medium",
+          "promptEs": "Según el mensaje de Kenji, ¿qué llevarán para la excursión?",
+          "passageTitleJp": "やまの ぴくにっく",
+          "passageJp": "みなさん、こんしゅうの どようびに みんなで やまへ いきます。あさ 9じに えきの まえで あいます。\nわたしは おにぎりと おちゃを もって いきます。アンナさんは りんごを かって きます。やまでは すこし さむいですから、あたたかい うわぎを わすれないで ください。\nあめが ふったら、日曜日に かえます。きんようびの よるに また れんらくします。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bolas de arroz, té, manzanas y ropa de abrigo",
+              "textLang": "es"
+            },
+            {
+              "id": "b",
+              "text": "Paraguas y botas de lluvia porque seguro lloverá",
+              "textLang": "es",
+              "whyWrongEs": "El mensaje indica que si llueve cambiarán la salida al domingo, no que llevarán equipo de lluvia."
+            },
+            {
+              "id": "c",
+              "text": "Solo bebidas calientes porque comerán en un restaurante",
+              "textLang": "es",
+              "whyWrongEs": "Kenji lleva おにぎり (bolas de arroz) y Anna compra manzanas; no mencionan restaurante."
+            },
+            {
+              "id": "d",
+              "text": "Una cámara y entradas de museo",
+              "textLang": "es",
+              "whyWrongEs": "La excursión es a la montaña (やま) y no se mencionan cámaras ni museos."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "Kenji lleva おにぎり y おちゃ, Anna compra りんご y recuerda llevar うわぎ (abrigo) porque hará frío."
         }
       ]
     },
@@ -311,7 +383,7 @@
       "id": "listening",
       "titleEs": "Comprensión auditiva",
       "titleJp": "聴解",
-      "timeLimitSeconds": 180,
+      "timeLimitSeconds": 300,
       "officialDurationMinutes": 30,
       "instructionsEs": "En modo examen real solo se permite una reproducción sin transcripción. Si el banco aún no dispone de audio multi-voz, revisa el aviso en pantalla y consulta la transcripción en la revisión final.",
       "questions": [
@@ -386,6 +458,78 @@
           ],
           "correctIndex": 2,
           "explanationEs": "El empleado indica subir al segundo piso (2かいにあります) y bajar solo después de elegir el diccionario (じしょをえらんでからおりてください)."
+        },
+        {
+          "id": "n5-l-03",
+          "section": "listening",
+          "mondai": "listening-point",
+          "promptEs": "Escucha el anuncio de la clase y señala qué deben traer mañana.",
+          "transcriptJp": "先生：あしたは テストが あります。えんぴつと けしごむを もって きて ください。じしょは つかう ことが できませんから、もって こなくても いいです。ノートも いりません。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Un diccionario y un cuaderno",
+              "textLang": "es",
+              "whyWrongEs": "El profesor prohíbe usar diccionario y aclara que no hace falta cuaderno (ノートもいりません)."
+            },
+            {
+              "id": "b",
+              "text": "Lápiz y goma de borrar",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Solo un bolígrafo negro",
+              "textLang": "es",
+              "whyWrongEs": "El anuncio pide lápiz y goma (えんぴつとけしごむ), nunca menciona bolígrafo."
+            },
+            {
+              "id": "d",
+              "text": "Nada, porque la clase se cancela",
+              "textLang": "es",
+              "whyWrongEs": "Al contrario, mañana habrá examen (あしたはテストがあります)."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La frase clave es えんぴつと けしごむを もって きて ください; tanto el diccionario como el cuaderno se descartan."
+        },
+        {
+          "id": "n5-l-04",
+          "section": "listening",
+          "mondai": "listening-utterance",
+          "promptEs": "Escucha la situación: quieres pagar en una tienda y preguntar si aceptan tarjeta. ¿Qué dices?",
+          "transcriptJp": "お店の 人に カードが つかえるか ききたいです。なんと いいますか。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "すみません、カードは つかえますか。",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "すみません、カードを かえて ください。",
+              "textLang": "ja",
+              "whyWrongEs": "かえてください significa 'cámbielo por favor', no pregunta si aceptan pago con tarjeta."
+            },
+            {
+              "id": "c",
+              "text": "カードは あそこに あります。",
+              "textLang": "ja",
+              "whyWrongEs": "Es una afirmación indicando ubicación, no una pregunta al empleado."
+            },
+            {
+              "id": "d",
+              "text": "ありがとうございます、もらいます。",
+              "textLang": "ja",
+              "whyWrongEs": "Solo agradece y dice 'lo tomo', sin consultar el método de pago."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "La forma potencial つかえますか pregunta con cortesía si se puede usar tarjeta."
         }
       ]
     }

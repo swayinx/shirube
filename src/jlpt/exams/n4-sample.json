@@ -3,15 +3,17 @@
   "id": "jlpt-n4-sample-v1",
   "level": "N4",
   "titleEs": "Simulacro JLPT N4 — Muestra",
-  "subtitleEs": "10 reactivos que cubren los formatos Mondai principales de N4",
+  "subtitleEs": "15 reactivos de muestra que cubren los formatos Mondai principales de N4",
   "isSample": true,
-  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation.",
+  "officialItemCount": 85,
+  "strictExamMode": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation. Estructura oficial de puntuación N4: bloque unificado Conocimiento lingüístico y lectura (0–120, corte 38) + Escucha (0–60, corte 19); mínimo global 90/180.",
   "sections": [
     {
       "id": "vocabulary",
       "titleEs": "Vocabulario y kanji",
       "titleJp": "文字・語彙",
-      "timeLimitSeconds": 240,
+      "timeLimitSeconds": 300,
       "officialDurationMinutes": 25,
       "instructionsEs": "Selecciona la lectura, ortografía o expresión más natural en cada caso.",
       "questions": [
@@ -150,6 +152,40 @@
           ],
           "correctIndex": 1,
           "explanationEs": "El sufijo ～すぎて indica exceso con consecuencia negativa, equivalente a とても ～ので ～ない."
+        },
+        {
+          "id": "n4-v-05",
+          "section": "vocabulary",
+          "mondai": "usage",
+          "promptEs": "Elige la oración que utiliza la palabra かまわない de manera natural y correcta.",
+          "promptJp": "かまわない",
+          "options": [
+            {
+              "id": "a",
+              "text": "あしたの てんきが とても かまわないです。",
+              "textLang": "ja",
+              "whyWrongEs": "No describe el clima; かまわない significa 'no importa' o 'no hay inconveniente' en contextos de permiso o preferencia."
+            },
+            {
+              "id": "b",
+              "text": "しずかな へやが あれば、すこし せまくても かまいません。",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "きのう ともだちの かまわないを たべました。",
+              "textLang": "ja",
+              "whyWrongEs": "Trata la expresión verbal negativa como si fuera un sustantivo comestible."
+            },
+            {
+              "id": "d",
+              "text": "えきまで 10ぷんで かまわないと おもいます。",
+              "textLang": "ja",
+              "whyWrongEs": "Para tiempo de traslado corresponde かかる (tardar), no かまわない."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La construcción ～てもかまいません indica que algo no representa problema o se acepta sin inconveniente."
         }
       ]
     },
@@ -157,7 +193,7 @@
       "id": "grammar_reading",
       "titleEs": "Gramática y lectura",
       "titleJp": "文法・読解",
-      "timeLimitSeconds": 360,
+      "timeLimitSeconds": 480,
       "officialDurationMinutes": 55,
       "instructionsEs": "Responde las preguntas de gramática, orden sintáctico y comprensión lectora.",
       "questions": [
@@ -304,6 +340,76 @@
           ],
           "correctIndex": 2,
           "explanationEs": "La primera línea exige sin excepciones llevar gorro al entrar en la piscina (かならず ぼうしを かぶって ください)."
+        },
+        {
+          "id": "n4-g-05",
+          "section": "grammar_reading",
+          "mondai": "text-grammar",
+          "promptEs": "Lee el aviso escolar y selecciona la forma verbal adecuada para el espacio（ 1 ）.",
+          "passageTitleJp": "しゅくだいの おしらせ",
+          "passageJp": "来週の げつようびまでに、作文を だして ください。パソコンで（ 1 ）もいいですが、かならず 印刷して もって きて ください。もし 病気で 休む ばあいは、メールで 連絡して ください。",
+          "options": [
+            {
+              "id": "a",
+              "text": "書いて",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "書く",
+              "textLang": "ja",
+              "whyWrongEs": "La construcción de permiso ～てもいい requiere la forma -て, no la forma de diccionario."
+            },
+            {
+              "id": "c",
+              "text": "書いた",
+              "textLang": "ja",
+              "whyWrongEs": "書いた no se combina con もいい para dar permiso sobre una acción futura."
+            },
+            {
+              "id": "d",
+              "text": "書かない",
+              "textLang": "ja",
+              "whyWrongEs": "Negar la escritura en el ordenador contradice la aclaración de que hay que imprimirlo."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "Para expresar permiso (se puede escribir con ordenador) se utiliza la forma -て + もいい: 書いてもいいです."
+        },
+        {
+          "id": "n4-g-06",
+          "section": "grammar_reading",
+          "mondai": "reading-medium",
+          "promptEs": "Según el relato, ¿qué cambio notó la autora después de empezar a ir en bicicleta?",
+          "passageTitleJp": "じてんしゃでの つうきん",
+          "passageJp": "わたしは まえは まいあさ 電車で 会社へ 行って いました。でも、朝の 電車は いつも 人が おおくて、つかれやすかったです。そこで、三か月 まえから 自転車で かようことに しました。\nさいしょは 25ぷんも かかって、あしが いたくなりました。しかし、いまは 20ぷんくらいで つくように なりました。お天気の いい 日は きもちが よくて、朝の 時間が 楽しみに なりました。あめの 日だけ 電車を つかいます。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ahora tarda más que al principio pero evita el frío",
+              "textLang": "es",
+              "whyWrongEs": "Al principio tardaba 25 minutos y ahora llega en unos 20 (20ぷんくらいでつくようになりました)."
+            },
+            {
+              "id": "b",
+              "text": "Tarda menos que al principio y disfruta las mañanas soleadas",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Nunca más volvió a usar el tren, ni siquiera cuando llueve",
+              "textLang": "es",
+              "whyWrongEs": "La última frase aclara que usa el tren los días de lluvia (あめの日だけ電車をつかいます)."
+            },
+            {
+              "id": "d",
+              "text": "Decidió dejar la bicicleta porque le duelen demasiado las piernas",
+              "textLang": "es",
+              "whyWrongEs": "El dolor de piernas ocurrió solo al comienzo (さいしょは)."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "Redujo el trayecto de 25 a unos 20 minutos y pasó a esperar con ganas la mañana cuando hace buen tiempo."
         }
       ]
     },
@@ -311,7 +417,7 @@
       "id": "listening",
       "titleEs": "Comprensión auditiva",
       "titleJp": "聴解",
-      "timeLimitSeconds": 180,
+      "timeLimitSeconds": 300,
       "officialDurationMinutes": 35,
       "instructionsEs": "En modo examen real solo se permite una reproducción sin transcripción. Si el banco aún no dispone de audio multi-voz, revisa el aviso en pantalla y consulta la transcripción en la revisión final.",
       "questions": [
@@ -386,6 +492,78 @@
           ],
           "correctIndex": 3,
           "explanationEs": "La expresión まず エアコンを つけてから、水を 持ってくる indica claramente que encender el aire acondicionado va primero."
+        },
+        {
+          "id": "n4-l-03",
+          "section": "listening",
+          "mondai": "listening-point",
+          "promptEs": "Escucha la llamada. ¿Por qué llegará tarde el hombre a la cena?",
+          "transcriptJp": "男：もしもし、ごめん。今日 6じの 約束だけど、すこし おくれそう。\n女：え、どうして？でんしゃが とまってるの？\n男：いや、でんしゃは 大丈夫。ただ、会社を 出る ときに 課長から 急な 仕事を たのまれてね。あと 30ぷんくらいで 終わると 思う。\n女：わかった。じゃあ、先に お店で 待ってるね。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque el tren está detenido por un retraso",
+              "textLang": "es",
+              "whyWrongEs": "El hombre descarta expresamente esa hipótesis (いや、でんしゃは大丈夫)."
+            },
+            {
+              "id": "b",
+              "text": "Porque no encuentra el restaurante",
+              "textLang": "es",
+              "whyWrongEs": "En ningún momento habla de haberse perdido o no saber dónde está el local."
+            },
+            {
+              "id": "c",
+              "text": "Porque su jefe le encargó un trabajo urgente al salir",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Porque olvidó la cartera en casa",
+              "textLang": "es",
+              "whyWrongEs": "No menciona haber olvidado dinero ni objetos personales."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "El motivo exacto es 課長から 急な 仕事を たのまれてね (su jefe le pidió un trabajo urgente cuando iba a salir)."
+        },
+        {
+          "id": "n4-l-04",
+          "section": "listening",
+          "mondai": "listening-utterance",
+          "promptEs": "Escucha la situación: ves a una amiga llevando muchas cajas pesadas y quieres ofrecerle ayuda. ¿Qué dices?",
+          "transcriptJp": "ともだちが おもそうな にもつを もっています。てつだいたいです。なんと いいますか。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "にもつ、ひとつ もちましょうか。",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "にもつを もって ください。",
+              "textLang": "ja",
+              "whyWrongEs": "Es una petición para que la amiga cargue algo, justo al revés de ofrecer ayuda."
+            },
+            {
+              "id": "c",
+              "text": "おもそうで よかったですね。",
+              "textLang": "ja",
+              "whyWrongEs": "Celebrar que parece pesado resulta poco natural e incoherente."
+            },
+            {
+              "id": "d",
+              "text": "てつだって くれて ありがとう。",
+              "textLang": "ja",
+              "whyWrongEs": "Agradece una ayuda que aún no ha sucedido y atribuye la acción a la amiga."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "La terminación ～ましょうか es la forma natural y educada para ofrecerse a ayudar (¿te llevo una caja?)."
         }
       ]
     }

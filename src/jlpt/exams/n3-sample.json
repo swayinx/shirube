@@ -3,15 +3,17 @@
   "id": "jlpt-n3-sample-v1",
   "level": "N3",
   "titleEs": "Simulacro JLPT N3 — Muestra",
-  "subtitleEs": "10 reactivos que cubren los formatos Mondai principales de N3",
+  "subtitleEs": "16 reactivos de muestra que cubren los formatos Mondai principales de N3",
   "isSample": true,
-  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation.",
+  "officialItemCount": 101,
+  "strictExamMode": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation. Estructura oficial de puntuación N3: 3 bloques (Conocimiento lingüístico 0–60, Lectura 0–60, Escucha 0–60; corte 19 por bloque); mínimo global 95/180.",
   "sections": [
     {
       "id": "vocabulary",
       "titleEs": "Vocabulario y kanji",
       "titleJp": "文字・語彙",
-      "timeLimitSeconds": 240,
+      "timeLimitSeconds": 300,
       "officialDurationMinutes": 30,
       "instructionsEs": "Selecciona la lectura, ortografía o expresión más natural en cada caso.",
       "questions": [
@@ -150,6 +152,40 @@
           ],
           "correctIndex": 3,
           "explanationEs": "La construcción ～ことになっています expresa una norma, regla o indicación establecida (決まりです)."
+        },
+        {
+          "id": "n3-v-05",
+          "section": "vocabulary",
+          "mondai": "usage",
+          "promptEs": "Elige la oración donde se emplea correctamente la palabra せっかく.",
+          "promptJp": "せっかく",
+          "options": [
+            {
+              "id": "a",
+              "text": "せっかく 雨が 降って いるので、傘を 忘れて しまいました。",
+              "textLang": "ja",
+              "whyWrongEs": "せっかく expresa valoración de una oportunidad o esfuerzo especial; no encaja con algo cotidiano o accidental como olvidar el paraguas."
+            },
+            {
+              "id": "b",
+              "text": "せっかく 京都まで 来たのだから、有名なお寺も 見て おこう。",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "この 部屋は せっかく 広くて、家賃も 安い。",
+              "textLang": "ja",
+              "whyWrongEs": "No se usa como simple sinónimo de 'muy' delante de adjetivos descriptivos."
+            },
+            {
+              "id": "d",
+              "text": "せっかくの お弁当を 毎朝 コンビニで 買っています。",
+              "textLang": "ja",
+              "whyWrongEs": "Comprar en un kombini cada mañana no conlleva el esfuerzo dedicado o la ocasión única que implica せっかく."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "せっかく ～のだから expresa que conviene aprovechar una oportunidad especial o un viaje que costó esfuerzo realizar."
         }
       ]
     },
@@ -157,7 +193,7 @@
       "id": "grammar_reading",
       "titleEs": "Gramática y lectura",
       "titleJp": "文法・読解",
-      "timeLimitSeconds": 420,
+      "timeLimitSeconds": 540,
       "officialDurationMinutes": 70,
       "instructionsEs": "Responde las preguntas de gramática, orden sintáctico y comprensión lectora.",
       "questions": [
@@ -304,6 +340,76 @@
           ],
           "correctIndex": 0,
           "explanationEs": "La última línea establece claramente: cancelación gratuita hasta 3 días antes (3日前までは無料)."
+        },
+        {
+          "id": "n3-g-05",
+          "section": "grammar_reading",
+          "mondai": "text-grammar",
+          "promptEs": "Lee el fragmento y elige el conector adecuado para el espacio（ 1 ）.",
+          "passageTitleJp": "睡眠と 集中力",
+          "passageJp": "夜おそくまで スマートフォンを 見ていると、脳が 休まらず、寝つきが 悪くなる。（ 1 ）翌朝、集中力が 落ちて 仕事の 効率も 下がってしまう。寝る 1時間まえには 画面を 見ない 工夫が 必要だ。",
+          "options": [
+            {
+              "id": "a",
+              "text": "それでも",
+              "textLang": "ja",
+              "whyWrongEs": "それでも introduce contraste (aun así), pero la pérdida de concentración es consecuencia directa del mal descanso."
+            },
+            {
+              "id": "b",
+              "text": "その結果",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "たとえば",
+              "textLang": "ja",
+              "whyWrongEs": "たとえば introduce un ejemplo concreto, no el efecto posterior del insomnio."
+            },
+            {
+              "id": "d",
+              "text": "反対に",
+              "textLang": "ja",
+              "whyWrongEs": "反対に señala oposición, incompatible con una cadena de causa-efecto negativa."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "その結果 (como resultado de ello) conecta directamente la mala calidad del sueño con la caída de concentración al día siguiente."
+        },
+        {
+          "id": "n3-g-06",
+          "section": "grammar_reading",
+          "mondai": "reading-medium",
+          "promptEs": "¿Qué ventaja destaca el autor sobre la biblioteca municipal renovada?",
+          "passageTitleJp": "新しく なった 地域の 図書館",
+          "passageJp": "先月、駅の 近くに あった 古い 図書館が 立て替えられ、新しく オープンした。以前と くらべて 変わった 点は いくつか あるが、いちばん うれしいのは 平日も 夜8時まで 開いて いる ことだ。\nこれまでは 仕事が 終わる 時間に 閉まって しまったので、週末にしか 行けなかった。しかし 今は、帰りの 途中で ちょっと 寄って、予約した 本を 受け取る ことが できる。また、声を出して 話せる 学習スペースも 作られ、学生たちが グループで 調べものを して いる 姿も よく 見かける。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Que ahora está ubicada dentro del aeropuerto",
+              "textLang": "es",
+              "whyWrongEs": "El texto dice que se reconstruyó cerca de la estación (駅の近くに), sin mencionar el aeropuerto."
+            },
+            {
+              "id": "b",
+              "text": "Que abre hasta las 20:00 entre semana y permite recoger libros al volver del trabajo",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Que solo permite leer en silencio absoluto en todas las salas",
+              "textLang": "es",
+              "whyWrongEs": "Al contrario, ahora existe un espacio de estudio donde se puede hablar (声を出して話せる学習スペース)."
+            },
+            {
+              "id": "d",
+              "text": "Que cerró los fines de semana para ahorrar energía",
+              "textLang": "es",
+              "whyWrongEs": "El texto no menciona cierres de fin de semana ni ahorro energético."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "El autor señala como el mayor punto positivo (いちばんうれしいのは) la apertura hasta las 8 de la noche entre semana."
         }
       ]
     },
@@ -311,7 +417,7 @@
       "id": "listening",
       "titleEs": "Comprensión auditiva",
       "titleJp": "聴解",
-      "timeLimitSeconds": 180,
+      "timeLimitSeconds": 360,
       "officialDurationMinutes": 40,
       "instructionsEs": "En modo examen real solo se permite una reproducción sin transcripción. Si el banco aún no dispone de audio multi-voz, revisa el aviso en pantalla y consulta la transcripción en la revisión final.",
       "questions": [
@@ -386,6 +492,114 @@
           ],
           "correctIndex": 1,
           "explanationEs": "La supervisora pide reducir de 25 a unas 15 diapositivas, añadir una tabla de costes (費用の表を1枚足して) y enviar el borrador antes de las 4 de hoy."
+        },
+        {
+          "id": "n3-l-03",
+          "section": "listening",
+          "mondai": "listening-point",
+          "promptEs": "Escucha la conversación sobre un seminario. ¿Cuál es el requisito para obtener el certificado?",
+          "transcriptJp": "男：今度の セミナー、参加すると 修了証が もらえるんですか。\n女：はい。ただ、申し込む だけでは もらえません。当日、会場で 出席の 確認を してから、最後に 短い アンケートを 出して いただく ことに なって います。\n男：テストなどは あるんですか。\n女：いいえ、テストは ありませんよ。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aprobar un examen escrito al finalizar",
+              "textLang": "es",
+              "whyWrongEs": "La organizadora niega explícitamente que haya examen (テストはありませんよ)."
+            },
+            {
+              "id": "b",
+              "text": "Basta con inscribirse en línea con antelación",
+              "textLang": "es",
+              "whyWrongEs": "Aclara que no se otorga solo por inscribirse (申し込むだけではもらえません)."
+            },
+            {
+              "id": "c",
+              "text": "Confirmar asistencia en el lugar y entregar una breve encuesta final",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Pagar una cuota extra al recoger el diploma",
+              "textLang": "es",
+              "whyWrongEs": "No se menciona ningún pago adicional."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Se exigen dos pasos: confirmar asistencia (出席の確認) y entregar una encuesta corta al final (短いアンケートを出していただく)."
+        },
+        {
+          "id": "n3-l-04",
+          "section": "listening",
+          "mondai": "listening-gist",
+          "promptEs": "Escucha el comentario en un programa de radio. ¿De qué trata principalmente?",
+          "transcriptJp": "最近は 買い物の ときに 現金を 使わず、スマホや カードで 払う 人が 増えました。レジの 待ち時間が 短くなって 便利な 一方で、いくら 使ったか 実感しにくく、気づかないうちに 買いすぎてしまう という 声も あります。便利さと 付き合う には、月に 一度は 明細を 見直す 習慣が 役立ちます。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Las ventajas, riesgos y forma de gestionar el pago sin efectivo",
+              "textLang": "es"
+            },
+            {
+              "id": "b",
+              "text": "La historia del papel moneda en Japón",
+              "textLang": "es",
+              "whyWrongEs": "No aborda la evolución histórica del dinero en efectivo."
+            },
+            {
+              "id": "c",
+              "text": "Una crítica para prohibir las tarjetas de crédito en comercios",
+              "textLang": "es",
+              "whyWrongEs": "No propone prohibirlos; sugiere revisar el extracto mensual como hábito."
+            },
+            {
+              "id": "d",
+              "text": "Cómo abrir una cuenta bancaria por internet",
+              "textLang": "es",
+              "whyWrongEs": "No explica trámites de apertura de cuentas."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "Equilibra la comodidad (待ち時間が短くなって便利), el riesgo (買いすぎてしまう) y una recomendación práctica (明細を見直す習慣)."
+        },
+        {
+          "id": "n3-l-05",
+          "section": "listening",
+          "mondai": "listening-utterance",
+          "promptEs": "Escucha la situación: necesitas que un compañero revise un correo importante antes de enviarlo. ¿Qué le dices?",
+          "transcriptJp": "大事な メールを 送る まえに、どうりょうに ないようを みてもらいたいです。なんと いいますか。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "この メール、あとで 私が 確認して おきます。",
+              "textLang": "ja",
+              "whyWrongEs": "Ofrece revisarlo uno mismo en lugar de pedirle el favor al compañero."
+            },
+            {
+              "id": "b",
+              "text": "すみません、送る まえに ちょっと 目を 通して もらえますか。",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "メールが 届いたら、必ず 読んで ください。",
+              "textLang": "ja",
+              "whyWrongEs": "Suena a orden sobre un correo futuro ya enviado, no a solicitud de revisión previa."
+            },
+            {
+              "id": "d",
+              "text": "確認して くださり、助かりました。",
+              "textLang": "ja",
+              "whyWrongEs": "Agradece una revisión que todavía no se ha pedido ni realizado."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La expresión 目を通す (echar un vistazo / revisar) con ～てもらえますか es natural y cortés entre compañeros."
         }
       ]
     }

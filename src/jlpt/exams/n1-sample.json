@@ -1,0 +1,643 @@
+{
+  "schemaVersion": "1.0",
+  "id": "jlpt-n1-sample-v1",
+  "level": "N1",
+  "titleEs": "Simulacro JLPT N1 — Muestra",
+  "subtitleEs": "17 reactivos de muestra que cubren los formatos Mondai oficiales de N1",
+  "isSample": true,
+  "officialItemCount": 105,
+  "strictExamMode": true,
+  "sourceNoteEs": "Reactivos originales de muestra para diagnóstico interno en Shirube. No pertenecen a exámenes oficiales de JEES/Japan Foundation. En el examen real N1, Vocabulario, Gramática y Lectura se rinden en un único cuadernillo (110 min) seguido de Escucha (55 min), con 3 bloques de puntuación (0–60 cada uno, corte 19) y mínimo global 100/180.",
+  "sections": [
+    {
+      "id": "vocabulary",
+      "titleEs": "Vocabulario y kanji",
+      "titleJp": "文字・語彙",
+      "timeLimitSeconds": 360,
+      "officialDurationMinutes": 35,
+      "instructionsEs": "Selecciona la lectura, término contextual, paráfrasis o uso preciso en registro avanzado.",
+      "questions": [
+        {
+          "id": "n1-v-01",
+          "section": "vocabulary",
+          "mondai": "kanji-reading",
+          "promptEs": "¿Cómo se lee la palabra 網羅 en la siguiente oración?",
+          "promptJp": "本報告書は、過去十年間に関連分野で発表された主要論文を網羅している。",
+          "options": [
+            {
+              "id": "a",
+              "text": "もうら",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "あみら",
+              "textLang": "ja",
+              "whyWrongEs": "あみ es la lectura kun de 網; en el compuesto sinojaponés 網羅 se emplea la lectura on もう."
+            },
+            {
+              "id": "c",
+              "text": "ぼうら",
+              "textLang": "ja",
+              "whyWrongEs": "網 no se lee ぼう en esta palabra; esa confusión proviene de kanji visualmente cercanos como 暴 o 望."
+            },
+            {
+              "id": "d",
+              "text": "もうろ",
+              "textLang": "ja",
+              "whyWrongEs": "羅 se lee ら, no ろ."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "網羅 (もうら) significa abarcar de manera exhaustiva todos los elementos pertinentes."
+        },
+        {
+          "id": "n1-v-02",
+          "section": "vocabulary",
+          "mondai": "context-vocab",
+          "promptEs": "Elige el término que completa con propiedad la oración formal.",
+          "promptJp": "当事者同士の主張が並行線をたどり、交渉は（　）状態に陥っている。",
+          "options": [
+            {
+              "id": "a",
+              "text": "刷新",
+              "textLang": "ja",
+              "whyWrongEs": "刷新 significa renovación profunda y mejora; contradice un estancamiento."
+            },
+            {
+              "id": "b",
+              "text": "膠着",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "醸成",
+              "textLang": "ja",
+              "whyWrongEs": "醸成 alude a cultivar o fomentar gradualmente un ambiente o conciencia, no a un bloqueo."
+            },
+            {
+              "id": "d",
+              "text": "払拭",
+              "textLang": "ja",
+              "whyWrongEs": "払拭 significa disipar o eliminar por completo dudas o desconfianza."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "膠着状態 (こうちゃくじょうたい) es la expresión fija para un punto muerto o estancamiento en negociaciones."
+        },
+        {
+          "id": "n1-v-03",
+          "section": "vocabulary",
+          "mondai": "paraphrase",
+          "promptEs": "Elige la paráfrasis más fiel al término 杜撰.",
+          "promptJp": "杜撰な調査計画では、委員会の承認を得ることは難しい。",
+          "options": [
+            {
+              "id": "a",
+              "text": "非常に厳密な",
+              "textLang": "ja",
+              "whyWrongEs": "Es el antónimo directo: 厳密 significa riguroso y exacto."
+            },
+            {
+              "id": "b",
+              "text": "独創的で画期的な",
+              "textLang": "ja",
+              "whyWrongEs": "Elogia originalidad, mientras que 杜撰 expresa descuido e imprecisión."
+            },
+            {
+              "id": "c",
+              "text": "いい加減で不備が多い",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "費用がかかりすぎる",
+              "textLang": "ja",
+              "whyWrongEs": "Se centra en el coste económico, no en la falta de rigor o descuido."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "杜撰 (ずさん) describe un trabajo o plan chapucero, descuidado y lleno de fallos (いい加減で不備が多い)."
+        },
+        {
+          "id": "n1-v-04",
+          "section": "vocabulary",
+          "mondai": "usage",
+          "promptEs": "Elige la oración que utiliza con naturalidad y rigor la palabra 払拭.",
+          "promptJp": "払拭",
+          "options": [
+            {
+              "id": "a",
+              "text": "机の上のほこりをタオルで払拭して片づけた。",
+              "textLang": "ja",
+              "whyWrongEs": "Para quitar polvo físico se usa 拭く o 払う; 払拭 se reserva a elementos abstractos como sospechas o temores."
+            },
+            {
+              "id": "b",
+              "text": "新しい安全対策を公表し、利用者の根強い不安を払拭しようとした。",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "来年の旅行の予定を早いうちに払拭しておきたい。",
+              "textLang": "ja",
+              "whyWrongEs": "Un plan de viaje se confirma o reserva, no se disipa ni erradica."
+            },
+            {
+              "id": "d",
+              "text": "会議の時間を一時間だけ払拭して議論を深めた。",
+              "textLang": "ja",
+              "whyWrongEs": "Para ampliar una reunión corresponde 延長, no 払拭."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "払拭 (ふっしょく) se combina con sustantivos abstractos negativos como 不安, 疑惑 o 偏見 para indicar su eliminación completa."
+        }
+      ]
+    },
+    {
+      "id": "grammar_reading",
+      "titleEs": "Gramática y lectura",
+      "titleJp": "文法・読解",
+      "timeLimitSeconds": 840,
+      "officialDurationMinutes": 75,
+      "instructionsEs": "Responde las preguntas de gramática avanzada, sintaxis, texto con huecos y lectura analítica.",
+      "questions": [
+        {
+          "id": "n1-g-01",
+          "section": "grammar_reading",
+          "mondai": "grammar-choice",
+          "promptEs": "Elige la expresión que indica que incluso una excepción o estándar alto hace inaceptable el hecho.",
+          "promptJp": "長年この分野を牽引してきた第一人者（　）、初歩的な確認ミスは許されない。",
+          "options": [
+            {
+              "id": "a",
+              "text": "ともあろう者が",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "にしては",
+              "textLang": "ja",
+              "whyWrongEs": "にしては expresa una valoración de sorpresa relativa ('para ser X, es Y'), pero aquí no encaja el juicio normativo de imperdonable."
+            },
+            {
+              "id": "c",
+              "text": "に即して",
+              "textLang": "ja",
+              "whyWrongEs": "に即して significa 'conforme a' normas o hechos, sin relación con la expectativa de un cargo o prestigio."
+            },
+            {
+              "id": "d",
+              "text": "ばかりに",
+              "textLang": "ja",
+              "whyWrongEs": "ばかりに señala la causa lamentable de un resultado pasado, incompatible con 許されない."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "～ともあろう（人/者）が expresa censura severa: alguien de tal categoría no debería cometer semejante fallo."
+        },
+        {
+          "id": "n1-g-02",
+          "section": "grammar_reading",
+          "mondai": "star-reorder",
+          "promptEs": "Ordena los cuatro bloques y señala qué fragmento ocupa la posición ★.",
+          "starReorder": {
+            "prefix": "これほど明白な証拠が ",
+            "suffix": "。",
+            "fragments": ["には", "揃っている以上、", "認めないわけ", "いかない"],
+            "starPosition": 2,
+            "correctOrder": [1, 2, 0, 3]
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "揃っている以上、",
+              "textLang": "ja",
+              "whyWrongEs": "Abre la premisa causal en la primera ranura tras 証拠が."
+            },
+            {
+              "id": "b",
+              "text": "認めないわけ",
+              "textLang": "ja",
+              "whyWrongEs": "Va en la segunda ranura inmediatamente antes de には."
+            },
+            {
+              "id": "c",
+              "text": "には",
+              "textLang": "ja"
+            },
+            {
+              "id": "d",
+              "text": "いかない",
+              "textLang": "ja",
+              "whyWrongEs": "Cierra la expresión fija ～ないわけにはいかない en la cuarta ranura."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "El orden exacto es 揃っている以上、 認めないわけ には いかない (habiendo pruebas tan claras, no cabe negarlo). En ★ va には."
+        },
+        {
+          "id": "n1-g-03",
+          "section": "grammar_reading",
+          "mondai": "text-grammar",
+          "promptEs": "Lee el párrafo académico y elige la expresión adecuada para el espacio（ 1 ）.",
+          "passageTitleJp": "学術的検証の意義",
+          "passageJp": "仮説がどれほど魅力的に映ろうとも、再現可能なデータによって裏づけられない限り、定説として扱うことはできない。（ 1 ）、先行研究への敬意を欠かずに批判的な再検証を行う姿勢こそ、学問の進展を支える原動力なのである。",
+          "options": [
+            {
+              "id": "a",
+              "text": "にもかかわらず",
+              "textLang": "ja",
+              "whyWrongEs": "Introduce contradicción con lo previo; la segunda oración extrae la consecuencia metodológica de la primera."
+            },
+            {
+              "id": "b",
+              "text": "それゆえ",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "もっとも",
+              "textLang": "ja",
+              "whyWrongEs": "もっとも añade una matización o excepción menor ('si bien es cierto que...')."
+            },
+            {
+              "id": "d",
+              "text": "翻って",
+              "textLang": "ja",
+              "whyWrongEs": "翻って cambia bruscamente de perspectiva hacia un contraste opuesto."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "それゆえ (por consiguiente) enlaza formalmente el requisito de verificabilidad con la defensa de la revisión crítica."
+        },
+        {
+          "id": "n1-g-04",
+          "section": "grammar_reading",
+          "mondai": "reading-short",
+          "promptEs": "¿Qué matiz subraya el autor acerca de la 'neutralidad' en el periodismo?",
+          "passageTitleJp": "報道の公平性をめぐって",
+          "passageJp": "あらゆる意見に機械的に同じ分量を割り当てることが公平性だとは限らない。検証済みの事実と根拠に乏しい主張を同列に並べれば、かえって読者の判断を誤らせる結果にもなり得る。真に問われるべきは、見かけのバランスではなく、証拠の重みに即した誠実な提示である。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dar el mismo espacio mecánico a todas las posturas puede inducir a error al lector",
+              "textLang": "es"
+            },
+            {
+              "id": "b",
+              "text": "Las opiniones sin sustento nunca deben distinguirse de los hechos verificados",
+              "textLang": "es",
+              "whyWrongEs": "Critica justamente equiparar ambos planos al mismo nivel (同列に並べれば)."
+            },
+            {
+              "id": "c",
+              "text": "La imparcialidad consiste exclusivamente en contar palabras de cada bando",
+              "textLang": "es",
+              "whyWrongEs": "Rechaza esa noción mecánica desde la primera oración (同じ分量を割り当てることが公平性だとは限らない)."
+            },
+            {
+              "id": "d",
+              "text": "Los lectores deben prescindir de la evidencia al formar su criterio",
+              "textLang": "es",
+              "whyWrongEs": "Al contrario, defiende presentar las posturas según el peso de las pruebas (証拠の重みに即した)."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "Advierte que la simetría superficial (見かけのバランス) distorsiona el juicio cuando equipara hechos contrastados y afirmaciones infundadas."
+        },
+        {
+          "id": "n1-g-05",
+          "section": "grammar_reading",
+          "mondai": "reading-medium",
+          "promptEs": "Según el ensayo, ¿por qué los cambios culturales duraderos suelen ocurrir de forma imperceptible?",
+          "passageTitleJp": "習慣の累積と制度変容",
+          "passageJp": "社会制度の改正は施行日をもって明確に記録されるが、人々の意識や慣行が実際に切り替わる時期を一点に定めることは難しい。当初は違和感とともに受け止められていた振る舞いが、数年を経て「当然の前提」として定着する過程には、無数の小さな例外や妥協が積み重なっている。\nしたがって、改革の成否を施行直後の数値だけで断定するのは早計である。短期的な反発や混乱に目を取られるあまり、水面下で進行している静かな適応を見落としてしまえば、適切な支援策や修正の機会をも失いかねない。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Porque las leyes entran en vigor sin que nadie las lea",
+              "textLang": "es",
+              "whyWrongEs": "No afirma desconocimiento legal, sino una transición gradual en costumbres y mentalidad."
+            },
+            {
+              "id": "b",
+              "text": "Porque se consolidan mediante pequeñas excepciones y ajustes a lo largo de años",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Porque los datos iniciales siempre garantizan el éxito definitivo",
+              "textLang": "es",
+              "whyWrongEs": "Señala que juzgar únicamente con cifras inmediatas es precipitado (早計である)."
+            },
+            {
+              "id": "d",
+              "text": "Porque el rechazo inicial impide cualquier forma de adaptación",
+              "textLang": "es",
+              "whyWrongEs": "Al contrario, alude a una adaptación silenciosa que avanza bajo la superficie."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La clave es 無数の小さな例外や妥協が積み重なっている durante varios años hasta volverse la norma implícita."
+        },
+        {
+          "id": "n1-g-06",
+          "section": "grammar_reading",
+          "mondai": "reading-long",
+          "promptEs": "¿Cuál es la advertencia central del autor frente a la especialización extrema del conocimiento?",
+          "passageTitleJp": "専門知の深化と横断的対話",
+          "passageJp": "現代社会が直面する課題は、環境、経済、倫理、技術といった複数の領域が密接に絡み合っている。それぞれの分野で専門知が深化すること自体は不可欠だが、同時に各領域の語彙や評価基準が先鋭化し、隣接分野とすら議論が噛み合わない現象も深刻化している。\nとりわけ危惧されるのは、自身の専門領域で妥当とされる前提を無自覚に普遍化してしまう傾向である。たとえば、短期的な効率を最大化する論理だけを絶対視すれば、長期的な持続可能性や社会的信頼といった計測しにくい価値は、議論の俎上からこぼれ落ちざるを得ない。\n必要なのは、専門性を手放して浅く広く知ることではない。むしろ、自らの専門的視点が捉え得る範囲と限界を明確に自覚したうえで、異なる前提に立つ他者との対話を通じて判断の精度を高めていく知的誠実さなのである。",
+          "options": [
+            {
+              "id": "a",
+              "text": "Abandonar la especialización para adquirir solo conocimientos superficiales",
+              "textLang": "es",
+              "whyWrongEs": "El último párrafo lo descarta expresamente (専門性を手放して浅く広く知ることではない)."
+            },
+            {
+              "id": "b",
+              "text": "Universalizar de forma acrítica las premisas propias y excluir valores difíciles de medir",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Priorizar exclusivamente la eficiencia económica a corto plazo",
+              "textLang": "es",
+              "whyWrongEs": "Esa postura se presenta como el riesgo que desplaza la sostenibilidad y la confianza."
+            },
+            {
+              "id": "d",
+              "text": "Evitar el diálogo interdisciplinario para no retrasar las decisiones",
+              "textLang": "es",
+              "whyWrongEs": "Propone exactamente lo contrario: diálogo entre perspectivas con distintos presupuestos."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "El núcleo del riesgo está en とりわけ危惧されるのは…無自覚に普遍化してしまう傾向, que deja fuera valores difíciles de cuantificar."
+        },
+        {
+          "id": "n1-g-07",
+          "section": "grammar_reading",
+          "mondai": "reading-integrated",
+          "promptEs": "Compara las posturas de los textos A y B sobre la preservación de edificios históricos. ¿En qué difieren claramente?",
+          "passageTitleJp": "歴史的建造物の保存をめぐる二つの見解",
+          "passageJp": "【A】\n老朽化した歴史的建造物は、耐震性や維持費の面で現行の基準を満たさない例が多い。文化的価値を認めつつも、安全確保と都市更新を優先し、外観の一部を資料として保存したうえで建て替えるのが現実的だ。\n\n【B】\n単なる外観や写真だけでは、空間が蓄積してきた記憶や地域のアイデンティティは継承できない。全面的な建て替えに走る前に、用途転換や段階的な改修によって現役の建築物として生かす方策を尽くすべきである。",
+          "options": [
+            {
+              "id": "a",
+              "text": "A niega todo valor cultural a los edificios antiguos, mientras que B los considera irrelevantes",
+              "textLang": "es",
+              "whyWrongEs": "A sí reconoce su valor cultural (文化的価値を認めつつも) y B defiende activamente su preservación."
+            },
+            {
+              "id": "b",
+              "text": "A prioriza reconstruir conservando registros parciales; B defiende reutilizar y rehabilitar el edificio real",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "A propone cambiar el uso interno, mientras que B exige demolerlo por seguridad",
+              "textLang": "es",
+              "whyWrongEs": "Invierte las posiciones: quien propone cambio de uso (用途転換) es B."
+            },
+            {
+              "id": "d",
+              "text": "Ambos coinciden en que las fotografías bastan para preservar la identidad local",
+              "textLang": "es",
+              "whyWrongEs": "B niega expresamente que la fachada o las fotos basten para transmitir la memoria espacial."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "A apuesta por reconstruir por seguridad y coste guardando registros; B prioriza la rehabilitación progresiva y el cambio de uso."
+        },
+        {
+          "id": "n1-g-08",
+          "section": "grammar_reading",
+          "mondai": "reading-info",
+          "promptEs": "Un investigador solicita financiación para un proyecto conjunto de 2 años en el extranjero con presupuesto de 4.500.000 yenes. ¿Qué convocatoria cumple todos los requisitos?",
+          "passageTitleJp": "研究助成プログラム募集要項",
+          "passageJp": "・枠① 国内若手：期間1年／上限200万円／対象：国内単独研究のみ\n・枠② 国際共同A：期間2〜3年／上限500万円／対象：海外機関との共同研究（英語申請書必須）\n・枠③ 国際共同B：期間1〜2年／上限350万円／対象：海外機関との共同研究（日本語可）\n・枠④ 大型実証：期間4年／上限1,500万円／対象：企業連携必須",
+          "options": [
+            {
+              "id": "a",
+              "text": "枠① 国内若手",
+              "textLang": "ja",
+              "whyWrongEs": "Solo financia investigación individual nacional por 1 año."
+            },
+            {
+              "id": "b",
+              "text": "枠② 国際共同A",
+              "textLang": "ja"
+            },
+            {
+              "id": "c",
+              "text": "枠③ 国際共同B",
+              "textLang": "ja",
+              "whyWrongEs": "El tope de 3.500.000 yenes no cubre el presupuesto solicitado de 4.500.000 yenes."
+            },
+            {
+              "id": "d",
+              "text": "枠④ 大型実証",
+              "textLang": "ja",
+              "whyWrongEs": "Está pensado para 4 años y exige vinculación empresarial obligatoria."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "Solo 枠② cubre investigación conjunta internacional, duración de 2 años y presupuesto de 4.500.000 yenes (límite 500万円)."
+        }
+      ]
+    },
+    {
+      "id": "listening",
+      "titleEs": "Comprensión auditiva",
+      "titleJp": "聴解",
+      "timeLimitSeconds": 540,
+      "officialDurationMinutes": 55,
+      "instructionsEs": "En simulacro estricto solo se permite una pasada de audio sin transcripción. Las transcripciones se muestran únicamente en la revisión final.",
+      "questions": [
+        {
+          "id": "n1-l-01",
+          "section": "listening",
+          "mondai": "listening-task",
+          "promptEs": "Escucha la reunión editorial. ¿Qué acción realizará la editora antes del viernes?",
+          "transcriptJp": "男：特集記事の構成案、拝見しました。問題意識は鋭いのですが、専門家の対談部分が少し冗長に感じられます。\n女：おっしゃる通りです。では、発言の趣旨を損なわない範囲で3割ほど圧縮し、代わりに市民アンケートの図表を差し替えてみましょうか。\n男：ええ、そのほうが読者に伝わりやすいでしょう。金曜日までに改訂版を共有してもらえますか。法務チェックはその後、私から依頼します。\n女：承知しました。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Enviar el texto directamente al departamento legal",
+              "textLang": "es",
+              "whyWrongEs": "El editor jefe indica que él solicitará la revisión legal después (法務チェックはその後、私から依頼します)."
+            },
+            {
+              "id": "b",
+              "text": "Reducir el diálogo de expertos cerca de un 30 % e insertar el gráfico de encuesta ciudadana",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Eliminar por completo la opinión de los expertos",
+              "textLang": "es",
+              "whyWrongEs": "Se pide condensarla sin perder su intención central, no suprimirla."
+            },
+            {
+              "id": "d",
+              "text": "Realizar una nueva encuesta desde cero",
+              "textLang": "es",
+              "whyWrongEs": "Ya disponen del gráfico de la encuesta ciudadana para insertarlo."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "La editora propone comprimir el diálogo un 30 % y añadir el gráfico de la encuesta antes de compartir la versión revisada el viernes."
+        },
+        {
+          "id": "n1-l-02",
+          "section": "listening",
+          "mondai": "listening-point",
+          "promptEs": "Escucha la explicación sobre un informe técnico. ¿A qué atribuyen principalmente el desfase en el rendimiento?",
+          "transcriptJp": "女：実験室での測定値と、実際の屋外運用での性能に差が出た原因は特定できましたか。\n男：はい。当初は素材の劣化や気温変動が疑われましたが、検証の結果、影響は限定的でした。最大の要因は、設置角度のわずかなズレによってセンサーの受信効率が落ちていた点にあることが判明しました。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Al deterioro rápido de los materiales",
+              "textLang": "es",
+              "whyWrongEs": "Se sospechó al principio, pero la verificación determinó que su impacto fue limitado."
+            },
+            {
+              "id": "b",
+              "text": "A las fluctuaciones bruscas de temperatura",
+              "textLang": "es",
+              "whyWrongEs": "También quedó descartado como causa principal tras la verificación."
+            },
+            {
+              "id": "c",
+              "text": "A una ligera desviación en el ángulo de instalación que redujo la recepción del sensor",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "A un error de cálculo en las mediciones de laboratorio",
+              "textLang": "es",
+              "whyWrongEs": "No cuestiona las mediciones de laboratorio, sino la instalación real en exteriores."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "最大の要因 identifica con claridad la desviación mínima en el ángulo de montaje (設置角度のわずかなズレ)."
+        },
+        {
+          "id": "n1-l-03",
+          "section": "listening",
+          "mondai": "listening-gist",
+          "promptEs": "Escucha la columna de un arquitecto urbano. ¿Qué crítica formula?",
+          "transcriptJp": "再開発の現場では、機能性や経済性を追求するあまり、どの街にも似た画一的な高層ビルが建ち並んでいます。もちろん防災面での強化は評価されるべきですが、その土地に根づいた歴史や人々の往来のリズムまで均質化されてしまっては、街固有の魅力が失われかねません。新旧の要素をいかに共存させるかという視点が、今こそ問われています。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Que reforzar las ciudades frente a desastres es innecesario",
+              "textLang": "es",
+              "whyWrongEs": "Afirma explícitamente que la mejora en prevención de desastres debe valorarse (評価されるべき)."
+            },
+            {
+              "id": "b",
+              "text": "Que la homogeneización excesiva amenaza el carácter propio de cada barrio",
+              "textLang": "es"
+            },
+            {
+              "id": "c",
+              "text": "Que todo edificio moderno debería prohibirse en los centros históricos",
+              "textLang": "es",
+              "whyWrongEs": "Aboga por la coexistencia entre lo nuevo y lo antiguo (新旧の要素をいかに共存させるか)."
+            },
+            {
+              "id": "d",
+              "text": "Que la rentabilidad económica siempre debe ignorarse en urbanismo",
+              "textLang": "es",
+              "whyWrongEs": "Critica buscarla en exceso en detrimento de la identidad local, no ignorarla por completo."
+            }
+          ],
+          "correctIndex": 1,
+          "explanationEs": "Denuncia que el exceso de uniformidad borra la historia y el ritmo propios del lugar y defiende integrar lo antiguo con lo nuevo."
+        },
+        {
+          "id": "n1-l-04",
+          "section": "listening",
+          "mondai": "listening-immediate",
+          "promptEs": "Escucha el comentario diplomático en una negociación y elige la respuesta inmediata apropiada.",
+          "transcriptJp": "先方の提示条件ですが、現段階ではそのまま受け入れかねるのではないでしょうか。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "ええ、特に納期面については再協議をお願いすべきですね。",
+              "textLang": "ja"
+            },
+            {
+              "id": "b",
+              "text": "おめでとうございます、すぐ契約書を送ります。",
+              "textLang": "ja",
+              "whyWrongEs": "受け入れかねる significa 'no es posible aceptar'; celebrar y enviar contrato contradice la postura."
+            },
+            {
+              "id": "c",
+              "text": "いいえ、こちらこそいつもお世話になっております。",
+              "textLang": "ja",
+              "whyWrongEs": "Es un saludo de cortesía sin relación con evaluar las condiciones propuestas."
+            },
+            {
+              "id": "d",
+              "text": "どういたしまして、またお越しください。",
+              "textLang": "ja",
+              "whyWrongEs": "Corresponde a despedir a un cliente o agradecer, fuera de lugar en una reunión de negociación."
+            }
+          ],
+          "correctIndex": 0,
+          "explanationEs": "La forma literaria ～かねる indica dificultad o imposibilidad cortés de aceptar; conviene coincidir y concretar el punto a renegociar."
+        },
+        {
+          "id": "n1-l-05",
+          "section": "listening",
+          "mondai": "listening-integrated",
+          "promptEs": "Escucha el diálogo sobre la política de teletrabajo tras una prueba piloto. ¿Qué conclusión acuerdan?",
+          "transcriptJp": "女：試行期間のデータ、部署間で差が出たね。研究部門は出社日数を増やす必要はないという意見が多数だけど、営業部門からは顧客対応の連携が取りづらいという懸念が出ている。\n男：全社一律で週3日出社に戻すと、せっかく定着した集中作業の効率が落ちるよ。部門の業務特性に応じて最低出社日数を設定し、半年後に再評価するのが筋だと思う。\n女：確かにそれが妥当ね。役員会にはその案で上げよう。",
+          "audioAssetId": null,
+          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Imponer obligatoriamente tres días presenciales a toda la empresa",
+              "textLang": "es",
+              "whyWrongEs": "El director rechaza la medida uniforme porque perjudicaría la eficiencia del trabajo concentrado."
+            },
+            {
+              "id": "b",
+              "text": "Mantener el teletrabajo total sin revisión futura",
+              "textLang": "es",
+              "whyWrongEs": "El área comercial necesita coordinación y revisarán la medida en seis meses."
+            },
+            {
+              "id": "c",
+              "text": "Fijar días presenciales mínimos según el área y reevaluar en seis meses",
+              "textLang": "es"
+            },
+            {
+              "id": "d",
+              "text": "Posponer la decisión hasta recibir una nueva encuesta del equipo de investigación",
+              "textLang": "es",
+              "whyWrongEs": "Acuerdan elevar ya la propuesta flexible al consejo directivo."
+            }
+          ],
+          "correctIndex": 2,
+          "explanationEs": "Resuelven diferenciar por características de cada departamento (部門の業務特性に応じて) y evaluar resultados a los seis meses (半年後に再評価)."
+        }
+      ]
+    }
+  ]
+}
