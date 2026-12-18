@@ -32,6 +32,7 @@ const COMPLETENESS_PATH = path.join(ROOT, 'src/generated/completeness-batches.js
 const CATALOG_TS_PATH = path.join(ROOT, 'src/course/catalog.ts');
 const LEXICON_DIR = path.join(ROOT, 'src/content/lexicon');
 const VOCAB_N1_PATH = path.join(ROOT, 'docs/material/vocab-n1-jmdict.json');
+const JMDICT_N2N1_PATH = path.join(ROOT, 'docs/material/jmdict-spa-n2n1-priority.json');
 const TATOEBA_PATH = path.join(ROOT, 'docs/material/oraciones/tatoeba-jpn-spa.tsv');
 const COBERTURA_1000_PATH = path.join(ROOT, 'docs/material/cobertura-1000-generada.json');
 const OUTPUT_PATH = path.join(ROOT, 'src/content/promoted-lexicon.generated.json');
@@ -653,6 +654,55 @@ function buildPromotionPlan() {
         tatoebaDirect:
           w.tatoeba?.jp && w.tatoeba?.es
             ? { id: Number(w.tatoeba.id) || null, jp: String(w.tatoeba.jp).trim(), es: String(w.tatoeba.es).trim() }
+            : null,
+        authoredExample: null
+      });
+    }
+  }
+
+  // Also load docs/material/jmdict-spa-n2n1-priority.json (real EDRDG JMdict SPA + Tatoeba N2/N1)
+  if (fs.existsSync(JMDICT_N2N1_PATH)) {
+    const jn = JSON.parse(fs.readFileSync(JMDICT_N2N1_PATH, 'utf8'));
+    for (const w of jn.entries ?? []) {
+      const jp = String(w.jp ?? '').trim();
+      const reading = String(w.reading ?? '').trim();
+      const band = w.band === 'N2' ? 'N2' : w.band === 'N1' ? 'N1' : null;
+      if (!jp || !reading || !band) continue;
+      const glossList = Array.isArray(w.glossesEs)
+        ? w.glossesEs.map((s) => String(s ?? '').trim()).filter((s) => s && isValidSpanishGloss(s))
+        : [];
+      if (glossList.length === 0) continue;
+      const poolRow = poolByPair.get(`${jp}||${reading}`) ?? poolById.get(String(w.jmdictId));
+      const posRaw = Array.isArray(w.pos) ? w.pos.join(';') : String(w.pos ?? '');
+      rawCandidates.push({
+        sourceKind: 'jmdict-spa-n2n1',
+        sourceFile: 'docs/material/jmdict-spa-n2n1-priority.json',
+        sourceEntryId: `${band.toLowerCase()}-jmdict-${w.jmdictId}`,
+        domainId: `${band.toLowerCase()}-jmdict-priority`,
+        domainTitle: band === 'N2'
+          ? 'Vocabulario prioritario JMdict (N2)'
+          : 'Vocabulario prioritario JMdict (N1)',
+        stage: band,
+        jp,
+        reading,
+        romaji: toRomaji(toHiragana(reading)),
+        meaningEs: glossList[0],
+        acceptedMeaningsEs: glossList,
+        pos: posRaw,
+        editorialIds: [`${band}.LEX`],
+        kanji: [...jp].filter((ch) => HAN_CHAR_RE.test(ch)).map((ch) => ({ char: ch, readingInWord: '' })),
+        contextNoteEs: '',
+        jmdictId: String(w.jmdictId),
+        inLexiconPool: Boolean(poolRow),
+        poolBand: poolRow?.band ?? band,
+        priorityTags: poolRow?.priorityTags ?? w.priorityTags ?? [],
+        tatoebaDirect:
+          w.contextSentence && w.contextTranslation
+            ? {
+                id: Number(w.tatoebaId) || null,
+                jp: String(w.contextSentence).trim(),
+                es: String(w.contextTranslation).trim()
+              }
             : null,
         authoredExample: null
       });

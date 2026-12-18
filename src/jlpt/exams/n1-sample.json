@@ -205,9 +205,19 @@
           "starReorder": {
             "prefix": "これほど明白な証拠が ",
             "suffix": "。",
-            "fragments": ["には", "揃っている以上、", "認めないわけ", "いかない"],
+            "fragments": [
+              "には",
+              "揃っている以上、",
+              "認めないわけ",
+              "いかない"
+            ],
             "starPosition": 2,
-            "correctOrder": [1, 2, 0, 3]
+            "correctOrder": [
+              1,
+              2,
+              0,
+              3
+            ]
           },
           "options": [
             {
@@ -463,8 +473,8 @@
           "mondai": "listening-task",
           "promptEs": "Escucha la reunión editorial. ¿Qué acción realizará la editora antes del viernes?",
           "transcriptJp": "男：特集記事の構成案、拝見しました。問題意識は鋭いのですが、専門家の対談部分が少し冗長に感じられます。\n女：おっしゃる通りです。では、発言の趣旨を損なわない範囲で3割ほど圧縮し、代わりに市民アンケートの図表を差し替えてみましょうか。\n男：ええ、そのほうが読者に伝わりやすいでしょう。金曜日までに改訂版を共有してもらえますか。法務チェックはその後、私から依頼します。\n女：承知しました。",
-          "audioAssetId": null,
-          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "audioAssetId": "jlpt-n1-l-01",
+          "audioNoteEs": "Audio multi-voz VOICEVOX sintetizado en VM CPU de Google Colab (48 kHz PCM16, -3 dBFS); revisión humana pendiente.",
           "options": [
             {
               "id": "a",
@@ -499,8 +509,8 @@
           "mondai": "listening-point",
           "promptEs": "Escucha la explicación sobre un informe técnico. ¿A qué atribuyen principalmente el desfase en el rendimiento?",
           "transcriptJp": "女：実験室での測定値と、実際の屋外運用での性能に差が出た原因は特定できましたか。\n男：はい。当初は素材の劣化や気温変動が疑われましたが、検証の結果、影響は限定的でした。最大の要因は、設置角度のわずかなズレによってセンサーの受信効率が落ちていた点にあることが判明しました。",
-          "audioAssetId": null,
-          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "audioAssetId": "jlpt-n1-l-02",
+          "audioNoteEs": "Audio multi-voz VOICEVOX sintetizado en VM CPU de Google Colab (48 kHz PCM16, -3 dBFS); revisión humana pendiente.",
           "options": [
             {
               "id": "a",
@@ -535,8 +545,8 @@
           "mondai": "listening-gist",
           "promptEs": "Escucha la columna de un arquitecto urbano. ¿Qué crítica formula?",
           "transcriptJp": "再開発の現場では、機能性や経済性を追求するあまり、どの街にも似た画一的な高層ビルが建ち並んでいます。もちろん防災面での強化は評価されるべきですが、その土地に根づいた歴史や人々の往来のリズムまで均質化されてしまっては、街固有の魅力が失われかねません。新旧の要素をいかに共存させるかという視点が、今こそ問われています。",
-          "audioAssetId": null,
-          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "audioAssetId": "jlpt-n1-l-03",
+          "audioNoteEs": "Audio multi-voz VOICEVOX sintetizado en VM CPU de Google Colab (48 kHz PCM16, -3 dBFS); revisión humana pendiente.",
           "options": [
             {
               "id": "a",
@@ -571,8 +581,8 @@
           "mondai": "listening-immediate",
           "promptEs": "Escucha el comentario diplomático en una negociación y elige la respuesta inmediata apropiada.",
           "transcriptJp": "先方の提示条件ですが、現段階ではそのまま受け入れかねるのではないでしょうか。",
-          "audioAssetId": null,
-          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "audioAssetId": "jlpt-n1-l-04",
+          "audioNoteEs": "Audio multi-voz VOICEVOX sintetizado en VM CPU de Google Colab (48 kHz PCM16, -3 dBFS); revisión humana pendiente.",
           "options": [
             {
               "id": "a",
@@ -607,8 +617,8 @@
           "mondai": "listening-integrated",
           "promptEs": "Escucha el diálogo sobre la política de teletrabajo tras una prueba piloto. ¿Qué conclusión acuerdan?",
           "transcriptJp": "女：試行期間のデータ、部署間で差が出たね。研究部門は出社日数を増やす必要はないという意見が多数だけど、営業部門からは顧客対応の連携が取りづらいという懸念が出ている。\n男：全社一律で週3日出社に戻すと、せっかく定着した集中作業の効率が落ちるよ。部門の業務特性に応じて最低出社日数を設定し、半年後に再評価するのが筋だと思う。\n女：確かにそれが妥当ね。役員会にはその案で上げよう。",
-          "audioAssetId": null,
-          "audioNoteEs": "Sin audio multi-voz sintetizado aún en src/audio/manifest.json. Ejecuta scripts/build-multivoice-audio.py con VOICEVOX activo para habilitar reproducción real. La transcripción solo se muestra en la revisión post-examen.",
+          "audioAssetId": "jlpt-n1-l-05",
+          "audioNoteEs": "Audio multi-voz VOICEVOX sintetizado en VM CPU de Google Colab (48 kHz PCM16, -3 dBFS); revisión humana pendiente.",
           "options": [
             {
               "id": "a",

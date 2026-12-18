@@ -14,17 +14,17 @@ import {
   lessons
 } from '../src/course/catalog.ts';
 
-test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (5.627 ítems, 877 pasos, 48 unidades, 516 WAV únicos)', () => {
+test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (6.222 ítems, 977 pasos, 50 unidades, 533 WAV únicos)', () => {
   assert.equal(AUDIO_MANIFEST.apiCallsCount, 0, 'Cero llamadas a APIs externas');
   assert.equal(
     AUDIO_MANIFEST.filesGeneratedCount,
-    516,
-    '516 archivos WAV generados localmente (454 base/oraciones + 56 turnos escucha + 6 JLPT N5–N3)'
+    533,
+    '533 archivos WAV generados localmente (454 base/oraciones + 56 turnos escucha + 23 JLPT N5–N1)'
   );
   assert.equal(
     AUDIO_MANIFEST.entriesCount,
-    4558,
-    '4.558 IDs en src/audio/manifest.json (516 WAV locales + MP3 en bundles N5–N1 + extras.tar)'
+    4575,
+    '4.575 IDs en src/audio/manifest.json (533 WAV locales + MP3 en bundles N5–N1 + extras.tar)'
   );
   const audioDir = path.resolve('public/audio');
   const wavFilesOnDisk = fs
@@ -36,7 +36,7 @@ test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (5.6
     'El número de archivos WAV en disco debe coincidir 1 a 1 con manifest.filesGeneratedCount'
   );
 
-  // Verificar que los 516 WAV no estén vacíos ni duplicados en SHA-256
+  // Verificar que los 533 WAV no estén vacíos ni duplicados en SHA-256
   const wavHashes = new Map();
   for (const wavFile of wavFilesOnDisk) {
     const fullPath = path.join(audioDir, wavFile);
@@ -52,13 +52,13 @@ test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (5.6
 
   assert.equal(
     didacticUnits.length,
-    48,
-    'Debe haber 48 unidades temáticas estructuradas (Fundamentos a N1, incluyendo léxico promovido N5–N3)'
+    50,
+    'Debe haber 50 unidades temáticas estructuradas (Fundamentos a N1, incluyendo léxico promovido N5–N1)'
   );
   assert.equal(baseCatalogItems.length, 70, '70 ítems en el catálogo base');
   assert.equal(baseCatalogLessons.length, 14, '14 pasos en el catálogo base');
-  assert.equal(lessons.length, 877, 'Debe haber 877 pasos ready en el catálogo tras Lote 10');
-  assert.equal(items.length, 5627, 'Debe haber 5627 ítems verificados en el catálogo tras Lote 10');
+  assert.equal(lessons.length, 977, 'Debe haber 977 pasos ready en el catálogo tras Lote 10 (N5–N1)');
+  assert.equal(items.length, 6222, 'Debe haber 6222 ítems verificados en el catálogo tras Lote 10 (N5–N1)');
   assert.equal(
     COURSE_DIALOGUES.length,
     12,
