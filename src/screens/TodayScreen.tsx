@@ -3,7 +3,10 @@ import { type Lesson } from '../course/catalog';
 import { resolveCoverUrl } from '../course/covers';
 import {
   buildCoverageReport,
-  formatLocationWithinLevel
+  ensureFrequencyCorpusLoaded,
+  formatLocationWithinLevel,
+  isFrequencyCorpusLoaded,
+  onFrequencyCorpusHydrated
 } from '../course/frequency-coverage';
 import type { Session } from '../course/session';
 import { cleanDisplayEs } from '../learning/exercise-engine';
@@ -79,8 +82,23 @@ export default function TodayScreen({
   const locationWithinLevel = formatLocationWithinLevel(lesson);
 
   // Parte 5.2: "Aprendida" usa EXACTAMENTE el mismo criterio en Hoy y en Cobertura (buildCoverageReport)
-  const coverage = useMemo(() => buildCoverageReport(session), [session]);
   const hasValidPractice = session.attempts.length > 0;
+  const [freqCorpusTick, setFreqCorpusTick] = useState(0);
+
+  useEffect(() => {
+    const unsub = onFrequencyCorpusHydrated(() => {
+      setFreqCorpusTick((prev) => prev + 1);
+    });
+    if (hasValidPractice && !isFrequencyCorpusLoaded()) {
+      void ensureFrequencyCorpusLoaded().catch(() => {});
+    }
+    return unsub;
+  }, [hasValidPractice]);
+
+  const coverage = useMemo(() => {
+    void freqCorpusTick;
+    return buildCoverageReport(session);
+  }, [session, freqCorpusTick]);
 
   const previewDeck = useMemo(
     () =>

@@ -9,8 +9,8 @@ const SYNTHETIC_EVENT_COUNT = 5_000;
 const INCREMENTAL_SAMPLE_COUNT = 200;
 const REPLAY_BUDGET_MS = 50;
 const INCREMENTAL_BUDGET_MS = 1;
-const ENTRY_GZIP_BUDGET_KIB = 250;
-const INITIAL_FUNDAMENTOS_GZIP_BUDGET_KIB = 350;
+const ENTRY_GZIP_BUDGET_KIB = 120;
+const INITIAL_FUNDAMENTOS_GZIP_BUDGET_KIB = 250;
 
 function percentile(sortedValues, p) {
   if (sortedValues.length === 0) return 0;
@@ -134,9 +134,11 @@ function measureDistBundles() {
     .filter((f) => /^shard-.*-(n[1-5])-.*\.js$/.test(f))
     .sort()
     .map(toEntry);
+  const frequencyCorpusFile = files.find((f) => /^shard-frequency-corpus-.*\.js$/.test(f)) ?? null;
 
   const entry = entryFile ? toEntry(entryFile) : null;
   const stageIndex = stageIndexFile ? toEntry(stageIndexFile) : null;
+  const frequencyCorpus = frequencyCorpusFile ? toEntry(frequencyCorpusFile) : null;
   const fundamentosTotalGzipKiB = fundamentosShards.reduce((acc, s) => acc + s.gzipKiB, 0);
   const initialPlusFundamentosGzipKiB =
     (entry?.gzipKiB ?? 0) + (stageIndex?.gzipKiB ?? 0) + fundamentosTotalGzipKiB;
@@ -145,6 +147,7 @@ function measureDistBundles() {
     forbiddenLegacyChunks,
     entry,
     stageIndex,
+    frequencyCorpus,
     fundamentosShards,
     deferredStageShards,
     initialPlusFundamentosGzipKiB,
@@ -253,6 +256,11 @@ try {
         .reduce((acc, s) => acc + s.gzipKiB, 0)
         .toFixed(2)} KiB gzip total bajo demanda)`
     );
+    if (distInfo.frequencyCorpus) {
+      lines.push(
+        `dist diferido frequency-corpus (${distInfo.frequencyCorpus.file}): ${distInfo.frequencyCorpus.gzipKiB.toFixed(2)} KiB gzip`
+      );
+    }
     if (distInfo.dialogos) {
       lines.push(`dist diferido dialogos (${distInfo.dialogos.file}): ${distInfo.dialogos.gzipKiB.toFixed(2)} KiB gzip`);
     }

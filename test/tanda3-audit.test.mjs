@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   buildCoverageReport,
   computeAreaConfidenceSummaries,
+  ensureFrequencyCorpusLoaded,
   formatLocationWithinLevel,
   getLevelHonestStatus,
   LEVEL_CONTENT_AUDIT_TABLE
@@ -10,7 +11,7 @@ import {
 import { didacticUnits, ensureAllCatalogStagesLoaded, lessons } from '../src/course/catalog.ts';
 import { freshSession } from '../src/course/session.ts';
 
-await ensureAllCatalogStagesLoaded();
+await Promise.all([ensureAllCatalogStagesLoaded(), ensureFrequencyCorpusLoaded()]);
 
 test('Auditoría de niveles y cobertura dinámica refleja los 569 pasos y 3.847 ítems', () => {
   const totalLessonsInTable = LEVEL_CONTENT_AUDIT_TABLE.reduce(

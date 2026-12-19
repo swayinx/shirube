@@ -17,6 +17,20 @@ export const ALL_STAGES = ['Fundamentos', 'N5', 'N4', 'N3', 'N2', 'N1'];
 const STAGE_SET = new Set(ALL_STAGES);
 const LEVEL_TOKEN_RE = /(?:^|[._-])(n[1-5])(?:[._-]|$)/i;
 const KANJI_RE = /[\u4e00-\u9faf\u3400-\u4dbf]/;
+const PITCH_MINIMAL_PAIR_IDS = [
+  'word-1171900',
+  'fund-f10-ame-caramelo',
+  'fund-f12-hashi-puente',
+  'fund-f12-hashi-palillos',
+  'fund-f10-kaki-ostra',
+  'kanji-freq-1745',
+  'word-1194500',
+  'kanji-freq-1632',
+  'fund-f12-kami-papel',
+  'kanji-freq-0347',
+  'word-ima',
+  'fund-f10-ima-salon'
+];
 
 function normalizeStage(rawStage) {
   if (rawStage && STAGE_SET.has(rawStage)) return rawStage;
@@ -45,17 +59,21 @@ export async function buildStageShards(options = {}) {
   const outDir = path.join(rootDir, 'src', 'generated', 'stage-shards');
   await mkdir(outDir, { recursive: true });
 
-  const [compRaw, promoRaw, acceptedRaw, audioRaw] = await Promise.all([
+  const [compRaw, promoRaw, acceptedRaw, audioRaw, freqRaw, prosodyRaw] = await Promise.all([
     readFile(path.join(rootDir, 'src/generated/completeness-batches.json'), 'utf8'),
     readFile(path.join(rootDir, 'src/content/promoted-lexicon.generated.json'), 'utf8'),
     readFile(path.join(rootDir, 'src/content/accepted-meanings.generated.json'), 'utf8'),
-    readFile(path.join(rootDir, 'src/audio/manifest.json'), 'utf8')
+    readFile(path.join(rootDir, 'src/audio/manifest.json'), 'utf8'),
+    readFile(path.join(rootDir, 'src/course/real-frequency-data.json'), 'utf8'),
+    readFile(path.join(rootDir, 'src/audio/prosody-index.json'), 'utf8')
   ]);
 
   const comp = JSON.parse(compRaw);
   const promo = JSON.parse(promoRaw);
   const accepted = JSON.parse(acceptedRaw);
   const audio = JSON.parse(audioRaw);
+  const freqData = JSON.parse(freqRaw);
+  const prosodyData = JSON.parse(prosodyRaw);
 
   // Preparar cubetas vacías por nivel
   const catalogByStage = Object.fromEntries(
@@ -190,7 +208,13 @@ export async function buildStageShards(options = {}) {
     allSentencesCount[stage] = sentencesInAllItems;
   }
 
-  // Metadatos globales de audio sin `entries`
+  // Metadatos globales de audio + 12 entradas semilla de pares mínimos prosódicos (~0.5 KiB gz)
+  const seedEntries = {};
+  for (const assetId of PITCH_MINIMAL_PAIR_IDS) {
+    if (audioEntries[assetId]) {
+      seedEntries[assetId] = audioEntries[assetId];
+    }
+  }
   const audioMeta = {
     version: audio.version,
     generatedAt: audio.generatedAt,
@@ -198,8 +222,18 @@ export async function buildStageShards(options = {}) {
     filesGeneratedCount: audio.filesGeneratedCount,
     newlyWrittenInLastRun: audio.newlyWrittenInLastRun,
     entriesCount: audio.entriesCount,
-    policy: audio.policy
+    policy: audio.policy,
+    seedEntries
   };
+
+  // Subconjunto mínimo de prosodia para pares mínimos (evita incluir los 789 KiB en el chunk de UI)
+  const pitchMinimalProsodyEntries = {};
+  for (const assetId of PITCH_MINIMAL_PAIR_IDS) {
+    const pEntry = prosodyData.entries?.[assetId];
+    if (pEntry) {
+      pitchMinimalProsodyEntries[assetId] = pEntry;
+    }
+  }
 
   // Índice ligero de arranque
   const catalogIndex = {
@@ -209,6 +243,18 @@ export async function buildStageShards(options = {}) {
     lessonIdsByStage,
     stageSummary,
     totalSentencesByStage: allSentencesCount,
+    frequencyCounts: freqData.counts ?? {
+      totalCommonWords: 993,
+      nf01Count: 498,
+      nf02Count: 495,
+      wordsWithOfficialSpanishGloss: 916,
+      wordsWithUnreviewedSpanishGloss: 77,
+      totalRankedKanji: 2501,
+      kanjiFreq1to500: 500,
+      kanjiFreq501to1000: 500,
+      kanjiFreq1001to2500: 1501,
+      deterministicLessonBatchesOf6: 20
+    },
     totals: {
       completenessItems: comp.items.length,
       promotedItems: promo.items.length,
@@ -221,7 +267,12 @@ export async function buildStageShards(options = {}) {
 
   const writes = [
     writeFile(path.join(outDir, 'catalog-index.json'), JSON.stringify(catalogIndex), 'utf8'),
-    writeFile(path.join(outDir, 'audio-meta.json'), JSON.stringify(audioMeta), 'utf8')
+    writeFile(path.join(outDir, 'audio-meta.json'), JSON.stringify(audioMeta), 'utf8'),
+    writeFile(
+      path.join(outDir, 'pitch-minimal-pairs-prosody.json'),
+      JSON.stringify({ schema: 'shirube.prosody-minimal-pairs.v1', entries: pitchMinimalProsodyEntries }),
+      'utf8'
+    )
   ];
 
   for (const stage of ALL_STAGES) {

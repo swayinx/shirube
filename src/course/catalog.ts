@@ -611,6 +611,19 @@ export interface StageShardSummary {
   audioEntriesCount: number;
 }
 
+export interface CatalogFrequencyCounts {
+  totalCommonWords: number;
+  nf01Count: number;
+  nf02Count: number;
+  wordsWithOfficialSpanishGloss: number;
+  wordsWithUnreviewedSpanishGloss: number;
+  totalRankedKanji: number;
+  kanjiFreq1to500: number;
+  kanjiFreq501to1000: number;
+  kanjiFreq1001to2500: number;
+  deterministicLessonBatchesOf6: number;
+}
+
 interface CatalogStageIndex {
   version: string;
   baseItemMetadata: Record<
@@ -627,6 +640,7 @@ interface CatalogStageIndex {
   lessonIdsByStage: Record<StageId, string[]>;
   stageSummary: Record<StageId, StageShardSummary>;
   totalSentencesByStage: Record<StageId, number>;
+  frequencyCounts?: CatalogFrequencyCounts;
   totals: {
     completenessItems: number;
     promotedItems: number;
@@ -4252,6 +4266,23 @@ export function getStageForItemId(itemId: string): StageId | undefined {
 
 export function getCatalogStageSummary(): Readonly<Record<StageId, StageShardSummary>> {
   return CATALOG_STAGE_INDEX.stageSummary;
+}
+
+export function getCatalogFrequencyCounts(): CatalogFrequencyCounts {
+  return (
+    CATALOG_STAGE_INDEX.frequencyCounts ?? {
+      totalCommonWords: 993,
+      nf01Count: 498,
+      nf02Count: 495,
+      wordsWithOfficialSpanishGloss: 916,
+      wordsWithUnreviewedSpanishGloss: 77,
+      totalRankedKanji: 2501,
+      kanjiFreq1to500: 500,
+      kanjiFreq501to1000: 500,
+      kanjiFreq1001to2500: 1501,
+      deterministicLessonBatchesOf6: 20
+    }
+  );
 }
 
 export function getBaseDidacticUnits(): readonly DidacticUnit[] {

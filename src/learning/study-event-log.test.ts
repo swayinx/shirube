@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   computeAreaConfidenceSummaries,
+  ensureFrequencyCorpusLoaded,
   formatLocationWithinLevel,
   getLevelHonestStatus,
   sampleOfficialSpanishGlossWords
@@ -53,7 +54,11 @@ import {
 } from './study-event-log';
 
 test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (5,627 items across Lotes 1–10) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', async () => {
-  await Promise.all([ensureAllCatalogStagesLoaded(), ensureAllAudioStagesLoaded()]);
+  await Promise.all([
+    ensureAllCatalogStagesLoaded(),
+    ensureAllAudioStagesLoaded(),
+    ensureFrequencyCorpusLoaded()
+  ]);
   assert.equal(items.length, 6222, 'El catálogo activo debe tener exactamente 6222 ítems tras Lotes 1–10 (incluyendo N2–N1)');
 
   for (const item of items) {

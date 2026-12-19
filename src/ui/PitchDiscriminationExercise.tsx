@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, RotateCcw, Volume2, X } from 'lucide-react';
 import {
+  ensureAllAudioStagesLoaded,
   getAudioManifestEntry,
   hasAudioAsset,
   playAudioAssetById,
   stopAnyActiveAudio
 } from '../audio';
-import prosodyIndexData from '../audio/prosody-index.json';
+import prosodyIndexData from '../generated/stage-shards/pitch-minimal-pairs-prosody.json';
 import Jp from './Jp';
 import PitchContourSvg, { type PitchSource } from './PitchContourSvg';
 
@@ -193,19 +194,43 @@ export interface PitchDiscriminationExerciseProps {
  * Oculta el contorno prosódico (PitchContourSvg) y la respuesta hasta que el usuario elige.
  */
 export function PitchDiscriminationExercise({
-  pairs = PITCH_MINIMAL_PAIRS,
+  pairs: propPairs,
   initialPairIndex = 0,
   initialTargetIndex
 }: PitchDiscriminationExerciseProps) {
+  const [audioHydratedTick, setAudioHydratedTick] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    void ensureAllAudioStagesLoaded()
+      .then(() => {
+        if (active) setAudioHydratedTick((prev) => prev + 1);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const pairs = useMemo(() => {
+    void audioHydratedTick;
+    return propPairs ?? resolvePitchMinimalPairs();
+  }, [propPairs, audioHydratedTick]);
+
   const safeInitialIndex =
-    pairs.length > 0 ? Math.min(Math.max(0, initialPairIndex), pairs.length - 1) : 0;
+    pairs.length > 0
+      ? Math.min(Math.max(0, initialPairIndex), pairs.length - 1)
+      : 0;
 
   const [pairIndex, setPairIndex] = useState(safeInitialIndex);
   const [targetIndex, setTargetIndex] = useState<0 | 1>(initialTargetIndex ?? 0);
   const [selectedIndex, setSelectedIndex] = useState<0 | 1 | null>(null);
   const [audioPlayed, setAudioPlayed] = useState(false);
 
-  const activePair = useMemo(() => pairs[pairIndex] ?? null, [pairs, pairIndex]);
+  const activePair = useMemo(
+    () => pairs[pairIndex] ?? null,
+    [pairs, pairIndex]
+  );
 
   useEffect(() => {
     return () => {

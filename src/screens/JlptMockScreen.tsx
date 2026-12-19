@@ -35,11 +35,6 @@ import {
   type JlptExamRunMode,
   type JlptPacingStatus
 } from '../jlpt/exam-scoring';
-import n5SampleData from '../jlpt/exams/n5-sample.json';
-import n4SampleData from '../jlpt/exams/n4-sample.json';
-import n3SampleData from '../jlpt/exams/n3-sample.json';
-import n2SampleData from '../jlpt/exams/n2-sample.json';
-import n1SampleData from '../jlpt/exams/n1-sample.json';
 import Jp from '../ui/Jp';
 
 export interface JlptMockScreenProps {
@@ -50,13 +45,56 @@ export interface JlptMockScreenProps {
 type MockPhase = 'intro' | 'exam' | 'report';
 type ReviewFilter = 'all' | 'missed';
 
-const EXAM_BANK: Readonly<Record<JlptLevel, JlptExam>> = {
-  N5: n5SampleData as unknown as JlptExam,
-  N4: n4SampleData as unknown as JlptExam,
-  N3: n3SampleData as unknown as JlptExam,
-  N2: n2SampleData as unknown as JlptExam,
-  N1: n1SampleData as unknown as JlptExam
-};
+const examCache = new Map<JlptLevel, JlptExam>();
+const examLoadPromises = new Map<JlptLevel, Promise<JlptExam>>();
+
+function importJlptExamByLevel(level: JlptLevel): Promise<{ default?: unknown }> {
+  switch (level) {
+    case 'N5':
+      return import('../jlpt/exams/n5-sample.json') as Promise<{ default?: unknown }>;
+    case 'N4':
+      return import('../jlpt/exams/n4-sample.json') as Promise<{ default?: unknown }>;
+    case 'N3':
+      return import('../jlpt/exams/n3-sample.json') as Promise<{ default?: unknown }>;
+    case 'N2':
+      return import('../jlpt/exams/n2-sample.json') as Promise<{ default?: unknown }>;
+    case 'N1':
+      return import('../jlpt/exams/n1-sample.json') as Promise<{ default?: unknown }>;
+  }
+}
+
+function ensureJlptExamLoaded(level: JlptLevel): Promise<JlptExam> {
+  const cached = examCache.get(level);
+  if (cached) {
+    return Promise.resolve(cached);
+  }
+  const existing = examLoadPromises.get(level);
+  if (existing) {
+    return existing;
+  }
+  const promise = importJlptExamByLevel(level)
+    .then((mod) => {
+      const parsed = (mod.default ?? mod) as unknown as JlptExam;
+      examCache.set(level, parsed);
+      return parsed;
+    })
+    .catch((err) => {
+      examLoadPromises.delete(level);
+      throw err;
+    });
+  examLoadPromises.set(level, promise);
+  return promise;
+}
+
+function createEmptyJlptExam(level: JlptLevel): JlptExam {
+  return {
+    id: `empty-${level.toLowerCase()}`,
+    level,
+    titleEs: `Simulacro JLPT ${level}`,
+    isReducedSample: true,
+    sections: []
+  } as unknown as JlptExam;
+}
 
 const PACING_LABELS_ES: Readonly<Record<JlptPacingStatus, string>> = {
   under_pace: 'Por debajo del ritmo',
@@ -152,22 +190,36 @@ export default function JlptMockScreen({
   const [isLoadingAudioManifest, setIsLoadingAudioManifest] = useState(
     () => !isAudioStageLoaded(initialLevel)
   );
+  const [loadedExam, setLoadedExam] = useState<JlptExam | null>(
+    () => examCache.get(initialLevel) ?? null
+  );
+  const [examLoadError, setExamLoadError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isAudioStageLoaded(level)) {
-      setIsLoadingAudioManifest(false);
-      return;
-    }
     let cancelled = false;
-    setIsLoadingAudioManifest(true);
-    void ensureAudioStageLoaded(level)
-      .then(() => {
+    setExamLoadError(null);
+    const cached = examCache.get(level);
+    if (cached) {
+      setLoadedExam(cached);
+    } else {
+      setLoadedExam(null);
+    }
+    if (!isAudioStageLoaded(level)) {
+      setIsLoadingAudioManifest(true);
+    } else {
+      setIsLoadingAudioManifest(false);
+    }
+
+    void Promise.all([ensureJlptExamLoaded(level), ensureAudioStageLoaded(level)])
+      .then(([examData]) => {
         if (cancelled) return;
+        setLoadedExam(examData);
         setAudioManifestVersion((prev) => prev + 1);
         setIsLoadingAudioManifest(false);
       })
       .catch(() => {
         if (cancelled) return;
+        setExamLoadError(`No se pudo cargar el banco de simulacro de ${level}.`);
         setIsLoadingAudioManifest(false);
       });
     return () => {
@@ -175,7 +227,7 @@ export default function JlptMockScreen({
     };
   }, [level]);
 
-  const exam = EXAM_BANK[level];
+  const exam = useMemo(() => loadedExam ?? createEmptyJlptExam(level), [loadedExam, level]);
   const officialSpec = JLPT_OFFICIAL_SPECS[level];
   const currentSection = exam.sections[sectionIndex];
   const currentQuestion = currentSection?.questions[questionIndex];
@@ -269,6 +321,7 @@ export default function JlptMockScreen({
   }, [phase, pauseAllowed, isPaused, confirmAbandon, currentQuestion, selectOption]);
 
   const startExam = () => {
+    if (!loadedExam || exam.sections.length === 0) return;
     stopAnyActiveAudio();
     const initialElapsed: Partial<Record<JlptSectionId, number>> = {};
     for (const sec of exam.sections) {
@@ -311,6 +364,61 @@ export default function JlptMockScreen({
     }
     return map;
   }, [exam]);
+
+  if (!loadedExam) {
+    return (
+      <div className="min-h-dvh bg-canvas text-ink">
+        <div className="mx-auto max-w-2xl px-4 py-8 space-y-6">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => {
+                stopAnyActiveAudio();
+                onBack();
+              }}
+              className="inline-flex items-center gap-2 rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Volver
+            </button>
+          </div>
+          {examLoadError ? (
+            <div className="border border-line bg-paper p-5 rounded-[var(--r-sm)] space-y-3">
+              <p className="text-sm text-warn">{examLoadError}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setExamLoadError(null);
+                  void Promise.all([ensureJlptExamLoaded(level), ensureAudioStageLoaded(level)])
+                    .then(([examData]) => {
+                      setLoadedExam(examData);
+                      setAudioManifestVersion((prev) => prev + 1);
+                      setIsLoadingAudioManifest(false);
+                    })
+                    .catch(() => {
+                      setExamLoadError(`No se pudo cargar el banco de simulacro de ${level}.`);
+                    });
+                }}
+                className="px-4 py-2 bg-brand text-brand-ink font-semibold text-sm rounded-[var(--r-sm)] cursor-pointer"
+              >
+                Reintentar
+              </button>
+            </div>
+          ) : (
+            <div
+              aria-busy="true"
+              aria-label={`Cargando simulacro ${level}`}
+              className="border border-line bg-paper p-5 rounded-[var(--r-sm)] space-y-3"
+            >
+              <p className="text-sm text-muted">Cargando simulacro {level}…</p>
+              <div className="h-5 w-1/2 rounded-[var(--r-sm)] skeleton-block" />
+              <div className="h-4 w-2/3 rounded-[var(--r-sm)] skeleton-block" />
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   if (phase === 'intro') {
     const totalQuestions = exam.sections.reduce((acc, s) => acc + s.questions.length, 0);

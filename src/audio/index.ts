@@ -30,9 +30,19 @@ export interface AudioManifest {
   entries: Record<string, AudioManifestEntry>;
 }
 
+const parsedAudioMeta = audioMetaData as unknown as Omit<AudioManifest, 'entries'> & {
+  seedEntries?: Record<string, AudioManifestEntry>;
+};
+
 export const AUDIO_MANIFEST: AudioManifest = {
-  ...(audioMetaData as unknown as Omit<AudioManifest, 'entries'>),
-  entries: {}
+  version: parsedAudioMeta.version,
+  generatedAt: parsedAudioMeta.generatedAt,
+  apiCallsCount: parsedAudioMeta.apiCallsCount,
+  filesGeneratedCount: parsedAudioMeta.filesGeneratedCount,
+  newlyWrittenInLastRun: parsedAudioMeta.newlyWrittenInLastRun,
+  entriesCount: parsedAudioMeta.entriesCount,
+  policy: parsedAudioMeta.policy,
+  entries: { ...(parsedAudioMeta.seedEntries ?? {}) }
 };
 
 const loadedAudioStages = new Set<AudioStageId>();

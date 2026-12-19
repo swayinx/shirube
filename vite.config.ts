@@ -251,6 +251,13 @@ export default defineConfig({
               return 'stage-index';
             }
           }
+          if (normalized.endsWith('/src/course/real-frequency-data.json')) {
+            return 'shard-frequency-corpus';
+          }
+          const jlptMatch = normalized.match(/\/src\/jlpt\/exams\/(n[1-5])-sample\.json$/);
+          if (jlptMatch) {
+            return `shard-jlpt-${jlptMatch[1]}`;
+          }
           return undefined;
         }
       }

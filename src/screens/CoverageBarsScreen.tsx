@@ -1,9 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import type { Lesson } from '../course/catalog';
 import {
   buildCoverageReport,
+  ensureFrequencyCorpusLoaded,
+  isFrequencyCorpusLoaded,
   LEVEL_CONTENT_AUDIT_TABLE,
-  LINGUISTIC_CORPUS_SOURCES
+  LINGUISTIC_CORPUS_SOURCES,
+  onFrequencyCorpusHydrated
 } from '../course/frequency-coverage';
 import type { Session } from '../course/session';
 import Jp from '../ui/Jp';
@@ -29,8 +32,22 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
 }) => {
   const [expandedRow, setExpandedRow] = useState<'words' | 'phrases' | 'kanji' | null>(null);
   const [showCriteria, setShowCriteria] = useState(false);
+  const [freqCorpusTick, setFreqCorpusTick] = useState(0);
 
-  const report = useMemo(() => buildCoverageReport(session), [session]);
+  useEffect(() => {
+    const unsub = onFrequencyCorpusHydrated(() => {
+      setFreqCorpusTick((prev) => prev + 1);
+    });
+    if (!isFrequencyCorpusLoaded()) {
+      void ensureFrequencyCorpusLoaded().catch(() => {});
+    }
+    return unsub;
+  }, []);
+
+  const report = useMemo(() => {
+    void freqCorpusTick;
+    return buildCoverageReport(session);
+  }, [session, freqCorpusTick]);
   const hasAnyValidPractice = session.attempts.length > 0;
 
   const wordsPct = Math.min(

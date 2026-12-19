@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import {
   allCatalogLessons,
   baseCatalogLessons,
+  ensureAllCatalogStagesLoaded,
   items,
   lessonFor,
   lessons
@@ -29,10 +30,17 @@ import {
   buildSpanishMeaningCue,
   classifyPieceType,
   doesCueContainAnswer,
+  ensureAllAcceptedMeaningsLoaded,
   isAudioAvailableForItem,
   normalizeForCopyCheck
 } from '../src/learning/exercise-engine.ts';
-import { AUDIO_MANIFEST } from '../src/audio/index.ts';
+import { AUDIO_MANIFEST, ensureAllAudioStagesLoaded } from '../src/audio/index.ts';
+
+await Promise.all([
+  ensureAllCatalogStagesLoaded(),
+  ensureAllAudioStagesLoaded(),
+  ensureAllAcceptedMeaningsLoaded()
+]);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

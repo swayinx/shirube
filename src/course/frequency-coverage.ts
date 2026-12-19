@@ -1,9 +1,11 @@
 import {
+  getCatalogFrequencyCounts,
   getCatalogStageSummary,
   isCatalogStageLoaded,
   items,
   lessons,
   onCatalogHydrated,
+  type CatalogFrequencyCounts,
   type Item,
   type Lesson,
   type StageId
@@ -16,7 +18,75 @@ import {
 } from './mastery-confidence';
 import reviewPolicy from './review-policy.json';
 import type { Session } from './session';
-import realFrequencyData from './real-frequency-data.json';
+
+interface RealFrequencyWordSample {
+  jmdictId: number;
+  nfBand: string;
+  priorityTags?: string[];
+  jp: string;
+  reading: string;
+  meaningEs: string;
+  reviewStatus?: string;
+  stageHint?: string | null;
+}
+
+interface RealFrequencyKanjiSample {
+  char: string;
+  freq: number;
+  freqBand: string;
+  meaningEs: string;
+  kunyomi: string;
+  onyomi: string;
+  strokes: number;
+  reviewStatus?: string;
+  stageHint?: string | null;
+}
+
+interface RealFrequencyPayload {
+  counts: CatalogFrequencyCounts;
+  allCommonWordKeys: RealFrequencyWordSample[];
+  kanjiFreqSample1to500: RealFrequencyKanjiSample[];
+  kanjiFreqSample501to1000: RealFrequencyKanjiSample[];
+  kanjiFreqSample1001to2500: RealFrequencyKanjiSample[];
+}
+
+let loadedFrequencyData: RealFrequencyPayload | null = null;
+let frequencyDataPromise: Promise<RealFrequencyPayload> | null = null;
+const frequencyHydratedListeners = new Set<() => void>();
+
+export function isFrequencyCorpusLoaded(): boolean {
+  return loadedFrequencyData !== null;
+}
+
+export function onFrequencyCorpusHydrated(listener: () => void): () => void {
+  frequencyHydratedListeners.add(listener);
+  return () => {
+    frequencyHydratedListeners.delete(listener);
+  };
+}
+
+export function ensureFrequencyCorpusLoaded(): Promise<void> {
+  if (loadedFrequencyData !== null) {
+    return Promise.resolve();
+  }
+  if (!frequencyDataPromise) {
+    frequencyDataPromise = import('./real-frequency-data.json')
+      .then((mod) => {
+        const raw = ((mod as { default?: unknown }).default ?? mod) as RealFrequencyPayload;
+        loadedFrequencyData = raw;
+        rebuildFrequencyCorpora();
+        for (const listener of frequencyHydratedListeners) {
+          listener();
+        }
+        return raw;
+      })
+      .catch((err) => {
+        frequencyDataPromise = null;
+        throw err;
+      });
+  }
+  return frequencyDataPromise.then(() => undefined);
+}
 
 export const MIN_ITEMS_FOR_LEVEL_CONFIDENCE =
   reviewPolicy.minItemsForLevelConfidence ?? 20;
@@ -319,7 +389,8 @@ function findMatchingCatalogItems(jp: string, reading: string, jmdictId?: number
  * Las palabras sin etiqueta de frecuencia no entran en este conjunto.
  */
 function buildFrequentWordsCorpus(): FrequentWordEntry[] {
-  return realFrequencyData.allCommonWordKeys.map((w) => {
+  if (!loadedFrequencyData) return [];
+  return loadedFrequencyData.allCommonWordKeys.map((w) => {
     const matched = findMatchingCatalogItems(w.jp, w.reading, w.jmdictId);
     const firstItem = matched[0];
     const lessonForMatched = firstItem
@@ -384,11 +455,13 @@ export const FREQUENT_SENTENCES_CORPUS: FrequentSentenceEntry[] = buildFrequentS
  * Muestra representativa y enlaces con el curso de los 2.500 kanji más usados por campo `freq` de KANJIDIC2.
  */
 function buildFrequentKanjiCorpus(): FrequentKanjiEntry[] {
-  const allSamples = [
-    ...realFrequencyData.kanjiFreqSample1to500,
-    ...realFrequencyData.kanjiFreqSample501to1000,
-    ...realFrequencyData.kanjiFreqSample1001to2500
-  ];
+  const allSamples = loadedFrequencyData
+    ? [
+        ...loadedFrequencyData.kanjiFreqSample1to500,
+        ...loadedFrequencyData.kanjiFreqSample501to1000,
+        ...loadedFrequencyData.kanjiFreqSample1001to2500
+      ]
+    : [];
   const seenChars = new Set<string>();
   const result: FrequentKanjiEntry[] = [];
 
@@ -451,8 +524,7 @@ export const FREQUENT_KANJI_CORPUS: FrequentKanjiEntry[] = buildFrequentKanjiCor
 
 let coverageReportCache = new WeakMap<Session, CoverageReport>();
 
-onCatalogHydrated(() => {
-  refreshLevelContentAuditTable();
+function rebuildFrequencyCorpora(): void {
   const nextWords = buildFrequentWordsCorpus();
   FREQUENT_WORDS_CORPUS.length = 0;
   FREQUENT_WORDS_CORPUS.push(...nextWords);
@@ -463,6 +535,11 @@ onCatalogHydrated(() => {
   FREQUENT_KANJI_CORPUS.length = 0;
   FREQUENT_KANJI_CORPUS.push(...nextKanji);
   coverageReportCache = new WeakMap<Session, CoverageReport>();
+}
+
+onCatalogHydrated(() => {
+  refreshLevelContentAuditTable();
+  rebuildFrequencyCorpora();
 });
 
 export function buildCoverageReport(session: Session): CoverageReport {
@@ -497,11 +574,15 @@ export function buildCoverageReport(session: Session): CoverageReport {
   const nf01Entries = wordEntries.filter((w) => w.nfBand === 'nf01');
   const nf02Entries = wordEntries.filter((w) => w.nfBand === 'nf02');
 
+  const freqCounts = loadedFrequencyData?.counts ?? getCatalogFrequencyCounts();
+  const nf01Target = loadedFrequencyData ? nf01Entries.length : freqCounts.nf01Count;
+  const nf02Target = loadedFrequencyData ? nf02Entries.length : freqCounts.nf02Count;
+
   const wordsBands: BandProgressSummary[] = [
     {
       band: 'nf01',
       labelEs: 'Tramo JMdict nf01 (primer bloque de frecuencia en prensa)',
-      targetTotal: nf01Entries.length,
+      targetTotal: nf01Target,
       withLessonCount: nf01Entries.filter((w) => w.hasLessonInCourse).length,
       onlyInDataCount: nf01Entries.filter((w) => !w.hasLessonInCourse).length,
       masteredCount: nf01Entries.filter((w) => w.mastered).length,
@@ -510,7 +591,7 @@ export function buildCoverageReport(session: Session): CoverageReport {
     {
       band: 'nf02',
       labelEs: 'Tramo JMdict nf02 (segundo bloque de frecuencia en prensa)',
-      targetTotal: nf02Entries.length,
+      targetTotal: nf02Target,
       withLessonCount: nf02Entries.filter((w) => w.hasLessonInCourse).length,
       onlyInDataCount: nf02Entries.filter((w) => !w.hasLessonInCourse).length,
       masteredCount: nf02Entries.filter((w) => w.mastered).length,
@@ -518,7 +599,7 @@ export function buildCoverageReport(session: Session): CoverageReport {
     }
   ];
 
-  // Conteo total de kanji únicos con lección en las 14 lecciones del catálogo
+  // Conteo total de kanji únicos con lección en el catálogo
   const allLessonKanjiSet = new Set<string>();
   for (const it of items) {
     const str = (it.jp || '') + (it.kanjiExposure?.char || '');
@@ -529,7 +610,7 @@ export function buildCoverageReport(session: Session): CoverageReport {
     }
   }
   const totalKanjiWithLesson = allLessonKanjiSet.size;
-  const totalKanjiRanked = realFrequencyData.counts.totalRankedKanji;
+  const totalKanjiRanked = freqCounts.totalRankedKanji;
 
   const kBand1 = kanjiEntries.filter((k) => k.freqBand === 'freq-1-500');
   const kBand2 = kanjiEntries.filter((k) => k.freqBand === 'freq-501-1000');
@@ -539,10 +620,10 @@ export function buildCoverageReport(session: Session): CoverageReport {
     {
       band: 'freq-1-500',
       labelEs: 'KANJIDIC2 freq 1–500 (los 500 kanji más frecuentes)',
-      targetTotal: realFrequencyData.counts.kanjiFreq1to500,
+      targetTotal: freqCounts.kanjiFreq1to500,
       withLessonCount: kBand1.filter((k) => k.hasLessonInCourse).length,
       onlyInDataCount:
-        realFrequencyData.counts.kanjiFreq1to500 -
+        freqCounts.kanjiFreq1to500 -
         kBand1.filter((k) => k.hasLessonInCourse).length,
       masteredCount: kBand1.filter((k) => k.mastered).length,
       practicedCount: kBand1.filter((k) => !k.mastered && k.hits >= 1).length
@@ -550,10 +631,10 @@ export function buildCoverageReport(session: Session): CoverageReport {
     {
       band: 'freq-501-1000',
       labelEs: 'KANJIDIC2 freq 501–1000',
-      targetTotal: realFrequencyData.counts.kanjiFreq501to1000,
+      targetTotal: freqCounts.kanjiFreq501to1000,
       withLessonCount: kBand2.filter((k) => k.hasLessonInCourse).length,
       onlyInDataCount:
-        realFrequencyData.counts.kanjiFreq501to1000 -
+        freqCounts.kanjiFreq501to1000 -
         kBand2.filter((k) => k.hasLessonInCourse).length,
       masteredCount: kBand2.filter((k) => k.mastered).length,
       practicedCount: kBand2.filter((k) => !k.mastered && k.hits >= 1).length
@@ -561,10 +642,10 @@ export function buildCoverageReport(session: Session): CoverageReport {
     {
       band: 'freq-1001-2500',
       labelEs: 'KANJIDIC2 freq 1001–2500 (rango final de menor precisión)',
-      targetTotal: realFrequencyData.counts.kanjiFreq1001to2500,
+      targetTotal: freqCounts.kanjiFreq1001to2500,
       withLessonCount: kBand3.filter((k) => k.hasLessonInCourse).length,
       onlyInDataCount:
-        realFrequencyData.counts.kanjiFreq1001to2500 -
+        freqCounts.kanjiFreq1001to2500 -
         kBand3.filter((k) => k.hasLessonInCourse).length,
       masteredCount: kBand3.filter((k) => k.mastered).length,
       practicedCount: kBand3.filter((k) => !k.mastered && k.hits >= 1).length
@@ -644,13 +725,17 @@ export function buildCoverageReport(session: Session): CoverageReport {
 
   const report: CoverageReport = {
     words: {
-      targetTotal: wordEntries.length, // 993 palabras reales con nf01 o nf02
-      nf01Total: nf01Entries.length, // 498
-      nf02Total: nf02Entries.length, // 495
+      targetTotal: loadedFrequencyData ? wordEntries.length : freqCounts.totalCommonWords, // 993 palabras reales con nf01 o nf02
+      nf01Total: nf01Target, // 498
+      nf02Total: nf02Target, // 495
       withLessonCount: wordEntries.filter((w) => w.hasLessonInCourse).length,
       onlyInDataCount: wordEntries.filter((w) => !w.hasLessonInCourse).length,
-      officialSpanishGlossCount: wordEntries.filter((w) => w.reviewStatus === 'revisado-fuente').length,
-      unreviewedSpanishGlossCount: wordEntries.filter((w) => w.reviewStatus === 'sin revisar').length,
+      officialSpanishGlossCount: loadedFrequencyData
+        ? wordEntries.filter((w) => w.reviewStatus === 'revisado-fuente').length
+        : freqCounts.wordsWithOfficialSpanishGloss,
+      unreviewedSpanishGlossCount: loadedFrequencyData
+        ? wordEntries.filter((w) => w.reviewStatus === 'sin revisar').length
+        : freqCounts.wordsWithUnreviewedSpanishGloss,
       masteredCount: wordsMastered,
       practicedCount: wordsPracticed,
       bands: wordsBands,
