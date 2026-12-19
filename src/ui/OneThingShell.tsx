@@ -106,24 +106,6 @@ function sameEventLog(a: StudyLogEvent[], b: StudyLogEvent[]): boolean {
 }
 
 function resolveInitialTheme(): ThemeDefinition {
-  if (typeof window !== 'undefined') {
-    let stored: string | null = null;
-    try {
-      stored = window.localStorage?.getItem('shirube.theme.v1') ?? null;
-    } catch {
-      stored = null;
-    }
-    if (stored) {
-      return resolveTheme(stored);
-    }
-    try {
-      if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-        return resolveTheme('sumi-oscuro');
-      }
-    } catch {
-      // Ignorar errores de matchMedia
-    }
-  }
   return resolveTheme();
 }
 
@@ -488,7 +470,7 @@ export const OneThingShell: FC = () => {
   const isHydrating = hydratedProfileId !== activeProfileId;
 
   useEffect(() => {
-    applyTheme(activeTheme.id);
+    applyTheme(activeTheme.id, { persist: false });
   }, [activeTheme]);
 
   useEffect(() => {
@@ -727,6 +709,7 @@ export const OneThingShell: FC = () => {
     (themeId: string) => {
       const next = themes.find((t) => t.id === themeId);
       if (next) {
+        applyTheme(next.id, { persist: true });
         setActiveTheme(next);
       }
     },
@@ -737,6 +720,7 @@ export const OneThingShell: FC = () => {
     const nextThemeId = activeTheme.id === 'washi-claro' ? 'sumi-oscuro' : 'washi-claro';
     const next = themes.find((t) => t.id === nextThemeId);
     if (next) {
+      applyTheme(next.id, { persist: true });
       setActiveTheme(next);
     }
   }, [activeTheme.id, themes]);

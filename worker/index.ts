@@ -10,7 +10,7 @@ export interface WorkerEnv {
   ACCESS_ISSUER: string;
   ACCESS_AUD: string;
 }
-const HASHED_ASSET_PATTERN = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css|svg|woff2?|png|webp)$/u;
+const HASHED_ASSET_PATTERN = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css|svg|woff2?|png|webp|json)$/u;
 
 const withSecurityHeaders = (response: Response, cacheControl: string) => {
   const headers = new Headers(response.headers);
@@ -21,19 +21,21 @@ const withSecurityHeaders = (response: Response, cacheControl: string) => {
 };
 const noStore = (response: Response) => withSecurityHeaders(response, 'private, no-store');
 
-function staticAssetCacheControl(pathname: string, status: number): string {
+function staticAssetCacheControl(url: URL, status: number): string {
   if (status !== 200 && status !== 206) {
     return 'private, no-store';
   }
+  const { pathname } = url;
   if (HASHED_ASSET_PATTERN.test(pathname)) {
     return 'private, max-age=31536000, immutable';
   }
-  if (
-    pathname.startsWith('/audio/') ||
-    pathname.startsWith('/course-audio/') ||
-    pathname.startsWith('/strokes/')
-  ) {
-    return 'private, max-age=86400';
+  if (pathname.startsWith('/strokes/')) {
+    return 'private, max-age=31536000, immutable';
+  }
+  if (pathname.startsWith('/audio/') || pathname.startsWith('/course-audio/')) {
+    return url.searchParams.has('v')
+      ? 'private, max-age=31536000, immutable'
+      : 'private, max-age=86400';
   }
   return 'private, no-store';
 }
@@ -78,7 +80,7 @@ export async function handleRequest(request: Request, env: WorkerEnv,
     if (request.method !== 'GET' && request.method !== 'HEAD') throw new ApiError(405, 'METHOD_NOT_ALLOWED');
     if (url.pathname.startsWith('/course-audio/') && !mediaPaths.has(url.pathname)) throw new ApiError(404, 'NOT_FOUND');
     const assetResponse = await env.ASSETS.fetch(request);
-    return withSecurityHeaders(assetResponse, staticAssetCacheControl(url.pathname, assetResponse.status));
+    return withSecurityHeaders(assetResponse, staticAssetCacheControl(url, assetResponse.status));
   } catch (error) {
     if (error instanceof AccessVerificationError || error instanceof ApiError)
       return noStore(Response.json({ error: error.code }, { status: error.status }));

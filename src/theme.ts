@@ -33,8 +33,22 @@ function readStoredThemeId(): string | null {
 
 export function resolveTheme(id?: string | null): ThemeDefinition {
   const effectiveId = id ?? readStoredThemeId();
-  const found = themes.find(t => t.id === effectiveId);
-  if (found) return found;
+  if (effectiveId) {
+    const found = themes.find(t => t.id === effectiveId);
+    if (found) return found;
+  } else {
+    try {
+      if (
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-color-scheme: dark)').matches
+      ) {
+        const darkTheme = themes.find(t => t.scheme === 'dark');
+        if (darkTheme) return darkTheme;
+      }
+    } catch {
+      // Ignore matchMedia errors
+    }
+  }
   const fallback = themes.find(t => t.id === contract.defaultThemeId) ?? themes[0];
   if (!fallback) {
     throw new Error('No se encontró ningún tema válido en src/themes/*.json');
@@ -58,14 +72,19 @@ function hexToRgbTriplet(value: string): string {
   return `${r}, ${g}, ${b}`;
 }
 
-export function applyTheme(id?: string | null): ThemeDefinition {
+export function applyTheme(
+  id?: string | null,
+  options?: { persist?: boolean }
+): ThemeDefinition {
   const theme = resolveTheme(id);
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme.id);
+  if (options?.persist) {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(THEME_STORAGE_KEY, theme.id);
+      }
+    } catch {
+      // Ignore storage errors
     }
-  } catch {
-    // Ignore storage errors
   }
   if (typeof document !== 'undefined') {
     const root = document.documentElement;

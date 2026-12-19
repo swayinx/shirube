@@ -43,6 +43,28 @@ export function getJpFontPreference(): JpFontId {
   }
 }
 
+const JP_FONT_STYLESHEETS: Partial<Record<JpFontId, string>> = {
+  ud: 'https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap',
+  mincho: 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap'
+};
+
+/**
+ * Carga bajo demanda la hoja de estilos de Google Fonts para `ud` o `mincho`
+ * sin penalizar el arranque por defecto (que carga únicamente `Klee One`).
+ */
+export function ensureJpFontStylesheetLoaded(font: JpFontId): void {
+  if (typeof document === 'undefined' || !document.head) return;
+  const href = JP_FONT_STYLESHEETS[font];
+  if (!href) return;
+  const id = `shirube-jp-font-${font}`;
+  if (document.getElementById(id)) return;
+  const link = document.createElement('link');
+  link.id = id;
+  link.rel = 'stylesheet';
+  link.href = href;
+  document.head.appendChild(link);
+}
+
 /**
  * Persiste la preferencia de tipografía japonesa y la aplica al documento.
  */
@@ -56,6 +78,7 @@ export function setJpFontPreference(font: JpFontId): void {
       // Ignorar errores de almacenamiento restringido
     }
   }
+  ensureJpFontStylesheetLoaded(next);
   if (typeof document !== 'undefined' && document.documentElement) {
     document.documentElement.dataset.jpFont = next;
   }

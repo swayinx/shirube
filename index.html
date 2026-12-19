@@ -9,8 +9,8 @@
     <meta property="og:description" content="Shirube: aprende japonés desde Fundamentos hasta N1 por bloques i+1, con respuestas escritas, contrastes claros y grafo de conocimiento." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=BIZ+UDPGothic:wght@400;700&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet" /></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;600&family=Klee+One:wght@400;600&display=swap" rel="stylesheet" /></noscript>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Shirube — Japonés</title>
     <script>
@@ -49,6 +49,19 @@
         } catch (e) {}
         root.dataset.jpFont = jpFont;
         root.dataset.jpScale = jpScale;
+        if (jpFont === 'ud' || jpFont === 'mincho') {
+          var fontLinkId = 'shirube-jp-font-' + jpFont;
+          if (!document.getElementById(fontLinkId)) {
+            var fontLink = document.createElement('link');
+            fontLink.id = fontLinkId;
+            fontLink.rel = 'stylesheet';
+            fontLink.href =
+              jpFont === 'ud'
+                ? 'https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap'
+                : 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap';
+            document.head.appendChild(fontLink);
+          }
+        }
       })();
     </script>
     <style>

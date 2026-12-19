@@ -684,7 +684,8 @@ async function playBundleAudio(
 export function playTeachingAudio(
   _japaneseText: string,
   audioAssetId?: string,
-  pendingOnBlock?: PendingAutoplaySpec
+  pendingOnBlock?: PendingAutoplaySpec,
+  onEnded?: () => void
 ): void {
   if (typeof window === 'undefined') return;
 
@@ -692,21 +693,39 @@ export function playTeachingAudio(
   const entry = getAudioManifestEntry(audioAssetId);
   const assetUrl = resolveAudioUrl(audioAssetId);
   if (!entry && !assetUrl) {
+    onEnded?.();
     return;
   }
 
   const token = activePlaybackToken;
   if (entry?.bundleUrl && entry?.bundleEntry) {
-    void playBundleAudio(entry, token, { clearPendingOnStart: true }).then((played) => {
-      if (!played && activePlaybackToken === token && assetUrl) {
-        playHtmlAudioUrl(assetUrl, token, { audioAssetId, pendingOnBlock });
+    void playBundleAudio(entry, token, {
+      clearPendingOnStart: true,
+      onEnded
+    }).then((played) => {
+      if (!played && activePlaybackToken === token) {
+        if (assetUrl) {
+          playHtmlAudioUrl(assetUrl, token, {
+            audioAssetId,
+            pendingOnBlock,
+            onEndedOrError: onEnded
+          });
+        } else {
+          onEnded?.();
+        }
       }
     });
     return;
   }
 
   if (assetUrl) {
-    playHtmlAudioUrl(assetUrl, token, { audioAssetId, pendingOnBlock });
+    playHtmlAudioUrl(assetUrl, token, {
+      audioAssetId,
+      pendingOnBlock,
+      onEndedOrError: onEnded
+    });
+  } else {
+    onEnded?.();
   }
 }
 
@@ -719,7 +738,7 @@ export function playTeachingAudio(
  */
 export function playUnifiedItemAudio(
   item: { id?: string; reading?: string; jp: string; audioAssetId?: string | null },
-  options?: { autoPlay?: boolean; force?: boolean }
+  options?: { autoPlay?: boolean; force?: boolean; onEnded?: () => void }
 ): void {
   if (typeof window === 'undefined') return;
 
@@ -758,8 +777,11 @@ export function playUnifiedItemAudio(
     playTeachingAudio(
       textToSpeak,
       item.audioAssetId ?? undefined,
-      options?.autoPlay ? { item, options } : undefined
+      options?.autoPlay ? { item, options } : undefined,
+      options?.onEnded
     );
+  } else {
+    options?.onEnded?.();
   }
 }
 

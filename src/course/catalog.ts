@@ -4339,16 +4339,6 @@ mostSpokenPhrases.forEach((phrase) => {
   phrase.contrastTip = humanizeCatalogText(phrase.contrastTip) ?? phrase.contrastTip;
 });
 
-export const knowledgeGraphNodes: KnowledgeGraphNode[] = lessons.map((lesson) => ({
-  lessonId: lesson.id,
-  code: lesson.code,
-  stage: lesson.stage,
-  title: lesson.title,
-  requiresCodes: lesson.prerequisiteLessonIds.map((pid) => lessons.find((l) => l.id === pid)?.code ?? pid),
-  teachesSummary: lesson.taughtToolkitSummary ?? lesson.goal,
-  permissionGranted: lesson.unlocksSummary ?? lesson.realUse
-}));
-
 const ITEMS_BY_ID = new Map<string, Item>(items.map((item) => [item.id, item]));
 const LESSONS_BY_ID = new Map<string, Lesson>(
   allCatalogLessons.map((lesson) => [lesson.id, lesson])
@@ -4359,6 +4349,18 @@ const OBJECTIVES_BY_ID = new Map<string, Objective>(
 const UNITS_BY_ID = new Map<string, DidacticUnit>(
   didacticUnits.map((unit) => [unit.id, unit])
 );
+
+export const knowledgeGraphNodes: KnowledgeGraphNode[] = lessons.map((lesson) => ({
+  lessonId: lesson.id,
+  code: lesson.code,
+  stage: lesson.stage,
+  title: lesson.title,
+  requiresCodes: lesson.prerequisiteLessonIds.map(
+    (pid) => LESSONS_BY_ID.get(pid)?.code ?? pid
+  ),
+  teachesSummary: lesson.taughtToolkitSummary ?? lesson.goal,
+  permissionGranted: lesson.unlocksSummary ?? lesson.realUse
+}));
 
 export function itemFor(itemId: string): Item | undefined {
   return ITEMS_BY_ID.get(itemId);

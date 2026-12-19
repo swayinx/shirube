@@ -104,7 +104,10 @@ function loadProsodyEntries(): Promise<Record<string, ProsodyEntry>> {
         prosodyEntriesCache = data?.entries ?? {};
         return prosodyEntriesCache;
       })
-      .catch(() => ({}));
+      .catch(() => {
+        prosodyEntriesPromise = null;
+        return {};
+      });
   }
   return prosodyEntriesPromise;
 }
@@ -427,8 +430,10 @@ export default function StudyStageScreen({
   const lastPlayedCardKeyRef = useRef<string | null>(null);
   const [shadowingActive, setShadowingActive] = useState(false);
   const shadowingTimerRef = useRef<number | null>(null);
+  const shadowingRunIdRef = useRef(0);
 
   function cancelShadowing() {
+    shadowingRunIdRef.current += 1;
     if (shadowingTimerRef.current !== null) {
       window.clearTimeout(shadowingTimerRef.current);
       shadowingTimerRef.current = null;
@@ -439,13 +444,31 @@ export default function StudyStageScreen({
   function startShadowing(item: Item) {
     cancelShadowing();
     clearPendingAutoplay();
-    playUnifiedItemAudio(item, { force: true });
+    const runId = shadowingRunIdRef.current;
+    let firstEnded = false;
+
+    const triggerReplayAfterPause = () => {
+      if (firstEnded || shadowingRunIdRef.current !== runId) return;
+      firstEnded = true;
+      if (shadowingTimerRef.current !== null) {
+        window.clearTimeout(shadowingTimerRef.current);
+        shadowingTimerRef.current = null;
+      }
+      shadowingTimerRef.current = window.setTimeout(() => {
+        shadowingTimerRef.current = null;
+        if (shadowingRunIdRef.current !== runId) return;
+        playUnifiedItemAudio(item, { force: true });
+        setShadowingActive(false);
+      }, 350);
+    };
+
     setShadowingActive(true);
-    shadowingTimerRef.current = window.setTimeout(() => {
-      shadowingTimerRef.current = null;
-      playUnifiedItemAudio(item, { force: true });
-      setShadowingActive(false);
-    }, 1300);
+    // Fallback de seguridad si el audio no dispara 'ended'
+    shadowingTimerRef.current = window.setTimeout(triggerReplayAfterPause, 2500);
+    playUnifiedItemAudio(item, {
+      force: true,
+      onEnded: triggerReplayAfterPause
+    });
   }
 
   // Al cambiar únicamente la identidad real de la ficha (cardInstanceKey), sincronizar máquina y audio
@@ -1235,7 +1258,7 @@ export default function StudyStageScreen({
             className="flex-1 h-0.5 bg-line overflow-hidden"
           >
             <div
-              className="h-full bg-brand transition-all duration-150"
+              className="h-full bg-brand transition-[width] duration-150"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -1412,7 +1435,7 @@ export default function StudyStageScreen({
             className="flex-1 h-0.5 bg-line overflow-hidden"
           >
             <div
-              className="h-full bg-syntax-connector transition-all duration-150"
+              className="h-full bg-syntax-connector transition-[width] duration-150"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -1546,7 +1569,7 @@ export default function StudyStageScreen({
             className="flex-1 h-0.5 bg-line overflow-hidden"
           >
             <div
-              className={`h-full ${grammarSchema ? 'bg-syntax-connector' : 'bg-brand'} transition-all duration-150`}
+              className={`h-full ${grammarSchema ? 'bg-syntax-connector' : 'bg-brand'} transition-[width] duration-150`}
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -1937,7 +1960,7 @@ export default function StudyStageScreen({
           className="flex-1 h-0.5 bg-line overflow-hidden"
         >
           <div
-            className="h-full bg-brand transition-all duration-150"
+            className="h-full bg-brand transition-[width] duration-150"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
