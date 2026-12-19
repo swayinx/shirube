@@ -14,8 +14,8 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: 6a1b83a357434bed032ce7217ce822bda278d52f21cca3646afb21c6caccdf20 -->
-**Actualización:** 2026-12-19T09:19:49.151Z. **Base Git anterior a esta generación:** `0a524be`.
+<!-- inputs-sha256: 724876745e88160833f8f7f49080bd34a524aa2d47b15dba1b8821f836f1aa2e -->
+**Actualización:** 2026-12-19T10:05:31.763Z. **Base Git anterior a esta generación:** `37c0958`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
@@ -81,9 +81,9 @@ Siguiente acción: Reutilizar en C14; repetir solo controles afectados por cambi
 Últimos commits: `e7c200d`, `1656d17`.
 Evidencia reciente: `output/verification/c06-native-probe-20261024/firefox-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/webkit-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/firefox-coordinate-check.json`.
 
-**C07 — Reparar y completar F más N5.** C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1: 20/20 capítulos y 138/138 subtemas F.* promovidos a implemented-in-demo en curriculum-disposition.json, 64 lecciones ready de Fundamentos, 64/64 portadas SVG únicas de lección + 10/10 portadas de unidad, 4015 ítems totales en el catálogo, y 454 WAV únicos en public/audio/ con VOICEVOX 九州そら (speaker_id=16, 48 kHz, -3.0 dBFS), incluidos los 22 nuevos clips F.15–F.20 con reviewStatus 'sin revisar'. El 2026-12-19 (0a524be + parche fix) se integraron: estado incremental applyStudyEventToState con paridad exacta, IndexedDB v3 con migración de profileId vacío/ausente a 'default' e índice by_profileId, carga diferida de diálogos/casos, progresión gramatical P6->P5->P1 con enseñanza waveSize configurada por teachingWaveSizeGrammar y contraste guiado previo, y escritura progresiva demo->guided->ghost->free con soporte multi-carácter para dígrafos (demo/guided excluidos de FSRS). C07 permanece in_progress para completar la parte de N5.
+**C07 — Reparar y completar F más N5.** C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1: 20/20 capítulos y 138/138 subtemas F.* promovidos a implemented-in-demo en curriculum-disposition.json, 64 lecciones ready de Fundamentos, 64/64 portadas SVG únicas de lección + 10/10 portadas de unidad, 4015 ítems totales en el catálogo, y 454 WAV únicos en public/audio/ con VOICEVOX 九州そら (speaker_id=16, 48 kHz, -3.0 dBFS), incluidos los 22 nuevos clips F.15–F.20 con reviewStatus 'sin revisar'. El 2026-12-19 (0a524be, d37f861, 37c0958) se integraron: estado incremental applyStudyEventToState con paridad exacta, IndexedDB v3 con migración de profileId vacío/ausente a 'default' e índice by_profileId, carga diferida de diálogos/casos, progresión gramatical P6->P5->P1 con waveSize según teachingWaveSizeGrammar, contrastes exclusivos de Fundamentos (f12-wa-topic, f12-e-direction, f12-o-object) más n5-wo-object, escritura progresiva demo->guided->ghost->free con dígrafos (demo/guided excluidos de FSRS), verificación real en navegador sobre localhost:3000 (0 errores consola) y workflow .github/workflows/deploy.yml hacia Cloudflare Workers + D1 Free (sin R2; pendiente cargar secrets CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID en GitHub). C07 permanece in_progress para completar la parte de N5.
 Siguiente acción: Revisar pronunciación de los clips nuevos F.15–F.20 ('sin revisar' -> revisado), confirmar commit de cierre de Fundamentos en C07 y continuar la consolidación de N5 en C07 antes de pasar a C08 (N4).
-Últimos commits: `e7c200d`, `1656d17`, `0a524be`.
+Últimos commits: `0a524be`, `d37f861`, `37c0958`.
 Evidencia reciente: `output/verification/c07-f10-context-build-ui.log`; `output/playwright/c07-f01-20261024/f10-open-result.txt`; `output/verification/stop-20261024/state.json`.
 
 ### Tramos pendientes del curso
