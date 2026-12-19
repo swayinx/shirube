@@ -209,4 +209,85 @@ describe('lógica pura de bloques y huecos', () => {
     );
     expect(resolvedE?.id).toBe('f12-e-direction');
   });
+
+  it('incluye los 8 contrastes de alta fricción N5 y N4 con opciones cubiertas y bloques válidos', () => {
+    const expectedSets: Array<{
+      id: string;
+      level: 'N5' | 'N4';
+      focusOption: string;
+      minOptions: number;
+    }> = [
+      { id: 'n5-no-vs-wa', level: 'N5', focusOption: 'の', minOptions: 2 },
+      { id: 'n5-mo-vs-wa', level: 'N5', focusOption: 'も', minOptions: 2 },
+      { id: 'n5-to-vs-ya', level: 'N5', focusOption: 'と', minOptions: 2 },
+      { id: 'n5-kara-vs-made', level: 'N5', focusOption: 'から', minOptions: 2 },
+      { id: 'n4-temiru-vs-youtosuru', level: 'N4', focusOption: 'てみる', minOptions: 2 },
+      { id: 'n4-kotoninaru-vs-kotonisuru', level: 'N4', focusOption: 'ことになる', minOptions: 2 },
+      { id: 'n4-yasui-vs-nikui', level: 'N4', focusOption: 'やすい', minOptions: 2 },
+      { id: 'n4-nagara-vs-aidani', level: 'N4', focusOption: 'ながら', minOptions: 2 }
+    ];
+
+    for (const spec of expectedSets) {
+      const set = catalog.contrasts.find((c) => c.id === spec.id);
+      expect(set).toBeDefined();
+      expect(set!.level).toBe(spec.level);
+      expect(set!.focusOption).toBe(spec.focusOption);
+      expect(set!.options.length).toBeGreaterThanOrEqual(spec.minOptions);
+      expect(set!.items.length).toBeGreaterThanOrEqual(3);
+
+      // Cada opción declarada debe aparecer al menos una vez como respuesta correcta
+      const coveredOptions = new Set(set!.items.map((item) => item.correctOption));
+      for (const option of set!.options) {
+        expect(coveredOptions.has(option)).toBe(true);
+      }
+
+      expect(set!.buildBlocks).toBeDefined();
+      const canonical = set!.buildBlocks!.orderedBlocks.map((_, i) => i);
+      expect(evaluateBlockOrder(set!.buildBlocks!, canonical).isCorrect).toBe(true);
+    }
+
+    // Prioridad de resolución guiada para las nuevas partículas N5 sin pisar Fundamentos
+    expect(
+      findGuidedContrastForGrammarItem(
+        { kind: 'grammar', jp: 'の', stage: 'N5' },
+        catalog.contrasts
+      )?.id
+    ).toBe('n5-no-vs-wa');
+    expect(
+      findGuidedContrastForGrammarItem(
+        { kind: 'grammar', jp: 'も', stage: 'N5' },
+        catalog.contrasts
+      )?.id
+    ).toBe('n5-mo-vs-wa');
+    expect(
+      findGuidedContrastForGrammarItem(
+        { kind: 'grammar', jp: 'と', stage: 'N5' },
+        catalog.contrasts
+      )?.id
+    ).toBe('n5-to-vs-ya');
+    expect(
+      findGuidedContrastForGrammarItem(
+        { kind: 'grammar', jp: 'から', stage: 'N5' },
+        catalog.contrasts
+      )?.id
+    ).toBe('n5-kara-vs-made');
+    expect(
+      findGuidedContrastForGrammarItem(
+        { kind: 'grammar', jp: 'まで', stage: 'N5' },
+        catalog.contrasts
+      )?.id
+    ).toBe('n5-kara-vs-made');
+    expect(
+      findGuidedContrastForGrammarItem(
+        { kind: 'grammar', jp: 'は', stage: 'N5' },
+        catalog.contrasts
+      )?.id
+    ).toBe('n5-wa-vs-ga');
+    expect(
+      findGuidedContrastForGrammarItem(
+        { kind: 'grammar', jp: 'から', stage: 'N4' },
+        catalog.contrasts
+      )?.id
+    ).toBe('n4-kara-vs-node');
+  });
 });

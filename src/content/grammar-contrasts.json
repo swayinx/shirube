@@ -259,6 +259,155 @@
       }
     },
     {
+      "id": "n5-no-vs-wa",
+      "level": "N5",
+      "focusOption": "の",
+      "titleEs": "Posesión y modificación nominal frente a tema (の y は)",
+      "options": ["の", "は"],
+      "items": [
+        {
+          "id": "n5-no-vs-wa-1",
+          "sentenceWithBlank": "あれは田中さん［ ＿＿ ］車です。",
+          "translationEs": "Aquel es el coche de Tanaka.",
+          "correctOption": "の",
+          "contrastReasonEs": "の enlaza dos sustantivos para indicar pertenencia o relación. は presenta un tema y no une poseedor con objeto."
+        },
+        {
+          "id": "n5-no-vs-wa-2",
+          "sentenceWithBlank": "田中さん［ ＿＿ ］先生です。",
+          "translationEs": "Tanaka es profesor.",
+          "correctOption": "は",
+          "contrastReasonEs": "は marca el tema antes de describirlo con です. Usar の crearía un sintagma nominal incompleto sin tema principal."
+        },
+        {
+          "id": "n5-no-vs-wa-3",
+          "sentenceWithBlank": "これは日本［ ＿＿ ］雑誌です。",
+          "translationEs": "Esta es una revista de Japón.",
+          "correctOption": "の",
+          "contrastReasonEs": "の modifica a 雑誌 indicando su origen o tipo. は separaría 日本 como otro tema, rompiendo la unidad del sustantivo."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["これは", "私の", "新しい", "傘です。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Este es mi paraguas nuevo.",
+        "starIndex": 1,
+        "syntaxNoteEs": "は fija el tema これ y の une el poseedor 私 con el sustantivo modificado 傘."
+      }
+    },
+    {
+      "id": "n5-mo-vs-wa",
+      "level": "N5",
+      "focusOption": "も",
+      "titleEs": "Inclusión frente a tema o contraste (も y は)",
+      "options": ["も", "は"],
+      "items": [
+        {
+          "id": "n5-mo-vs-wa-1",
+          "sentenceWithBlank": "姉は学生です。弟［ ＿＿ ］学生です。",
+          "translationEs": "Mi hermana mayor es estudiante. Mi hermano menor también es estudiante.",
+          "correctOption": "も",
+          "contrastReasonEs": "も reemplaza a は cuando se repite el mismo atributo en otro referente. Usar は marcaría contraste o tema nuevo."
+        },
+        {
+          "id": "n5-mo-vs-wa-2",
+          "sentenceWithBlank": "私は犬が好きです。猫［ ＿＿ ］好きじゃありません。",
+          "translationEs": "A mí me gustan los perros. Los gatos no me gustan.",
+          "correctOption": "は",
+          "contrastReasonEs": "Cuando el predicado cambia a negativo, は subraya el contraste entre dos elementos. も solo sirve para coincidir."
+        },
+        {
+          "id": "n5-mo-vs-wa-3",
+          "sentenceWithBlank": "今日は雨でした。明日［ ＿＿ ］雨でしょう。",
+          "translationEs": "Hoy llovió. Mañana probablemente también llueva.",
+          "correctOption": "も",
+          "contrastReasonEs": "も añade otro día al mismo pronóstico de lluvia. は cambiaría el matiz a una comparación o tema independiente."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["父は", "会社員です。", "母も", "会社員です。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Mi padre es empleado de empresa. Mi madre también lo es.",
+        "starIndex": 2,
+        "syntaxNoteEs": "は presenta el primer referente y も sustituye a は en el segundo porque comparten predicado."
+      }
+    },
+    {
+      "id": "n5-to-vs-ya",
+      "level": "N5",
+      "focusOption": "と",
+      "titleEs": "Enumeración cerrada y compañía frente a abierta (と y や)",
+      "options": ["と", "や"],
+      "items": [
+        {
+          "id": "n5-to-vs-ya-1",
+          "sentenceWithBlank": "机の上にペン［ ＿＿ ］ノートだけあります。",
+          "translationEs": "Encima del escritorio solo hay un bolígrafo y un cuaderno.",
+          "correctOption": "と",
+          "contrastReasonEs": "と hace una lista cerrada y exhaustiva, reforzada aquí por だけ. や sugiere que hay más objetos sin nombrar."
+        },
+        {
+          "id": "n5-to-vs-ya-2",
+          "sentenceWithBlank": "かばんに本［ ＿＿ ］辞書などが入っています。",
+          "translationEs": "En la mochila llevo libros, diccionarios y otras cosas.",
+          "correctOption": "や",
+          "contrastReasonEs": "や forma una lista abierta de ejemplos y suele acompañarse de など. と cerraría la lista en solo dos cosas."
+        },
+        {
+          "id": "n5-to-vs-ya-3",
+          "sentenceWithBlank": "週末は友達［ ＿＿ ］映画を見に行きます。",
+          "translationEs": "El fin de semana voy a ver una película con un amigo.",
+          "correctOption": "と",
+          "contrastReasonEs": "と también indica la persona con la que realizas una acción. や nunca expresa compañía, solo ejemplos de sustantivos."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["スーパーで", "りんごや", "バナナなどを", "買いました。"],
+        "shuffledOrder": [3, 1, 0, 2],
+        "translationEs": "Compré manzanas, plátanos y otras cosas en el supermercado.",
+        "starIndex": 1,
+        "syntaxNoteEs": "や enlaza ejemplos dentro de una lista abierta y se cierra con など antes del verbo 買いました."
+      }
+    },
+    {
+      "id": "n5-kara-vs-made",
+      "level": "N5",
+      "focusOption": "から",
+      "titleEs": "Punto de origen frente a límite final (から y まで)",
+      "options": ["から", "まで"],
+      "items": [
+        {
+          "id": "n5-kara-vs-made-1",
+          "sentenceWithBlank": "会議は午前九時［ ＿＿ ］始まります。",
+          "translationEs": "La reunión empieza a partir de las nueve de la mañana.",
+          "correctOption": "から",
+          "contrastReasonEs": "から señala el momento o punto en que inicia algo (始まります). まで marcaría cuándo o dónde termina."
+        },
+        {
+          "id": "n5-kara-vs-made-2",
+          "sentenceWithBlank": "この店は夜八時［ ＿＿ ］開いています。",
+          "translationEs": "Esta tienda permanece abierta hasta las ocho de la noche.",
+          "correctOption": "まで",
+          "contrastReasonEs": "まで indica el límite hasta el que dura un estado o acción. から indicaría la hora de apertura."
+        },
+        {
+          "id": "n5-kara-vs-made-3",
+          "sentenceWithBlank": "駅［ ＿＿ ］学校までは歩いて十分です。",
+          "translationEs": "Desde la estación hasta la escuela son diez minutos a pie.",
+          "correctOption": "から",
+          "contrastReasonEs": "から fija el origen del trayecto que luego cierra まで. Repetir まで dejaría la ruta sin punto de partida."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["月曜日から", "金曜日まで", "毎日", "働きます。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "acceptedOrders": [[2, 0, 1, 3]],
+        "translationEs": "Trabajo todos los días de lunes a viernes.",
+        "starIndex": 1,
+        "syntaxNoteEs": "から abre el intervalo temporal y まで lo cierra justo antes de la frecuencia o del verbo final."
+      }
+    },
+    {
       "id": "n4-ageru-kureru-morau",
       "level": "N4",
       "titleEs": "Dirección de favores (あげる, くれる y もらう)",
@@ -407,6 +556,155 @@
         "translationEs": "Como me duele la cabeza, hoy me marcho temprano.",
         "starIndex": 1,
         "syntaxNoteEs": "La cláusula causal terminada en ので precede al desenlace cortés 早く帰ります."
+      }
+    },
+    {
+      "id": "n4-temiru-vs-youtosuru",
+      "level": "N4",
+      "focusOption": "てみる",
+      "titleEs": "Probar a hacer frente a intentar (〜てみる y 〜ようとする)",
+      "options": ["話してみました", "話そうとしました"],
+      "items": [
+        {
+          "id": "n4-temiru-vs-youtosuru-1",
+          "sentenceWithBlank": "緊張しましたが、勇気を出して自分から［ ＿＿ ］。",
+          "translationEs": "Estaba nervioso, pero reuní valor y probé a hablarle primero.",
+          "correctOption": "話してみました",
+          "contrastReasonEs": "てみる expresa realizar una acción para experimentar el resultado. ようとする se usa al intentar algo que no llega a cumplirse."
+        },
+        {
+          "id": "n4-temiru-vs-youtosuru-2",
+          "sentenceWithBlank": "先生に［ ＿＿ ］。しかし、ちょうど電話がかかってきて話せませんでした。",
+          "translationEs": "Intenté hablar con el profesor. Sin embargo, justo sonó el teléfono y no pude hablarle.",
+          "correctOption": "話そうとしました",
+          "contrastReasonEs": "ようとする marca un intento interrumpido o fallido antes de completarse. てみる implicaría que sí llegaste a hablar."
+        },
+        {
+          "id": "n4-temiru-vs-youtosuru-3",
+          "sentenceWithBlank": "うまく言えるか不安だったので、まず友達に日本語で［ ＿＿ ］。",
+          "translationEs": "Como no estaba seguro de decirlo bien, probé primero a hablar en japonés con un amigo.",
+          "correctOption": "話してみました",
+          "contrastReasonEs": "Con まず y la idea de comprobar qué tal sale, corresponde てみる. ようとする no comunica una prueba concluida."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["初めて", "会った人に", "日本語で", "話してみました。"],
+        "shuffledOrder": [2, 3, 0, 1],
+        "translationEs": "Probé a hablar en japonés con la persona que conocí por primera vez.",
+        "starIndex": 3,
+        "syntaxNoteEs": "El destinatario lleva に, el idioma lleva で y てみる cierra la oración expresando una prueba real."
+      }
+    },
+    {
+      "id": "n4-kotoninaru-vs-kotonisuru",
+      "level": "N4",
+      "focusOption": "ことになる",
+      "titleEs": "Decisión ajena frente a decisión propia (〜ことになる y 〜ことにする)",
+      "options": ["ことになりました", "ことにしました"],
+      "items": [
+        {
+          "id": "n4-kotoninaru-vs-kotonisuru-1",
+          "sentenceWithBlank": "会社の命令で、来月から大阪へ転勤する［ ＿＿ ］。",
+          "translationEs": "Por orden de la empresa, quedó decidido que el próximo mes me traslado a Osaka.",
+          "correctOption": "ことになりました",
+          "contrastReasonEs": "ことになる indica una decisión tomada por otros o por circunstancias externas. ことにする expresa una elección personal."
+        },
+        {
+          "id": "n4-kotoninaru-vs-kotonisuru-2",
+          "sentenceWithBlank": "健康のため、今日から毎朝三十分歩く［ ＿＿ ］。",
+          "translationEs": "Por mi salud, he decidido caminar treinta minutos cada mañana a partir de hoy.",
+          "correctOption": "ことにしました",
+          "contrastReasonEs": "ことにする marca una determinación propia del hablante. ことになる sonaría como si alguien más te hubiera obligado."
+        },
+        {
+          "id": "n4-kotoninaru-vs-kotonisuru-3",
+          "sentenceWithBlank": "会議の結果、イベントは来週に延期する［ ＿＿ ］。",
+          "translationEs": "Como resultado de la reunión, se decidió posponer el evento para la próxima semana.",
+          "correctOption": "ことになりました",
+          "contrastReasonEs": "Cuando el acuerdo nace de un grupo o reunión, el japonés usa ことになる. ことにしました atribuiría la decisión solo a ti."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["毎日", "少しずつ", "日本語を", "勉強することにしました。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "acceptedOrders": [[1, 0, 2, 3]],
+        "translationEs": "Decidí estudiar japonés poco a poco todos los días.",
+        "starIndex": 3,
+        "syntaxNoteEs": "ことにする sigue al verbo en forma diccionario 勉強する para expresar una decisión voluntaria."
+      }
+    },
+    {
+      "id": "n4-yasui-vs-nikui",
+      "level": "N4",
+      "focusOption": "やすい",
+      "titleEs": "Facilidad frente a dificultad de una acción (〜やすい y 〜にくい)",
+      "options": ["やすいです", "にくいです"],
+      "items": [
+        {
+          "id": "n4-yasui-vs-nikui-1",
+          "sentenceWithBlank": "このボールペンはとても軽くて、書き［ ＿＿ ］。",
+          "translationEs": "Este bolígrafo es muy ligero y resulta fácil escribir con él.",
+          "correctOption": "やすいです",
+          "contrastReasonEs": "やすい unido a la raíz del verbo expresa que una acción resulta fácil o cómoda. にくい significa lo contrario."
+        },
+        {
+          "id": "n4-yasui-vs-nikui-2",
+          "sentenceWithBlank": "字が小さすぎて、とても読み［ ＿＿ ］。",
+          "translationEs": "La letra es demasiado pequeña y resulta muy difícil de leer.",
+          "correctOption": "にくいです",
+          "contrastReasonEs": "にくいです señala dificultad causada por las características del objeto. やすい diría que se lee con facilidad."
+        },
+        {
+          "id": "n4-yasui-vs-nikui-3",
+          "sentenceWithBlank": "先生の説明は例が多くて、分かり［ ＿＿ ］。",
+          "translationEs": "La explicación de la profesora tiene muchos ejemplos y es fácil de entender.",
+          "correctOption": "やすいです",
+          "contrastReasonEs": "Al tener muchos ejemplos, entender es sencillo (分かりやすい). にくい contradice el motivo positivo de la frase."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["この辞書は", "文字が大きく、", "とても", "見やすいです。"],
+        "shuffledOrder": [3, 1, 0, 2],
+        "translationEs": "Este diccionario tiene la letra grande y es muy fácil de consultar.",
+        "starIndex": 3,
+        "syntaxNoteEs": "やすい se pega a la raíz de 見る y se comporta como un adjetivo い al cierre de la oración."
+      }
+    },
+    {
+      "id": "n4-nagara-vs-aidani",
+      "level": "N4",
+      "focusOption": "ながら",
+      "titleEs": "Simultaneidad frente a evento en un intervalo (〜ながら y 〜あいだに)",
+      "options": ["見ながら", "見ているあいだに"],
+      "items": [
+        {
+          "id": "n4-nagara-vs-aidani-1",
+          "sentenceWithBlank": "いつもテレビを［ ＿＿ ］、晩ご飯を食べています。",
+          "translationEs": "Siempre ceno viendo la televisión al mismo tiempo.",
+          "correctOption": "見ながら",
+          "contrastReasonEs": "ながら une dos acciones simultáneas del mismo sujeto (ver y cenar). あいだに encaja mejor cuando ocurre un evento puntual."
+        },
+        {
+          "id": "n4-nagara-vs-aidani-2",
+          "sentenceWithBlank": "私がテレビを［ ＿＿ ］、弟が先にお風呂に入りました。",
+          "translationEs": "Mientras yo veía la televisión, mi hermano menor se metió antes a la bañera.",
+          "correctOption": "見ているあいだに",
+          "contrastReasonEs": "Aquí hay dos sujetos distintos (私 y 弟), así que se exige あいだに. ながら solo permite un mismo sujeto."
+        },
+        {
+          "id": "n4-nagara-vs-aidani-3",
+          "sentenceWithBlank": "映画を［ ＿＿ ］、友達から大切な電話が来ました。",
+          "translationEs": "Mientras estaba viendo una película, me llegó una llamada importante de un amigo.",
+          "correctOption": "見ているあいだに",
+          "contrastReasonEs": "Un suceso puntual (recibir una llamada) dentro de otro proceso pide あいだに. ながら exige acciones simultáneas propias."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["音楽を", "聴きながら、", "部屋を", "掃除しました。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "translationEs": "Limpié la habitación mientras escuchaba música.",
+        "starIndex": 1,
+        "syntaxNoteEs": "ながら enlaza la acción secundaria (聴く) con la principal (掃除する) realizadas a la vez por la misma persona."
       }
     },
     {
