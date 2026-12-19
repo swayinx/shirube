@@ -1,5 +1,8 @@
-import audioManifestData from './manifest.json';
+import audioMetaData from '../generated/stage-shards/audio-meta.json';
 import { AudioTarBundleCache } from './tar-bundle-loader';
+
+export type AudioStageId = 'Fundamentos' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
+const ALL_AUDIO_STAGES: readonly AudioStageId[] = ['Fundamentos', 'N5', 'N4', 'N3', 'N2', 'N1'];
 
 export interface AudioManifestEntry {
   id: string;
@@ -27,7 +30,80 @@ export interface AudioManifest {
   entries: Record<string, AudioManifestEntry>;
 }
 
-export const AUDIO_MANIFEST: AudioManifest = audioManifestData as unknown as AudioManifest;
+export const AUDIO_MANIFEST: AudioManifest = {
+  ...(audioMetaData as unknown as Omit<AudioManifest, 'entries'>),
+  entries: {}
+};
+
+const loadedAudioStages = new Set<AudioStageId>();
+const audioStagePromises = new Map<AudioStageId, Promise<void>>();
+
+function importAudioStageShard(
+  stage: AudioStageId
+): Promise<{ default?: { entries?: Record<string, AudioManifestEntry> }; entries?: Record<string, AudioManifestEntry> }> {
+  switch (stage) {
+    case 'Fundamentos':
+      return import('../generated/stage-shards/audio-Fundamentos.json') as Promise<{
+        default?: { entries?: Record<string, AudioManifestEntry> };
+        entries?: Record<string, AudioManifestEntry>;
+      }>;
+    case 'N5':
+      return import('../generated/stage-shards/audio-N5.json') as Promise<{
+        default?: { entries?: Record<string, AudioManifestEntry> };
+        entries?: Record<string, AudioManifestEntry>;
+      }>;
+    case 'N4':
+      return import('../generated/stage-shards/audio-N4.json') as Promise<{
+        default?: { entries?: Record<string, AudioManifestEntry> };
+        entries?: Record<string, AudioManifestEntry>;
+      }>;
+    case 'N3':
+      return import('../generated/stage-shards/audio-N3.json') as Promise<{
+        default?: { entries?: Record<string, AudioManifestEntry> };
+        entries?: Record<string, AudioManifestEntry>;
+      }>;
+    case 'N2':
+      return import('../generated/stage-shards/audio-N2.json') as Promise<{
+        default?: { entries?: Record<string, AudioManifestEntry> };
+        entries?: Record<string, AudioManifestEntry>;
+      }>;
+    case 'N1':
+      return import('../generated/stage-shards/audio-N1.json') as Promise<{
+        default?: { entries?: Record<string, AudioManifestEntry> };
+        entries?: Record<string, AudioManifestEntry>;
+      }>;
+  }
+}
+
+export function isAudioStageLoaded(stage: AudioStageId): boolean {
+  return loadedAudioStages.has(stage);
+}
+
+export function ensureAudioStageLoaded(stage: AudioStageId): Promise<void> {
+  if (loadedAudioStages.has(stage)) {
+    return Promise.resolve();
+  }
+  const existing = audioStagePromises.get(stage);
+  if (existing) {
+    return existing;
+  }
+  const promise = importAudioStageShard(stage)
+    .then((mod) => {
+      const entries = mod.default?.entries ?? mod.entries ?? {};
+      Object.assign(AUDIO_MANIFEST.entries, entries);
+      loadedAudioStages.add(stage);
+    })
+    .catch((err) => {
+      audioStagePromises.delete(stage);
+      throw err;
+    });
+  audioStagePromises.set(stage, promise);
+  return promise;
+}
+
+export async function ensureAllAudioStagesLoaded(): Promise<void> {
+  await Promise.all(ALL_AUDIO_STAGES.map((stage) => ensureAudioStageLoaded(stage)));
+}
 
 export function getAudioManifestEntry(
   audioAssetId?: string | null

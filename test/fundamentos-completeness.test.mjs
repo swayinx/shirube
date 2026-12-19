@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import AUDIO_MANIFEST from '../src/audio/manifest.json' with { type: 'json' };
-import { didacticUnits, itemFor, lessons } from '../src/course/catalog.ts';
+import { didacticUnits, ensureAllCatalogStagesLoaded, itemFor, lessons } from '../src/course/catalog.ts';
 import { getStrokesForText, parseKanjivgSvg } from '../src/learning/kanjivg-strokes.ts';
+
+await ensureAllCatalogStagesLoaded();
 
 function loadDiskKanjivgMap() {
   const dirs = [

@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildExerciseForItem,
+  ensureAllAcceptedMeaningsLoaded,
   evaluateExerciseResponse
 } from '../src/learning/exercise-engine.ts';
-import { itemFor, lessons } from '../src/course/catalog.ts';
+import { ensureAllCatalogStagesLoaded, itemFor, lessons } from '../src/course/catalog.ts';
+
+await Promise.all([ensureAllCatalogStagesLoaded(), ensureAllAcceptedMeaningsLoaded()]);
 
 test('Cero ejercicios de copia: la pista nunca coincide con ninguna respuesta aceptada', () => {
   for (const lesson of lessons) {

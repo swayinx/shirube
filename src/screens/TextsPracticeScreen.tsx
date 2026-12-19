@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ArrowLeft, Check, Eye, EyeOff, Square, Volume2 } from 'lucide-react';
 import { playAudioAssetSequence, stopAnyActiveAudio } from '../audio';
+import { ensureStageReady } from '../course/stage-loader';
 import {
   TEXT_BANDS,
   computeLexicalCoverage,
@@ -98,11 +99,14 @@ export default function TextsPracticeScreen({
     setIsLoading(true);
     setLoadError(null);
 
-    loadTextPassages({
-      level: selectedLevel,
-      kind: kindFilter === 'all' ? undefined : kindFilter
-    })
-      .then((loaded) => {
+    Promise.all([
+      loadTextPassages({
+        level: selectedLevel,
+        kind: kindFilter === 'all' ? undefined : kindFilter
+      }),
+      ensureStageReady(selectedLevel)
+    ])
+      .then(([loaded]) => {
         if (cancelled) return;
         setPassages(loaded);
         setIsLoading(false);

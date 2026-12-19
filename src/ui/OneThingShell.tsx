@@ -17,7 +17,18 @@ import {
   type ThemeDefinition
 } from '../theme';
 import { ArrowLeft } from 'lucide-react';
-import { lessonFor, lessons } from '../course/catalog';
+import {
+  getStageForLessonId,
+  isCatalogStageLoaded,
+  lessonFor,
+  lessons,
+  onCatalogHydrated
+} from '../course/catalog';
+import {
+  ensureStageReady,
+  ensureStagesForEvents,
+  schedulePrefetchNextStage
+} from '../course/stage-loader';
 import { buildReviewQueueFromCards, type ReviewQueueSummary } from '../course/reviews';
 import type { TextPracticeAttemptInput } from '../course/texts-loader';
 import {
@@ -467,7 +478,14 @@ export const OneThingShell: FC = () => {
   const [hydratedProfileId, setHydratedProfileId] = useState<string | null>(null);
   const [lastSyncResult, setLastSyncResult] = useState<StudySyncResult | null>(null);
   const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
+  const [catalogRevision, setCatalogRevision] = useState(0);
   const isHydrating = hydratedProfileId !== activeProfileId;
+
+  useEffect(() => {
+    return onCatalogHydrated(() => {
+      setCatalogRevision((prev) => prev + 1);
+    });
+  }, []);
 
   useEffect(() => {
     applyTheme(activeTheme.id, { persist: false });
@@ -524,7 +542,9 @@ export const OneThingShell: FC = () => {
     registerPageVisibilityFlush();
 
     void Promise.all([loadAllStudyEvents(activeProfileId), ensureFireEdgesLoaded()])
-      .then(([loaded]) => {
+      .then(async ([loaded]) => {
+        if (cancelled) return;
+        await ensureStagesForEvents(loaded, 'Fundamentos');
         if (cancelled) return;
         const nextReplayed =
           loaded.length === 0 ? createEmptyReplayedState() : replayStudyEventsToState(loaded);
@@ -534,11 +554,13 @@ export const OneThingShell: FC = () => {
 
         if (resolveConfiguredSyncEndpoint()) {
           void synchronizeProfileEvents({ profileId: activeProfileId })
-            .then((res) => {
+            .then(async (res) => {
               if (cancelled) return;
               setLastSyncResult(res);
               const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
               if (changed) {
+                await ensureStagesForEvents(res.events, 'Fundamentos');
+                if (cancelled) return;
                 setEvents(res.events);
                 setReplayed(
                   res.events.length === 0
@@ -562,8 +584,10 @@ export const OneThingShell: FC = () => {
 
     const unsubscribe = subscribeToLocalTabSync((signal) => {
       if (signal.profileId === activeProfileId) {
-        void loadAllStudyEvents(activeProfileId).then((reloaded) => {
+        void loadAllStudyEvents(activeProfileId).then(async (reloaded) => {
           if (!cancelled && !sameEventLog(eventsRef.current, reloaded)) {
+            await ensureStagesForEvents(reloaded, 'Fundamentos');
+            if (cancelled) return;
             setEvents(reloaded);
             setReplayed(
               reloaded.length === 0
@@ -582,15 +606,22 @@ export const OneThingShell: FC = () => {
   }, [activeProfileId]);
 
   const currentLesson = useMemo(() => {
+    void catalogRevision;
     return lessonFor(replayed.session.currentLessonId) ?? lessons[0]!;
-  }, [replayed.session.currentLessonId]);
+  }, [catalogRevision, replayed.session.currentLessonId]);
+
+  useEffect(() => {
+    if (isHydrating) return;
+    return schedulePrefetchNextStage(currentLesson.stage ?? 'Fundamentos');
+  }, [isHydrating, currentLesson.stage]);
 
   const reviewQueue = useMemo<ReviewQueueSummary>(() => {
+    void catalogRevision;
     if (isHydrating || replayed.session.attempts.length === 0) {
       return EMPTY_REVIEW_QUEUE;
     }
     return buildReviewQueueFromCards(replayed.session, replayed.fsrsCardsByItemModality);
-  }, [isHydrating, replayed.session, replayed.fsrsCardsByItemModality]);
+  }, [catalogRevision, isHydrating, replayed.session, replayed.fsrsCardsByItemModality]);
 
   const dueReviewsCount = reviewQueue.dueNow.length;
 
@@ -656,10 +687,11 @@ export const OneThingShell: FC = () => {
       void appendStudyEvent(ev).then(() => {
         broadcastLocalTabSync(activeProfileId);
         if (action === 'complete' && resolveConfiguredSyncEndpoint()) {
-          void synchronizeProfileEvents({ profileId: activeProfileId }).then((res) => {
+          void synchronizeProfileEvents({ profileId: activeProfileId }).then(async (res) => {
             setLastSyncResult(res);
             const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
             if (changed) {
+              await ensureStagesForEvents(res.events, 'Fundamentos');
               setEvents(res.events);
               setReplayed(
                 res.events.length === 0
@@ -676,25 +708,34 @@ export const OneThingShell: FC = () => {
 
   const handleSelectLessonFromMap = useCallback(
     (lessonId: string) => {
-      const targetLesson = lessonFor(lessonId);
-      const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
-      const ev: StudySessionLifecycleEvent = {
-        id: `evt-sel-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        kind: 'session_lifecycle',
-        schemaVersion: STUDY_LOG_SCHEMA_VERSION,
-        profileId: activeProfileId,
-        lessonId,
-        action: 'start',
-        cardsCompleted: 0,
-        totalCardsPlanned: estCards,
-        at: new Date().toISOString()
+      const openLesson = () => {
+        const targetLesson = lessonFor(lessonId);
+        const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
+        const ev: StudySessionLifecycleEvent = {
+          id: `evt-sel-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          kind: 'session_lifecycle',
+          schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+          profileId: activeProfileId,
+          lessonId,
+          action: 'start',
+          cardsCompleted: 0,
+          totalCardsPlanned: estCards,
+          at: new Date().toISOString()
+        };
+        setEvents((prev) => [...prev, ev]);
+        setReplayed((prev) => applyStudyEventToState(prev, ev));
+        void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
+        setWeakPointsOnlyMode(false);
+        setActiveSubView('none');
+        setScreen('estudio');
       };
-      setEvents((prev) => [...prev, ev]);
-      setReplayed((prev) => applyStudyEventToState(prev, ev));
-      void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
-      setWeakPointsOnlyMode(false);
-      setActiveSubView('none');
-      setScreen('estudio');
+
+      const targetStage = getStageForLessonId(lessonId) ?? 'Fundamentos';
+      if (!isCatalogStageLoaded(targetStage)) {
+        void ensureStageReady(targetStage).finally(openLesson);
+      } else {
+        openLesson();
+      }
     },
     [activeProfileId]
   );
@@ -761,6 +802,7 @@ export const OneThingShell: FC = () => {
     setLastSyncResult(res);
     const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
     if (changed) {
+      await ensureStagesForEvents(res.events, 'Fundamentos');
       setEvents(res.events);
       setReplayed(
         res.events.length === 0
@@ -948,13 +990,15 @@ export const OneThingShell: FC = () => {
               replayedState={replayed}
               reviewQueue={reviewQueue}
               onEventsImported={(nextEvents) => {
-                setEvents(nextEvents);
-                setReplayed(
-                  nextEvents.length === 0
-                    ? createEmptyReplayedState()
-                    : replayStudyEventsToState(nextEvents)
-                );
-                broadcastLocalTabSync(activeProfileId);
+                void ensureStagesForEvents(nextEvents, 'Fundamentos').finally(() => {
+                  setEvents(nextEvents);
+                  setReplayed(
+                    nextEvents.length === 0
+                      ? createEmptyReplayedState()
+                      : replayStudyEventsToState(nextEvents)
+                  );
+                  broadcastLocalTabSync(activeProfileId);
+                });
               }}
               currentLesson={currentLesson}
               profileRegistry={profileRegistry}

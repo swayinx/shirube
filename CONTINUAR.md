@@ -14,8 +14,8 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: 14e11785e1288783dcbb0bf72322518ddfcd2f7d50d109b5ff15662f725f5495 -->
-**Actualización:** 2026-12-19T11:01:34.245Z. **Base Git anterior a esta generación:** `156428c`.
+<!-- inputs-sha256: e78da7ed50dd8c0d02c63f27af77882145c4372f381e46bad6ad67bb808c06af -->
+**Actualización:** 2026-12-19T21:50:45.863Z. **Base Git anterior a esta generación:** `b24b2d2`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
@@ -54,7 +54,7 @@ Evidencia reciente: `output/verification/c00-independent-focus-20261023/dictamen
 
 **C01 — Comprobaciones proporcionales y preparación reproducible.** Cerrada en el registro.
 Últimos commits: `c4f286d`, `fdcc2d5`, `ff7c082`.
-Evidencia reciente: `output/verification/c01-baseline-generation-root.log`; `output/verification/c01-focal-indexed-root.json`; `/home/chris/.t3/worktrees/shirube/t3-d4c5e3ec/output/verification/c01-baseline-index-20261023.md`.
+Evidencia reciente: `output/verification/c01-focal-indexed-root.json`; `/home/chris/.t3/worktrees/shirube/t3-d4c5e3ec/output/verification/c01-baseline-index-20261023.md`; `scripts/build-stage-shards.mjs + scripts/check-perf.mjs (2026-12-19: sharding por nivel F-N1; arranque inicial 223.24 KiB gzip <= 350 KiB; entry 103.07 KiB gzip <= 250 KiB; 15 shards diferidos N5-N1 = 1334.84 KiB gzip; replay 5000 eventos mediana 34.66 ms)`.
 
 **C02 — Corregir familias y congelar contratos de producción.** Cerrada en el registro.
 Alcance comprobado: Contratos compartidos, guardias y muestras end-to-end. No aprueba toda la semántica curricular ni satisface A01/A03 globales: reparación/producción C07–C13 y aceptación C14 siguen pendientes.

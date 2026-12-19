@@ -1,4 +1,13 @@
-import { items, lessons, type Item, type Lesson, type StageId } from './catalog';
+import {
+  getCatalogStageSummary,
+  isCatalogStageLoaded,
+  items,
+  lessons,
+  onCatalogHydrated,
+  type Item,
+  type Lesson,
+  type StageId
+} from './catalog';
 import {
   computeGroupConfidence,
   computeItemConfidence,
@@ -203,63 +212,87 @@ export const METHODOLOGY_LIMITS_ES: string[] = [
 ];
 
 /**
- * Tabla de auditoría exacta por nivel calculada dinámicamente desde src/course/catalog.ts.
+ * Tabla de auditoría exacta por nivel calculada desde `catalog-index.json` cuando
+ * el shard del nivel aún no está hidratado, y desde `src/course/catalog.ts` en cuanto se carga.
  */
 const STAGE_ORDER: StageId[] = ['Fundamentos', 'N5', 'N4', 'N3', 'N2', 'N1'];
-const itemByIdForAudit = new Map<string, Item>(items.map((it) => [it.id, it]));
 
-export const LEVEL_CONTENT_AUDIT_TABLE: LevelContentAuditRow[] = STAGE_ORDER.map(
-  (stage) => {
-    const stageLessons = lessons.filter(
-      (l) => (l.stage ?? 'Fundamentos') === stage && l.ready !== false
-    );
-    const stageItemIds = Array.from(
-      new Set(stageLessons.flatMap((l) => l.itemIds))
-    );
-    const stageItems = stageItemIds
-      .map((id) => itemByIdForAudit.get(id))
-      .filter((it): it is Item => Boolean(it));
+function computeLevelContentAuditRow(stage: StageId): LevelContentAuditRow {
+  const stageLessons = lessons.filter(
+    (l) => (l.stage ?? 'Fundamentos') === stage && l.ready !== false
+  );
+  const itemById = new Map<string, Item>(items.map((it) => [it.id, it]));
+  const stageItemIds = Array.from(new Set(stageLessons.flatMap((l) => l.itemIds)));
+  const stageItems = stageItemIds
+    .map((id) => itemById.get(id))
+    .filter((it): it is Item => Boolean(it));
 
-    const sentencesCount = stageItems.filter((it) =>
-      Boolean(it.contextSentence && it.contextSentence.trim())
-    ).length;
+  const sentencesCount = stageItems.filter((it) =>
+    Boolean(it.contextSentence && it.contextSentence.trim())
+  ).length;
 
-    const kanjiChars = new Set<string>();
-    for (const it of stageItems) {
-      if (it.kind === 'kanji') {
-        kanjiChars.add(it.jp.trim());
-      }
-      if (it.kanjiExposure?.char) {
-        for (const ch of Array.from(it.kanjiExposure.char)) {
-          if (/[\u4e00-\u9faf\u3400-\u4dbf]/.test(ch)) kanjiChars.add(ch);
-        }
-      }
-      for (const ch of Array.from(it.jp)) {
+  const kanjiChars = new Set<string>();
+  for (const it of stageItems) {
+    if (it.kind === 'kanji') {
+      kanjiChars.add(it.jp.trim());
+    }
+    if (it.kanjiExposure?.char) {
+      for (const ch of Array.from(it.kanjiExposure.char)) {
         if (/[\u4e00-\u9faf\u3400-\u4dbf]/.test(ch)) kanjiChars.add(ch);
       }
     }
-
-    const wordsCount = stageItems.filter(
-      (it) =>
-        it.kind === 'word' ||
-        it.kind === 'kword' ||
-        it.kind === 'phrase' ||
-        it.kind === 'grammar'
-    ).length;
-
-    return {
-      stage,
-      lessonsCount: stageLessons.length,
-      itemsWithLessonCount: stageItems.length,
-      sentencesCount,
-      sentenceSourceEs: 'redactada para el curso, sin fuente externa',
-      kanjiWithLessonCount: kanjiChars.size,
-      kanjiOnlyInInventoryCount: 0,
-      wordsWithLessonCount: wordsCount,
-      wordsOnlyInInventoryCount: 0
-    };
+    for (const ch of Array.from(it.jp)) {
+      if (/[\u4e00-\u9faf\u3400-\u4dbf]/.test(ch)) kanjiChars.add(ch);
+    }
   }
+
+  const wordsCount = stageItems.filter(
+    (it) =>
+      it.kind === 'word' ||
+      it.kind === 'kword' ||
+      it.kind === 'phrase' ||
+      it.kind === 'grammar'
+  ).length;
+
+  if (!isCatalogStageLoaded(stage)) {
+    const summary = getCatalogStageSummary()[stage];
+    if (summary) {
+      return {
+        stage,
+        lessonsCount: stageLessons.length + summary.lessonsCount,
+        itemsWithLessonCount: stageItems.length + summary.itemsWithLessonCount,
+        sentencesCount: sentencesCount + summary.sentencesCount,
+        sentenceSourceEs: 'redactada para el curso, sin fuente externa',
+        kanjiWithLessonCount: kanjiChars.size + summary.kanjiWithLessonCount,
+        kanjiOnlyInInventoryCount: 0,
+        wordsWithLessonCount: wordsCount + summary.wordsWithLessonCount,
+        wordsOnlyInInventoryCount: 0
+      };
+    }
+  }
+
+  return {
+    stage,
+    lessonsCount: stageLessons.length,
+    itemsWithLessonCount: stageItems.length,
+    sentencesCount,
+    sentenceSourceEs: 'redactada para el curso, sin fuente externa',
+    kanjiWithLessonCount: kanjiChars.size,
+    kanjiOnlyInInventoryCount: 0,
+    wordsWithLessonCount: wordsCount,
+    wordsOnlyInInventoryCount: 0
+  };
+}
+
+export const LEVEL_CONTENT_AUDIT_TABLE: LevelContentAuditRow[] = STAGE_ORDER.map(
+  computeLevelContentAuditRow
 );
+
+function refreshLevelContentAuditTable(): void {
+  const next = STAGE_ORDER.map(computeLevelContentAuditRow);
+  LEVEL_CONTENT_AUDIT_TABLE.length = 0;
+  LEVEL_CONTENT_AUDIT_TABLE.push(...next);
+}
 
 function findMatchingCatalogItems(jp: string, reading: string, jmdictId?: number): Item[] {
   const cleanJp = jp.trim();
@@ -285,7 +318,7 @@ function findMatchingCatalogItems(jp: string, reading: string, jmdictId?: number
  * Las 993 palabras más comunes con etiquetas reales nf01 (498) y nf02 (495) de JMdict oficial.
  * Las palabras sin etiqueta de frecuencia no entran en este conjunto.
  */
-export const FREQUENT_WORDS_CORPUS: FrequentWordEntry[] = (() => {
+function buildFrequentWordsCorpus(): FrequentWordEntry[] {
   return realFrequencyData.allCommonWordKeys.map((w) => {
     const matched = findMatchingCatalogItems(w.jp, w.reading, w.jmdictId);
     const firstItem = matched[0];
@@ -312,13 +345,15 @@ export const FREQUENT_WORDS_CORPUS: FrequentWordEntry[] = (() => {
       sourceId: 'jmdict-edrdg'
     };
   });
-})();
+}
+
+export const FREQUENT_WORDS_CORPUS: FrequentWordEntry[] = buildFrequentWordsCorpus();
 
 /**
  * Las 70 oraciones contextuales del catálogo con su fuente real verificada
  * ("redactada para el curso, sin fuente externa", tatoebaJpId: null).
  */
-export const FREQUENT_SENTENCES_CORPUS: FrequentSentenceEntry[] = (() => {
+function buildFrequentSentencesCorpus(): FrequentSentenceEntry[] {
   return items
     .filter((it) => Boolean(it.contextSentence && it.contextSentence.trim()))
     .map((it, idx) => {
@@ -341,12 +376,14 @@ export const FREQUENT_SENTENCES_CORPUS: FrequentSentenceEntry[] = (() => {
         sourceId: 'shirube-course-authored' as const
       };
     });
-})();
+}
+
+export const FREQUENT_SENTENCES_CORPUS: FrequentSentenceEntry[] = buildFrequentSentencesCorpus();
 
 /**
  * Muestra representativa y enlaces con el curso de los 2.500 kanji más usados por campo `freq` de KANJIDIC2.
  */
-export const FREQUENT_KANJI_CORPUS: FrequentKanjiEntry[] = (() => {
+function buildFrequentKanjiCorpus(): FrequentKanjiEntry[] {
   const allSamples = [
     ...realFrequencyData.kanjiFreqSample1to500,
     ...realFrequencyData.kanjiFreqSample501to1000,
@@ -408,9 +445,25 @@ export const FREQUENT_KANJI_CORPUS: FrequentKanjiEntry[] = (() => {
   }
 
   return result.sort((a, b) => a.freq - b.freq);
-})();
+}
 
-const coverageReportCache = new WeakMap<Session, CoverageReport>();
+export const FREQUENT_KANJI_CORPUS: FrequentKanjiEntry[] = buildFrequentKanjiCorpus();
+
+let coverageReportCache = new WeakMap<Session, CoverageReport>();
+
+onCatalogHydrated(() => {
+  refreshLevelContentAuditTable();
+  const nextWords = buildFrequentWordsCorpus();
+  FREQUENT_WORDS_CORPUS.length = 0;
+  FREQUENT_WORDS_CORPUS.push(...nextWords);
+  const nextSentences = buildFrequentSentencesCorpus();
+  FREQUENT_SENTENCES_CORPUS.length = 0;
+  FREQUENT_SENTENCES_CORPUS.push(...nextSentences);
+  const nextKanji = buildFrequentKanjiCorpus();
+  FREQUENT_KANJI_CORPUS.length = 0;
+  FREQUENT_KANJI_CORPUS.push(...nextKanji);
+  coverageReportCache = new WeakMap<Session, CoverageReport>();
+});
 
 export function buildCoverageReport(session: Session): CoverageReport {
   const cached = coverageReportCache.get(session);
@@ -784,7 +837,8 @@ export function formatLocationWithinLevel(lesson: Lesson): string {
     1,
     stageLessons.findIndex((l) => l.id === lesson.id) + 1
   );
-  const totalInStage = Math.max(1, stageLessons.length);
+  const auditTotal = LEVEL_CONTENT_AUDIT_TABLE.find((r) => r.stage === stage)?.lessonsCount;
+  const totalInStage = Math.max(1, auditTotal ?? stageLessons.length);
   return `${stage} · Paso ${idx} de ${totalInStage}`;
 }
 

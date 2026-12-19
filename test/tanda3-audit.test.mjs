@@ -7,8 +7,10 @@ import {
   getLevelHonestStatus,
   LEVEL_CONTENT_AUDIT_TABLE
 } from '../src/course/frequency-coverage.ts';
-import { didacticUnits, lessons } from '../src/course/catalog.ts';
+import { didacticUnits, ensureAllCatalogStagesLoaded, lessons } from '../src/course/catalog.ts';
 import { freshSession } from '../src/course/session.ts';
+
+await ensureAllCatalogStagesLoaded();
 
 test('Auditoría de niveles y cobertura dinámica refleja los 569 pasos y 3.847 ítems', () => {
   const totalLessonsInTable = LEVEL_CONTENT_AUDIT_TABLE.reduce(

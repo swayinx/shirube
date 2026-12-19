@@ -13,6 +13,7 @@
 
 import {
   allCatalogLessons,
+  ensureAllCatalogStagesLoaded,
   itemFor,
   items,
   lessonFor,
@@ -24,9 +25,12 @@ import {
   buildSpanishMeaningCue,
   classifyPieceType,
   doesCueContainAnswer,
+  ensureAllAcceptedMeaningsLoaded,
   isAudioAvailableForItem,
   normalizeForCopyCheck
 } from '../src/learning/exercise-engine.ts';
+
+await Promise.all([ensureAllCatalogStagesLoaded(), ensureAllAcceptedMeaningsLoaded()]);
 
 function isParticleOrKana(item) {
   const pieceType = classifyPieceType(item);

@@ -229,13 +229,19 @@ export default function StudyStageScreen({
 
   useEffect(() => {
     let active = true;
-    void ensureAcceptedMeaningsLoaded().then(() => {
-      if (active) setAcceptedMeaningsReady(true);
-    });
+    const stage = lesson.stage ?? 'Fundamentos';
+    setAcceptedMeaningsReady(false);
+    void ensureAcceptedMeaningsLoaded(stage)
+      .then(() => {
+        if (active) setAcceptedMeaningsReady(true);
+      })
+      .catch(() => {
+        if (active) setAcceptedMeaningsReady(false);
+      });
     return () => {
       active = false;
     };
-  }, []);
+  }, [lesson.stage]);
 
   useEffect(() => {
     if (!isLocalDevPreviewEnabled()) return;

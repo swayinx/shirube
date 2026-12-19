@@ -7,7 +7,16 @@ import {
   type FireModality
 } from '../course/fire-propagation';
 import { createShirubeScheduler, MEMORY_POLICY } from '../course/fsrs-scheduler';
-import { itemFor, items, lessonFor, lessons, type Item, type Lesson, type StageId } from '../course/catalog';
+import {
+  itemFor,
+  items,
+  lessonFor,
+  lessons,
+  onCatalogHydrated,
+  type Item,
+  type Lesson,
+  type StageId
+} from '../course/catalog';
 import reviewPolicy from '../course/review-policy.json';
 import {
   MIN_MASTERY_DISTINCT_DAYS,
@@ -264,30 +273,40 @@ export function getLoadedFireEdges(): FireEdge[] {
   return fireEdgesCache ?? [];
 }
 
-const LESSON_INDEX_BY_ID = new Map<string, number>(
-  lessons.map((lesson, idx) => [lesson.id, idx])
-);
+const LESSON_INDEX_BY_ID = new Map<string, number>();
 const LESSONS_BY_ITEM_ID = new Map<string, Lesson[]>();
-for (const lesson of lessons) {
-  for (const itemId of lesson.itemIds) {
-    const list = LESSONS_BY_ITEM_ID.get(itemId);
+const ITEM_IDS_BY_JP = new Map<string, string[]>();
+
+function rebuildStudyEventCatalogIndexes(): void {
+  LESSON_INDEX_BY_ID.clear();
+  LESSONS_BY_ITEM_ID.clear();
+  ITEM_IDS_BY_JP.clear();
+
+  lessons.forEach((lesson, idx) => {
+    LESSON_INDEX_BY_ID.set(lesson.id, idx);
+    for (const itemId of lesson.itemIds) {
+      const list = LESSONS_BY_ITEM_ID.get(itemId);
+      if (list) {
+        list.push(lesson);
+      } else {
+        LESSONS_BY_ITEM_ID.set(itemId, [lesson]);
+      }
+    }
+  });
+
+  for (const candidate of items) {
+    if (!candidate.jp) continue;
+    const list = ITEM_IDS_BY_JP.get(candidate.jp);
     if (list) {
-      list.push(lesson);
+      list.push(candidate.id);
     } else {
-      LESSONS_BY_ITEM_ID.set(itemId, [lesson]);
+      ITEM_IDS_BY_JP.set(candidate.jp, [candidate.id]);
     }
   }
 }
-const ITEM_IDS_BY_JP = new Map<string, string[]>();
-for (const candidate of items) {
-  if (!candidate.jp) continue;
-  const list = ITEM_IDS_BY_JP.get(candidate.jp);
-  if (list) {
-    list.push(candidate.id);
-  } else {
-    ITEM_IDS_BY_JP.set(candidate.jp, [candidate.id]);
-  }
-}
+
+rebuildStudyEventCatalogIndexes();
+onCatalogHydrated(rebuildStudyEventCatalogIndexes);
 
 function fsrsModalityToFireModality(mod: FsrsModalityKey): FireModality | null {
   if (mod === 'reading-meaning' || mod === 'kanji-reading' || mod === 'kana-reading') {

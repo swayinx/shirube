@@ -3,16 +3,19 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { AUDIO_MANIFEST } from '../src/audio/index.ts';
+import { AUDIO_MANIFEST, ensureAllAudioStagesLoaded } from '../src/audio/index.ts';
 import {
   baseCatalogItems,
   baseCatalogLessons,
   didacticUnits,
+  ensureAllCatalogStagesLoaded,
   items,
   lessons,
   loadCourseDialogues,
   loadCourseReadingCases
 } from '../src/course/catalog.ts';
+
+await Promise.all([ensureAllCatalogStagesLoaded(), ensureAllAudioStagesLoaded()]);
 
 test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (6.222 ítems, 977 pasos, 50 unidades, 533 WAV únicos)', async () => {
   const [COURSE_DIALOGUES, COURSE_READING_CASES] = await Promise.all([

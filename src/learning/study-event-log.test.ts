@@ -6,8 +6,8 @@ import {
   getLevelHonestStatus,
   sampleOfficialSpanishGlossWords
 } from '../course/frequency-coverage';
-import { AUDIO_MANIFEST } from '../audio';
-import { items, lessons } from '../course/catalog';
+import { AUDIO_MANIFEST, ensureAllAudioStagesLoaded } from '../audio';
+import { ensureAllCatalogStagesLoaded, items, lessons } from '../course/catalog';
 import {
   GRAMMAR_BLOCK_INTRO,
   GRAMMAR_SCHEMAS,
@@ -52,7 +52,8 @@ import {
   type StudyLogEvent
 } from './study-event-log';
 
-test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (5,627 items across Lotes 1–10) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', () => {
+test('PARTE 1.1 & 4.1: anti-copy invariant — for every catalog item (5,627 items across Lotes 1–10) and every generated exercise in practice and review, the cue never equals or contains the accepted answer', async () => {
+  await Promise.all([ensureAllCatalogStagesLoaded(), ensureAllAudioStagesLoaded()]);
   assert.equal(items.length, 6222, 'El catálogo activo debe tener exactamente 6222 ítems tras Lotes 1–10 (incluyendo N2–N1)');
 
   for (const item of items) {

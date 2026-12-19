@@ -971,6 +971,8 @@ async function prepareCourse() {
   if (!existsSync('src/generated/completeness-batches.json')) {
     await import('./build-completeness-batches.mjs');
   }
+  const { buildStageShards } = await import('./build-stage-shards.mjs');
+  await buildStageShards();
 }
 
 await prepareCourse();

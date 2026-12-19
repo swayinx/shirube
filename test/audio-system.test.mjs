@@ -101,6 +101,7 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
   globalThis.Audio = FakeAudioPlayer;
 
   const {
+    ensureAudioStageLoaded,
     resolveJapaneseVoice,
     playUnifiedItemAudio,
     unlockAudioOnUserGesture,
@@ -108,6 +109,7 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
     stopAnyActiveAudio
   } = await import('../src/audio/index.ts');
 
+  await ensureAudioStageLoaded('Fundamentos');
   resetCachedJapaneseVoice();
 
   // 1. Verificar selección determinista de la voz canónica uniforme
@@ -249,6 +251,7 @@ test('Autoplay bloqueado, desbloqueo sin pausar audio real, no doble disparo en 
   globalThis.Audio = BrowserLikeAudioPlayer;
 
   const {
+    ensureAudioStageLoaded,
     playUnifiedItemAudio,
     unlockAudioOnUserGesture,
     stopAnyActiveAudio,
@@ -256,6 +259,7 @@ test('Autoplay bloqueado, desbloqueo sin pausar audio real, no doble disparo en 
     resetAudioStateForTests
   } = await import('../src/audio/index.ts');
 
+  await ensureAudioStageLoaded('Fundamentos');
   resetAudioStateForTests();
 
   // A. Autoplay bloqueado al entrar a la ficha -> se reintenta al primer gesto (sin perderse por activeAudioPlayer)
@@ -377,11 +381,13 @@ test('playAudioAssetSequence encadena WAV reales de manifest.json y cancela limp
   globalThis.Audio = SequenceAudioPlayer;
 
   const {
+    ensureAudioStageLoaded,
     playAudioAssetSequence,
     stopAnyActiveAudio,
     resetAudioStateForTests
   } = await import('../src/audio/index.ts');
 
+  await ensureAudioStageLoaded('Fundamentos');
   resetAudioStateForTests();
 
   assert.equal(playAudioAssetSequence(['no-existe-esta-entrada']), false);
@@ -447,9 +453,13 @@ test('playAudioAssetById reproduce un único archivo WAV real por oración compl
   };
   globalThis.Audio = SingleSentenceAudioPlayer;
 
-  const { playAudioAssetById, stopAnyActiveAudio, resetAudioStateForTests } = await import(
-    '../src/audio/index.ts'
-  );
+  const {
+    ensureAudioStageLoaded,
+    playAudioAssetById,
+    stopAnyActiveAudio,
+    resetAudioStateForTests
+  } = await import('../src/audio/index.ts');
+  await ensureAudioStageLoaded('Fundamentos');
   resetAudioStateForTests();
 
   const ok = playAudioAssetById('gram-sent-eki-e-iku');
@@ -601,11 +611,14 @@ test('AudioTarBundleCache: reproduce .m4a vía AudioContext.decodeAudioData() y 
 
   const {
     AUDIO_MANIFEST,
+    ensureAudioStageLoaded,
     playUnifiedItemAudio,
     playAudioAssetSequence,
     stopAnyActiveAudio,
     resetAudioStateForTests
   } = await import('../src/audio/index.ts');
+
+  await ensureAudioStageLoaded('Fundamentos');
 
   const testId = '__test_bundled_entry__';
   AUDIO_MANIFEST.entries[testId] = {

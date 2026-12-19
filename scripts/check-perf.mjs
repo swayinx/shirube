@@ -9,6 +9,8 @@ const SYNTHETIC_EVENT_COUNT = 5_000;
 const INCREMENTAL_SAMPLE_COUNT = 200;
 const REPLAY_BUDGET_MS = 50;
 const INCREMENTAL_BUDGET_MS = 1;
+const ENTRY_GZIP_BUDGET_KIB = 250;
+const INITIAL_FUNDAMENTOS_GZIP_BUDGET_KIB = 350;
 
 function percentile(sortedValues, p) {
   if (sortedValues.length === 0) return 0;
@@ -104,19 +106,50 @@ function measureDistBundles() {
     return null;
   }
   const files = fs.readdirSync(assetsDir).filter((f) => f.endsWith('.js'));
-  const toGzipKiB = (fileName) => {
+  const toEntry = (fileName) => {
     const buf = fs.readFileSync(path.join(assetsDir, fileName));
-    return zlib.gzipSync(buf).length / 1024;
+    return {
+      file: fileName,
+      rawKiB: buf.length / 1024,
+      gzipKiB: zlib.gzipSync(buf).length / 1024
+    };
   };
 
+  const forbiddenLegacyChunks = files.filter(
+    (f) =>
+      f.startsWith('course-catalog-data-') ||
+      f.startsWith('audio-manifest-data-') ||
+      f.startsWith('accepted-meanings.generated-')
+  );
+
   const entryFile = files.find((f) => /^index-.*\.js$/.test(f)) ?? null;
+  const stageIndexFile = files.find((f) => /^stage-index-.*\.js$/.test(f)) ?? null;
   const dialogosFile = files.find((f) => f.includes('dialogos')) ?? null;
   const casosFile = files.find((f) => f.includes('casos')) ?? null;
+  const fundamentosShards = files
+    .filter((f) => /^shard-.*-fundamentos-.*\.js$/.test(f))
+    .sort()
+    .map(toEntry);
+  const deferredStageShards = files
+    .filter((f) => /^shard-.*-(n[1-5])-.*\.js$/.test(f))
+    .sort()
+    .map(toEntry);
+
+  const entry = entryFile ? toEntry(entryFile) : null;
+  const stageIndex = stageIndexFile ? toEntry(stageIndexFile) : null;
+  const fundamentosTotalGzipKiB = fundamentosShards.reduce((acc, s) => acc + s.gzipKiB, 0);
+  const initialPlusFundamentosGzipKiB =
+    (entry?.gzipKiB ?? 0) + (stageIndex?.gzipKiB ?? 0) + fundamentosTotalGzipKiB;
 
   return {
-    entry: entryFile ? { file: entryFile, gzipKiB: toGzipKiB(entryFile) } : null,
-    dialogos: dialogosFile ? { file: dialogosFile, gzipKiB: toGzipKiB(dialogosFile) } : null,
-    casos: casosFile ? { file: casosFile, gzipKiB: toGzipKiB(casosFile) } : null
+    forbiddenLegacyChunks,
+    entry,
+    stageIndex,
+    fundamentosShards,
+    deferredStageShards,
+    initialPlusFundamentosGzipKiB,
+    dialogos: dialogosFile ? toEntry(dialogosFile) : null,
+    casos: casosFile ? toEntry(casosFile) : null
   };
 }
 
@@ -129,6 +162,7 @@ const server = await createServer({
 
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
+  await catalog.ensureAllCatalogStagesLoaded();
   const eventLog = await server.ssrLoadModule('/src/learning/study-event-log.ts');
 
   assert(catalog.items.length > 0 && catalog.lessons.length > 0, 'El catálogo debe contener ítems y lecciones.');
@@ -149,18 +183,20 @@ try {
   const replayEvents = allEvents.slice(0, SYNTHETIC_EVENT_COUNT);
   const incrementalEvents = allEvents.slice(SYNTHETIC_EVENT_COUNT);
 
-  // Warmup
-  eventLog.replayStudyEventsToState(replayEvents);
+  // Warmup (estabiliza JIT/GC tras la carga dinámica de shards)
+  for (let w = 0; w < 3; w++) {
+    eventLog.replayStudyEventsToState(replayEvents);
+  }
 
   const replaySamples = [];
   let baseState = null;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 5; i++) {
     const start = performance.now();
     baseState = eventLog.replayStudyEventsToState(replayEvents);
     replaySamples.push(performance.now() - start);
   }
   replaySamples.sort((a, b) => a - b);
-  const replayMedianMs = replaySamples[1];
+  const replayMedianMs = replaySamples[2];
 
   const incSamples = [];
   let currentState = baseState;
@@ -183,9 +219,40 @@ try {
     `catálogo real: ${catalog.items.length} ítems, ${catalog.lessons.length} lecciones, ${catalog.objectives.length} objetivos, ${catalog.didacticUnits.length} unidades`
   ];
   if (distInfo) {
+    assert.equal(
+      distInfo.forbiddenLegacyChunks.length,
+      0,
+      `Se detectaron chunks monolíticos obsoletos en dist/assets/: ${distInfo.forbiddenLegacyChunks.join(', ')}`
+    );
     if (distInfo.entry) {
-      lines.push(`dist entry (${distInfo.entry.file}): ${distInfo.entry.gzipKiB.toFixed(2)} KiB gzip`);
+      lines.push(
+        `dist entry (${distInfo.entry.file}): ${distInfo.entry.gzipKiB.toFixed(2)} KiB gzip (presupuesto <= ${ENTRY_GZIP_BUDGET_KIB} KiB)`
+      );
+      assert.ok(
+        distInfo.entry.gzipKiB <= ENTRY_GZIP_BUDGET_KIB,
+        `dist entry (${distInfo.entry.gzipKiB.toFixed(2)} KiB gzip) superó el presupuesto de ${ENTRY_GZIP_BUDGET_KIB} KiB.`
+      );
     }
+    if (distInfo.stageIndex) {
+      lines.push(
+        `dist stage-index (${distInfo.stageIndex.file}): ${distInfo.stageIndex.gzipKiB.toFixed(2)} KiB gzip`
+      );
+    }
+    for (const s of distInfo.fundamentosShards) {
+      lines.push(`dist shard inicial (${s.file}): ${s.gzipKiB.toFixed(2)} KiB gzip`);
+    }
+    lines.push(
+      `dist arranque inicial (entry + stage-index + shards Fundamentos): ${distInfo.initialPlusFundamentosGzipKiB.toFixed(2)} KiB gzip (presupuesto <= ${INITIAL_FUNDAMENTOS_GZIP_BUDGET_KIB} KiB)`
+    );
+    assert.ok(
+      distInfo.initialPlusFundamentosGzipKiB <= INITIAL_FUNDAMENTOS_GZIP_BUDGET_KIB,
+      `El arranque inicial (${distInfo.initialPlusFundamentosGzipKiB.toFixed(2)} KiB gzip) superó el presupuesto de ${INITIAL_FUNDAMENTOS_GZIP_BUDGET_KIB} KiB.`
+    );
+    lines.push(
+      `dist shards diferidos N5–N1: ${distInfo.deferredStageShards.length} chunks (${distInfo.deferredStageShards
+        .reduce((acc, s) => acc + s.gzipKiB, 0)
+        .toFixed(2)} KiB gzip total bajo demanda)`
+    );
     if (distInfo.dialogos) {
       lines.push(`dist diferido dialogos (${distInfo.dialogos.file}): ${distInfo.dialogos.gzipKiB.toFixed(2)} KiB gzip`);
     }

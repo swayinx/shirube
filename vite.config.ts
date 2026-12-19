@@ -237,11 +237,19 @@ export default defineConfig({
           if (normalized.includes('/node_modules/wanakana/')) {
             return 'vendor-wanakana';
           }
-          if (normalized.endsWith('/src/generated/completeness-batches.json')) {
-            return 'course-catalog-data';
-          }
-          if (normalized.endsWith('/src/audio/manifest.json')) {
-            return 'audio-manifest-data';
+          if (normalized.includes('/src/generated/stage-shards/')) {
+            const match = normalized.match(
+              /\/stage-shards\/(catalog|audio|accepted-meanings)-(Fundamentos|N5|N4|N3|N2|N1)\.json$/
+            );
+            if (match) {
+              return `shard-${match[1]}-${match[2]!.toLowerCase()}`;
+            }
+            if (
+              normalized.endsWith('/stage-shards/catalog-index.json') ||
+              normalized.endsWith('/stage-shards/audio-meta.json')
+            ) {
+              return 'stage-index';
+            }
           }
           return undefined;
         }

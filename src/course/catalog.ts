@@ -1,6 +1,5 @@
-import completenessBatchesData from '../generated/completeness-batches.json';
-import promotedLexiconData from '../content/promoted-lexicon.generated.json';
-import { hasAudioAsset } from '../audio';
+import catalogIndexData from '../generated/stage-shards/catalog-index.json';
+import { ensureAudioStageLoaded, hasAudioAsset } from '../audio';
 import {
   EXTRA_ITEM_COMPARISONS,
   ITEM_WRITING_FORMS,
@@ -601,20 +600,55 @@ const BASE_KANA_MEANINGS: Record<string, string> = {
   ko: 'Fila K: ko'
 };
 
-const BASE_META_MAP = (
-  completenessBatchesData as unknown as {
-    baseItemMetadata: Record<
-      string,
-      {
-        audioAssetId?: string;
-        glossOrigin?: GlossOrigin;
-        glossReviewStatus?: ContentReviewStatus;
-        kanaCategory?: KanaCategory;
-        acceptedRomaji?: string[];
-      }
-    >;
-  }
-).baseItemMetadata;
+export interface StageShardSummary {
+  lessonsCount: number;
+  itemsWithLessonCount: number;
+  sentencesCount: number;
+  kanjiWithLessonCount: number;
+  wordsWithLessonCount: number;
+  totalItemsCount: number;
+  acceptedMeaningsCount: number;
+  audioEntriesCount: number;
+}
+
+interface CatalogStageIndex {
+  version: string;
+  baseItemMetadata: Record<
+    string,
+    {
+      audioAssetId?: string;
+      glossOrigin?: GlossOrigin;
+      glossReviewStatus?: ContentReviewStatus;
+      kanaCategory?: KanaCategory;
+      acceptedRomaji?: string[];
+    }
+  >;
+  itemIdsByStage: Record<StageId, string[]>;
+  lessonIdsByStage: Record<StageId, string[]>;
+  stageSummary: Record<StageId, StageShardSummary>;
+  totalSentencesByStage: Record<StageId, number>;
+  totals: {
+    completenessItems: number;
+    promotedItems: number;
+    completenessLessons: number;
+    promotedLessons: number;
+    acceptedMeanings: number;
+    audioEntries: number;
+  };
+}
+
+export const ALL_STAGES: readonly StageId[] = [
+  'Fundamentos',
+  'N5',
+  'N4',
+  'N3',
+  'N2',
+  'N1'
+];
+
+const CATALOG_STAGE_INDEX = catalogIndexData as unknown as CatalogStageIndex;
+
+const BASE_META_MAP = CATALOG_STAGE_INDEX.baseItemMetadata;
 
 function withForm(list: RawItem[]): Item[] {
   return list.map((item) => {
@@ -2406,58 +2440,13 @@ type RawGeneratedLesson = {
   batchId: string;
 };
 
-const GENERATED_BATCH_ITEMS: Item[] = (
-  completenessBatchesData as unknown as {
-    items: RawGeneratedItem[];
-  }
-).items.map((raw) => ({
-  ...raw,
-  form: raw.form ?? raw.jp,
-  audioAssetId: raw.audioAssetId ?? (hasAudioAsset(raw.id) ? raw.id : undefined),
-  kanjiExposure: raw.kanjiExposure
-    ? {
-        char: raw.kanjiExposure.char,
-        meaningEs: raw.kanjiExposure.meaningEs,
-        readingUsed: raw.kanjiExposure.readingUsed,
-        noteEs:
-          raw.kanjiExposure.noteEs ??
-          `Lectura principal en kana: ${raw.kanjiExposure.readingUsed}`
-      }
-    : undefined
-}));
-
-const PROMOTED_LEXICON_ITEMS: Item[] = (
-  promotedLexiconData as unknown as {
-    items: RawGeneratedItem[];
-  }
-).items.map((raw) => ({
-  ...raw,
-  form: raw.form ?? raw.jp,
-  audioAssetId: undefined,
-  kanjiExposure: raw.kanjiExposure
-    ? {
-        char: raw.kanjiExposure.char,
-        meaningEs: raw.kanjiExposure.meaningEs,
-        readingUsed: raw.kanjiExposure.readingUsed,
-        noteEs:
-          raw.kanjiExposure.noteEs ??
-          `Lectura principal en kana: ${raw.kanjiExposure.readingUsed}`
-      }
-    : undefined
-}));
-
-const COMBINED_GENERATED_LESSONS: RawGeneratedLesson[] = [
-  ...(
-    completenessBatchesData as unknown as {
-      lessons: RawGeneratedLesson[];
-    }
-  ).lessons,
-  ...(
-    promotedLexiconData as unknown as {
-      lessons: RawGeneratedLesson[];
-    }
-  ).lessons
-];
+interface CatalogStageShardPayload {
+  stage: StageId;
+  completenessItems: RawGeneratedItem[];
+  promotedItems: RawGeneratedItem[];
+  completenessLessons: RawGeneratedLesson[];
+  promotedLessons: RawGeneratedLesson[];
+}
 
 export const baseCatalogItems: Item[] = [
   ...vowels,
@@ -2476,11 +2465,7 @@ export const baseCatalogItems: Item[] = [
 const cleanPhoneticTip = (value?: string): string | undefined =>
   value ? value.replace(/\/([a-zɯāīūēō]+)\//gi, '$1') : value;
 
-export const items: Item[] = [
-  ...baseCatalogItems,
-  ...GENERATED_BATCH_ITEMS,
-  ...PROMOTED_LEXICON_ITEMS
-].map((item) =>
+export const items: Item[] = baseCatalogItems.map((item) =>
   item.phoneticTipEs
     ? { ...item, phoneticTipEs: cleanPhoneticTip(item.phoneticTipEs) }
     : item
@@ -2694,20 +2679,7 @@ export const objectives: Objective[] = [
     itemIds: ['konkyo', 'dakyou', 'yoginakusareru', 'kiwamarinai'],
     prerequisiteObjectiveIds: ['obj-n2-01-inferencia'],
     editorialRefs: ['N1.01.1', 'N1.04.1', 'N1.08.1']
-  },
-  ...COMBINED_GENERATED_LESSONS.map((raw): Objective => ({
-    id: `obj-gen-${raw.id}`,
-    title: raw.title,
-    summary: raw.summary,
-    stage: raw.stage,
-    modality: 'production',
-    unitId: `unit-gen-${raw.stage}-${raw.batchId}`,
-    subunitId: `part-gen-${raw.id}`,
-    lessonId: raw.id,
-    itemIds: raw.itemIds,
-    prerequisiteObjectiveIds: [],
-    editorialRefs: Array.from(new Set([raw.chapterId, ...(raw.editorialRefs ?? [])]))
-  }))
+  }
 ];
 
 const RAW_BASE_LESSONS: Omit<Lesson, 'ready' | 'batchId'>[] = [
@@ -3184,7 +3156,23 @@ export const baseCatalogLessons: Lesson[] = RAW_BASE_LESSONS.map((lesson) => ({
       : 'lote-6-base-n4-n1'
 }));
 
-const itemByIdForTasks = new Map<string, Item>(items.map((item) => [item.id, item]));
+// `ITEMS_BY_ID` se declara más abajo con hoist o mediante un Map compartido antes de construir tareas.
+const ITEM_STAGE_FROM_INDEX = new Map<string, StageId>();
+const LESSON_STAGE_FROM_INDEX = new Map<string, StageId>();
+for (const stage of ALL_STAGES) {
+  for (const id of CATALOG_STAGE_INDEX.itemIdsByStage[stage] ?? []) {
+    ITEM_STAGE_FROM_INDEX.set(id, stage);
+  }
+  for (const id of CATALOG_STAGE_INDEX.lessonIdsByStage[stage] ?? []) {
+    LESSON_STAGE_FROM_INDEX.set(id, stage);
+  }
+}
+for (const baseItem of baseCatalogItems) {
+  ITEM_STAGE_FROM_INDEX.set(baseItem.id, baseItem.stage ?? 'Fundamentos');
+}
+for (const baseLesson of baseCatalogLessons) {
+  LESSON_STAGE_FROM_INDEX.set(baseLesson.id, baseLesson.stage);
+}
 
 const FUNDAMENTOS_LESSON_COVER_MAP: Record<string, string> = {
   'lesson-f01-kana-hira-s-t': 'thematic.batch.hiragana.s-row',
@@ -3258,10 +3246,12 @@ const GENERATED_UNIT_COVER_MAP: Record<string, string> = {
   'Fundamentos:dialogos-y-casos': 'thematic.ud.fund.dialogos-casos'
 };
 
-const GENERATED_BATCH_LESSONS: Lesson[] = COMBINED_GENERATED_LESSONS.map((raw, idx) => {
+const GENERATED_BATCH_LESSONS: Lesson[] = [];
+
+function buildGeneratedLesson(raw: RawGeneratedLesson, idx: number): Lesson {
   const objectiveId = `obj-gen-${raw.id}`;
   const tasks: Task[] = raw.itemIds.flatMap((itemId): Task[] => {
-    const item = itemByIdForTasks.get(itemId);
+    const item = ITEMS_BY_ID.get(itemId);
     const isKana =
       item?.kind === 'vowel' ||
       item?.kind === 'k' ||
@@ -3335,7 +3325,7 @@ const GENERATED_BATCH_LESSONS: Lesson[] = COMBINED_GENERATED_LESSONS.map((raw, i
     ready: raw.ready,
     batchId: raw.batchId
   };
-});
+}
 
 const STAGE_SORT_ORDER: Record<StageId, number> = {
   Fundamentos: 0,
@@ -3842,38 +3832,344 @@ function classifyGeneratedUnitSubkey(lesson: Lesson): string {
   return `${lesson.stage}:${lesson.batchId ?? 'lote'}`;
 }
 
-const groupedGeneratedLessons = new Map<string, Lesson[]>();
-for (const genLesson of GENERATED_BATCH_LESSONS) {
-  const key = classifyGeneratedUnitSubkey(genLesson);
-  const group = groupedGeneratedLessons.get(key) ?? [];
-  group.push(genLesson);
-  groupedGeneratedLessons.set(key, group);
+const BASE_DIDACTIC_UNITS: DidacticUnit[] = didacticUnits.map((unit) => ({
+  ...unit,
+  parts: [...unit.parts]
+}));
+
+const ITEMS_BY_ID = new Map<string, Item>(items.map((item) => [item.id, item]));
+const LESSONS_BY_ID = new Map<string, Lesson>(
+  allCatalogLessons.map((lesson) => [lesson.id, lesson])
+);
+const OBJECTIVES_BY_ID = new Map<string, Objective>(
+  objectives.map((obj) => [obj.id, obj])
+);
+const UNITS_BY_ID = new Map<string, DidacticUnit>(
+  didacticUnits.map((unit) => [unit.id, unit])
+);
+
+const generatedUnitGroups = new Map<string, Lesson[]>();
+const generatedUnitByKey = new Map<string, DidacticUnit>();
+let generatedLessonSeq = 0;
+
+function ensureItemComparison(item: Item): void {
+  if (item.comparison) return;
+  item.comparison = {
+    title: `Cómo funciona «${item.jp}» (${item.romaji}) y qué no confundir`,
+    left: {
+      jp: item.jp,
+      reading: `${item.reading} (${item.romaji})`,
+      roleLabel: 'PIEZA ACTUAL',
+      meaningEs: item.meaning ? `«${item.meaning}»` : `Sonido «${item.romaji}»`,
+      howToUseEs: item.grammarNote ?? item.mnemonic ?? `Se lee «${item.romaji}».`
+    },
+    right: {
+      jp: item.contextSentence ?? item.jp,
+      reading: item.moraBreakdown ?? item.romaji,
+      roleLabel: 'CONTRASTE Y ENCAJE',
+      meaningEs: item.contextTranslation ?? item.meaning ?? item.romaji,
+      howToUseEs:
+        item.contrastNote ??
+        'Fíjate en cómo encaja dentro de una frase real sin elementos desconocidos.'
+    },
+    learnNowEs: item.contextSentence
+      ? `¡Aplícalo en este mismo instante!: «${item.contextSentence}» — ${item.contextTranslation ?? ''}`
+      : `Memoriza la forma y lectura de «${item.jp}» (${item.romaji}) antes de pulsar Enter ↵.`
+  };
 }
 
-for (const [key, groupLessons] of groupedGeneratedLessons.entries()) {
-  const first = groupLessons[0];
-  if (!first) continue;
-  const safeKey = key.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
-  const unitId = `unit-gen-${safeKey}`;
-  const unitTitle =
-    GENERATED_UNIT_TITLES[key] ??
-    `Bloques curriculares de ${first.stage} (${first.batchId ?? 'general'})`;
-  for (const l of groupLessons) {
-    l.unitId = unitId;
+function buildTeachingPlanForLesson(lesson: Lesson): TeachingPlan {
+  const lessonItems = lesson.itemIds
+    .map((id) => ITEMS_BY_ID.get(id))
+    .filter((item): item is Item => Boolean(item));
+  return {
+    lessonId: lesson.id,
+    introSummary: lesson.goal,
+    realContextNote: lesson.realUse,
+    strictPrerequisiteNote: lesson.taughtToolkitSummary,
+    unlocksNote: lesson.unlocksSummary,
+    steps: lessonItems.map((item, idx) => ({
+      id: `${lesson.id}-step-${idx + 1}`,
+      lessonId: lesson.id,
+      itemId: item.id,
+      title: item.meaning ? `${item.jp} — ${item.meaning}` : `${item.jp} (${item.romaji})`,
+      subtitle: item.meaning
+        ? `Lectura: ${item.reading} (${item.romaji})`
+        : `Mora japonesa «${item.romaji}» en hiragana`,
+      explanation:
+        item.mnemonic ??
+        (item.meaning
+          ? `«${item.jp}» se lee «${item.romaji}» y significa «${item.meaning}».`
+          : `El carácter «${item.jp}» representa siempre la mora «${item.romaji}» con duración constante.`),
+      grammarNote: item.grammarNote,
+      contrastNote: item.contrastNote,
+      moraBreakdown: item.moraBreakdown,
+      kanjiExposure: item.kanjiExposure,
+      pronunciationTip:
+        item.kind === 'vowel'
+          ? `Pronuncia «${item.romaji}» breve y clara, sin diptongar al final.`
+          : `Mantén cada mora de «${item.jp}» (${item.romaji}) con el mismo pulso rítmico.`,
+      writingTip:
+        item.strokeHint ??
+        'Observa el equilibrio del carácter antes de pasar a la práctica sin modelo.',
+      examples: [
+        {
+          jp: item.contextSentence ?? item.jp,
+          reading: item.reading,
+          romaji: item.romaji,
+          es: item.contextTranslation ?? item.meaning ?? `Sonido ${item.romaji}`,
+          note: item.moraBreakdown
+        }
+      ],
+      practicePrompt: item.meaning
+        ? `Cuando pases a la práctica, escribirás «${item.jp}» o su significado («${item.meaning}») sin ver la tarjeta de apoyo.`
+        : `En la práctica escribirás «${item.jp}» o su lectura «${item.romaji}» de memoria.`
+    }))
+  };
+}
+
+export const learningPathLessonIds: string[] = [];
+export const reviewLessonIds: string[] = [
+  'lesson-f01-palabras',
+  'lesson-f02-palabras-k',
+  'lesson-f03-particulas',
+  'lesson-n5-01-presentacion',
+  'lesson-n5-03-acciones',
+  'lesson-n4-02-opinion',
+  'lesson-n3-01-coordinacion',
+  'lesson-n2-01-inferencia',
+  'lesson-n1-01-editorial'
+];
+
+export const teachingPlans: Record<string, TeachingPlan> = {};
+export const knowledgeGraphNodes: KnowledgeGraphNode[] = [];
+
+function normalizeGeneratedLessonCopy(lesson: Lesson): void {
+  lesson.title = humanizeCatalogText(lesson.title) ?? lesson.title;
+  lesson.subtitle = humanizeCatalogText(lesson.subtitle) ?? lesson.subtitle;
+  lesson.goal = humanizeCatalogText(lesson.goal) ?? lesson.goal;
+  lesson.realUse = humanizeCatalogText(lesson.realUse) ?? lesson.realUse;
+  lesson.taughtToolkitSummary = humanizeCatalogText(lesson.taughtToolkitSummary);
+  lesson.unlocksSummary = humanizeCatalogText(lesson.unlocksSummary);
+}
+
+function rebuildCatalogIndexesAndOrder(): void {
+  allCatalogLessons.sort((a, b) => {
+    const stageDiff = STAGE_SORT_ORDER[a.stage] - STAGE_SORT_ORDER[b.stage];
+    if (stageDiff !== 0) return stageDiff;
+    return lessonTrackWeight(a) - lessonTrackWeight(b);
+  });
+
+  const nextLessons = allCatalogLessons.filter((lesson) => lesson.ready !== false);
+  lessons.length = 0;
+  lessons.push(...nextLessons);
+
+  didacticUnits.sort((a, b) => STAGE_SORT_ORDER[a.stage] - STAGE_SORT_ORDER[b.stage]);
+
+  LESSONS_BY_ID.clear();
+  for (const l of allCatalogLessons) {
+    LESSONS_BY_ID.set(l.id, l);
   }
-  didacticUnits.push({
-    id: unitId,
-    code: `U·${first.stage}`,
-    stage: first.stage,
-    title: unitTitle,
-    summary: `${groupLessons.length} pasos progresivos de ${first.stage} (${groupLessons.reduce((acc, l) => acc + l.itemIds.length, 0)} piezas curriculares) con práctica escrita verificada.`,
-    realUseGoal: first.subtitle || first.goal || unitTitle,
-    editorialRefs: Array.from(new Set(groupLessons.flatMap((l) => l.editorialRefs))),
-    coverId: GENERATED_UNIT_COVER_MAP[key] ?? groupLessons[0]?.coverId ?? 'thematic.demo.vowels',
-    coverAlt: unitTitle,
-    coverCaption: unitTitle,
-    coverTone: 'accent',
-    parts: groupLessons.map((l, pIdx) => ({
+
+  UNITS_BY_ID.clear();
+  for (const u of didacticUnits) {
+    UNITS_BY_ID.set(u.id, u);
+  }
+
+  lessons.forEach((lesson, idx) => {
+    lesson.code = `Paso ${idx + 1}`;
+  });
+
+  didacticUnits.forEach((unit, uIdx) => {
+    unit.code = `Unidad ${uIdx + 1}`;
+    unit.title = humanizeCatalogText(unit.title) ?? unit.title;
+    unit.summary = humanizeCatalogText(unit.summary) ?? unit.summary;
+    unit.realUseGoal = humanizeCatalogText(unit.realUseGoal) ?? unit.realUseGoal;
+    unit.parts.forEach((part) => {
+      const matchingLesson = LESSONS_BY_ID.get(part.lessonId);
+      part.code = matchingLesson
+        ? matchingLesson.code
+        : humanizeCatalogText(part.code) ?? part.code;
+      part.title = humanizeCatalogText(part.title) ?? part.title;
+      part.summary = humanizeCatalogText(part.summary) ?? part.summary;
+    });
+  });
+
+  learningPathLessonIds.length = 0;
+  learningPathLessonIds.push(...lessons.map((l) => l.id));
+
+  knowledgeGraphNodes.length = 0;
+  for (const lesson of lessons) {
+    knowledgeGraphNodes.push({
+      lessonId: lesson.id,
+      code: lesson.code,
+      stage: lesson.stage,
+      title: lesson.title,
+      requiresCodes: lesson.prerequisiteLessonIds.map(
+        (pid) => LESSONS_BY_ID.get(pid)?.code ?? pid
+      ),
+      teachesSummary: lesson.taughtToolkitSummary ?? lesson.goal,
+      permissionGranted: lesson.unlocksSummary ?? lesson.realUse
+    });
+  }
+}
+
+for (const item of items) {
+  ensureItemComparison(item);
+}
+for (const lesson of lessons) {
+  normalizeGeneratedLessonCopy(lesson);
+}
+rebuildCatalogIndexesAndOrder();
+for (const lesson of lessons) {
+  teachingPlans[lesson.id] = buildTeachingPlanForLesson(lesson);
+}
+
+const loadedCatalogStages = new Set<StageId>();
+const catalogStagePromises = new Map<StageId, Promise<void>>();
+const catalogHydratedListeners = new Set<(stage: StageId) => void>();
+let catalogVersionCounter = 0;
+
+function importCatalogStageShard(
+  stage: StageId
+): Promise<{ default?: CatalogStageShardPayload } & Partial<CatalogStageShardPayload>> {
+  switch (stage) {
+    case 'Fundamentos':
+      return import('../generated/stage-shards/catalog-Fundamentos.json') as Promise<
+        { default?: CatalogStageShardPayload } & Partial<CatalogStageShardPayload>
+      >;
+    case 'N5':
+      return import('../generated/stage-shards/catalog-N5.json') as Promise<
+        { default?: CatalogStageShardPayload } & Partial<CatalogStageShardPayload>
+      >;
+    case 'N4':
+      return import('../generated/stage-shards/catalog-N4.json') as Promise<
+        { default?: CatalogStageShardPayload } & Partial<CatalogStageShardPayload>
+      >;
+    case 'N3':
+      return import('../generated/stage-shards/catalog-N3.json') as Promise<
+        { default?: CatalogStageShardPayload } & Partial<CatalogStageShardPayload>
+      >;
+    case 'N2':
+      return import('../generated/stage-shards/catalog-N2.json') as Promise<
+        { default?: CatalogStageShardPayload } & Partial<CatalogStageShardPayload>
+      >;
+    case 'N1':
+      return import('../generated/stage-shards/catalog-N1.json') as Promise<
+        { default?: CatalogStageShardPayload } & Partial<CatalogStageShardPayload>
+      >;
+  }
+}
+
+function normalizeRawShardItem(raw: RawGeneratedItem, allowAudioLookup: boolean): Item {
+  const item: Item = {
+    ...raw,
+    form: raw.form ?? raw.jp,
+    audioAssetId: allowAudioLookup
+      ? raw.audioAssetId ?? (hasAudioAsset(raw.id) ? raw.id : undefined)
+      : undefined,
+    kanjiExposure: raw.kanjiExposure
+      ? {
+          char: raw.kanjiExposure.char,
+          meaningEs: raw.kanjiExposure.meaningEs,
+          readingUsed: raw.kanjiExposure.readingUsed,
+          noteEs:
+            raw.kanjiExposure.noteEs ??
+            `Lectura principal en kana: ${raw.kanjiExposure.readingUsed}`
+        }
+      : undefined
+  };
+  if (item.phoneticTipEs) {
+    item.phoneticTipEs = cleanPhoneticTip(item.phoneticTipEs);
+  }
+  ensureItemComparison(item);
+  return item;
+}
+
+function hydrateCatalogStagePayload(stage: StageId, payload: CatalogStageShardPayload): void {
+  // Completar audioAssetId de ítems base de este nivel ahora que el audio del nivel está cargado
+  for (const baseItem of baseCatalogItems) {
+    if ((baseItem.stage ?? 'Fundamentos') === stage && !baseItem.audioAssetId && hasAudioAsset(baseItem.id)) {
+      baseItem.audioAssetId = baseItem.id;
+      const existing = ITEMS_BY_ID.get(baseItem.id);
+      if (existing) existing.audioAssetId = baseItem.id;
+    }
+  }
+
+  const newItems: Item[] = [];
+  for (const raw of payload.completenessItems ?? []) {
+    if (ITEMS_BY_ID.has(raw.id)) continue;
+    const item = normalizeRawShardItem(raw, true);
+    items.push(item);
+    ITEMS_BY_ID.set(item.id, item);
+    ITEM_STAGE_FROM_INDEX.set(item.id, stage);
+    newItems.push(item);
+  }
+  for (const raw of payload.promotedItems ?? []) {
+    if (ITEMS_BY_ID.has(raw.id)) continue;
+    const item = normalizeRawShardItem(raw, false);
+    items.push(item);
+    ITEMS_BY_ID.set(item.id, item);
+    ITEM_STAGE_FROM_INDEX.set(item.id, stage);
+    newItems.push(item);
+  }
+
+  const rawLessons = [
+    ...(payload.completenessLessons ?? []),
+    ...(payload.promotedLessons ?? [])
+  ];
+  const touchedUnitKeys = new Set<string>();
+  const addedLessons: Lesson[] = [];
+
+  for (const raw of rawLessons) {
+    if (LESSONS_BY_ID.has(raw.id)) continue;
+    const obj: Objective = {
+      id: `obj-gen-${raw.id}`,
+      title: raw.title,
+      summary: raw.summary,
+      stage: raw.stage,
+      modality: 'production',
+      unitId: `unit-gen-${raw.stage}-${raw.batchId}`,
+      subunitId: `part-gen-${raw.id}`,
+      lessonId: raw.id,
+      itemIds: raw.itemIds,
+      prerequisiteObjectiveIds: [],
+      editorialRefs: Array.from(new Set([raw.chapterId, ...(raw.editorialRefs ?? [])]))
+    };
+    if (!OBJECTIVES_BY_ID.has(obj.id)) {
+      objectives.push(obj);
+      OBJECTIVES_BY_ID.set(obj.id, obj);
+    }
+
+    const genLesson = buildGeneratedLesson(raw, generatedLessonSeq++);
+    normalizeGeneratedLessonCopy(genLesson);
+    GENERATED_BATCH_LESSONS.push(genLesson);
+    allCatalogLessons.push(genLesson);
+    LESSONS_BY_ID.set(genLesson.id, genLesson);
+    LESSON_STAGE_FROM_INDEX.set(genLesson.id, stage);
+    addedLessons.push(genLesson);
+
+    const key = classifyGeneratedUnitSubkey(genLesson);
+    const group = generatedUnitGroups.get(key) ?? [];
+    group.push(genLesson);
+    generatedUnitGroups.set(key, group);
+    touchedUnitKeys.add(key);
+  }
+
+  for (const key of touchedUnitKeys) {
+    const groupLessons = generatedUnitGroups.get(key);
+    const first = groupLessons?.[0];
+    if (!groupLessons || !first) continue;
+    const safeKey = key.replace(/[^a-zA-Z0-9_-]/g, '-').toLowerCase();
+    const unitId = `unit-gen-${safeKey}`;
+    const unitTitle =
+      GENERATED_UNIT_TITLES[key] ??
+      `Bloques curriculares de ${first.stage} (${first.batchId ?? 'general'})`;
+    for (const l of groupLessons) {
+      l.unitId = unitId;
+    }
+    const existingUnit = generatedUnitByKey.get(key);
+    const nextParts = groupLessons.map((l, pIdx) => ({
       id: l.subunitId,
       unitId,
       code: `Parte ${pIdx + 1}`,
@@ -3887,128 +4183,121 @@ for (const [key, groupLessons] of groupedGeneratedLessons.entries()) {
       itemIds: l.itemIds,
       objectiveIds: l.objectiveIds,
       lessonId: l.id
-    }))
-  });
+    }));
+    if (existingUnit) {
+      existingUnit.summary = `${groupLessons.length} pasos progresivos de ${first.stage} (${groupLessons.reduce((acc, l) => acc + l.itemIds.length, 0)} piezas curriculares) con práctica escrita verificada.`;
+      existingUnit.editorialRefs = Array.from(new Set(groupLessons.flatMap((l) => l.editorialRefs)));
+      existingUnit.parts = nextParts;
+    } else {
+      const unit: DidacticUnit = {
+        id: unitId,
+        code: `U·${first.stage}`,
+        stage: first.stage,
+        title: unitTitle,
+        summary: `${groupLessons.length} pasos progresivos de ${first.stage} (${groupLessons.reduce((acc, l) => acc + l.itemIds.length, 0)} piezas curriculares) con práctica escrita verificada.`,
+        realUseGoal: first.subtitle || first.goal || unitTitle,
+        editorialRefs: Array.from(new Set(groupLessons.flatMap((l) => l.editorialRefs))),
+        coverId:
+          GENERATED_UNIT_COVER_MAP[key] ?? groupLessons[0]?.coverId ?? 'thematic.demo.vowels',
+        coverAlt: unitTitle,
+        coverCaption: unitTitle,
+        coverTone: 'accent',
+        parts: nextParts
+      };
+      generatedUnitByKey.set(key, unit);
+      didacticUnits.push(unit);
+    }
+  }
+
+  rebuildCatalogIndexesAndOrder();
+
+  for (const lesson of addedLessons) {
+    if (lesson.ready !== false) {
+      teachingPlans[lesson.id] = buildTeachingPlanForLesson(lesson);
+    }
+  }
+  // Refrescar planes de lecciones base del nivel que hayan ganado audioAssetId
+  for (const lesson of baseCatalogLessons) {
+    if (lesson.stage === stage) {
+      teachingPlans[lesson.id] = buildTeachingPlanForLesson(lesson);
+    }
+  }
+
+  if (newItems.length > 0 || addedLessons.length > 0) {
+    catalogVersionCounter += 1;
+  }
 }
 
-// Ordenar también las unidades didácticas por etapa (Fundamentos -> N1) para que Unidad 1..32 sigan el orden del curso
-didacticUnits.sort((a, b) => STAGE_SORT_ORDER[a.stage] - STAGE_SORT_ORDER[b.stage]);
+export function isCatalogStageLoaded(stage: StageId): boolean {
+  return loadedCatalogStages.has(stage);
+}
 
-// Normalizar códigos legibles para humanos ("Paso 1" .. "Paso N", "Unidad 1" .. "Unidad M")
-lessons.forEach((lesson, idx) => {
-  lesson.code = `Paso ${idx + 1}`;
-  lesson.title = humanizeCatalogText(lesson.title) ?? lesson.title;
-  lesson.subtitle = humanizeCatalogText(lesson.subtitle) ?? lesson.subtitle;
-  lesson.goal = humanizeCatalogText(lesson.goal) ?? lesson.goal;
-  lesson.realUse = humanizeCatalogText(lesson.realUse) ?? lesson.realUse;
-  lesson.taughtToolkitSummary = humanizeCatalogText(lesson.taughtToolkitSummary);
-  lesson.unlocksSummary = humanizeCatalogText(lesson.unlocksSummary);
-});
+export function getCatalogVersionCounter(): number {
+  return catalogVersionCounter;
+}
 
-didacticUnits.forEach((unit, uIdx) => {
-  unit.code = `Unidad ${uIdx + 1}`;
-  unit.title = humanizeCatalogText(unit.title) ?? unit.title;
-  unit.summary = humanizeCatalogText(unit.summary) ?? unit.summary;
-  unit.realUseGoal = humanizeCatalogText(unit.realUseGoal) ?? unit.realUseGoal;
-  unit.parts.forEach((part) => {
-    const matchingLesson = lessons.find((l) => l.id === part.lessonId);
-    part.code = matchingLesson ? matchingLesson.code : humanizeCatalogText(part.code) ?? part.code;
-    part.title = humanizeCatalogText(part.title) ?? part.title;
-    part.summary = humanizeCatalogText(part.summary) ?? part.summary;
-  });
-});
+export function getNextStage(stage: StageId): StageId | null {
+  const idx = ALL_STAGES.indexOf(stage);
+  if (idx < 0 || idx + 1 >= ALL_STAGES.length) return null;
+  return ALL_STAGES[idx + 1] ?? null;
+}
 
-// Garantizar que los 70 elementos tengan una tarjeta de comparación/aplicación clara
-items.forEach((item) => {
-  if (!item.comparison) {
-    item.comparison = {
-      title: `Cómo funciona «${item.jp}» (${item.romaji}) y qué no confundir`,
-      left: {
-        jp: item.jp,
-        reading: `${item.reading} (${item.romaji})`,
-        roleLabel: 'PIEZA ACTUAL',
-        meaningEs: item.meaning ? `«${item.meaning}»` : `Sonido «${item.romaji}»`,
-        howToUseEs: item.grammarNote ?? item.mnemonic ?? `Se lee «${item.romaji}».`
-      },
-      right: {
-        jp: item.contextSentence ?? item.jp,
-        reading: item.moraBreakdown ?? item.romaji,
-        roleLabel: 'CONTRASTE Y ENCAJE',
-        meaningEs: item.contextTranslation ?? item.meaning ?? item.romaji,
-        howToUseEs: item.contrastNote ?? 'Fíjate en cómo encaja dentro de una frase real sin elementos desconocidos.'
-      },
-      learnNowEs: item.contextSentence
-        ? `¡Aplícalo en este mismo instante!: «${item.contextSentence}» — ${item.contextTranslation ?? ''}`
-        : `Memoriza la forma y lectura de «${item.jp}» (${item.romaji}) antes de pulsar Enter ↵.`
-    };
+export function getStageForLessonId(lessonId: string): StageId | undefined {
+  return LESSON_STAGE_FROM_INDEX.get(lessonId);
+}
+
+export function getStageForItemId(itemId: string): StageId | undefined {
+  return ITEM_STAGE_FROM_INDEX.get(itemId);
+}
+
+export function getCatalogStageSummary(): Readonly<Record<StageId, StageShardSummary>> {
+  return CATALOG_STAGE_INDEX.stageSummary;
+}
+
+export function getBaseDidacticUnits(): readonly DidacticUnit[] {
+  return BASE_DIDACTIC_UNITS;
+}
+
+export function onCatalogHydrated(listener: (stage: StageId) => void): () => void {
+  catalogHydratedListeners.add(listener);
+  return () => {
+    catalogHydratedListeners.delete(listener);
+  };
+}
+
+/**
+ * Carga diferida y cacheada del catálogo y el manifiesto de audio de un nivel.
+ * Limpia la promesa en `.catch()` para permitir reintento tras un corte de red.
+ */
+export function ensureCatalogStageLoaded(stage: StageId): Promise<void> {
+  if (loadedCatalogStages.has(stage)) {
+    return Promise.resolve();
   }
-});
-
-export const learningPathLessonIds: string[] = lessons.map((l) => l.id);
-export const reviewLessonIds: string[] = [
-  'lesson-f01-palabras',
-  'lesson-f02-palabras-k',
-  'lesson-f03-particulas',
-  'lesson-n5-01-presentacion',
-  'lesson-n5-03-acciones',
-  'lesson-n4-02-opinion',
-  'lesson-n3-01-coordinacion',
-  'lesson-n2-01-inferencia',
-  'lesson-n1-01-editorial'
-];
-
-export const teachingPlans: Record<string, TeachingPlan> = Object.fromEntries(
-  lessons.map((lesson) => {
-    const lessonItems = lesson.itemIds
-      .map((id) => items.find((item) => item.id === id))
-      .filter((item): item is Item => Boolean(item));
-    return [
-      lesson.id,
-      {
-        lessonId: lesson.id,
-        introSummary: lesson.goal,
-        realContextNote: lesson.realUse,
-        strictPrerequisiteNote: lesson.taughtToolkitSummary,
-        unlocksNote: lesson.unlocksSummary,
-        steps: lessonItems.map((item, idx) => ({
-          id: `${lesson.id}-step-${idx + 1}`,
-          lessonId: lesson.id,
-          itemId: item.id,
-          title: item.meaning ? `${item.jp} — ${item.meaning}` : `${item.jp} (${item.romaji})`,
-          subtitle: item.meaning
-            ? `Lectura: ${item.reading} (${item.romaji})`
-            : `Mora japonesa «${item.romaji}» en hiragana`,
-          explanation:
-            item.mnemonic ??
-            (item.meaning
-              ? `«${item.jp}» se lee «${item.romaji}» y significa «${item.meaning}».`
-              : `El carácter «${item.jp}» representa siempre la mora «${item.romaji}» con duración constante.`),
-          grammarNote: item.grammarNote,
-          contrastNote: item.contrastNote,
-          moraBreakdown: item.moraBreakdown,
-          kanjiExposure: item.kanjiExposure,
-          pronunciationTip:
-            item.kind === 'vowel'
-              ? `Pronuncia «${item.romaji}» breve y clara, sin diptongar al final.`
-              : `Mantén cada mora de «${item.jp}» (${item.romaji}) con el mismo pulso rítmico.`,
-          writingTip: item.strokeHint ?? 'Observa el equilibrio del carácter antes de pasar a la práctica sin modelo.',
-          examples: [
-            {
-              jp: item.contextSentence ?? item.jp,
-              reading: item.reading,
-              romaji: item.romaji,
-              es: item.contextTranslation ?? item.meaning ?? `Sonido ${item.romaji}`,
-              note: item.moraBreakdown
-            }
-          ],
-          practicePrompt: item.meaning
-            ? `Cuando pases a la práctica, escribirás «${item.jp}» o su significado («${item.meaning}») sin ver la tarjeta de apoyo.`
-            : `En la práctica escribirás «${item.jp}» o su lectura «${item.romaji}» de memoria.`
-        }))
+  const existing = catalogStagePromises.get(stage);
+  if (existing) {
+    return existing;
+  }
+  const promise = Promise.all([ensureAudioStageLoaded(stage), importCatalogStageShard(stage)])
+    .then(([, mod]) => {
+      const payload = (mod.default ?? mod) as CatalogStageShardPayload;
+      hydrateCatalogStagePayload(stage, payload);
+      loadedCatalogStages.add(stage);
+      catalogVersionCounter += 1;
+      for (const listener of catalogHydratedListeners) {
+        listener(stage);
       }
-    ];
-  })
-);
+    })
+    .catch((err) => {
+      catalogStagePromises.delete(stage);
+      throw err;
+    });
+  catalogStagePromises.set(stage, promise);
+  return promise;
+}
+
+export async function ensureAllCatalogStagesLoaded(): Promise<void> {
+  await Promise.all(ALL_STAGES.map((stage) => ensureCatalogStageLoaded(stage)));
+}
 
 export const highFrequencyKanji: HighFrequencyKanjiEntry[] = [
   {
@@ -4338,29 +4627,6 @@ mostSpokenPhrases.forEach((phrase) => {
   phrase.grammarBreakdown = humanizeCatalogText(phrase.grammarBreakdown) ?? phrase.grammarBreakdown;
   phrase.contrastTip = humanizeCatalogText(phrase.contrastTip) ?? phrase.contrastTip;
 });
-
-const ITEMS_BY_ID = new Map<string, Item>(items.map((item) => [item.id, item]));
-const LESSONS_BY_ID = new Map<string, Lesson>(
-  allCatalogLessons.map((lesson) => [lesson.id, lesson])
-);
-const OBJECTIVES_BY_ID = new Map<string, Objective>(
-  objectives.map((obj) => [obj.id, obj])
-);
-const UNITS_BY_ID = new Map<string, DidacticUnit>(
-  didacticUnits.map((unit) => [unit.id, unit])
-);
-
-export const knowledgeGraphNodes: KnowledgeGraphNode[] = lessons.map((lesson) => ({
-  lessonId: lesson.id,
-  code: lesson.code,
-  stage: lesson.stage,
-  title: lesson.title,
-  requiresCodes: lesson.prerequisiteLessonIds.map(
-    (pid) => LESSONS_BY_ID.get(pid)?.code ?? pid
-  ),
-  teachesSummary: lesson.taughtToolkitSummary ?? lesson.goal,
-  permissionGranted: lesson.unlocksSummary ?? lesson.realUse
-}));
 
 export function itemFor(itemId: string): Item | undefined {
   return ITEMS_BY_ID.get(itemId);

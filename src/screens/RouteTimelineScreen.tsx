@@ -9,15 +9,18 @@ import {
 } from '../audio';
 import {
   didacticUnits,
+  isCatalogStageLoaded,
   itemFor,
   lessons,
   loadCourseDialogues,
   loadCourseReadingCases,
+  onCatalogHydrated,
   type CourseDialogueEntry,
   type CourseReadingCaseEntry,
   type Lesson,
   type StageId
 } from '../course/catalog';
+import { ensureStageReady } from '../course/stage-loader';
 import { resolveCoverUrl } from '../course/covers';
 import { evaluateLessonEligibility } from '../course/eligibility';
 import {
@@ -133,6 +136,42 @@ export default function RouteTimelineScreen({
       currentLesson.stage ??
       'Fundamentos'
   );
+  const [catalogRevision, setCatalogRevision] = useState(0);
+  const [isLoadingActiveStage, setIsLoadingActiveStage] = useState(
+    () => !isCatalogStageLoaded(devPreviewLesson?.stage ?? devPreviewParams.stage ?? currentLesson.stage ?? 'Fundamentos')
+  );
+  const [stageLoadError, setStageLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    return onCatalogHydrated(() => {
+      setCatalogRevision((prev) => prev + 1);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (isCatalogStageLoaded(activeStage)) {
+      setIsLoadingActiveStage(false);
+      setStageLoadError(null);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingActiveStage(true);
+    setStageLoadError(null);
+    void ensureStageReady(activeStage)
+      .then(() => {
+        if (cancelled) return;
+        setCatalogRevision((prev) => prev + 1);
+        setIsLoadingActiveStage(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setStageLoadError(`No se pudieron cargar las lecciones de ${activeStage}.`);
+        setIsLoadingActiveStage(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeStage]);
   const [expandedLessonId, setExpandedLessonId] = useState<string>(
     devPreviewLesson?.id ?? session.currentLessonId
   );
@@ -189,21 +228,26 @@ export default function RouteTimelineScreen({
     }));
   }
 
-  const areaSummaries = useMemo(
-    () => computeAreaConfidenceSummaries(session, fsrsCards ?? {}),
-    [session, fsrsCards]
-  );
+  const areaSummaries = useMemo(() => {
+    void catalogRevision;
+    return computeAreaConfidenceSummaries(session, fsrsCards ?? {});
+  }, [catalogRevision, session, fsrsCards]);
 
-  const totalCourseLessons = lessons.length;
-  const totalCourseUnits = didacticUnits.length;
-  const totalCourseItems = useMemo(
-    () =>
-      LEVEL_CONTENT_AUDIT_TABLE.reduce(
-        (acc, r) => acc + r.itemsWithLessonCount,
-        0
-      ),
-    []
-  );
+  const totalCourseLessons = useMemo(() => {
+    void catalogRevision;
+    return LEVEL_CONTENT_AUDIT_TABLE.reduce((acc, r) => acc + r.lessonsCount, 0);
+  }, [catalogRevision]);
+  const totalCourseUnits = useMemo(() => {
+    void catalogRevision;
+    return didacticUnits.length;
+  }, [catalogRevision]);
+  const totalCourseItems = useMemo(() => {
+    void catalogRevision;
+    return LEVEL_CONTENT_AUDIT_TABLE.reduce(
+      (acc, r) => acc + r.itemsWithLessonCount,
+      0
+    );
+  }, [catalogRevision]);
 
   const currentIdx = Math.max(
     0,
@@ -216,6 +260,7 @@ export default function RouteTimelineScreen({
   );
 
   const stageViews = useMemo(() => {
+    void catalogRevision;
     return ORDERED_STAGES.map((stageId) => {
       const allStageLessons = lessons.filter(
         (l) => (l.stage ?? 'Fundamentos') === stageId
@@ -262,7 +307,7 @@ export default function RouteTimelineScreen({
         filteredStageLessons
       };
     });
-  }, [categoryFilter, normalizedQuery, selectedUnitId]);
+  }, [catalogRevision, categoryFilter, normalizedQuery, selectedUnitId]);
 
   const activeStageView =
     stageViews.find((s) => s.stageId === activeStage) ?? stageViews[0];
@@ -525,7 +570,41 @@ export default function RouteTimelineScreen({
                 </div>
               </div>
 
-              {!hasLessons ? (
+              {isLoadingActiveStage ? (
+                <div
+                  aria-busy="true"
+                  aria-label={`Cargando ${stageId}`}
+                  className="py-6 space-y-3"
+                >
+                  <p className="text-xs text-muted">Cargando contenido de {stageId}…</p>
+                  <div className="h-4 w-3/4 rounded-[var(--r-sm)] skeleton-block" />
+                  <div className="h-4 w-2/3 rounded-[var(--r-sm)] skeleton-block" />
+                  <div className="h-4 w-1/2 rounded-[var(--r-sm)] skeleton-block" />
+                </div>
+              ) : stageLoadError ? (
+                <div className="py-4 text-center space-y-2">
+                  <p className="text-xs text-warn">{stageLoadError}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsLoadingActiveStage(true);
+                      setStageLoadError(null);
+                      void ensureStageReady(stageId)
+                        .then(() => {
+                          setCatalogRevision((prev) => prev + 1);
+                          setIsLoadingActiveStage(false);
+                        })
+                        .catch(() => {
+                          setStageLoadError(`No se pudieron cargar las lecciones de ${stageId}.`);
+                          setIsLoadingActiveStage(false);
+                        });
+                    }}
+                    className="text-xs text-brand font-bold hover:underline cursor-pointer"
+                  >
+                    Reintentar
+                  </button>
+                </div>
+              ) : !hasLessons ? (
                 <div className="py-4 text-center space-y-2">
                   <p className="text-xs text-muted">
                     No hay pasos en {stageId} que coincidan con el filtro actual.

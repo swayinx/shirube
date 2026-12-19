@@ -1,5 +1,5 @@
 import { getAudioManifestEntry, hasAudioAsset } from '../audio/index';
-import { type Item } from '../course/catalog';
+import { type Item, type StageId } from '../course/catalog';
 import { GRAMMAR_SCHEMAS } from '../course/grammar-schemas';
 import reviewPolicy from '../course/review-policy.json';
 import {
@@ -268,38 +268,101 @@ interface AcceptedMeaningCatalogEntry {
   reviewStatus?: string;
 }
 
-let acceptedMeaningsCache: Record<string, AcceptedMeaningCatalogEntry> | null = null;
-let acceptedMeaningsLoadPromise: Promise<Record<string, AcceptedMeaningCatalogEntry>> | null = null;
+const ALL_ACCEPTED_MEANINGS_STAGES: readonly StageId[] = [
+  'Fundamentos',
+  'N5',
+  'N4',
+  'N3',
+  'N2',
+  'N1'
+];
+
+const acceptedMeaningsCache: Record<string, AcceptedMeaningCatalogEntry> = {};
+const loadedAcceptedMeaningsStages = new Set<StageId>();
+const acceptedMeaningsPromises = new Map<StageId, Promise<void>>();
+
+function importAcceptedMeaningsShard(
+  stage: StageId
+): Promise<{
+  default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+  entries?: Record<string, AcceptedMeaningCatalogEntry>;
+}> {
+  switch (stage) {
+    case 'Fundamentos':
+      return import('../generated/stage-shards/accepted-meanings-Fundamentos.json') as Promise<{
+        default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+        entries?: Record<string, AcceptedMeaningCatalogEntry>;
+      }>;
+    case 'N5':
+      return import('../generated/stage-shards/accepted-meanings-N5.json') as Promise<{
+        default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+        entries?: Record<string, AcceptedMeaningCatalogEntry>;
+      }>;
+    case 'N4':
+      return import('../generated/stage-shards/accepted-meanings-N4.json') as Promise<{
+        default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+        entries?: Record<string, AcceptedMeaningCatalogEntry>;
+      }>;
+    case 'N3':
+      return import('../generated/stage-shards/accepted-meanings-N3.json') as Promise<{
+        default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+        entries?: Record<string, AcceptedMeaningCatalogEntry>;
+      }>;
+    case 'N2':
+      return import('../generated/stage-shards/accepted-meanings-N2.json') as Promise<{
+        default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+        entries?: Record<string, AcceptedMeaningCatalogEntry>;
+      }>;
+    case 'N1':
+      return import('../generated/stage-shards/accepted-meanings-N1.json') as Promise<{
+        default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
+        entries?: Record<string, AcceptedMeaningCatalogEntry>;
+      }>;
+  }
+}
+
+export function isAcceptedMeaningsStageLoaded(stage: StageId): boolean {
+  return loadedAcceptedMeaningsStages.has(stage);
+}
 
 /**
- * Carga diferida y cacheada de `accepted-meanings.generated.json` (1,3 MB)
+ * Carga diferida y cacheada por nivel de los shards de `accepted-meanings`
  * para mantener el chunk inicial por debajo del presupuesto gzip.
  */
-export function ensureAcceptedMeaningsLoaded(): Promise<Record<string, AcceptedMeaningCatalogEntry>> {
-  if (acceptedMeaningsCache !== null) {
+export function ensureAcceptedMeaningsLoaded(
+  stage: StageId = 'Fundamentos'
+): Promise<Record<string, AcceptedMeaningCatalogEntry>> {
+  if (loadedAcceptedMeaningsStages.has(stage)) {
     return Promise.resolve(acceptedMeaningsCache);
   }
-  if (!acceptedMeaningsLoadPromise) {
-    acceptedMeaningsLoadPromise = import('../content/accepted-meanings.generated.json')
+  let promise = acceptedMeaningsPromises.get(stage);
+  if (!promise) {
+    promise = importAcceptedMeaningsShard(stage)
       .then((mod) => {
-        const raw = mod as {
-          default?: { entries?: Record<string, AcceptedMeaningCatalogEntry> };
-          entries?: Record<string, AcceptedMeaningCatalogEntry>;
-        };
-        const entries = raw.default?.entries ?? raw.entries ?? {};
-        acceptedMeaningsCache = entries;
-        return entries;
+        const entries = mod.default?.entries ?? mod.entries ?? {};
+        Object.assign(acceptedMeaningsCache, entries);
+        loadedAcceptedMeaningsStages.add(stage);
       })
-      .catch(() => {
-        acceptedMeaningsCache = {};
-        return acceptedMeaningsCache;
+      .catch((err) => {
+        acceptedMeaningsPromises.delete(stage);
+        throw err;
       });
+    acceptedMeaningsPromises.set(stage, promise);
   }
-  return acceptedMeaningsLoadPromise;
+  return promise.then(() => acceptedMeaningsCache);
+}
+
+export async function ensureAllAcceptedMeaningsLoaded(): Promise<
+  Record<string, AcceptedMeaningCatalogEntry>
+> {
+  await Promise.all(
+    ALL_ACCEPTED_MEANINGS_STAGES.map((stage) => ensureAcceptedMeaningsLoaded(stage))
+  );
+  return acceptedMeaningsCache;
 }
 
 export function getEnrichedAcceptedMeanings(itemId: string): string[] {
-  return acceptedMeaningsCache?.[itemId]?.acceptedMeanings ?? [];
+  return acceptedMeaningsCache[itemId]?.acceptedMeanings ?? [];
 }
 
 /**

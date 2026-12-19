@@ -13,7 +13,12 @@ import {
   Volume2,
   X
 } from 'lucide-react';
-import { playAudioAssetById, stopAnyActiveAudio } from '../audio';
+import {
+  ensureAudioStageLoaded,
+  isAudioStageLoaded,
+  playAudioAssetById,
+  stopAnyActiveAudio
+} from '../audio';
 import {
   JLPT_LEVELS,
   JLPT_MONDAI_LABELS_ES,
@@ -143,6 +148,32 @@ export default function JlptMockScreen({
   const [confirmAbandon, setConfirmAbandon] = useState(false);
   const [playedOnceIds, setPlayedOnceIds] = useState<Record<string, boolean>>({});
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
+  const [audioManifestVersion, setAudioManifestVersion] = useState(0);
+  const [isLoadingAudioManifest, setIsLoadingAudioManifest] = useState(
+    () => !isAudioStageLoaded(initialLevel)
+  );
+
+  useEffect(() => {
+    if (isAudioStageLoaded(level)) {
+      setIsLoadingAudioManifest(false);
+      return;
+    }
+    let cancelled = false;
+    setIsLoadingAudioManifest(true);
+    void ensureAudioStageLoaded(level)
+      .then(() => {
+        if (cancelled) return;
+        setAudioManifestVersion((prev) => prev + 1);
+        setIsLoadingAudioManifest(false);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setIsLoadingAudioManifest(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [level]);
 
   const exam = EXAM_BANK[level];
   const officialSpec = JLPT_OFFICIAL_SPECS[level];
@@ -160,10 +191,12 @@ export default function JlptMockScreen({
   }, [phase, exam, answers, sectionElapsed, runMode]);
 
   const missingAudioCount = useMemo(() => {
+    void audioManifestVersion;
+    if (isLoadingAudioManifest) return 0;
     return exam.sections
       .flatMap((s) => s.questions)
       .filter((q) => q.section === 'listening' && !hasPlayableQuestionAudio(q)).length;
-  }, [exam]);
+  }, [exam, audioManifestVersion, isLoadingAudioManifest]);
 
   useEffect(() => {
     return () => {

@@ -6,9 +6,11 @@ import {
   replayStudyEventsToState,
   requeueCardAfterAgain
 } from '../src/learning/study-event-log.ts';
-import { itemFor, lessons } from '../src/course/catalog.ts';
+import { ensureAllCatalogStagesLoaded, itemFor, lessons } from '../src/course/catalog.ts';
 import { buildReviewQueue } from '../src/course/reviews.ts';
 import { freshSession } from '../src/course/session.ts';
+
+await ensureAllCatalogStagesLoaded();
 
 test('Flujo de estudio: tanda adaptativa por micro-oleadas, FSRS y reencolado Again', () => {
   const session = freshSession();
