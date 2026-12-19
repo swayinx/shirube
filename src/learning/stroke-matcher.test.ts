@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  classifyStrokeRejectionCause,
   deriveInitialWritingPhase,
+  formatGuidedStrokeFeedbackEs,
   isIndependentWritingPhase,
   leniencyForPointer,
   matchStroke,
@@ -38,12 +40,56 @@ test('acepta trazo correcto y diferencia leniency por pointerType', () => {
   assert.equal(res.reason, 'ok');
 });
 
-test('rechaza trazo invertido y no confunde horizontal con vertical pese a Procrustes', () => {
+test('rechaza trazo invertido con wrong_direction y expone las 4 causas de rechazo guided', () => {
   const reversed = matchStroke([...HORIZONTAL].reverse(), HORIZONTAL, { pointerType: 'mouse' });
   assert.equal(reversed.matched, false);
+  assert.equal(reversed.reason, 'wrong-direction');
+  assert.equal(reversed.rejectionCause, 'wrong_direction');
+  assert.match(formatGuidedStrokeFeedbackEs(reversed.rejectionCause!), /Dirección invertida/i);
 
   const rotated90 = matchStroke(VERTICAL, HORIZONTAL, { pointerType: 'mouse' });
   assert.equal(rotated90.matched, false);
+
+  const tooShort = matchStroke([{ x: 20, y: 54 }, { x: 26, y: 54 }], HORIZONTAL, {
+    pointerType: 'mouse'
+  });
+  assert.equal(tooShort.matched, false);
+  assert.equal(tooShort.rejectionCause, 'too_short');
+  assert.match(formatGuidedStrokeFeedbackEs(tooShort.rejectionCause!), /Trazo muy corto/i);
+
+  const displaced = matchStroke(
+    [
+      { x: 20, y: 5 },
+      { x: 54, y: 5 },
+      { x: 88, y: 5 }
+    ],
+    [
+      { x: 20, y: 95 },
+      { x: 54, y: 95 },
+      { x: 88, y: 95 }
+    ],
+    { pointerType: 'pen' }
+  );
+  assert.equal(displaced.matched, false);
+  assert.equal(displaced.rejectionCause, 'wrong_position');
+  assert.match(formatGuidedStrokeFeedbackEs(displaced.rejectionCause!), /Posición desplazada/i);
+
+  // Mismo inicio y fin (20,54 -> 88,54) con avance positivo pero zigzag gigante en Y (shape_mismatch)
+  const badShape = matchStroke(
+    [
+      { x: 20, y: 54 },
+      { x: 38, y: 5 },
+      { x: 54, y: 104 },
+      { x: 72, y: 5 },
+      { x: 88, y: 54 }
+    ],
+    HORIZONTAL,
+    { pointerType: 'pen' }
+  );
+  assert.equal(badShape.matched, false);
+  assert.equal(badShape.rejectionCause, 'shape_mismatch');
+  assert.equal(classifyStrokeRejectionCause('shape-mismatch'), 'shape_mismatch');
+  assert.match(formatGuidedStrokeFeedbackEs('shape_mismatch'), /Forma desviada/i);
 });
 
 test('valida posición relativa inter-trazo (distingue disposición horizontal vs vertical)', () => {

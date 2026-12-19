@@ -11,12 +11,55 @@ export interface StrokeMatchOptions {
   previousUserStrokes?: StrokePoint[][];
 }
 
+export type StrokeFailureReason =
+  | 'too-short'
+  | 'wrong-start-or-end'
+  | 'wrong-direction'
+  | 'shape-mismatch'
+  | 'wrong-relative-position';
+
+export type GuidedStrokeRejectionCause =
+  | 'too_short'
+  | 'wrong_direction'
+  | 'wrong_position'
+  | 'shape_mismatch';
+
 export interface StrokeMatchResult {
   matched: boolean;
-  reason: 'ok' | 'too-short' | 'wrong-start-or-end' | 'wrong-direction' | 'shape-mismatch' | 'wrong-relative-position';
+  reason: 'ok' | StrokeFailureReason;
+  rejectionCause?: GuidedStrokeRejectionCause;
   frechetDistance: number;
   directionCosine: number;
   leniency: number;
+}
+
+export function classifyStrokeRejectionCause(
+  reason: StrokeFailureReason
+): GuidedStrokeRejectionCause {
+  switch (reason) {
+    case 'too-short':
+      return 'too_short';
+    case 'wrong-direction':
+      return 'wrong_direction';
+    case 'wrong-start-or-end':
+    case 'wrong-relative-position':
+      return 'wrong_position';
+    case 'shape-mismatch':
+      return 'shape_mismatch';
+  }
+}
+
+export function formatGuidedStrokeFeedbackEs(cause: GuidedStrokeRejectionCause): string {
+  switch (cause) {
+    case 'too_short':
+      return 'Trazo muy corto: recorre la guía completa.';
+    case 'wrong_direction':
+      return 'Dirección invertida: sigue el punto de inicio.';
+    case 'wrong_position':
+      return 'Posición desplazada: inicia en el punto resaltado.';
+    case 'shape_mismatch':
+      return 'Forma desviada: ajusta la curva a la guía.';
+  }
 }
 
 const RESAMPLE_N = 32;
@@ -164,6 +207,7 @@ export function matchStroke(
     return {
       matched: false,
       reason: 'too-short',
+      rejectionCause: 'too_short',
       frechetDistance: Infinity,
       directionCosine: 0,
       leniency
@@ -177,6 +221,7 @@ export function matchStroke(
     return {
       matched: false,
       reason: 'too-short',
+      rejectionCause: 'too_short',
       frechetDistance: Infinity,
       directionCosine: 0,
       leniency
@@ -187,23 +232,40 @@ export function matchStroke(
   const modelPts = resampleStroke(modelRaw, RESAMPLE_N);
 
   const maxEndpointDist = 28 * leniency;
+  const dirCos = meanDirectionCosine(userPts, modelPts);
+  const revStartDist = dist(userPts[0], modelPts[modelPts.length - 1]);
+  const revEndDist = dist(userPts[userPts.length - 1], modelPts[0]);
+
+  // Si el usuario trazó del extremo final al inicial siguiendo la guía al revés, priorizar dirección invertida
+  if (dirCos <= -0.25 && revStartDist <= maxEndpointDist && revEndDist <= maxEndpointDist) {
+    return {
+      matched: false,
+      reason: 'wrong-direction',
+      rejectionCause: 'wrong_direction',
+      frechetDistance: Infinity,
+      directionCosine: dirCos,
+      leniency
+    };
+  }
+
   const startDist = dist(userPts[0], modelPts[0]);
   const endDist = dist(userPts[userPts.length - 1], modelPts[modelPts.length - 1]);
   if (startDist > maxEndpointDist || endDist > maxEndpointDist) {
     return {
       matched: false,
       reason: 'wrong-start-or-end',
+      rejectionCause: 'wrong_position',
       frechetDistance: Infinity,
-      directionCosine: 0,
+      directionCosine: dirCos,
       leniency
     };
   }
 
-  const dirCos = meanDirectionCosine(userPts, modelPts);
   if (dirCos <= 0.15) {
     return {
       matched: false,
       reason: 'wrong-direction',
+      rejectionCause: 'wrong_direction',
       frechetDistance: Infinity,
       directionCosine: dirCos,
       leniency
@@ -231,6 +293,7 @@ export function matchStroke(
         return {
           matched: false,
           reason: 'wrong-relative-position',
+          rejectionCause: 'wrong_position',
           frechetDistance: Infinity,
           directionCosine: dirCos,
           leniency
@@ -254,6 +317,7 @@ export function matchStroke(
     return {
       matched: false,
       reason: 'shape-mismatch',
+      rejectionCause: 'shape_mismatch',
       frechetDistance: bestFrechet,
       directionCosine: dirCos,
       leniency

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawCatalog from '../src/content/grammar-contrasts.json';
 import {
+  diagnoseGrammarContrastConfusion,
   findGuidedContrastForGrammarItem,
   GRAMMAR_CONTRAST_BLANK,
   splitSentenceAtBlank,
@@ -289,5 +290,144 @@ describe('lógica pura de bloques y huecos', () => {
         catalog.contrasts
       )?.id
     ).toBe('n4-kara-vs-node');
+  });
+
+  it('diagnostica de forma genérica confusiones de conectores en F12 (は, へ, を) y N5/N4 en P1, P5 y P6', () => {
+    const f12GrammarItems = [
+      {
+        jp: 'は',
+        romaji: 'wa',
+        acceptedRomaji: ['ha', 'wa'],
+        meaning: 'tema de la frase (partícula wa)',
+        acceptedMeanings: ['tema', 'en cuanto a'],
+        stage: 'Fundamentos'
+      },
+      {
+        jp: 'を',
+        romaji: 'o',
+        acceptedRomaji: ['wo', 'o'],
+        meaning: 'objeto directo (partícula o)',
+        acceptedMeanings: ['objeto directo'],
+        stage: 'Fundamentos'
+      },
+      {
+        jp: 'へ',
+        romaji: 'e',
+        acceptedRomaji: ['he', 'e'],
+        meaning: 'hacia / dirección (partícula e)',
+        acceptedMeanings: ['hacia', 'dirección', 'direccion'],
+        stage: 'Fundamentos'
+      }
+    ];
+
+    // F12 en P1: pide は y el estudiante escribe を
+    const waConfusedWithWo = diagnoseGrammarContrastConfusion({
+      item: { kind: 'grammar', jp: 'は', stage: 'Fundamentos', meaning: 'tema de la frase' },
+      rawGiven: 'wo',
+      finalCandidate: 'を',
+      expectedScript: 'kana',
+      contrasts: catalog.contrasts,
+      grammarItems: f12GrammarItems
+    });
+    expect(waConfusedWithWo).not.toBeNull();
+    expect(waConfusedWithWo!.contrastId).toBe('f12-wa-topic');
+    expect(waConfusedWithWo!.expectedOption).toBe('は');
+    expect(waConfusedWithWo!.chosenOption).toBe('を');
+    expect(waConfusedWithWo!.explanationEs).toContain('Elegiste を');
+    expect(waConfusedWithWo!.explanationEs).toContain('は');
+
+    // F12 en P5 (cloze): pide へ en えき［ ＿＿ ］いく y el estudiante rellena con を
+    const heConfusedWithWoCloze = diagnoseGrammarContrastConfusion({
+      item: { kind: 'grammar', jp: 'へ', stage: 'Fundamentos', meaning: 'dirección' },
+      rawGiven: 'えきをいく',
+      finalCandidate: 'えきをいく',
+      expectedScript: 'kana',
+      cuePrimaryText: 'えき［ ＿＿ ］いく。',
+      contrasts: catalog.contrasts,
+      grammarItems: f12GrammarItems
+    });
+    expect(heConfusedWithWoCloze).not.toBeNull();
+    expect(heConfusedWithWoCloze!.contrastId).toBe('f12-e-direction');
+    expect(heConfusedWithWoCloze!.chosenOption).toBe('を');
+
+    // F12 en P6 (español): pide el rol de を y el estudiante escribe "dirección" (rol de へ)
+    const woConfusedWithHeSpanish = diagnoseGrammarContrastConfusion({
+      item: {
+        kind: 'grammar',
+        jp: 'を',
+        stage: 'Fundamentos',
+        meaning: 'objeto directo (partícula o)',
+        acceptedMeanings: ['objeto directo']
+      },
+      rawGiven: 'dirección',
+      finalCandidate: 'dirección',
+      expectedScript: 'spanish',
+      contrasts: catalog.contrasts,
+      grammarItems: f12GrammarItems
+    });
+    expect(woConfusedWithHeSpanish).not.toBeNull();
+    expect(woConfusedWithHeSpanish!.contrastId).toBe('f12-o-object');
+    expect(woConfusedWithHeSpanish!.chosenOption).toBe('へ');
+
+    // N5: の confundido con は, y と confundido con や
+    const n5NoVsWa = diagnoseGrammarContrastConfusion({
+      item: { kind: 'grammar', jp: 'の', stage: 'N5' },
+      rawGiven: 'は',
+      finalCandidate: 'は',
+      expectedScript: 'kana',
+      contrasts: catalog.contrasts
+    });
+    expect(n5NoVsWa?.contrastId).toBe('n5-no-vs-wa');
+    expect(n5NoVsWa?.chosenOption).toBe('は');
+
+    const n5ToVsYa = diagnoseGrammarContrastConfusion({
+      item: { kind: 'grammar', jp: 'と', stage: 'N5' },
+      rawGiven: 'や',
+      finalCandidate: 'や',
+      expectedScript: 'kana',
+      contrasts: catalog.contrasts
+    });
+    expect(n5ToVsYa?.contrastId).toBe('n5-to-vs-ya');
+    expect(n5ToVsYa?.chosenOption).toBe('や');
+
+    // N4: 〜てみる confundido con 〜ようとする y 〜ことになる confundido con 〜ことにする
+    const n4TemiruVsYoutosuru = diagnoseGrammarContrastConfusion({
+      item: { kind: 'grammar', jp: '〜てみる', stage: 'N4' },
+      rawGiven: 'ようとする',
+      finalCandidate: 'ようとする',
+      expectedScript: 'kana',
+      contrasts: catalog.contrasts
+    });
+    expect(n4TemiruVsYoutosuru?.contrastId).toBe('n4-temiru-vs-youtosuru');
+    expect(n4TemiruVsYoutosuru?.explanationEs).toContain('話そうとしました');
+
+    const n4KotoninaruVsKotonisuru = diagnoseGrammarContrastConfusion({
+      item: { kind: 'grammar', jp: '〜ことになる', stage: 'N4' },
+      rawGiven: 'ことにする',
+      finalCandidate: 'ことにする',
+      expectedScript: 'kana',
+      contrasts: catalog.contrasts
+    });
+    expect(n4KotoninaruVsKotonisuru?.contrastId).toBe('n4-kotoninaru-vs-kotonisuru');
+
+    // No se activa en ítems que no son grammar ni con texto irrelevante
+    expect(
+      diagnoseGrammarContrastConfusion({
+        item: { kind: 'word', jp: 'いえ', stage: 'Fundamentos' },
+        rawGiven: 'を',
+        finalCandidate: 'を',
+        expectedScript: 'kana',
+        contrasts: catalog.contrasts
+      })
+    ).toBeNull();
+    expect(
+      diagnoseGrammarContrastConfusion({
+        item: { kind: 'grammar', jp: 'は', stage: 'Fundamentos' },
+        rawGiven: 'ねこ',
+        finalCandidate: 'ねこ',
+        expectedScript: 'kana',
+        contrasts: catalog.contrasts
+      })
+    ).toBeNull();
   });
 });

@@ -7,19 +7,25 @@ import {
   type KanjivgGlyph
 } from '../learning/kanjivg-strokes';
 import {
+  classifyStrokeRejectionCause,
   deriveInitialWritingPhase,
+  formatGuidedStrokeFeedbackEs,
   isIndependentWritingPhase,
   matchStroke,
   resolveNextCharProgress,
+  type GuidedStrokeRejectionCause,
   type StrokePoint,
   type WritingPhase
 } from '../learning/stroke-matcher';
 import StrokeOrderPreview from './StrokeOrderPreview';
 
 export {
+  classifyStrokeRejectionCause,
   deriveInitialWritingPhase,
+  formatGuidedStrokeFeedbackEs,
   isIndependentWritingPhase,
   resolveNextCharProgress,
+  type GuidedStrokeRejectionCause,
   type WritingPhase
 };
 
@@ -64,6 +70,7 @@ export default function ManualWritingCanvas({
   const [showComparison, setShowComparison] = useState(false);
   const [selfStatus, setSelfStatus] = useState<'ok' | 'retry' | null>(null);
   const [strokeFeedback, setStrokeFeedback] = useState<string | null>(null);
+  const [rejectionCause, setRejectionCause] = useState<GuidedStrokeRejectionCause | null>(null);
 
   const syncGlyph = useMemo(() => getStrokesForText(currentChar)[0] ?? null, [currentChar]);
   const [primaryGlyph, setPrimaryGlyph] = useState<KanjivgGlyph | null>(syncGlyph);
@@ -88,6 +95,7 @@ export default function ManualWritingCanvas({
     setShowComparison(false);
     setSelfStatus(null);
     setStrokeFeedback(null);
+    setRejectionCause(null);
   }, [targetText, initialPhase]);
 
   useEffect(() => {
@@ -134,6 +142,7 @@ export default function ManualWritingCanvas({
     isDrawingRef.current = true;
     lastPointerTypeRef.current = e.pointerType || 'mouse';
     setStrokeFeedback(null);
+    setRejectionCause(null);
     const pt = extractPoint(e);
     setStrokes((prev) => [...prev, [pt]]);
   }
@@ -172,14 +181,13 @@ export default function ManualWritingCanvas({
 
         if (!result.matched) {
           setStrokes((prev) => prev.slice(0, -1));
-          const msg =
-            result.reason === 'wrong-direction'
-              ? 'Dirección invertida: sigue el punto de inicio.'
-              : result.reason === 'wrong-relative-position'
-                ? 'Ubica el trazo respecto al anterior como en el modelo.'
-                : 'Trazo fuera de ruta; inténtalo siguiendo la guía.';
-          setStrokeFeedback(msg);
+          const cause =
+            result.rejectionCause ??
+            (result.reason !== 'ok' ? classifyStrokeRejectionCause(result.reason) : 'shape_mismatch');
+          setRejectionCause(cause);
+          setStrokeFeedback(formatGuidedStrokeFeedbackEs(cause));
         } else if (strokes.length >= primaryGlyph.strokes.length) {
+          setRejectionCause(null);
           const progress = resolveNextCharProgress(chars, charIndex);
           if (!progress.completedSequence) {
             setCharIndex(progress.nextIndex);
@@ -189,6 +197,7 @@ export default function ManualWritingCanvas({
             setStrokeFeedback('Calco completado. Pasa a Fantasma o Libre para practicar sin guía.');
           }
         } else {
+          setRejectionCause(null);
           setStrokeFeedback(null);
         }
       }
@@ -316,13 +325,27 @@ export default function ManualWritingCanvas({
                           strokeLinejoin="round"
                         />
                         {(isNextGuided || phase === 'ghost') && idx === activeGuidedIndex ? (
-                          <circle
-                            cx={st.startX}
-                            cy={st.startY}
-                            r="3.6"
-                            fill="currentColor"
-                            className="text-brand"
-                          />
+                          <g data-stroke-start-marker={idx + 1}>
+                            {isNextGuided ? (
+                              <circle
+                                cx={st.startX}
+                                cy={st.startY}
+                                r="6.4"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.4"
+                                strokeOpacity="0.45"
+                                className="text-brand"
+                              />
+                            ) : null}
+                            <circle
+                              cx={st.startX}
+                              cy={st.startY}
+                              r={isNextGuided ? '3.8' : '3.4'}
+                              fill="currentColor"
+                              className="text-brand"
+                            />
+                          </g>
                         ) : null}
                       </g>
                     );
@@ -379,7 +402,11 @@ export default function ManualWritingCanvas({
             </div>
 
             {strokeFeedback ? (
-              <p role="status" className="text-xs text-warn font-medium">
+              <p
+                role="status"
+                data-stroke-rejection-cause={rejectionCause ?? undefined}
+                className="text-xs text-warn font-medium leading-snug"
+              >
                 {strokeFeedback}
               </p>
             ) : null}

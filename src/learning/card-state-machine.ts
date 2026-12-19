@@ -11,6 +11,7 @@ export interface CardEvaluationResult {
   givenIsJp: boolean;
   confusedItem: Item | undefined;
   orthographyCorrectionEs?: string;
+  grammarContrastDiagnosisEs?: string;
   matchedVariantNoteEs?: string;
   itemJp?: string;
   itemReading?: string | null;

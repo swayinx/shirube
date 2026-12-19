@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useMemo, useReducer, useRef, useState, type FormEvent } from 'react';
 import { Check, Moon, Sun, Volume2, X } from 'lucide-react';
-import { itemFor, lessonFor, type Item, type Lesson } from '../course/catalog';
+import { itemFor, items as catalogItems, lessonFor, type Item, type Lesson } from '../course/catalog';
 import {
   GRAMMAR_BLOCK_INTRO,
   getGrammarTeachingSchema
 } from '../course/grammar-schemas';
 import grammarContrastsData from '../content/grammar-contrasts.json';
 import GrammarContrastCard, {
+  diagnoseGrammarContrastConfusion,
   findGuidedContrastForGrammarItem,
   type GrammarContrastCatalog
 } from '../ui/GrammarContrastCard';
@@ -1001,6 +1002,18 @@ export default function StudyStageScreen({
         ? item.phoneticTipEs ?? item.contrastNote ?? item.mnemonic
         : item.contrastNote ?? item.mnemonic ?? item.phoneticTipEs) ?? null;
     const willRequeue = !isCorrect && (activeCard.requeuedCount ?? 0) === 0;
+    const grammarContrastDiagnosis =
+      !isCorrect && item.kind === 'grammar' && !evaluation.orthographyCorrectionEs
+        ? diagnoseGrammarContrastConfusion({
+            item,
+            rawGiven: rawInput,
+            finalCandidate: candidateText,
+            expectedScript: activeExercise.expectedScript,
+            cuePrimaryText: activeExercise.cuePrimaryText,
+            contrasts: GRAMMAR_CONTRAST_CATALOG.contrasts,
+            grammarItems: catalogItems.filter((ci) => ci.kind === 'grammar')
+          })
+        : null;
 
     const evalNow =
       typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -1016,6 +1029,7 @@ export default function StudyStageScreen({
         givenIsJp,
         confusedItem,
         orthographyCorrectionEs: evaluation.orthographyCorrectionEs,
+        grammarContrastDiagnosisEs: grammarContrastDiagnosis?.explanationEs,
         matchedVariantNoteEs: evaluation.matchedVariantNoteEs,
         itemJp: item.jp,
         itemReading: item.reading && item.reading !== item.jp ? item.reading : null,
@@ -2395,6 +2409,13 @@ export default function StudyStageScreen({
               {evaluated.orthographyCorrectionEs ? (
                 <p className="text-sm font-medium text-warn leading-snug">
                   {renderMixedJpText(cleanDisplayEs(evaluated.orthographyCorrectionEs))}
+                </p>
+              ) : evaluated.grammarContrastDiagnosisEs ? (
+                <p
+                  data-grammar-contrast-diagnosis="true"
+                  className="text-sm text-ink leading-snug"
+                >
+                  {renderMixedJpText(cleanDisplayEs(evaluated.grammarContrastDiagnosisEs))}
                 </p>
               ) : evaluated.confusedItem ? (
                 <p className="text-sm text-ink leading-snug">
