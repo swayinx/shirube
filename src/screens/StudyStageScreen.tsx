@@ -7,8 +7,8 @@ import {
 } from '../course/grammar-schemas';
 import grammarContrastsData from '../content/grammar-contrasts.json';
 import GrammarContrastCard, {
-  type GrammarContrastCatalog,
-  type GrammarContrastSet
+  findGuidedContrastForGrammarItem,
+  type GrammarContrastCatalog
 } from '../ui/GrammarContrastCard';
 import type { Session } from '../course/session';
 import {
@@ -131,40 +131,6 @@ function canPlayItemAudio(item: Item): boolean {
 }
 
 const GRAMMAR_CONTRAST_CATALOG = grammarContrastsData as GrammarContrastCatalog;
-
-function normalizeGrammarTarget(raw: string): string {
-  return raw.replace(/[〜～\s]/g, '').trim();
-}
-
-function findGuidedContrastForGrammarItem(item: Item): GrammarContrastSet | null {
-  if (item.kind !== 'grammar') return null;
-  const target = normalizeGrammarTarget(item.jp);
-  if (!target) return null;
-
-  const preferredLevel = item.stage === 'Fundamentos' ? 'N5' : item.stage;
-  const candidates = GRAMMAR_CONTRAST_CATALOG.contrasts.filter((contrast) =>
-    contrast.options.some((opt) => {
-      const normalizedOpt = normalizeGrammarTarget(opt);
-      if (normalizedOpt === target) return true;
-      return target.length >= 2 && normalizedOpt.endsWith(target);
-    })
-  );
-  if (candidates.length === 0) return null;
-
-  const chosen =
-    candidates.find((c) => c.level === preferredLevel) ?? candidates[0]!;
-  const matchingItem =
-    chosen.items.find((ci) => {
-      const norm = normalizeGrammarTarget(ci.correctOption);
-      return norm === target || (target.length >= 2 && norm.endsWith(target));
-    }) ?? chosen.items[0];
-  if (!matchingItem) return null;
-
-  return {
-    ...chosen,
-    items: [matchingItem]
-  };
-}
 
 function formatCleanStepLabel(lesson: Lesson): string {
   return lesson.title.replace(/\s*\([^)]*\)/g, '').trim();
@@ -624,7 +590,10 @@ export default function StudyStageScreen({
   const activeTeachingGrammarSchema =
     isTeachingExposureCard && activeCard ? getGrammarTeachingSchema(activeCard.item) : null;
   const activeGuidedContrast = useMemo(
-    () => (isTeachingExposureCard && activeCard ? findGuidedContrastForGrammarItem(activeCard.item) : null),
+    () =>
+      isTeachingExposureCard && activeCard
+        ? findGuidedContrastForGrammarItem(activeCard.item, GRAMMAR_CONTRAST_CATALOG.contrasts)
+        : null,
     [isTeachingExposureCard, activeCard]
   );
   const activeGrammarBaseMaxStep: 0 | 1 | 2 = !activeTeachingGrammarSchema

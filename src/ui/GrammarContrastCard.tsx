@@ -3,7 +3,7 @@ import { Check, X } from 'lucide-react';
 import { renderMixedJpText } from '../screens/TodayScreen';
 import Jp from './Jp';
 
-export type GrammarContrastLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
+export type GrammarContrastLevel = 'Fundamentos' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 
 export interface GrammarContrastItem {
   id: string;
@@ -25,10 +25,78 @@ export interface GrammarContrastBuildBlocks {
 export interface GrammarContrastSet {
   id: string;
   level: GrammarContrastLevel;
+  stage?: GrammarContrastLevel;
+  focusOption?: string;
   titleEs: string;
   options: string[];
   items: GrammarContrastItem[];
   buildBlocks?: GrammarContrastBuildBlocks;
+}
+
+function normalizeGrammarTargetText(raw: string): string {
+  return raw.replace(/[〜～\s]/g, '').trim();
+}
+
+/**
+ * Selecciona un único micro-contraste guiado para un ítem `grammar`.
+ * Prioriza coincidencia exacta en `stage` (p. ej. 'Fundamentos' antes de hacer fallback a 'N5')
+ * y prioriza el contraste cuyo foco coincida con la pieza estudiada.
+ */
+export function findGuidedContrastForGrammarItem(
+  item: { kind: string; jp: string; stage?: string },
+  contrasts: readonly GrammarContrastSet[]
+): GrammarContrastSet | null {
+  if (item.kind !== 'grammar') return null;
+  const target = normalizeGrammarTargetText(item.jp);
+  if (!target) return null;
+
+  const optionMatches = (rawOpt: string): boolean => {
+    const normalizedOpt = normalizeGrammarTargetText(rawOpt);
+    if (normalizedOpt === target) return true;
+    return target.length >= 2 && normalizedOpt.endsWith(target);
+  };
+
+  const candidates = contrasts.filter((contrast) =>
+    contrast.options.some(optionMatches)
+  );
+  if (candidates.length === 0) return null;
+
+  const contrastStage = (c: GrammarContrastSet): string => c.stage ?? c.level;
+  const isFocusMatch = (c: GrammarContrastSet): boolean => {
+    if (c.focusOption && normalizeGrammarTargetText(c.focusOption) === target) {
+      return true;
+    }
+    if (c.options[0] && optionMatches(c.options[0])) {
+      return true;
+    }
+    const firstCorrect = c.items[0]?.correctOption;
+    return Boolean(firstCorrect && optionMatches(firstCorrect));
+  };
+
+  const exactStageMatches = item.stage
+    ? candidates.filter((c) => contrastStage(c) === item.stage)
+    : [];
+  const n5FallbackMatches =
+    exactStageMatches.length === 0 && item.stage === 'Fundamentos'
+      ? candidates.filter((c) => contrastStage(c) === 'N5')
+      : [];
+
+  const pool =
+    exactStageMatches.length > 0
+      ? exactStageMatches
+      : n5FallbackMatches.length > 0
+        ? n5FallbackMatches
+        : candidates;
+
+  const chosen = pool.find(isFocusMatch) ?? pool[0]!;
+  const matchingItem =
+    chosen.items.find((ci) => optionMatches(ci.correctOption)) ?? chosen.items[0];
+  if (!matchingItem) return null;
+
+  return {
+    ...chosen,
+    items: [matchingItem]
+  };
 }
 
 export interface GrammarContrastCatalog {

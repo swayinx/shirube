@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawCatalog from '../src/content/grammar-contrasts.json';
 import {
+  findGuidedContrastForGrammarItem,
   GRAMMAR_CONTRAST_BLANK,
   splitSentenceAtBlank,
   type GrammarContrastCatalog
@@ -11,7 +12,7 @@ import {
 } from '../src/ui/SentenceBuilderExercise';
 
 const catalog = rawCatalog as GrammarContrastCatalog;
-const VALID_LEVELS = new Set(['N5', 'N4', 'N3', 'N2', 'N1']);
+const VALID_LEVELS = new Set(['Fundamentos', 'N5', 'N4', 'N3', 'N2', 'N1']);
 const RAW_SLASH_RE = /(?:^|\s)\/[^/\s][^/]*\/(?:\s|$|[.,;:])/;
 
 describe('grammar-contrasts.json', () => {
@@ -167,5 +168,45 @@ describe('lógica pura de bloques y huecos', () => {
     expect(isValidPermutation([0, 1, 3], 3)).toBe(false);
     expect(isValidPermutation([-1, 0, 1], 3)).toBe(false);
     expect(isValidPermutation([1, 1, 0], 3)).toBe(false);
+  });
+
+  it('f12-wa-topic, f12-e-direction y f12-o-object pertenecen a Fundamentos en kana puro y resuelven con prioridad exacta', () => {
+    const f12Ids = ['f12-wa-topic', 'f12-e-direction', 'f12-o-object'] as const;
+    const nonHiraganaJpRe = /[\u3400-\u9fff\u30a0-\u30ff]/u;
+
+    for (const id of f12Ids) {
+      const set = catalog.contrasts.find((c) => c.id === id);
+      expect(set).toBeDefined();
+      expect(set!.stage).toBe('Fundamentos');
+      expect(set!.options.some((o) => o === 'が' || o === 'に' || o === 'で')).toBe(false);
+      for (const item of set!.items) {
+        expect(nonHiraganaJpRe.test(item.sentenceWithBlank)).toBe(false);
+      }
+    }
+
+    // Conservar n5-wo-vs-ni y además contar con n5-wo-object en N5
+    expect(catalog.contrasts.some((c) => c.id === 'n5-wo-vs-ni')).toBe(true);
+    expect(catalog.contrasts.some((c) => c.id === 'n5-wo-object' && c.level === 'N5')).toBe(true);
+
+    // pattern.f12.particle-o debe resolver f12-o-object y NO n5-wo-vs-ni
+    const resolvedO = findGuidedContrastForGrammarItem(
+      { kind: 'grammar', jp: 'を', stage: 'Fundamentos' },
+      catalog.contrasts
+    );
+    expect(resolvedO?.id).toBe('f12-o-object');
+    expect(resolvedO?.items.length).toBe(1);
+    expect(resolvedO?.items[0]?.correctOption).toBe('を');
+
+    const resolvedWa = findGuidedContrastForGrammarItem(
+      { kind: 'grammar', jp: 'は', stage: 'Fundamentos' },
+      catalog.contrasts
+    );
+    expect(resolvedWa?.id).toBe('f12-wa-topic');
+
+    const resolvedE = findGuidedContrastForGrammarItem(
+      { kind: 'grammar', jp: 'へ', stage: 'Fundamentos' },
+      catalog.contrasts
+    );
+    expect(resolvedE?.id).toBe('f12-e-direction');
   });
 });

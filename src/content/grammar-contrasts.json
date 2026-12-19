@@ -2,6 +2,117 @@
   "schema": "shirube.grammar-contrasts/v1",
   "contrasts": [
     {
+      "id": "f12-wa-topic",
+      "stage": "Fundamentos",
+      "level": "Fundamentos",
+      "focusOption": "は",
+      "titleEs": "Tema de la oración (は frente a を y へ)",
+      "options": ["は", "を", "へ"],
+      "items": [
+        {
+          "id": "f12-wa-topic-1",
+          "sentenceWithBlank": "わたし［ ＿＿ ］にほんじんです。",
+          "translationEs": "En cuanto a mí, soy japonés.",
+          "correctOption": "は",
+          "contrastReasonEs": "は presenta el tema de la oración antes de describirlo. を marca un objeto y へ señala dirección."
+        },
+        {
+          "id": "f12-wa-topic-2",
+          "sentenceWithBlank": "あおいいえ［ ＿＿ ］ここです。",
+          "translationEs": "La casa azul está aquí.",
+          "correctOption": "は",
+          "contrastReasonEs": "は fija la casa azul como aquello de lo que hablamos. No indica movimiento (へ) ni acción sobre un objeto (を)."
+        }
+      ]
+    },
+    {
+      "id": "f12-e-direction",
+      "stage": "Fundamentos",
+      "level": "Fundamentos",
+      "focusOption": "へ",
+      "titleEs": "Dirección o destino (へ frente a は y を)",
+      "options": ["へ", "は", "を"],
+      "items": [
+        {
+          "id": "f12-e-direction-1",
+          "sentenceWithBlank": "えき［ ＿＿ ］いきます。",
+          "translationEs": "Voy hacia la estación.",
+          "correctOption": "へ",
+          "contrastReasonEs": "へ indica la dirección hacia la que te mueves con いきます. は presenta tema y を marca objeto."
+        },
+        {
+          "id": "f12-e-direction-2",
+          "sentenceWithBlank": "いえ［ ＿＿ ］いきます。",
+          "translationEs": "Voy hacia casa.",
+          "correctOption": "へ",
+          "contrastReasonEs": "へ convierte いえ en la dirección del desplazamiento. Se escribe へ aunque suene e al hablar."
+        }
+      ]
+    },
+    {
+      "id": "f12-o-object",
+      "stage": "Fundamentos",
+      "level": "Fundamentos",
+      "focusOption": "を",
+      "titleEs": "Objeto directo (を frente a は y へ)",
+      "options": ["を", "は", "へ"],
+      "items": [
+        {
+          "id": "f12-o-object-1",
+          "sentenceWithBlank": "ほん［ ＿＿ ］よみます。",
+          "translationEs": "Leo un libro.",
+          "correctOption": "を",
+          "contrastReasonEs": "を señala el objeto directo que recibe la acción de よみます. No indica tema (は) ni dirección (へ)."
+        },
+        {
+          "id": "f12-o-object-2",
+          "sentenceWithBlank": "みず［ ＿＿ ］のみます。",
+          "translationEs": "Bebo agua.",
+          "correctOption": "を",
+          "contrastReasonEs": "を marca みず como objeto directo del verbo のみます. は solo presentaría el tema y へ una dirección."
+        }
+      ]
+    },
+    {
+      "id": "n5-wo-object",
+      "stage": "N5",
+      "level": "N5",
+      "focusOption": "を",
+      "titleEs": "Objeto directo frente a tema y unión nominal (を, は y の)",
+      "options": ["を", "は", "の"],
+      "items": [
+        {
+          "id": "n5-wo-object-1",
+          "sentenceWithBlank": "本［ ＿＿ ］読みます。",
+          "translationEs": "Leo un libro.",
+          "correctOption": "を",
+          "contrastReasonEs": "を marca el objeto directo sobre el que recae el verbo 読みます. は presenta tema y の une sustantivos."
+        },
+        {
+          "id": "n5-wo-object-2",
+          "sentenceWithBlank": "私［ ＿＿ ］本です。",
+          "translationEs": "Es mi libro.",
+          "correctOption": "の",
+          "contrastReasonEs": "の enlaza dos sustantivos indicando pertenencia o relación. を exige una acción verbal sobre un objeto."
+        },
+        {
+          "id": "n5-wo-object-3",
+          "sentenceWithBlank": "これ［ ＿＿ ］新しい辞書です。",
+          "translationEs": "Esto es un diccionario nuevo.",
+          "correctOption": "は",
+          "contrastReasonEs": "は introduce el tema de la oración antes de identificarlo con です. No señala objeto directo ni posesión."
+        }
+      ],
+      "buildBlocks": {
+        "orderedBlocks": ["私は", "毎日", "本を", "読みます。"],
+        "shuffledOrder": [2, 0, 3, 1],
+        "acceptedOrders": [[1, 0, 2, 3]],
+        "translationEs": "Yo leo un libro todos los días.",
+        "starIndex": 2,
+        "syntaxNoteEs": "は presenta el tema y を señala el objeto directo justo antes del verbo 読みます."
+      }
+    },
+    {
       "id": "n5-wa-vs-ga",
       "level": "N5",
       "titleEs": "Tema frente a sujeto nuevo (は y が)",
