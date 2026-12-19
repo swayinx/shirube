@@ -2,13 +2,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  COURSE_DIALOGUES,
-  COURSE_READING_CASES,
   allCatalogLessons,
   didacticUnits,
   items,
   lessons,
+  loadCourseDialogues,
+  loadCourseReadingCases,
 } from '../src/course/catalog.ts';
+
+const [COURSE_DIALOGUES, COURSE_READING_CASES] = await Promise.all([
+  loadCourseDialogues(),
+  loadCourseReadingCases(),
+]);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

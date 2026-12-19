@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { leniencyForPointer, matchStroke, type StrokePoint } from './stroke-matcher';
+import {
+  deriveInitialWritingPhase,
+  isIndependentWritingPhase,
+  leniencyForPointer,
+  matchStroke,
+  resolveNextCharProgress,
+  type StrokePoint
+} from './stroke-matcher';
 
 const HORIZONTAL: StrokePoint[] = [
   { x: 20, y: 54 },
@@ -54,4 +61,34 @@ test('valida posición relativa inter-trazo (distingue disposición horizontal v
     }
   );
   assert.equal(wrongPos.matched, false);
+});
+
+test('deriveInitialWritingPhase progresa de demo a ghost a free según aciertos limpios HW', () => {
+  assert.equal(deriveInitialWritingPhase(0), 'demo');
+  assert.equal(deriveInitialWritingPhase(-1), 'demo');
+  assert.equal(deriveInitialWritingPhase(1), 'ghost');
+  assert.equal(deriveInitialWritingPhase(2), 'free');
+  assert.equal(deriveInitialWritingPhase(5), 'free');
+});
+
+test('isIndependentWritingPhase excluye demo y guided y acepta ghost y free', () => {
+  assert.equal(isIndependentWritingPhase('demo'), false);
+  assert.equal(isIndependentWritingPhase('guided'), false);
+  assert.equal(isIndependentWritingPhase('ghost'), true);
+  assert.equal(isIndependentWritingPhase('free'), true);
+});
+
+test('resolveNextCharProgress avanza correctamente en dígrafos multi-carácter', () => {
+  assert.deepEqual(resolveNextCharProgress(['き', 'ゃ'], 0), {
+    nextIndex: 1,
+    completedSequence: false
+  });
+  assert.deepEqual(resolveNextCharProgress(['き', 'ゃ'], 1), {
+    nextIndex: 1,
+    completedSequence: true
+  });
+  assert.deepEqual(resolveNextCharProgress(['あ'], 0), {
+    nextIndex: 0,
+    completedSequence: true
+  });
 });

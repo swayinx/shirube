@@ -1,14 +1,37 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { RotateCcw, Trash2 } from 'lucide-react';
 import {
+  extractStrokeChars,
   getStrokesForText,
   loadGlyphStrokes,
   type KanjivgGlyph
 } from '../learning/kanjivg-strokes';
-import { matchStroke, type StrokePoint } from '../learning/stroke-matcher';
+import {
+  deriveInitialWritingPhase,
+  isIndependentWritingPhase,
+  matchStroke,
+  resolveNextCharProgress,
+  type StrokePoint,
+  type WritingPhase
+} from '../learning/stroke-matcher';
 import StrokeOrderPreview from './StrokeOrderPreview';
 
-type WritingPhase = 'demo' | 'guided' | 'ghost' | 'free';
+export {
+  deriveInitialWritingPhase,
+  isIndependentWritingPhase,
+  resolveNextCharProgress,
+  type WritingPhase
+};
+
+export interface ManualWritingCanvasProps {
+  targetText: string;
+  strokeHint?: string;
+  initialPhase?: WritingPhase;
+  onSelfChecked?: (
+    outcome: 'ok' | 'retry',
+    meta: { phase: WritingPhase; isIndependent: boolean }
+  ) => void;
+}
 
 const CANVAS_SIZE = 220;
 const KVG_SCALE = 109 / CANVAS_SIZE;
@@ -21,45 +44,51 @@ function toKvgCoords(pts: StrokePoint[]): StrokePoint[] {
 export default function ManualWritingCanvas({
   targetText,
   strokeHint,
+  initialPhase = 'demo',
   onSelfChecked
-}: {
-  targetText: string;
-  strokeHint?: string;
-  onSelfChecked?: (outcome: 'ok' | 'retry') => void;
-}) {
+}: ManualWritingCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
   const lastPointerTypeRef = useRef<string>('mouse');
 
-  const [phase, setPhase] = useState<WritingPhase>('free');
+  const chars = useMemo(() => {
+    const extracted = extractStrokeChars(targetText);
+    return extracted.length > 0 ? extracted : Array.from(targetText.trim());
+  }, [targetText]);
+  const [charIndex, setCharIndex] = useState(0);
+  const currentChar = chars[charIndex] ?? chars[0] ?? '';
+  const isMultiChar = chars.length > 1;
+
+  const [phase, setPhase] = useState<WritingPhase>(initialPhase);
   const [strokes, setStrokes] = useState<StrokePoint[][]>([]);
   const [showComparison, setShowComparison] = useState(false);
   const [selfStatus, setSelfStatus] = useState<'ok' | 'retry' | null>(null);
   const [strokeFeedback, setStrokeFeedback] = useState<string | null>(null);
 
-  const syncGlyph = useMemo(() => getStrokesForText(targetText)[0] ?? null, [targetText]);
+  const syncGlyph = useMemo(() => getStrokesForText(currentChar)[0] ?? null, [currentChar]);
   const [primaryGlyph, setPrimaryGlyph] = useState<KanjivgGlyph | null>(syncGlyph);
 
   useEffect(() => {
     let cancelled = false;
     setPrimaryGlyph(syncGlyph);
-    const firstChar = Array.from(targetText.trim())[0];
-    if (firstChar) {
-      loadGlyphStrokes(firstChar).then((g) => {
+    if (currentChar) {
+      loadGlyphStrokes(currentChar).then((g) => {
         if (!cancelled && g) setPrimaryGlyph(g);
       });
     }
     return () => {
       cancelled = true;
     };
-  }, [targetText, syncGlyph]);
+  }, [currentChar, syncGlyph]);
 
   useEffect(() => {
+    setPhase(initialPhase);
+    setCharIndex(0);
     setStrokes([]);
     setShowComparison(false);
     setSelfStatus(null);
     setStrokeFeedback(null);
-  }, [targetText]);
+  }, [targetText, initialPhase]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -150,6 +179,15 @@ export default function ManualWritingCanvas({
                 ? 'Ubica el trazo respecto al anterior como en el modelo.'
                 : 'Trazo fuera de ruta; inténtalo siguiendo la guía.';
           setStrokeFeedback(msg);
+        } else if (strokes.length >= primaryGlyph.strokes.length) {
+          const progress = resolveNextCharProgress(chars, charIndex);
+          if (!progress.completedSequence) {
+            setCharIndex(progress.nextIndex);
+            setStrokes([]);
+            setStrokeFeedback('Carácter completado; continúa con el siguiente.');
+          } else {
+            setStrokeFeedback('Calco completado. Pasa a Fantasma o Libre para practicar sin guía.');
+          }
         } else {
           setStrokeFeedback(null);
         }
@@ -162,7 +200,14 @@ export default function ManualWritingCanvas({
   return (
     <div className="space-y-2 border border-line bg-canvas p-3 rounded-[var(--r-sm)] max-w-xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
-        <span className="font-bold text-ink">Escritura manual</span>
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-ink">Escritura manual</span>
+          {isMultiChar ? (
+            <span className="font-mono text-[11px] text-muted tabular-nums">
+              Carácter {charIndex + 1}/{chars.length}
+            </span>
+          ) : null}
+        </div>
 
         <div className="flex flex-wrap items-center gap-1">
           {(['demo', 'guided', 'ghost', 'free'] as const).map((p) => {
@@ -198,7 +243,26 @@ export default function ManualWritingCanvas({
       </div>
 
       {phase === 'demo' ? (
-        <StrokeOrderPreview jp={targetText} strokeHint={strokeHint} />
+        <div className="space-y-2">
+          <StrokeOrderPreview jp={currentChar || targetText} strokeHint={strokeHint} />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs text-muted">
+              Observa el orden de trazos (la demo no cuenta como repaso independiente).
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setPhase('guided');
+                setStrokes([]);
+                setStrokeFeedback(null);
+                setShowComparison(false);
+              }}
+              className="px-3 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer text-xs"
+            >
+              Pasar a calco
+            </button>
+          </div>
+        </div>
       ) : (
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2.5">
           <div className="relative w-[176px] h-[176px] sm:w-[200px] sm:h-[200px] border border-line bg-paper rounded-[var(--r-sm)] shrink-0 overflow-hidden">
@@ -330,13 +394,25 @@ export default function ManualWritingCanvas({
 
             {showComparison ? (
               <div className="space-y-2 pt-1">
-                <StrokeOrderPreview jp={targetText} strokeHint={strokeHint} compact />
+                <StrokeOrderPreview jp={currentChar || targetText} strokeHint={strokeHint} compact />
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => {
+                      const progress = resolveNextCharProgress(chars, charIndex);
+                      if (!progress.completedSequence) {
+                        setCharIndex(progress.nextIndex);
+                        setStrokes([]);
+                        setShowComparison(false);
+                        setSelfStatus(null);
+                        setStrokeFeedback(null);
+                        return;
+                      }
                       setSelfStatus('ok');
-                      onSelfChecked?.('ok');
+                      onSelfChecked?.('ok', {
+                        phase,
+                        isIndependent: isIndependentWritingPhase(phase)
+                      });
                     }}
                     className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
                       selfStatus === 'ok'
@@ -344,14 +420,19 @@ export default function ManualWritingCanvas({
                         : 'border-line bg-paper text-ink hover:border-ok'
                     }`}
                   >
-                    Me salió bien
+                    {isMultiChar && charIndex + 1 < chars.length
+                      ? 'Siguiente carácter'
+                      : 'Me salió bien'}
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       setSelfStatus('retry');
                       setStrokes([]);
-                      onSelfChecked?.('retry');
+                      onSelfChecked?.('retry', {
+                        phase,
+                        isIndependent: isIndependentWritingPhase(phase)
+                      });
                     }}
                     className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
                       selfStatus === 'retry'
@@ -364,13 +445,29 @@ export default function ManualWritingCanvas({
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-muted leading-relaxed">
-                {phase === 'guided'
-                  ? 'Sigue el trazo resaltado; se valida dirección y posición sin penalizar estilo.'
-                  : phase === 'ghost'
-                    ? 'Usa solo el punto de inicio y la silueta tenue.'
-                    : 'Dibuja de memoria con el modelo oculto y luego compara.'}
-              </p>
+              <div className="space-y-2">
+                <p className="text-xs text-muted leading-relaxed">
+                  {phase === 'guided'
+                    ? 'Sigue el trazo resaltado; es práctica guiada y no cuenta como recuerdo independiente.'
+                    : phase === 'ghost'
+                      ? 'Usa solo el punto de inicio y la silueta tenue.'
+                      : 'Dibuja de memoria con el modelo oculto y luego compara.'}
+                </p>
+                {phase === 'guided' ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPhase('ghost');
+                      setStrokes([]);
+                      setStrokeFeedback(null);
+                      setShowComparison(false);
+                    }}
+                    className="px-2.5 py-1 border border-line bg-paper text-ink hover:border-brand rounded-[var(--r-sm)] cursor-pointer font-bold text-xs"
+                  >
+                    Pasar a Fantasma
+                  </button>
+                ) : null}
+              </div>
             )}
           </div>
         </div>

@@ -29,7 +29,9 @@ import {
 } from './exercise-engine';
 import {
   appendStudyEvent,
+  applyStudyEventToState,
   buildAdaptiveBatchDeck,
+  createEmptyReplayedState,
   CURRENT_POLICY_VERSION,
   deriveDeterministicRating,
   deriveVersionedAttemptRating,
@@ -1046,13 +1048,13 @@ test('F03-GRAMMAR-PACING-01: buildAdaptiveBatchDeck dosifica lesson-f03-particul
   }
 });
 
-test('F03-GRAMMAR-EXERCISES-01: conectores de F03 usan secuencia P5 -> P6 -> P1 (nunca P2) y rotan ejemplos sin copia', () => {
+test('F03-GRAMMAR-EXERCISES-01: conectores de F03 usan secuencia P6 -> P5 -> P1 (nunca P2) y rotan ejemplos sin copia', () => {
   const f03Ids = ['wa-particle', 'wo-particle', 'he-particle', 'no-particle', 'desu-copula'];
   for (const id of f03Ids) {
     const item = items.find((it) => it.id === id)!;
-    assert.equal(chooseExerciseType(item, 1, { audioAvailable: true }), 'P5');
-    assert.equal(chooseExerciseType(item, 2, { audioAvailable: true, lastExerciseType: 'P5' }), 'P6');
-    assert.equal(chooseExerciseType(item, 3, { audioAvailable: true, lastExerciseType: 'P6' }), 'P1');
+    assert.equal(chooseExerciseType(item, 1, { audioAvailable: true }), 'P6');
+    assert.equal(chooseExerciseType(item, 2, { audioAvailable: true, lastExerciseType: 'P6' }), 'P5');
+    assert.equal(chooseExerciseType(item, 3, { audioAvailable: true, lastExerciseType: 'P5' }), 'P1');
 
     const ex1 = buildExerciseForItem(item, 1, { forceExerciseType: 'P5' });
     const ex2 = buildExerciseForItem(item, 2, { forceExerciseType: 'P5' });
@@ -1071,6 +1073,34 @@ test('F03-GRAMMAR-EXERCISES-01: conectores de F03 usan secuencia P5 -> P6 -> P1 
       );
     }
   }
+});
+
+test('FASE-2-GRAMMAR-MIXED-WAVE-01: ítem grammar en lección mixta entra con ola de tamaño 1 y arranca en P6 antes que P5', () => {
+  const wordItemA = items.find((it) => it.kind === 'word' || it.kind === 'kword')!;
+  const wordItemB = items.find((it) => (it.kind === 'word' || it.kind === 'kword') && it.id !== wordItemA.id)!;
+  const grammarItem = items.find((it) => it.id === 'wa-particle')!;
+  const baseLesson = lessons.find((l) => l.id === 'lesson-f03-particulas')!;
+  const mixedLesson = {
+    ...baseLesson,
+    id: 'lesson-test-mixed-grammar',
+    itemIds: [wordItemA.id, wordItemB.id, grammarItem.id]
+  };
+
+  const emptySession = replayStudyEventsToState([]).session;
+  const deck = buildAdaptiveBatchDeck(emptySession, mixedLesson, [], { shuffleSeed: 7 });
+
+  const grammarTeachIdx = deck.findIndex((c) => c.phase === 'teaching' && c.item.id === grammarItem.id);
+  assert.ok(grammarTeachIdx >= 0, 'El ítem grammar debe tener su propia tarjeta teaching');
+  assert.equal(deck[grammarTeachIdx]!.waveLabelEs, 'Ola 2/2');
+
+  const nextAfterGrammarTeach = deck[grammarTeachIdx + 1];
+  assert.ok(nextAfterGrammarTeach, 'Debe haber práctica inmediatamente después del teaching grammar');
+  assert.equal(nextAfterGrammarTeach.phase, 'practice');
+  assert.equal(nextAfterGrammarTeach.item.id, grammarItem.id);
+  assert.equal(nextAfterGrammarTeach.exerciseSlotNumber, 1);
+
+  assert.equal(chooseExerciseType(grammarItem, 1, { audioAvailable: true }), 'P6');
+  assert.equal(chooseExerciseType(grammarItem, 2, { audioAvailable: true, lastExerciseType: 'P6' }), 'P5');
 });
 
 test('FASE-2: FSRS aísla tarjetas por (itemId, modality) sin inflación cruzada y resume por mínimo', () => {
@@ -1282,5 +1312,345 @@ test('AUDIT-FIXES: usedReveal resetea estabilidad en tarjeta madura y HW crea ta
   assert.equal(hwCard.reps, 1);
   assert.equal(hwCard.lastRating, 'Good');
   assert.equal(afterReveal.fireImplicitCredits['ie'], undefined, 'HW no debe emitir crédito FIRe');
+});
+
+test('FASE 1: applyStudyEventToState mantiene paridad profunda exacta con replayStudyEventsToState y preserva referencias en exposure/legacy-copy', () => {
+  const firstLesson = lessons[0]!;
+  const itemIds = firstLesson.itemIds;
+  const events: StudyLogEvent[] = [
+    {
+      id: 'eq-start-1',
+      kind: 'session_lifecycle',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      lessonId: firstLesson.id,
+      action: 'start',
+      cardsCompleted: 0,
+      totalCardsPlanned: 10,
+      at: '2026-12-01T10:00:00.000Z'
+    },
+    {
+      id: 'eq-exp-1',
+      kind: 'exposure',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: itemIds[0]!,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'teaching',
+      at: '2026-12-01T10:00:05.000Z'
+    },
+    {
+      id: 'eq-legacy-1',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: itemIds[0]!,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'practice',
+      exerciseType: 'legacy-copy',
+      cueKind: 'kana',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      at: '2026-12-01T10:00:10.000Z',
+      rawGiven: 'a',
+      normalizedGiven: 'a',
+      expected: 'a',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    }
+  ];
+
+  // Agregar intentos día 1 y día 2 para completar la lección y activar confusiones/puntos débiles
+  let seq = 1;
+  for (const [idx, itemId] of itemIds.entries()) {
+    events.push({
+      id: `eq-att-d1-${seq++}`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'practice',
+      exerciseType: idx % 2 === 0 ? 'P4' : 'P2',
+      cueKind: idx % 2 === 0 ? 'kana' : 'audio',
+      expectedScript: idx % 2 === 0 ? 'romaji' : 'kana',
+      conversionOn: idx % 2 !== 0,
+      at: `2026-12-01T10:01:${String(10 + idx).padStart(2, '0')}.000Z`,
+      rawGiven: 'x',
+      normalizedGiven: 'x',
+      expected: 'x',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 700 + idx * 50,
+      msEscritura: 300,
+      pestañaOcultaDurante: false,
+      versionPolitica: CURRENT_POLICY_VERSION
+    });
+  }
+
+  // Confusión repetida en itemIds[0]
+  events.push(
+    {
+      id: `eq-att-conf-1`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: itemIds[0]!,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'practice',
+      exerciseType: 'P4',
+      cueKind: 'kana',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      at: '2026-12-01T10:02:00.000Z',
+      rawGiven: 'o',
+      normalizedGiven: 'o',
+      expected: 'a',
+      correct: false,
+      usedReveal: false,
+      attemptNumber: 2,
+      derivedRating: 'Again',
+      confusedWithItemId: itemIds[itemIds.length - 1]!,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: `eq-att-conf-2`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: itemIds[0]!,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'practice',
+      exerciseType: 'P4',
+      cueKind: 'kana',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      at: '2026-12-01T10:02:10.000Z',
+      rawGiven: 'o',
+      normalizedGiven: 'o',
+      expected: 'a',
+      correct: false,
+      usedReveal: false,
+      attemptNumber: 3,
+      derivedRating: 'Again',
+      confusedWithItemId: itemIds[itemIds.length - 1]!,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: `eq-att-retry`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: itemIds[0]!,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'practice',
+      exerciseType: 'P4',
+      cueKind: 'kana',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      at: '2026-12-01T10:02:30.000Z',
+      rawGiven: 'a',
+      normalizedGiven: 'a',
+      expected: 'a',
+      correct: true,
+      usedReveal: false,
+      isSecondAttemptInCard: true,
+      attemptNumber: 4,
+      derivedRating: 'Again',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: `eq-att-reveal`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: itemIds[1] ?? itemIds[0]!,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'practice',
+      exerciseType: 'P4',
+      cueKind: 'kana',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      at: '2026-12-01T10:03:00.000Z',
+      rawGiven: 'i',
+      normalizedGiven: 'i',
+      expected: 'i',
+      correct: true,
+      usedReveal: true,
+      attemptNumber: 2,
+      derivedRating: 'Again',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    }
+  );
+
+  // Día 2: aciertos independientes adicionales para completar la lección
+  for (const [idx, itemId] of itemIds.entries()) {
+    events.push({
+      id: `eq-att-d2-${seq++}`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId,
+      pieceType: 'kana',
+      lessonId: firstLesson.id,
+      phase: 'review',
+      exerciseType: idx % 2 === 0 ? 'P2' : 'P4',
+      cueKind: idx % 2 === 0 ? 'audio' : 'kana',
+      expectedScript: idx % 2 === 0 ? 'kana' : 'romaji',
+      conversionOn: idx % 2 === 0,
+      at: `2026-12-02T10:01:${String(10 + idx).padStart(2, '0')}.000Z`,
+      rawGiven: 'x',
+      normalizedGiven: 'x',
+      expected: 'x',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 2,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 600,
+      msEscritura: 250,
+      pestañaOcultaDurante: false,
+      versionPolitica: CURRENT_POLICY_VERSION
+    });
+  }
+
+  events.push({
+    id: 'eq-complete-1',
+    kind: 'session_lifecycle',
+    schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+    profileId: 'default',
+    lessonId: firstLesson.id,
+    action: 'complete',
+    cardsCompleted: itemIds.length,
+    totalCardsPlanned: itemIds.length,
+    at: '2026-12-02T10:05:00.000Z'
+  });
+
+  // Incluir también palabras P1/P5/P6 para cubrir distintas modalidades
+  const wordLesson = lessons.find((l) => l.id === 'lesson-f01-palabras') ?? lessons[1]!;
+  const wordItem = wordLesson.itemIds[0]!;
+  events.push(
+    {
+      id: 'eq-word-p6',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: wordItem,
+      pieceType: 'palabra',
+      lessonId: wordLesson.id,
+      phase: 'practice',
+      exerciseType: 'P6',
+      cueKind: 'jp_meaning',
+      expectedScript: 'spanish',
+      conversionOn: false,
+      at: '2026-12-03T10:00:00.000Z',
+      rawGiven: 'azul',
+      normalizedGiven: 'azul',
+      expected: 'azul',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: 'eq-word-p1',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: wordItem,
+      pieceType: 'palabra',
+      lessonId: wordLesson.id,
+      phase: 'review',
+      exerciseType: 'P1',
+      cueKind: 'meaning',
+      expectedScript: 'kana',
+      conversionOn: true,
+      at: '2026-12-04T10:00:00.000Z',
+      rawGiven: 'ao',
+      normalizedGiven: 'あお',
+      expected: 'あお',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 2,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    },
+    {
+      id: 'eq-word-p5',
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: wordItem,
+      pieceType: 'palabra',
+      lessonId: wordLesson.id,
+      phase: 'review',
+      exerciseType: 'P5',
+      cueKind: 'cloze',
+      expectedScript: 'kana',
+      conversionOn: true,
+      at: '2026-12-05T10:00:00.000Z',
+      rawGiven: 'ao',
+      normalizedGiven: 'あお',
+      expected: 'あお',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: 3,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    }
+  );
+
+  const replayed = replayStudyEventsToState(events);
+  let incremental = createEmptyReplayedState();
+  let expPrevState: ReturnType<typeof createEmptyReplayedState> | null = null;
+  let expNextState: ReturnType<typeof createEmptyReplayedState> | null = null;
+  let legacyPrevState: ReturnType<typeof createEmptyReplayedState> | null = null;
+  let legacyNextState: ReturnType<typeof createEmptyReplayedState> | null = null;
+
+  for (const ev of events) {
+    const prev = incremental;
+    incremental = applyStudyEventToState(prev, ev);
+    if (ev.id === 'eq-exp-1') {
+      expPrevState = prev;
+      expNextState = incremental;
+    }
+    if (ev.id === 'eq-legacy-1') {
+      legacyPrevState = prev;
+      legacyNextState = incremental;
+    }
+  }
+
+  assert.deepEqual(
+    { ...incremental, session: { ...incremental.session, updatedAt: replayed.session.updatedAt } },
+    replayed,
+    'El estado incremental debe coincidir exactamente con replayStudyEventsToState'
+  );
+  assert.ok(expPrevState && expNextState);
+  assert.equal(expNextState.fsrsCardsByItemModality, expPrevState.fsrsCardsByItemModality);
+  assert.equal(expNextState.fsrsCards, expPrevState.fsrsCards);
+  assert.equal(expNextState.session.attempts, expPrevState.session.attempts);
+  assert.equal(expNextState.weakPoints, expPrevState.weakPoints);
+  assert.ok(legacyPrevState && legacyNextState);
+  assert.equal(legacyNextState, legacyPrevState);
 });
 

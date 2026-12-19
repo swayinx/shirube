@@ -268,3 +268,28 @@ export function matchStroke(
     leniency
   };
 }
+
+export type WritingPhase = 'demo' | 'guided' | 'ghost' | 'free';
+
+/** Deriva la fase inicial de escritura a partir de aciertos independientes previos en HW. */
+export function deriveInitialWritingPhase(cleanWritingHits: number): WritingPhase {
+  if (cleanWritingHits <= 0) return 'demo';
+  if (cleanWritingHits === 1) return 'ghost';
+  return 'free';
+}
+
+/** Solo Fantasma y Libre (sin guía de calco ni demo) cuentan como recuperación independiente. */
+export function isIndependentWritingPhase(phase: WritingPhase): boolean {
+  return phase === 'ghost' || phase === 'free';
+}
+
+/** Avanza el índice de carácter en secuencias multi-kana (p. ej. dígrafos きゃ, しゅ, ちょ). */
+export function resolveNextCharProgress(
+  chars: readonly string[],
+  currentIndex: number
+): { nextIndex: number; completedSequence: boolean } {
+  if (currentIndex + 1 < chars.length) {
+    return { nextIndex: currentIndex + 1, completedSequence: false };
+  }
+  return { nextIndex: Math.max(0, currentIndex), completedSequence: true };
+}

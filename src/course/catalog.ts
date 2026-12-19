@@ -1,7 +1,5 @@
 import completenessBatchesData from '../generated/completeness-batches.json';
 import promotedLexiconData from '../content/promoted-lexicon.generated.json';
-import dialogosRaw from '../../docs/material/dialogos.json';
-import casosRaw from '../../docs/material/casos.json';
 import { hasAudioAsset } from '../audio';
 import {
   EXTRA_ITEM_COMPARISONS,
@@ -4355,13 +4353,19 @@ const ITEMS_BY_ID = new Map<string, Item>(items.map((item) => [item.id, item]));
 const LESSONS_BY_ID = new Map<string, Lesson>(
   allCatalogLessons.map((lesson) => [lesson.id, lesson])
 );
+const OBJECTIVES_BY_ID = new Map<string, Objective>(
+  objectives.map((obj) => [obj.id, obj])
+);
+const UNITS_BY_ID = new Map<string, DidacticUnit>(
+  didacticUnits.map((unit) => [unit.id, unit])
+);
 
 export function itemFor(itemId: string): Item | undefined {
   return ITEMS_BY_ID.get(itemId);
 }
 
 export function objectiveFor(objectiveId: string): Objective | undefined {
-  return objectives.find((obj) => obj.id === objectiveId);
+  return OBJECTIVES_BY_ID.get(objectiveId);
 }
 
 export function lessonFor(lessonId: string): Lesson | undefined {
@@ -4369,7 +4373,7 @@ export function lessonFor(lessonId: string): Lesson | undefined {
 }
 
 export function unitFor(unitId: string): DidacticUnit | undefined {
-  return didacticUnits.find((unit) => unit.id === unitId);
+  return UNITS_BY_ID.get(unitId);
 }
 
 export function teachingForLesson(lessonId: string): TeachingPlan | undefined {
@@ -4518,101 +4522,132 @@ const READING_CASE_INTERACTIVE_PROMPTS: Record<
   }
 };
 
-export const COURSE_DIALOGUES: CourseDialogueEntry[] = [
-  ...(
-    (
-      dialogosRaw as unknown as {
-        microinteracciones?: Array<{
-          id: string;
-          banda?: string;
-          ja?: string[];
-          es?: string;
-          novedad?: string;
-          cortesia?: string;
-        }>;
-      }
-    ).microinteracciones ?? []
-  ).map((m) => ({
-    id: m.id,
-    stage: mapBandToStage(m.banda),
-    titleEs: m.es ?? m.id,
-    settingEs: m.es ?? '',
-    registerEs: m.cortesia ?? 'Cortés cotidiano (です・ます)',
-    pragmaticNoteEs: m.novedad ?? '',
-    lessonId: DIALOGUE_LESSON_BY_STAGE.Fundamentos,
-    turns: (m.ja ?? []).map((lineJp, idx) => ({
-      speaker: idx % 2 === 0 ? 'A' : 'B',
-      jp: lineJp,
-      es: idx === 0 ? (m.es ?? '') : ''
-    }))
-  })),
-  ...(
-    (
-      dialogosRaw as unknown as {
-        dialogos?: Array<{
-          id: string;
-          banda?: string;
-          nivel?: StageId;
-          titulo?: string;
-          situacion?: string;
-          proposito?: string;
-          cortesia?: string;
-          registro?: string;
-          turnos: Array<{ hablante: string; ja?: string; jp?: string; es: string }>;
-          elipsisYTurnos?: string;
-          notaPragmatica?: string;
-        }>;
-      }
-    ).dialogos ?? []
-  ).map((d) => {
-    const stage = mapBandToStage(d.banda, d.nivel);
-    return {
-      id: d.id,
-      stage,
-      titleEs: d.titulo ?? d.situacion ?? d.id,
-      settingEs: d.proposito ?? d.situacion ?? '',
-      registerEs: d.cortesia ?? d.registro ?? '',
-      pragmaticNoteEs: d.elipsisYTurnos ?? d.notaPragmatica ?? '',
-      lessonId: DIALOGUE_LESSON_BY_STAGE[stage] ?? 'lesson-n5-12-frases-pedido-dialogo',
-      turns: d.turnos.map((t) => ({
-        speaker: t.hablante,
-        jp: t.ja ?? t.jp ?? '',
-        es: t.es
-      }))
-    };
-  })
-];
+let cachedCourseDialogues: CourseDialogueEntry[] | null = null;
+let courseDialoguesPromise: Promise<CourseDialogueEntry[]> | null = null;
 
-export const COURSE_READING_CASES: CourseReadingCaseEntry[] = (
-  (
-    casosRaw as unknown as {
-      casos?: Array<{
-        id: string;
-        banda?: string;
-        nivel?: StageId;
-        titulo: string;
-        actividad: string;
-        novedad: string;
-        evidencia: string;
-      }>;
-    }
-  ).casos ?? []
-).map((c) => {
-  const stage = mapBandToStage(c.banda, c.nivel);
-  const interactive = READING_CASE_INTERACTIVE_PROMPTS[c.id] ?? {
-    promptEs: 'Escribe en japonés la expresión objetivo de este caso:',
-    acceptedAnswers: [c.novedad]
-  };
-  return {
-    id: c.id,
-    stage,
-    titleEs: c.titulo,
-    activityEs: c.actividad,
-    noveltyEs: c.novedad,
-    evidenceEs: c.evidencia,
-    lessonId: DIALOGUE_LESSON_BY_STAGE[stage] ?? 'lesson-f10-dialogos-casos-fundamentos',
-    promptEs: interactive.promptEs,
-    acceptedAnswers: interactive.acceptedAnswers
-  };
-});
+export function loadCourseDialogues(): Promise<CourseDialogueEntry[]> {
+  if (cachedCourseDialogues !== null) {
+    return Promise.resolve(cachedCourseDialogues);
+  }
+  if (!courseDialoguesPromise) {
+    courseDialoguesPromise = import('../../docs/material/dialogos.json')
+      .then((mod) => {
+        const dialogosRaw = (mod as { default?: unknown }).default ?? mod;
+        const parsed = dialogosRaw as {
+          microinteracciones?: Array<{
+            id: string;
+            banda?: string;
+            ja?: string[];
+            es?: string;
+            novedad?: string;
+            cortesia?: string;
+          }>;
+          dialogos?: Array<{
+            id: string;
+            banda?: string;
+            nivel?: StageId;
+            titulo?: string;
+            situacion?: string;
+            proposito?: string;
+            cortesia?: string;
+            registro?: string;
+            turnos: Array<{ hablante: string; ja?: string; jp?: string; es: string }>;
+            elipsisYTurnos?: string;
+            notaPragmatica?: string;
+          }>;
+        };
+        const entries: CourseDialogueEntry[] = [
+          ...(parsed.microinteracciones ?? []).map((m) => ({
+            id: m.id,
+            stage: mapBandToStage(m.banda),
+            titleEs: m.es ?? m.id,
+            settingEs: m.es ?? '',
+            registerEs: m.cortesia ?? 'Cortés cotidiano (です・ます)',
+            pragmaticNoteEs: m.novedad ?? '',
+            lessonId: DIALOGUE_LESSON_BY_STAGE.Fundamentos,
+            turns: (m.ja ?? []).map((lineJp, idx) => ({
+              speaker: idx % 2 === 0 ? 'A' : 'B',
+              jp: lineJp,
+              es: idx === 0 ? (m.es ?? '') : ''
+            }))
+          })),
+          ...(parsed.dialogos ?? []).map((d) => {
+            const stage = mapBandToStage(d.banda, d.nivel);
+            return {
+              id: d.id,
+              stage,
+              titleEs: d.titulo ?? d.situacion ?? d.id,
+              settingEs: d.proposito ?? d.situacion ?? '',
+              registerEs: d.cortesia ?? d.registro ?? '',
+              pragmaticNoteEs: d.elipsisYTurnos ?? d.notaPragmatica ?? '',
+              lessonId: DIALOGUE_LESSON_BY_STAGE[stage] ?? 'lesson-n5-12-frases-pedido-dialogo',
+              turns: d.turnos.map((t) => ({
+                speaker: t.hablante,
+                jp: t.ja ?? t.jp ?? '',
+                es: t.es
+              }))
+            };
+          })
+        ];
+        cachedCourseDialogues = entries;
+        return entries;
+      })
+      .catch((err) => {
+        courseDialoguesPromise = null;
+        throw err;
+      });
+  }
+  return courseDialoguesPromise;
+}
+
+let cachedCourseReadingCases: CourseReadingCaseEntry[] | null = null;
+let courseReadingCasesPromise: Promise<CourseReadingCaseEntry[]> | null = null;
+
+export function loadCourseReadingCases(): Promise<CourseReadingCaseEntry[]> {
+  if (cachedCourseReadingCases !== null) {
+    return Promise.resolve(cachedCourseReadingCases);
+  }
+  if (!courseReadingCasesPromise) {
+    courseReadingCasesPromise = import('../../docs/material/casos.json')
+      .then((mod) => {
+        const casosRaw = (mod as { default?: unknown }).default ?? mod;
+        const parsed = casosRaw as {
+          casos?: Array<{
+            id: string;
+            banda?: string;
+            nivel?: StageId;
+            titulo: string;
+            actividad: string;
+            novedad: string;
+            evidencia: string;
+          }>;
+        };
+        const entries: CourseReadingCaseEntry[] = (parsed.casos ?? []).map((c) => {
+          const stage = mapBandToStage(c.banda, c.nivel);
+          const interactive = READING_CASE_INTERACTIVE_PROMPTS[c.id] ?? {
+            promptEs: 'Escribe en japonés la expresión objetivo de este caso:',
+            acceptedAnswers: [c.novedad]
+          };
+          return {
+            id: c.id,
+            stage,
+            titleEs: c.titulo,
+            activityEs: c.actividad,
+            noveltyEs: c.novedad,
+            evidenceEs: c.evidencia,
+            lessonId: DIALOGUE_LESSON_BY_STAGE[stage] ?? 'lesson-f10-dialogos-casos-fundamentos',
+            promptEs: interactive.promptEs,
+            acceptedAnswers: interactive.acceptedAnswers
+          };
+        });
+        cachedCourseReadingCases = entries;
+        return entries;
+      })
+      .catch((err) => {
+        courseReadingCasesPromise = null;
+        throw err;
+      });
+  }
+  return courseReadingCasesPromise;
+}
 

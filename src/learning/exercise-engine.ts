@@ -579,7 +579,7 @@ export function chooseExerciseType(
     seq =
       Array.isArray(configuredGrammar) && configuredGrammar.length > 0
         ? configuredGrammar
-        : ['P5', 'P6', 'P1'];
+        : ['P6', 'P5', 'P1'];
   } else {
     // 'palabra'
     if (!audioOk) {

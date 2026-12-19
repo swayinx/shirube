@@ -5,6 +5,11 @@ import {
   GRAMMAR_BLOCK_INTRO,
   getGrammarTeachingSchema
 } from '../course/grammar-schemas';
+import grammarContrastsData from '../content/grammar-contrasts.json';
+import GrammarContrastCard, {
+  type GrammarContrastCatalog,
+  type GrammarContrastSet
+} from '../ui/GrammarContrastCard';
 import type { Session } from '../course/session';
 import {
   createInitialCardMachineState,
@@ -32,6 +37,7 @@ import {
   detectConfusedItem,
   evaluateBlockAssurance,
   latencyBucketKey,
+  modalityCardKey,
   requeueCardAfterAgain,
   sanitizeAttemptLatencies,
   type AdaptiveDeckCard,
@@ -49,6 +55,8 @@ import {
   subscribeAudioDebug,
   type AudioDebugSnapshot
 } from '../audio';
+import { getStrokesForText } from '../learning/kanjivg-strokes';
+import { deriveInitialWritingPhase } from '../learning/stroke-matcher';
 import { isLocalDevPreviewEnabled } from '../learning/dev-preview';
 import Jp from '../ui/Jp';
 import P6EquivalenceNotice, { type P6EquivalencePayload } from '../ui/P6EquivalenceNotice';
@@ -120,6 +128,42 @@ function StrokePreviewFallback({ compact = false }: { compact?: boolean }) {
 
 function canPlayItemAudio(item: Item): boolean {
   return isAudioAvailableForItem(item);
+}
+
+const GRAMMAR_CONTRAST_CATALOG = grammarContrastsData as GrammarContrastCatalog;
+
+function normalizeGrammarTarget(raw: string): string {
+  return raw.replace(/[〜～\s]/g, '').trim();
+}
+
+function findGuidedContrastForGrammarItem(item: Item): GrammarContrastSet | null {
+  if (item.kind !== 'grammar') return null;
+  const target = normalizeGrammarTarget(item.jp);
+  if (!target) return null;
+
+  const preferredLevel = item.stage === 'Fundamentos' ? 'N5' : item.stage;
+  const candidates = GRAMMAR_CONTRAST_CATALOG.contrasts.filter((contrast) =>
+    contrast.options.some((opt) => {
+      const normalizedOpt = normalizeGrammarTarget(opt);
+      if (normalizedOpt === target) return true;
+      return target.length >= 2 && normalizedOpt.endsWith(target);
+    })
+  );
+  if (candidates.length === 0) return null;
+
+  const chosen =
+    candidates.find((c) => c.level === preferredLevel) ?? candidates[0]!;
+  const matchingItem =
+    chosen.items.find((ci) => {
+      const norm = normalizeGrammarTarget(ci.correctOption);
+      return norm === target || (target.length >= 2 && norm.endsWith(target));
+    }) ?? chosen.items[0];
+  if (!matchingItem) return null;
+
+  return {
+    ...chosen,
+    items: [matchingItem]
+  };
 }
 
 function formatCleanStepLabel(lesson: Lesson): string {
@@ -264,7 +308,8 @@ export default function StudyStageScreen({
   );
   const [grammarIntroDismissed, setGrammarIntroDismissed] = useState(false);
   const [forceShowGrammarIntro, setForceShowGrammarIntro] = useState(false);
-  const [grammarTeachStep, setGrammarTeachStep] = useState<0 | 1 | 2>(0);
+  const [grammarTeachStep, setGrammarTeachStep] = useState<0 | 1 | 2 | 3>(0);
+  const [grammarContrastDone, setGrammarContrastDone] = useState(false);
 
   // Congelar activeLesson durante una tanda activa para que la consolidación del paso
   // en el padre no aborte una ficha evaluada antes de que el usuario pulse Siguiente.
@@ -296,6 +341,9 @@ export default function StudyStageScreen({
 
   const [cardIndex, setCardIndex] = useState(0);
   const [practiceModality, setPracticeModality] = useState<'keyboard' | 'writing' | 'speech'>('keyboard');
+  const [userPreferredModality, setUserPreferredModality] = useState<'keyboard' | 'writing' | 'speech' | null>(null);
+  const userPreferredModalityRef = useRef<'keyboard' | 'writing' | 'speech' | null>(null);
+  userPreferredModalityRef.current = userPreferredModality;
   const [continuousReviewMode, setContinuousReviewMode] = useState(false);
   const [continuationRoundsCount, setContinuationRoundsCount] = useState(0);
 
@@ -443,8 +491,26 @@ export default function StudyStageScreen({
       cardInstanceKey,
       initialMode: cardInitialMode
     });
-    setPracticeModality('keyboard');
+    let nextModality: 'keyboard' | 'writing' | 'speech' = userPreferredModalityRef.current ?? 'keyboard';
+    if (
+      userPreferredModalityRef.current === null &&
+      activeCard &&
+      !isTeachingExposureCard
+    ) {
+      const pieceType = classifyPieceType(activeCard.item);
+      if (
+        (pieceType === 'kana' || pieceType === 'kanji') &&
+        getStrokesForText(activeCard.item.jp).length > 0
+      ) {
+        const hwCard = fsrsCardsByItemModality?.[modalityCardKey(activeCard.item.id, 'handwriting')];
+        if (!hwCard || hwCard.reps === 0 || hwCard.stabilityDays < 2) {
+          nextModality = 'writing';
+        }
+      }
+    }
+    setPracticeModality(nextModality);
     setGrammarTeachStep(0);
+    setGrammarContrastDone(false);
 
     cardShownAtRef.current =
       typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -536,18 +602,36 @@ export default function StudyStageScreen({
     }
   }
 
+  const activeTeachingGrammarSchema =
+    isTeachingExposureCard && activeCard ? getGrammarTeachingSchema(activeCard.item) : null;
+  const activeGuidedContrast = useMemo(
+    () => (isTeachingExposureCard && activeCard ? findGuidedContrastForGrammarItem(activeCard.item) : null),
+    [isTeachingExposureCard, activeCard]
+  );
+  const activeGrammarBaseMaxStep: 0 | 1 | 2 = !activeTeachingGrammarSchema
+    ? 0
+    : activeTeachingGrammarSchema.wordTransform
+      ? 2
+      : 1;
+  const activeGrammarContrastStep: number | null = activeGuidedContrast
+    ? activeTeachingGrammarSchema
+      ? activeGrammarBaseMaxStep + 1
+      : 1
+    : null;
+  const isOnGuidedContrastStep =
+    isTeachingExposureCard &&
+    activeGrammarContrastStep !== null &&
+    grammarTeachStep === activeGrammarContrastStep;
+
   function handleAcknowledgeTeachingExposure() {
     if (!activeCard) return;
     const item = activeCard.item;
-    const grammarSchema = getGrammarTeachingSchema(item);
-    if (grammarSchema) {
-      const maxStep: 0 | 1 | 2 = grammarSchema.wordTransform ? 2 : 1;
-      if (grammarTeachStep < maxStep) {
-        stopAnyActiveAudio();
-        clearPendingAutoplay();
-        setGrammarTeachStep((prev) => Math.min(maxStep, prev + 1) as 0 | 1 | 2);
-        return;
-      }
+    const maxStep = (activeGrammarContrastStep ?? activeGrammarBaseMaxStep) as 0 | 1 | 2 | 3;
+    if ((activeTeachingGrammarSchema || activeGuidedContrast) && grammarTeachStep < maxStep) {
+      stopAnyActiveAudio();
+      clearPendingAutoplay();
+      setGrammarTeachStep((prev) => Math.min(maxStep, prev + 1) as 0 | 1 | 2 | 3);
+      return;
     }
     const pieceType = classifyPieceType(item);
 
@@ -617,7 +701,7 @@ export default function StudyStageScreen({
         return;
       }
 
-      if (e.key === 'Enter') {
+      if (e.key === 'Enter' && !isOnGuidedContrastStep) {
         const nowPerf =
           typeof performance !== 'undefined' ? performance.now() : Date.now();
         const decision = decideEnterKeyAction({
@@ -704,6 +788,7 @@ export default function StudyStageScreen({
     showingGrammarBlockIntro,
     showingPreStudyContrast,
     isTeachingExposureCard,
+    isOnGuidedContrastStep,
     evaluated,
     revealOpen,
     rawInput,
@@ -1384,24 +1469,37 @@ export default function StudyStageScreen({
   // PARTE 1.2B: Fase teaching (primera exposición): diseño amplio, jerarquía legible y renderizado gramatical estructurado
   if (isTeachingExposureCard) {
     const pieceType = classifyPieceType(activeCard.item);
-    const grammarSchema = getGrammarTeachingSchema(activeCard.item);
-    const grammarMaxStep: 0 | 1 | 2 = grammarSchema?.wordTransform ? 2 : 1;
-    const grammarStepLabelEs = !grammarSchema
+    const grammarSchema = activeTeachingGrammarSchema;
+    const guidedContrast = activeGuidedContrast;
+    const grammarMaxStep = (activeGrammarContrastStep ?? activeGrammarBaseMaxStep) as 0 | 1 | 2 | 3;
+    const grammarStepLabelEs = !grammarSchema && !guidedContrast
       ? null
-      : grammarTeachStep === 0
-        ? `Paso 1/${grammarMaxStep + 1} · Símbolo`
-        : grammarTeachStep === 1 && grammarSchema.wordTransform
-          ? `Paso 2/${grammarMaxStep + 1} · Cómo transforma`
-          : `Paso ${grammarMaxStep + 1}/${grammarMaxStep + 1} · Ejemplos`;
-    const teachingCtaLabelEs = !grammarSchema
-      ? 'Entendido'
-      : grammarTeachStep === 0
-        ? grammarSchema.wordTransform
-          ? 'Ver cómo cambia una palabra'
-          : 'Ver patrón y ejemplos'
-        : grammarTeachStep === 1 && grammarSchema.wordTransform
-          ? 'Ver patrón y ejemplos'
-          : 'Practicar este conector';
+      : isOnGuidedContrastStep
+        ? `Paso ${grammarMaxStep + 1}/${grammarMaxStep + 1} · Contraste guiado`
+        : !grammarSchema
+          ? `Paso 1/${grammarMaxStep + 1} · Símbolo`
+          : grammarTeachStep === 0
+            ? `Paso 1/${grammarMaxStep + 1} · Símbolo`
+            : grammarTeachStep === 1 && grammarSchema.wordTransform
+              ? `Paso 2/${grammarMaxStep + 1} · Cómo transforma`
+              : `Paso ${activeGrammarBaseMaxStep + 1}/${grammarMaxStep + 1} · Ejemplos`;
+    const teachingCtaLabelEs = isOnGuidedContrastStep
+      ? grammarContrastDone
+        ? 'Practicar este conector'
+        : 'Saltar contraste y practicar'
+      : !grammarSchema
+        ? guidedContrast
+          ? 'Ver contraste guiado'
+          : 'Entendido'
+        : grammarTeachStep === 0
+          ? grammarSchema.wordTransform
+            ? 'Ver cómo cambia una palabra'
+            : 'Ver patrón y ejemplos'
+          : grammarTeachStep === 1 && grammarSchema.wordTransform
+            ? 'Ver patrón y ejemplos'
+            : guidedContrast
+              ? 'Ver contraste guiado'
+              : 'Practicar este conector';
     const meaningEs = cleanDisplayEs(
       activeCard.item.meaning ?? `Sonido ${activeCard.item.romaji}`
     );
@@ -1576,12 +1674,20 @@ export default function StudyStageScreen({
                 </div>
               </div>
 
-              {grammarSchema ? (
+              {isOnGuidedContrastStep && guidedContrast ? (
+                <GrammarContrastCard
+                  key={`${activeCard.key}-${guidedContrast.id}`}
+                  contrast={guidedContrast}
+                  showHeader={false}
+                  onAnswer={() => setGrammarContrastDone(true)}
+                  onComplete={handleAcknowledgeTeachingExposure}
+                />
+              ) : grammarSchema ? (
                 <GrammarTeachingBody
                   jp={activeCard.item.jp}
                   meaningEs={meaningEs}
                   schema={grammarSchema}
-                  step={grammarTeachStep}
+                  step={Math.min(2, grammarTeachStep) as 0 | 1 | 2}
                   canPlaySymbolAudio={canPlayItemAudio(activeCard.item)}
                   onPlaySymbolAudio={() => playUnifiedItemAudio(activeCard.item, { force: true })}
                 />
@@ -1650,7 +1756,7 @@ export default function StudyStageScreen({
                 </div>
               )}
 
-              {!grammarSchema && (primaryNote || keyTip || showContextLine || comparisonSpec || showStrokeDiagram) ? (
+              {!isOnGuidedContrastStep && !grammarSchema && (primaryNote || keyTip || showContextLine || comparisonSpec || showStrokeDiagram) ? (
                 showStrokeDiagram ? (
                   <div className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 items-center text-left text-sm sm:text-base">
                     <div className="space-y-3 min-w-0">
@@ -1772,8 +1878,12 @@ export default function StudyStageScreen({
               {teachingCtaLabelEs}
             </button>
             <span className="text-xs sm:text-sm text-muted">
-              Observa y escucha
-              <span className="hidden sm:inline"> · Pulsa Enter cuando estés listo</span>
+              {isOnGuidedContrastStep
+                ? 'Práctica guiada (no cuenta como repaso independiente)'
+                : 'Observa y escucha'}
+              {!isOnGuidedContrastStep ? (
+                <span className="hidden sm:inline"> · Pulsa Enter cuando estés listo</span>
+              ) : null}
             </span>
           </footer>
         </div>
@@ -1966,7 +2076,7 @@ export default function StudyStageScreen({
             </label>
           ) : (
             <span className="text-sm font-semibold text-muted">
-              {practiceModality === 'writing' ? 'Trazo libre' : 'Práctica en voz alta'}
+              {practiceModality === 'writing' ? 'Escritura guiada' : 'Práctica en voz alta'}
             </span>
           )}
 
@@ -1979,7 +2089,10 @@ export default function StudyStageScreen({
               type="button"
               role="tab"
               aria-selected={practiceModality === 'keyboard'}
-              onClick={() => setPracticeModality('keyboard')}
+              onClick={() => {
+                setUserPreferredModality('keyboard');
+                setPracticeModality('keyboard');
+              }}
               className={`py-0.5 border-b cursor-pointer transition-colors ${
                 practiceModality === 'keyboard'
                   ? 'border-brand text-brand font-bold'
@@ -1992,7 +2105,10 @@ export default function StudyStageScreen({
               type="button"
               role="tab"
               aria-selected={practiceModality === 'writing'}
-              onClick={() => setPracticeModality('writing')}
+              onClick={() => {
+                setUserPreferredModality('writing');
+                setPracticeModality('writing');
+              }}
               className={`py-0.5 border-b cursor-pointer transition-colors ${
                 practiceModality === 'writing'
                   ? 'border-brand text-brand font-bold'
@@ -2005,7 +2121,10 @@ export default function StudyStageScreen({
               type="button"
               role="tab"
               aria-selected={practiceModality === 'speech'}
-              onClick={() => setPracticeModality('speech')}
+              onClick={() => {
+                setUserPreferredModality('speech');
+                setPracticeModality('speech');
+              }}
               className={`py-0.5 border-b cursor-pointer transition-colors ${
                 practiceModality === 'speech'
                   ? 'border-brand text-brand font-bold'
@@ -2068,7 +2187,21 @@ export default function StudyStageScreen({
             <ManualWritingCanvas
               targetText={activeCard.item.jp}
               strokeHint={activeCard.item.strokeHint}
-              onSelfChecked={(outcome) => {
+              initialPhase={deriveInitialWritingPhase(
+                session.attempts.filter(
+                  (a) =>
+                    a.itemId === activeCard.item.id &&
+                    a.modality === 'handwriting' &&
+                    a.correct &&
+                    !a.assisted &&
+                    !a.correction
+                ).length
+              )}
+              onSelfChecked={(outcome, meta) => {
+                // Demo y Calco (con guía visible) nunca cuentan como recuperación independiente FSRS
+                if (!meta.isIndependent) {
+                  return;
+                }
                 const isOk = outcome === 'ok';
                 const pieceType = classifyPieceType(activeCard.item);
                 const nextAttemptNum = (localAttemptCounts[activeCard.item.id] ?? 0) + 1;

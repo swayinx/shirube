@@ -45,7 +45,7 @@
       "form": "は",
       "reading": "わ",
       "meaning": "Partícula de tema: se escribe は y se lee wa en este uso.",
-      "context": "Uso escrito citado en わたしはにほんじんです; la tarea observa únicamente la partícula objetivo.",
+      "context": "Marca el tema de la oración en わたしはにほんじんです («en cuanto a mí, soy japonés»). Se escribe は aunque su sonido sea wa.",
       "source": "temario-01-fundamentos.md#F-12",
       "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
       "review": {
@@ -59,7 +59,7 @@
       "form": "へ",
       "reading": "え",
       "meaning": "Partícula direccional: se escribe へ y se lee e en este uso.",
-      "context": "Uso escrito citado en えきへいきます; la tarea observa únicamente la partícula objetivo.",
+      "context": "Marca la dirección o destino en えきへいきます («voy hacia la estación»). Se escribe へ aunque su sonido sea e.",
       "source": "temario-01-fundamentos.md#F-12",
       "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
       "review": {
@@ -73,7 +73,7 @@
       "form": "を",
       "reading": "お",
       "meaning": "Partícula de objeto: se escribe を y generalmente se realiza o en japonés estándar contemporáneo.",
-      "context": "Uso escrito citado en ほんをよみます; la tarea observa únicamente la partícula objetivo.",
+      "context": "Marca el objeto directo en ほんをよみます («leo un libro»). Se escribe を y suele sonar o.",
       "source": "temario-01-fundamentos.md#F-12",
       "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
       "review": {
@@ -157,7 +157,7 @@
       "unitId": "ud.fund.f12-1",
       "title": "は como partícula de tema",
       "description": "Enseña y recupera por escrito は en un enunciado N5 explícito.",
-      "intro": "Modelo en kana: わたしはにほんじんです. La explicación presenta el uso escrito de は; la recuperación observa solo esa grafía, no comprensión léxica ni lectura oral.",
+      "intro": "En わたしはにほんじんです, la partícula は señala de quién o de qué hablamos (tema). Se escribe は y suena wa al hablar.",
       "note": "Borrador parcial. Requisitos de kana explícitos; revisión humana y cobertura restante de F.12 pendientes.",
       "coverTone": "pattern",
       "introducedObjectiveIds": [
@@ -178,7 +178,7 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "En わたし＿にほんじんです, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula.",
+          "prompt": "En わたし＿にほんじんです, escribe la partícula que marca el tema (sonido wa). No omitas la partícula.",
           "acceptedAnswers": [
             "は"
           ]
@@ -193,7 +193,7 @@
       "unitId": "ud.fund.f12-2",
       "title": "へ como partícula direccional",
       "description": "Enseña y recupera por escrito へ en el ejemplo direccional N5 citado.",
-      "intro": "Modelo en kana: えきへいきます. La explicación presenta el uso escrito de へ; la recuperación observa solo esa grafía, no comprensión léxica ni lectura oral.",
+      "intro": "En えきへいきます, la partícula へ indica hacia dónde te diriges (dirección). Se escribe へ y suena e al hablar.",
       "note": "Borrador parcial. Requisitos de kana explícitos; revisión humana y cobertura restante de F.12 pendientes.",
       "coverTone": "pattern",
       "introducedObjectiveIds": [
@@ -214,7 +214,7 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "En えき＿いきます, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula.",
+          "prompt": "En えき＿いきます, escribe la partícula que marca dirección (sonido e). No omitas la partícula.",
           "acceptedAnswers": [
             "へ"
           ]
@@ -229,7 +229,7 @@
       "unitId": "ud.fund.f12-3",
       "title": "を como partícula de objeto",
       "description": "Enseña y recupera por escrito を en el ejemplo de objeto N5 citado.",
-      "intro": "Modelo en kana: ほんをよみます. La explicación presenta el uso escrito de を; la recuperación observa solo esa grafía, no comprensión léxica ni lectura oral.",
+      "intro": "En ほんをよみます, la partícula を señala qué recibe la acción del verbo (objeto). Se escribe を y suele sonar o.",
       "note": "Borrador parcial. Requisitos de kana explícitos; revisión humana y cobertura restante de F.12 pendientes.",
       "coverTone": "pattern",
       "introducedObjectiveIds": [
@@ -250,7 +250,7 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "En ほん＿よみます, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula.",
+          "prompt": "En ほん＿よみます, escribe la partícula que marca el objeto de la acción (sonido o). No omitas la partícula.",
           "acceptedAnswers": [
             "を"
           ]
@@ -470,8 +470,8 @@
           "kind": "explanation",
           "title": "は como partícula de tema",
           "paragraphs": [
-            "En わたしはにほんじんです, は se escribe は y en este uso se lee wa.",
-            "La recuperación pide escribir は en la posición visible. La omisión/elipsis no cuenta como acierto de este objetivo."
+            "En わたしはにほんじんです, は coloca a わたし como tema de la frase (de quién hablamos).",
+            "Se escribe con el kana は aunque al pronunciar la partícula su sonido sea wa."
           ],
           "itemIds": [
             "pattern.f12.particle-wa"
@@ -483,8 +483,14 @@
             {
               "id": "example.f12.1.1",
               "itemId": "pattern.f12.particle-wa",
-              "context": "Uso citado: わたしはにほんじんです; se enseña y recupera explícitamente la partícula は.",
-              "note": "Ejemplo de referencia propia; revisión humana pendiente."
+              "context": "わたしはにほんじんです — は convierte わたし en el tema («en cuanto a mí, soy japonés»).",
+              "note": "Ejemplo contrastivo de tema personal."
+            },
+            {
+              "id": "example.f12.1.2",
+              "itemId": "pattern.f12.particle-wa",
+              "context": "あおいいえはここです — は fija あおいいえ como tema («la casa azul está aquí»).",
+              "note": "Ejemplo contrastivo con objeto como tema."
             }
           ]
         }
@@ -506,8 +512,8 @@
           "kind": "explanation",
           "title": "へ como partícula direccional",
           "paragraphs": [
-            "En えきへいきます, へ marca dirección y se escribe へ aunque se lea e.",
-            "Recupera la grafía en la frase; no se acepta omitir la partícula."
+            "En えきへいきます, へ marca la dirección hacia la que te mueves (hacia la estación).",
+            "Se escribe con el kana へ aunque al pronunciar la partícula su sonido sea e."
           ],
           "itemIds": [
             "pattern.f12.particle-e"
@@ -519,8 +525,14 @@
             {
               "id": "example.f12.2.1",
               "itemId": "pattern.f12.particle-e",
-              "context": "Uso citado: えきへいきます; se enseña y recupera explícitamente la partícula へ.",
-              "note": "Ejemplo de referencia propia; revisión humana pendiente."
+              "context": "えきへいきます — へ transforma えき en dirección («voy hacia la estación»).",
+              "note": "Ejemplo contrastivo de desplazamiento a la estación."
+            },
+            {
+              "id": "example.f12.2.2",
+              "itemId": "pattern.f12.particle-e",
+              "context": "いえへいきます — へ transforma いえ en dirección («voy hacia casa»).",
+              "note": "Ejemplo contrastivo cambiando solo el lugar de destino."
             }
           ]
         }
@@ -542,8 +554,8 @@
           "kind": "explanation",
           "title": "を como partícula de objeto",
           "paragraphs": [
-            "En ほんをよみます, を marca el objeto y se conserva en la escritura.",
-            "Su realización suele ser o; esta actividad recupera únicamente la grafía を."
+            "En ほんをよみます, を señala el objeto sobre el que recae la acción (leer un libro).",
+            "Se escribe siempre con el kana を aunque al pronunciar su sonido suela ser o."
           ],
           "itemIds": [
             "pattern.f12.particle-o"
@@ -555,8 +567,14 @@
             {
               "id": "example.f12.3.1",
               "itemId": "pattern.f12.particle-o",
-              "context": "Uso citado: ほんをよみます; se enseña y recupera explícitamente la partícula を.",
-              "note": "Ejemplo de referencia propia; revisión humana pendiente."
+              "context": "ほんをよみます — を marca ほん como objeto de よみます («leo un libro»).",
+              "note": "Ejemplo contrastivo de objeto con leer."
+            },
+            {
+              "id": "example.f12.3.2",
+              "itemId": "pattern.f12.particle-o",
+              "context": "みずをのみます — を marca みず como objeto de のみます («bebo agua»).",
+              "note": "Ejemplo contrastivo cambiando objeto y acción."
             }
           ]
         }

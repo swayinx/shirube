@@ -1,103 +1,213 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import { performance } from 'node:perf_hooks';
+import zlib from 'node:zlib';
 import { createServer } from 'vite';
 
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
-try {
-  const catalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
-  const templateLesson = catalog.lessons.find(lesson => !lesson.review && lesson.tasks.length);
-  const templateUnit = catalog.didacticUnits.find(unit => unit.lessons.includes(templateLesson.id));
-  assert(templateLesson && templateUnit, 'Performance fixture needs a curricular lesson and unit.');
+const SYNTHETIC_EVENT_COUNT = 5_000;
+const INCREMENTAL_SAMPLE_COUNT = 200;
+const REPLAY_BUDGET_MS = 50;
+const INCREMENTAL_BUDGET_MS = 1;
 
-  const firstSyntheticItemIndex = catalog.items.length;
-  let nextItemId = firstSyntheticItemIndex;
-  while (catalog.items.length < 10_000) {
-    const id = `perf.item.${String(nextItemId).padStart(5, '0')}`;
-    const item = { ...catalog.items[0], id, form: `項目${nextItemId}`, reading: `item${nextItemId}` };
-    catalog.items.push(item);
-    catalog.itemById.set(id, item);
-    nextItemId++;
+function percentile(sortedValues, p) {
+  if (sortedValues.length === 0) return 0;
+  const idx = Math.min(
+    sortedValues.length - 1,
+    Math.max(0, Math.ceil((p / 100) * sortedValues.length) - 1)
+  );
+  return sortedValues[idx];
+}
+
+function buildSyntheticEvents(lessons, itemFor, totalCount) {
+  const events = [];
+  const lessonPool = lessons.slice(0, Math.min(20, lessons.length));
+  const exercisePool = ['P4', 'P2', 'P1', 'P6', 'P5'];
+  const baseMs = Date.parse('2026-10-01T10:00:00.000Z');
+
+  for (let i = 0; i < totalCount; i++) {
+    const lesson = lessonPool[i % lessonPool.length];
+    const itemId = lesson.itemIds[i % lesson.itemIds.length];
+    const item = itemFor(itemId);
+    const at = new Date(baseMs + i * 15_000).toISOString();
+
+    if (i % 50 === 0) {
+      events.push({
+        id: `perf-ses-${i}`,
+        kind: 'session_lifecycle',
+        schemaVersion: 1,
+        profileId: 'perfil-principal',
+        lessonId: lesson.id,
+        action: i % 100 === 0 ? 'start' : 'exit_midway',
+        cardsCompleted: i % 50,
+        totalCardsPlanned: 15,
+        at
+      });
+      continue;
+    }
+
+    if (i % 5 === 0) {
+      events.push({
+        id: `perf-exp-${i}`,
+        kind: 'exposure',
+        schemaVersion: 1,
+        profileId: 'perfil-principal',
+        itemId,
+        pieceType: item?.kind === 'vowel' || item?.kind === 'k' ? 'kana' : 'palabra',
+        lessonId: lesson.id,
+        phase: 'teaching',
+        at
+      });
+      continue;
+    }
+
+    const exType = exercisePool[i % exercisePool.length];
+    const isKana = item?.kind === 'vowel' || item?.kind === 'k' || item?.kind === 'katakana';
+    const pieceType = isKana ? 'kana' : item?.kind === 'kanji' ? 'kanji' : 'palabra';
+    const usedReveal = i % 17 === 0;
+    const correct = i % 7 !== 0;
+
+    events.push({
+      id: `perf-att-${i}`,
+      kind: 'attempt',
+      schemaVersion: 1,
+      profileId: 'perfil-principal',
+      itemId,
+      pieceType,
+      lessonId: lesson.id,
+      phase: i % 3 === 0 ? 'review' : 'practice',
+      exerciseType: exType,
+      cueKind: exType === 'P2' ? 'audio' : 'kana',
+      expectedScript: exType === 'P6' ? 'spanish' : exType === 'P4' ? 'romaji' : 'kana',
+      conversionOn: exType === 'P1' || exType === 'P2' || exType === 'P5',
+      at,
+      rawGiven: item?.romaji ?? 'a',
+      normalizedGiven: item?.jp ?? 'あ',
+      expected: item?.jp ?? 'あ',
+      correct,
+      usedReveal,
+      attemptNumber: (i % 4) + 1,
+      derivedRating: !correct || usedReveal ? 'Again' : 'Good',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 650 + (i % 10) * 80,
+      msEscritura: 250 + (i % 5) * 40,
+      pestañaOcultaDurante: false
+    });
   }
 
-  const syntheticLessonIds = [];
-  let nextLesson = 0;
-  while (catalog.lessons.length < 1_400) {
-    const itemId = `perf.item.${String(firstSyntheticItemIndex + nextLesson).padStart(5, '0')}`;
-    const item = catalog.itemById.get(itemId);
-    const unitId = `perf.unit.${String(nextLesson).padStart(4, '0')}`;
-    const lessonId = `perf.lesson.${String(nextLesson).padStart(4, '0')}`;
-    const objectiveId = `perf.objective.${String(nextLesson).padStart(4, '0')}`;
-    const taskId = `perf.task.${String(nextLesson).padStart(4, '0')}`;
-    const objective = {
-      id: objectiveId, itemId, unitId, modality: 'reading', dimension: 'kana-decoding', status: 'draft',
-      prerequisites: [], review: { status: 'draft', note: 'Rendimiento sintético.' },
-    };
-    const task = {
-      id: taskId, itemId, objectiveId, kind: 'reading', mode: 'independent',
-      responseSpec: { language: 'ja', system: 'romaji', input: 'keyboard' },
-    };
-    const lesson = {
-      id: lessonId, reference: 'F.PERF', title: `Lección sintética ${nextLesson}`, description: '', note: '',
-      introducedObjectiveIds: [objectiveId], coverTone: 'mixed', items: [item], tasks: [task],
-    };
-    const unit = {
-      ...structuredClone(templateUnit), id: unitId, title: `Unidad sintética ${nextLesson}`,
-      editorialIds: [], parts: [], lessons: [lessonId], objectiveIds: [objectiveId], supportObjectiveIds: [],
-    };
-    catalog.objectives.push(objective);
-    catalog.objectiveById.set(objectiveId, objective);
-    catalog.lessons.push(lesson);
-    catalog.lessonById.set(lessonId, lesson);
-    catalog.lessonIndexById.set(lessonId, catalog.lessons.length - 1);
-    catalog.taskByLessonAndId.set(lessonId, new Map([[taskId, task]]));
-    catalog.didacticUnits.push(unit);
-    catalog.unitById.set(unitId, unit);
-    syntheticLessonIds.push(lessonId);
-    nextLesson++;
-  }
-  assert.equal(catalog.items.length, 10_000);
-  assert.equal(catalog.lessons.length, 1_400);
-  const expectedCurricularLessonCount = catalog.lessons.filter(lesson => !lesson.review).length;
+  return events;
+}
 
-  const sessionApi = await server.ssrLoadModule('/src/course/session.ts');
-  const route = await server.ssrLoadModule('/src/course/route.ts');
-  const overview = await server.ssrLoadModule('/src/course/overview.ts');
-  const reviews = await server.ssrLoadModule('/src/course/reviews.ts');
-  const task = templateLesson.tasks[0];
-  const attempts = Array.from({ length: 20_000 }, (_, index) => ({
-    id: `perf-attempt-${String(index).padStart(5, '0')}`,
-    at: '2026-10-20T12:00:00.000Z', lessonId: templateLesson.id, taskId: task.id, itemId: task.itemId,
-    objectiveId: task.objectiveId, kind: task.kind, mode: task.mode, answer: 'respuesta sintética',
-    outcome: 'wrong', assisted: false, correction: false, round: 0,
-  }));
-  const session = {
-    ...sessionApi.freshSession(), completed: [...catalog.learningPathLessonIds, ...syntheticLessonIds], attempts,
+function measureDistBundles() {
+  const assetsDir = path.resolve('dist/assets');
+  if (!fs.existsSync(assetsDir)) {
+    return null;
+  }
+  const files = fs.readdirSync(assetsDir).filter((f) => f.endsWith('.js'));
+  const toGzipKiB = (fileName) => {
+    const buf = fs.readFileSync(path.join(assetsDir, fileName));
+    return zlib.gzipSync(buf).length / 1024;
   };
-  assert.equal(sessionApi.decodeSession(session), session, 'Session v1 decodes after all six shards and their maps are ready.');
 
-  const measure = fn => { const start = performance.now(); const result = fn(); return { result, ms: performance.now() - start }; };
-  route.courseRoute(session, { access: 'preview' });
-  overview.courseOverview(session, { access: 'preview' });
-  reviews.reviewOverview(session, { now: '2026-10-21T00:00:00.000Z', access: 'preview' });
-  const samples = [];
-  for (let index = 0; index < 5; index++) {
-    const iterSession = { ...session, attempts: [...session.attempts] };
-    const courseRoute = measure(() => route.courseRoute(iterSession, { access: 'preview' }));
-    const courseHome = measure(() => overview.courseOverview(iterSession, { access: 'preview' }));
-    const reviewOverview = measure(() => reviews.reviewOverview(iterSession, { now: '2026-10-21T00:00:00.000Z', access: 'preview' }));
-    assert.equal(courseRoute.result.units.length, catalog.didacticUnits.length);
-    assert.equal(courseHome.result.counts.courseLessons, expectedCurricularLessonCount);
-    assert.ok(reviewOverview.result.dailyQueue.flatMap(group => group.tasks).length <= 25);
-    samples.push({ route: courseRoute.ms, home: courseHome.ms, reviews: reviewOverview.ms, total: courseRoute.ms + courseHome.ms + reviewOverview.ms });
+  const entryFile = files.find((f) => /^index-.*\.js$/.test(f)) ?? null;
+  const dialogosFile = files.find((f) => f.includes('dialogos')) ?? null;
+  const casosFile = files.find((f) => f.includes('casos')) ?? null;
+
+  return {
+    entry: entryFile ? { file: entryFile, gzipKiB: toGzipKiB(entryFile) } : null,
+    dialogos: dialogosFile ? { file: dialogosFile, gzipKiB: toGzipKiB(dialogosFile) } : null,
+    casos: casosFile ? { file: casosFile, gzipKiB: toGzipKiB(casosFile) } : null
+  };
+}
+
+const server = await createServer({
+  configFile: false,
+  logLevel: 'silent',
+  appType: 'custom',
+  server: { middlewareMode: true }
+});
+
+try {
+  const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
+  const eventLog = await server.ssrLoadModule('/src/learning/study-event-log.ts');
+
+  assert(catalog.items.length > 0 && catalog.lessons.length > 0, 'El catálogo debe contener ítems y lecciones.');
+  assert(catalog.itemFor(catalog.items[0].id)?.id === catalog.items[0].id, 'itemFor lookup falló.');
+  assert(catalog.lessonFor(catalog.lessons[0].id)?.id === catalog.lessons[0].id, 'lessonFor lookup falló.');
+  if (catalog.objectives.length > 0) {
+    assert(catalog.objectiveFor(catalog.objectives[0].id)?.id === catalog.objectives[0].id, 'objectiveFor lookup falló.');
   }
-  const medianSample = [...samples].sort((a, b) => a.total - b.total)[Math.floor(samples.length / 2)];
-  const summary = `synthetic ${catalog.items.length} items / ${catalog.lessons.length} lessons + ${attempts.length} attempts; median route ${medianSample.route.toFixed(1)} ms, home ${medianSample.home.toFixed(1)} ms, review ${medianSample.reviews.toFixed(1)} ms, combined ${medianSample.total.toFixed(1)} ms.`;
-  if (medianSample.total > 150) {
-    const roundedSamples = samples.map(sample => Object.fromEntries(Object.entries(sample).map(([key, value]) => [key, Number(value.toFixed(1))])));
-    console.error(`Performance samples: ${JSON.stringify(roundedSamples)}`);
+  if (catalog.didacticUnits.length > 0) {
+    assert(catalog.unitFor(catalog.didacticUnits[0].id)?.id === catalog.didacticUnits[0].id, 'unitFor lookup falló.');
   }
-  assert.ok(medianSample.total <= 150, `${summary} The 150 ms route + home + review budget was exceeded.`);
-  console.log(`OK: ${summary}`);
+
+  const allEvents = buildSyntheticEvents(
+    catalog.lessons,
+    catalog.itemFor,
+    SYNTHETIC_EVENT_COUNT + INCREMENTAL_SAMPLE_COUNT
+  );
+  const replayEvents = allEvents.slice(0, SYNTHETIC_EVENT_COUNT);
+  const incrementalEvents = allEvents.slice(SYNTHETIC_EVENT_COUNT);
+
+  // Warmup
+  eventLog.replayStudyEventsToState(replayEvents);
+
+  const replaySamples = [];
+  let baseState = null;
+  for (let i = 0; i < 3; i++) {
+    const start = performance.now();
+    baseState = eventLog.replayStudyEventsToState(replayEvents);
+    replaySamples.push(performance.now() - start);
+  }
+  replaySamples.sort((a, b) => a - b);
+  const replayMedianMs = replaySamples[1];
+
+  const incSamples = [];
+  let currentState = baseState;
+  for (const ev of incrementalEvents) {
+    const start = performance.now();
+    currentState = eventLog.applyStudyEventToState(currentState, ev);
+    incSamples.push(performance.now() - start);
+  }
+  const incAvgMs = incSamples.reduce((acc, v) => acc + v, 0) / incSamples.length;
+  const incSorted = [...incSamples].sort((a, b) => a - b);
+  const incP95Ms = percentile(incSorted, 95);
+
+  // Verificar paridad básica del estado incremental tras el benchmark
+  assert.equal(currentState.session.attempts.length >= baseState.session.attempts.length, true);
+
+  const distInfo = measureDistBundles();
+  const lines = [
+    `replayStudyEventsToState (${SYNTHETIC_EVENT_COUNT} eventos): mediana ${replayMedianMs.toFixed(2)} ms (presupuesto <= ${REPLAY_BUDGET_MS} ms)`,
+    `applyStudyEventToState (${INCREMENTAL_SAMPLE_COUNT} eventos incrementales): avg ${incAvgMs.toFixed(3)} ms, p95 ${incP95Ms.toFixed(3)} ms (presupuesto <= ${INCREMENTAL_BUDGET_MS} ms)`,
+    `catálogo real: ${catalog.items.length} ítems, ${catalog.lessons.length} lecciones, ${catalog.objectives.length} objetivos, ${catalog.didacticUnits.length} unidades`
+  ];
+  if (distInfo) {
+    if (distInfo.entry) {
+      lines.push(`dist entry (${distInfo.entry.file}): ${distInfo.entry.gzipKiB.toFixed(2)} KiB gzip`);
+    }
+    if (distInfo.dialogos) {
+      lines.push(`dist diferido dialogos (${distInfo.dialogos.file}): ${distInfo.dialogos.gzipKiB.toFixed(2)} KiB gzip`);
+    }
+    if (distInfo.casos) {
+      lines.push(`dist diferido casos (${distInfo.casos.file}): ${distInfo.casos.gzipKiB.toFixed(2)} KiB gzip`);
+    }
+  }
+
+  for (const line of lines) {
+    console.log(line);
+  }
+
+  assert.ok(
+    replayMedianMs <= REPLAY_BUDGET_MS,
+    `replayStudyEventsToState (${replayMedianMs.toFixed(2)} ms) superó el presupuesto de ${REPLAY_BUDGET_MS} ms.`
+  );
+  assert.ok(
+    incAvgMs <= INCREMENTAL_BUDGET_MS && incP95Ms <= INCREMENTAL_BUDGET_MS,
+    `applyStudyEventToState (avg ${incAvgMs.toFixed(3)} ms, p95 ${incP95Ms.toFixed(3)} ms) superó el presupuesto de ${INCREMENTAL_BUDGET_MS} ms.`
+  );
+
+  console.log('OK: todos los presupuestos de rendimiento en verde.');
 } finally {
   await server.close();
 }

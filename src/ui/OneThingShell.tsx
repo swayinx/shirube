@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type FC,
   type ReactNode
@@ -18,7 +19,6 @@ import {
 import { ArrowLeft } from 'lucide-react';
 import { lessonFor, lessons } from '../course/catalog';
 import { buildReviewQueueFromCards, type ReviewQueueSummary } from '../course/reviews';
-import { freshSession } from '../course/session';
 import type { TextPracticeAttemptInput } from '../course/texts-loader';
 import {
   createLearnerProfile,
@@ -28,6 +28,8 @@ import {
 } from '../learning/profile-store';
 import {
   appendStudyEvent,
+  applyStudyEventToState,
+  createEmptyReplayedState,
   ensureFireEdgesLoaded,
   loadAllStudyEvents,
   registerPageVisibilityFlush,
@@ -93,27 +95,6 @@ const EMPTY_REVIEW_QUEUE: ReviewQueueSummary = {
   stable: [],
   groups: []
 };
-
-function createEmptyReplayedState(): ReplayedStudyState {
-  return {
-    session: freshSession(),
-    fsrsCards: {},
-    fsrsCardsByItemModality: {},
-    fireImplicitCredits: {},
-    attemptCountsByItem: {},
-    lastConfusedByItem: {},
-    lastExerciseByItem: {},
-    exposedItemIds: {},
-    weakPoints: [],
-    validLatenciesByType: {
-      kana: [],
-      palabra: [],
-      kanji: [],
-      frase: []
-    },
-    validLatenciesByExercise: {}
-  };
-}
 
 function sameEventLog(a: StudyLogEvent[], b: StudyLogEvent[]): boolean {
   if (a === b) return true;
@@ -494,11 +475,15 @@ export const OneThingShell: FC = () => {
   const [activeTheme, setActiveTheme] = useState<ThemeDefinition>(resolveInitialTheme);
   const [screen, setScreen] = useState<ScreenId>(resolveInitialScreenFromUrl);
   const [activeSubView, setActiveSubView] = useState<PracticeSubView>('none');
-  const [fireEdgesReady, setFireEdgesReady] = useState(false);
   const [weakPointsOnlyMode, setWeakPointsOnlyMode] = useState(false);
   const [profileRegistry, setProfileRegistry] = useState<ProfileRegistry>(loadProfileRegistry);
   const activeProfileId = profileRegistry.activeProfileId;
   const [events, setEvents] = useState<StudyLogEvent[]>([]);
+  const [replayed, setReplayed] = useState<ReplayedStudyState>(() => createEmptyReplayedState());
+  const latestSessionRef = useRef(replayed.session);
+  latestSessionRef.current = replayed.session;
+  const eventsRef = useRef(events);
+  eventsRef.current = events;
   const [hydratedProfileId, setHydratedProfileId] = useState<string | null>(null);
   const [lastSyncResult, setLastSyncResult] = useState<StudySyncResult | null>(null);
   const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
@@ -507,18 +492,6 @@ export const OneThingShell: FC = () => {
   useEffect(() => {
     applyTheme(activeTheme.id);
   }, [activeTheme]);
-
-  useEffect(() => {
-    let active = true;
-    void ensureFireEdgesLoaded().then((edges) => {
-      if (active && edges.length > 0) {
-        setFireEdgesReady(true);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
 
   useEffect(() => {
     if (!resolveConfiguredSyncEndpoint()) return;
@@ -570,10 +543,13 @@ export const OneThingShell: FC = () => {
     let cancelled = false;
     registerPageVisibilityFlush();
 
-    void loadAllStudyEvents(activeProfileId)
-      .then((loaded) => {
+    void Promise.all([loadAllStudyEvents(activeProfileId), ensureFireEdgesLoaded()])
+      .then(([loaded]) => {
         if (cancelled) return;
+        const nextReplayed =
+          loaded.length === 0 ? createEmptyReplayedState() : replayStudyEventsToState(loaded);
         setEvents((prev) => (sameEventLog(prev, loaded) ? prev : loaded));
+        setReplayed(nextReplayed);
         setHydratedProfileId(activeProfileId);
 
         if (resolveConfiguredSyncEndpoint()) {
@@ -581,9 +557,15 @@ export const OneThingShell: FC = () => {
             .then((res) => {
               if (cancelled) return;
               setLastSyncResult(res);
-              setEvents((prev) =>
-                res.pulledCount === 0 && sameEventLog(prev, res.events) ? prev : res.events
-              );
+              const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
+              if (changed) {
+                setEvents(res.events);
+                setReplayed(
+                  res.events.length === 0
+                    ? createEmptyReplayedState()
+                    : replayStudyEventsToState(res.events)
+                );
+              }
             })
             .catch(() => {
               // synchronizeProfileEvents gestiona offline-fallback internamente
@@ -593,6 +575,7 @@ export const OneThingShell: FC = () => {
       .catch(() => {
         if (!cancelled) {
           setEvents([]);
+          setReplayed(createEmptyReplayedState());
           setHydratedProfileId(activeProfileId);
         }
       });
@@ -600,8 +583,13 @@ export const OneThingShell: FC = () => {
     const unsubscribe = subscribeToLocalTabSync((signal) => {
       if (signal.profileId === activeProfileId) {
         void loadAllStudyEvents(activeProfileId).then((reloaded) => {
-          if (!cancelled) {
-            setEvents((prev) => (sameEventLog(prev, reloaded) ? prev : reloaded));
+          if (!cancelled && !sameEventLog(eventsRef.current, reloaded)) {
+            setEvents(reloaded);
+            setReplayed(
+              reloaded.length === 0
+                ? createEmptyReplayedState()
+                : replayStudyEventsToState(reloaded)
+            );
           }
         });
       }
@@ -613,13 +601,6 @@ export const OneThingShell: FC = () => {
     };
   }, [activeProfileId]);
 
-  const replayed = useMemo<ReplayedStudyState>(() => {
-    if (events.length === 0) {
-      return createEmptyReplayedState();
-    }
-    return replayStudyEventsToState(events);
-  }, [events, fireEdgesReady]);
-
   const currentLesson = useMemo(() => {
     return lessonFor(replayed.session.currentLessonId) ?? lessons[0]!;
   }, [replayed.session.currentLessonId]);
@@ -628,8 +609,8 @@ export const OneThingShell: FC = () => {
     if (isHydrating || replayed.session.attempts.length === 0) {
       return EMPTY_REVIEW_QUEUE;
     }
-    return buildReviewQueueFromCards(replayed.session, replayed.fsrsCardsByItemModality);
-  }, [isHydrating, replayed.session, replayed.fsrsCardsByItemModality]);
+    return buildReviewQueueFromCards(latestSessionRef.current, replayed.fsrsCardsByItemModality);
+  }, [isHydrating, replayed.session.attempts, replayed.fsrsCardsByItemModality]);
 
   const dueReviewsCount = reviewQueue.dueNow.length;
 
@@ -651,6 +632,7 @@ export const OneThingShell: FC = () => {
         at: new Date().toISOString()
       };
       setEvents((prev) => [...prev, ev]);
+      setReplayed((prev) => applyStudyEventToState(prev, ev));
       void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
     },
     [activeProfileId]
@@ -666,6 +648,7 @@ export const OneThingShell: FC = () => {
         at: new Date().toISOString()
       };
       setEvents((prev) => [...prev, ev]);
+      setReplayed((prev) => applyStudyEventToState(prev, ev));
       void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
     },
     [activeProfileId]
@@ -689,14 +672,21 @@ export const OneThingShell: FC = () => {
         at: new Date().toISOString()
       };
       setEvents((prev) => [...prev, ev]);
+      setReplayed((prev) => applyStudyEventToState(prev, ev));
       void appendStudyEvent(ev).then(() => {
         broadcastLocalTabSync(activeProfileId);
         if (action === 'complete' && resolveConfiguredSyncEndpoint()) {
           void synchronizeProfileEvents({ profileId: activeProfileId }).then((res) => {
             setLastSyncResult(res);
-            setEvents((prev) =>
-              res.pulledCount === 0 && sameEventLog(prev, res.events) ? prev : res.events
-            );
+            const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
+            if (changed) {
+              setEvents(res.events);
+              setReplayed(
+                res.events.length === 0
+                  ? createEmptyReplayedState()
+                  : replayStudyEventsToState(res.events)
+              );
+            }
           });
         }
       });
@@ -720,6 +710,7 @@ export const OneThingShell: FC = () => {
         at: new Date().toISOString()
       };
       setEvents((prev) => [...prev, ev]);
+      setReplayed((prev) => applyStudyEventToState(prev, ev));
       void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
       setWeakPointsOnlyMode(false);
       setActiveSubView('none');
@@ -758,6 +749,7 @@ export const OneThingShell: FC = () => {
       if (registry.activeProfileId !== activeProfileId) {
         setHydratedProfileId(null);
         setEvents([]);
+        setReplayed(createEmptyReplayedState());
         setLastSyncResult(null);
       }
       setProfileRegistry(registry);
@@ -771,6 +763,7 @@ export const OneThingShell: FC = () => {
       if (registry.activeProfileId !== activeProfileId) {
         setHydratedProfileId(null);
         setEvents([]);
+        setReplayed(createEmptyReplayedState());
         setLastSyncResult(null);
       }
       setProfileRegistry(registry);
@@ -784,9 +777,15 @@ export const OneThingShell: FC = () => {
       endpointOverride
     });
     setLastSyncResult(res);
-    setEvents((prev) =>
-      res.pulledCount === 0 && sameEventLog(prev, res.events) ? prev : res.events
-    );
+    const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
+    if (changed) {
+      setEvents(res.events);
+      setReplayed(
+        res.events.length === 0
+          ? createEmptyReplayedState()
+          : replayStudyEventsToState(res.events)
+      );
+    }
     return res;
   }, [activeProfileId]);
 
@@ -968,6 +967,11 @@ export const OneThingShell: FC = () => {
               reviewQueue={reviewQueue}
               onEventsImported={(nextEvents) => {
                 setEvents(nextEvents);
+                setReplayed(
+                  nextEvents.length === 0
+                    ? createEmptyReplayedState()
+                    : replayStudyEventsToState(nextEvents)
+                );
                 broadcastLocalTabSync(activeProfileId);
               }}
               currentLesson={currentLesson}

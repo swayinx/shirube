@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import {
   canUseBrowserJapaneseTts,
@@ -8,11 +8,13 @@ import {
   speakJapaneseWithBrowserTts
 } from '../audio';
 import {
-  COURSE_DIALOGUES,
-  COURSE_READING_CASES,
   didacticUnits,
   itemFor,
   lessons,
+  loadCourseDialogues,
+  loadCourseReadingCases,
+  type CourseDialogueEntry,
+  type CourseReadingCaseEntry,
   type Lesson,
   type StageId
 } from '../course/catalog';
@@ -145,6 +147,24 @@ export default function RouteTimelineScreen({
   const [searchQuery, setSearchQuery] = useState('');
   const [stageLimits, setStageLimits] = useState<Record<string, number>>({});
   const [openDialoguesByStage, setOpenDialoguesByStage] = useState<Record<string, boolean>>({});
+  const [courseDialogues, setCourseDialogues] = useState<CourseDialogueEntry[]>([]);
+  const [courseReadingCases, setCourseReadingCases] = useState<CourseReadingCaseEntry[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void Promise.all([loadCourseDialogues(), loadCourseReadingCases()])
+      .then(([dialogues, readingCases]) => {
+        if (cancelled) return;
+        setCourseDialogues(dialogues);
+        setCourseReadingCases(readingCases);
+      })
+      .catch(() => {
+        // Si fallara la carga diferida, la vista permanece utilizable sin diálogos.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [caseInputs, setCaseInputs] = useState<Record<string, string>>({});
   const [caseResults, setCaseResults] = useState<
     Record<string, { ok: boolean; expected: string }>
@@ -474,10 +494,10 @@ export default function RouteTimelineScreen({
             (l) => classifyLessonCategory(l) === 'kanji'
           ).length;
 
-          const stageDialogues = COURSE_DIALOGUES.filter(
+          const stageDialogues = courseDialogues.filter(
             (d) => d.stage === stageId
           );
-          const stageCases = COURSE_READING_CASES.filter(
+          const stageCases = courseReadingCases.filter(
             (c) => c.stage === stageId
           );
           const isDialoguesOpen = Boolean(openDialoguesByStage[stageId]);

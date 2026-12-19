@@ -5,16 +5,20 @@ import path from 'node:path';
 import test from 'node:test';
 import { AUDIO_MANIFEST } from '../src/audio/index.ts';
 import {
-  COURSE_DIALOGUES,
-  COURSE_READING_CASES,
   baseCatalogItems,
   baseCatalogLessons,
   didacticUnits,
   items,
-  lessons
+  lessons,
+  loadCourseDialogues,
+  loadCourseReadingCases
 } from '../src/course/catalog.ts';
 
-test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (6.222 ítems, 977 pasos, 50 unidades, 533 WAV únicos)', () => {
+test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (6.222 ítems, 977 pasos, 50 unidades, 533 WAV únicos)', async () => {
+  const [COURSE_DIALOGUES, COURSE_READING_CASES] = await Promise.all([
+    loadCourseDialogues(),
+    loadCourseReadingCases()
+  ]);
   assert.equal(AUDIO_MANIFEST.apiCallsCount, 0, 'Cero llamadas a APIs externas');
   assert.equal(
     AUDIO_MANIFEST.filesGeneratedCount,
