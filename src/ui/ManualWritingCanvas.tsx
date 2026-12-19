@@ -396,34 +396,51 @@ export default function ManualWritingCanvas({
               <div className="space-y-2 pt-1">
                 <StrokeOrderPreview jp={currentChar || targetText} strokeHint={strokeHint} compact />
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const progress = resolveNextCharProgress(chars, charIndex);
-                      if (!progress.completedSequence) {
-                        setCharIndex(progress.nextIndex);
+                  {phase === 'guided' && (!isMultiChar || charIndex + 1 >= chars.length) ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPhase('ghost');
+                        setCharIndex(0);
                         setStrokes([]);
                         setShowComparison(false);
                         setSelfStatus(null);
                         setStrokeFeedback(null);
-                        return;
-                      }
-                      setSelfStatus('ok');
-                      onSelfChecked?.('ok', {
-                        phase,
-                        isIndependent: isIndependentWritingPhase(phase)
-                      });
-                    }}
-                    className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
-                      selfStatus === 'ok'
-                        ? 'border-ok bg-ok-soft text-ok'
-                        : 'border-line bg-paper text-ink hover:border-ok'
-                    }`}
-                  >
-                    {isMultiChar && charIndex + 1 < chars.length
-                      ? 'Siguiente carácter'
-                      : 'Me salió bien'}
-                  </button>
+                      }}
+                      className="px-2.5 py-1 border border-brand bg-brand text-brand-ink hover:bg-brand-hover rounded-[var(--r-sm)] cursor-pointer font-bold text-xs"
+                    >
+                      Pasar a Fantasma
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const progress = resolveNextCharProgress(chars, charIndex);
+                        if (!progress.completedSequence) {
+                          setCharIndex(progress.nextIndex);
+                          setStrokes([]);
+                          setShowComparison(false);
+                          setSelfStatus(null);
+                          setStrokeFeedback(null);
+                          return;
+                        }
+                        setSelfStatus('ok');
+                        onSelfChecked?.('ok', {
+                          phase,
+                          isIndependent: isIndependentWritingPhase(phase)
+                        });
+                      }}
+                      className={`px-2.5 py-1 border rounded-[var(--r-sm)] cursor-pointer font-bold text-xs ${
+                        selfStatus === 'ok'
+                          ? 'border-ok bg-ok-soft text-ok'
+                          : 'border-line bg-paper text-ink hover:border-ok'
+                      }`}
+                    >
+                      {isMultiChar && charIndex + 1 < chars.length
+                        ? 'Siguiente carácter'
+                        : 'Me salió bien'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => {

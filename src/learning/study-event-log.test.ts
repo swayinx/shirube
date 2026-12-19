@@ -41,6 +41,7 @@ import {
   getFsrsRecoveryMode,
   importStudyLogFromJson,
   latencyBucketKey,
+  loadAllStudyEvents,
   replayStudyEventsToState,
   requeueCardAfterAgain,
   resolveCardBadgeLabel,
@@ -1652,5 +1653,91 @@ test('FASE 1: applyStudyEventToState mantiene paridad profunda exacta con replay
   assert.equal(expNextState.weakPoints, expPrevState.weakPoints);
   assert.ok(legacyPrevState && legacyNextState);
   assert.equal(legacyNextState, legacyPrevState);
+});
+
+test('FIX IDB v3: migra registros legacy sin profileId o vacío a default para no ocultarlos en by_profileId', async () => {
+  const { IDBFactory: FakeIDBFactory, IDBKeyRange: FakeIDBKeyRange } = await import('fake-indexeddb');
+  const prevIndexedDb = globalThis.indexedDB;
+  const prevKeyRange = globalThis.IDBKeyRange;
+
+  try {
+    const fakeFactory = new FakeIDBFactory();
+    globalThis.indexedDB = fakeFactory;
+    globalThis.IDBKeyRange = FakeIDBKeyRange;
+
+    // Sembrar base v1 (sin índice by_profileId) con registros legacy sin profileId y con profileId vacío
+    await new Promise<void>((resolve, reject) => {
+      const openReq = fakeFactory.open('shirube_event_log_db_v1', 1);
+      openReq.onupgradeneeded = () => {
+        const db = openReq.result;
+        const store = db.createObjectStore('events', { keyPath: 'id' });
+        store.createIndex('by_at', 'at', { unique: false });
+      };
+      openReq.onsuccess = () => {
+        const db = openReq.result;
+        const tx = db.transaction('events', 'readwrite');
+        const store = tx.objectStore('events');
+        store.put({
+          id: 'legacy-missing-profile',
+          kind: 'exposure',
+          schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+          itemId: 'a',
+          pieceType: 'kana',
+          lessonId: 'lesson-f01-vocales',
+          phase: 'teaching',
+          at: '2026-10-01T10:00:00.000Z'
+        });
+        store.put({
+          id: 'legacy-empty-profile',
+          kind: 'exposure',
+          schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+          profileId: '',
+          itemId: 'i',
+          pieceType: 'kana',
+          lessonId: 'lesson-f01-vocales',
+          phase: 'teaching',
+          at: '2026-10-01T10:01:00.000Z'
+        });
+        tx.oncomplete = () => {
+          db.close();
+          resolve();
+        };
+        tx.onerror = () => reject(tx.error);
+      };
+      openReq.onerror = () => reject(openReq.error);
+    });
+
+    const loaded = await loadAllStudyEvents('perfil-principal');
+    const loadedIds = loaded.map((ev) => ev.id);
+    assert.ok(loadedIds.includes('legacy-missing-profile'));
+    assert.ok(loadedIds.includes('legacy-empty-profile'));
+
+    // Verificar directamente en el índice by_profileId bajo 'default'
+    const defaultIndexedIds = await new Promise<string[]>((resolve, reject) => {
+      const openReq = fakeFactory.open('shirube_event_log_db_v1', 3);
+      openReq.onsuccess = () => {
+        const db = openReq.result;
+        const tx = db.transaction('events', 'readonly');
+        const index = tx.objectStore('events').index('by_profileId');
+        const req = index.getAll(FakeIDBKeyRange.only('default'));
+        req.onsuccess = () => {
+          const rows = (req.result as Array<{ id: string }>) ?? [];
+          db.close();
+          resolve(rows.map((r) => r.id));
+        };
+        req.onerror = () => {
+          db.close();
+          reject(req.error);
+        };
+      };
+      openReq.onerror = () => reject(openReq.error);
+    });
+
+    assert.ok(defaultIndexedIds.includes('legacy-missing-profile'));
+    assert.ok(defaultIndexedIds.includes('legacy-empty-profile'));
+  } finally {
+    globalThis.indexedDB = prevIndexedDb;
+    globalThis.IDBKeyRange = prevKeyRange;
+  }
 });
 

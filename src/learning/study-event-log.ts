@@ -1571,33 +1571,49 @@ export function buildAdaptiveBatchDeck(
     return combinedPractice;
   }
 
-  // Modo aprendizaje progresivo por micro-oleadas (enseñar 2–3 ítems → practicarlos; cada ítem grammar entra en ola individual de tamaño 1)
+  // Modo aprendizaje progresivo por micro-oleadas (enseñar 2–3 ítems → practicarlos; ítems grammar respetan teachingWaveSizeGrammar)
   const unexposedItems = unexposedIds
     .map((id) => itemFor(id))
     .filter((it): it is Item => Boolean(it));
   const allUnexposedAreKana =
     unexposedItems.length > 0 &&
     unexposedItems.every((it) => classifyPieceType(it) === 'kana');
+  const grammarWaveSize = Math.max(
+    1,
+    (reviewPolicy as { teachingWaveSizeGrammar?: number }).teachingWaveSizeGrammar ?? 1
+  );
   const nonGrammarWaveSize = allUnexposedAreKana
     ? Math.max(2, reviewPolicy.teachingWaveSizeKana ?? 3)
     : Math.max(2, reviewPolicy.teachingWaveSizeWord ?? 2);
 
   const waves: Item[][] = [];
   let pendingNonGrammar: Item[] = [];
+  let pendingGrammar: Item[] = [];
   for (const it of unexposedItems) {
     if (it.kind === 'grammar') {
       if (pendingNonGrammar.length > 0) {
         waves.push(pendingNonGrammar);
         pendingNonGrammar = [];
       }
-      waves.push([it]);
+      pendingGrammar.push(it);
+      if (pendingGrammar.length >= grammarWaveSize) {
+        waves.push(pendingGrammar);
+        pendingGrammar = [];
+      }
       continue;
+    }
+    if (pendingGrammar.length > 0) {
+      waves.push(pendingGrammar);
+      pendingGrammar = [];
     }
     pendingNonGrammar.push(it);
     if (pendingNonGrammar.length >= nonGrammarWaveSize) {
       waves.push(pendingNonGrammar);
       pendingNonGrammar = [];
     }
+  }
+  if (pendingGrammar.length > 0) {
+    waves.push(pendingGrammar);
   }
   if (pendingNonGrammar.length > 0) {
     waves.push(pendingNonGrammar);
@@ -2321,7 +2337,7 @@ export function applyStudyEventToState(
 // ============================================================================
 // ALMACENAMIENTO APPEND-ONLY EN INDEXEDDB + COLA DE VACIADO EN VISIBILITYCHANGE/PAGEHIDE
 // ============================================================================
-const IDB_DATABASE_VERSION = 2;
+const IDB_DATABASE_VERSION = 3;
 const FLUSH_DEBOUNCE_MS = 150;
 const memoryEventsFallback: Map<string, StudyLogEvent> = new Map();
 const pendingFlushQueue: StudyLogEvent[] = [];
@@ -2394,6 +2410,21 @@ function openEventsDb(
       if (!store.indexNames.contains('by_profileId')) {
         store.createIndex('by_profileId', 'profileId', { unique: false });
       }
+      // Migración v3: asignar profileId: 'default' a registros legacy sin profileId o vacío
+      const cursorReq = store.openCursor();
+      cursorReq.onsuccess = () => {
+        const cursor = cursorReq.result;
+        if (!cursor) return;
+        const record = cursor.value as Partial<StudyLogEvent> | undefined;
+        if (
+          record &&
+          (!record.profileId ||
+            (typeof record.profileId === 'string' && record.profileId.trim() === ''))
+        ) {
+          cursor.update({ ...record, profileId: 'default' });
+        }
+        cursor.continue();
+      };
     };
     req.onsuccess = () => {
       const db = req.result;

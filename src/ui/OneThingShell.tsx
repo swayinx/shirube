@@ -480,8 +480,6 @@ export const OneThingShell: FC = () => {
   const activeProfileId = profileRegistry.activeProfileId;
   const [events, setEvents] = useState<StudyLogEvent[]>([]);
   const [replayed, setReplayed] = useState<ReplayedStudyState>(() => createEmptyReplayedState());
-  const latestSessionRef = useRef(replayed.session);
-  latestSessionRef.current = replayed.session;
   const eventsRef = useRef(events);
   eventsRef.current = events;
   const [hydratedProfileId, setHydratedProfileId] = useState<string | null>(null);
@@ -609,8 +607,8 @@ export const OneThingShell: FC = () => {
     if (isHydrating || replayed.session.attempts.length === 0) {
       return EMPTY_REVIEW_QUEUE;
     }
-    return buildReviewQueueFromCards(latestSessionRef.current, replayed.fsrsCardsByItemModality);
-  }, [isHydrating, replayed.session.attempts, replayed.fsrsCardsByItemModality]);
+    return buildReviewQueueFromCards(replayed.session, replayed.fsrsCardsByItemModality);
+  }, [isHydrating, replayed.session, replayed.fsrsCardsByItemModality]);
 
   const dueReviewsCount = reviewQueue.dueNow.length;
 

@@ -4,7 +4,9 @@
 
 Histórico del punto de parada anterior (2026-10-24): HEAD previo `d997f28eeb1f` y checkpoint en [checkpoint](../output/verification/stop-20261024/state.json).
 
-**Actualizado:** 2026-11-14. **Situación actual:** C00–C06 cerradas localmente; C07 completó la etapa Fundamentos (`F.01–F.20` al 100 %) como mapa de referencia para `N5–N1` y continúa con `N5`. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualización técnica — 2026-12-19 (`0a524be` + parche `fix`):** Estado incremental `applyStudyEventToState` con paridad exacta respecto al replay completo (`35.45 ms` para 5.000 eventos; `0.080 ms` avg incremental), IndexedDB v3 con índice `by_profileId` y migración de registros legacy sin `profileId` a `'default'`, carga diferida de `dialogos.json`/`casos.json`, secuencia gramatical `P6 → P5 → P1` respetando `teachingWaveSizeGrammar`, micro-contraste guiado previo (`GrammarContrastCard`), limpieza de `f12-particles-batch.json` con ejemplos contrastivos `kanaOnly`, y escritura guiada progresiva `demo → guided → ghost → free` con soporte de dígrafos (donde `demo`/`guided` no registran intentos FSRS). `reviewQueue` en `OneThingShell` consume `replayed.session` directamente sin ref desfasada.
+
+**Actualizado:** 2026-12-19. **Situación actual:** C00–C06 cerradas localmente; C07 completó la etapa Fundamentos (`F.01–F.20` al 100 %) como mapa de referencia para `N5–N1` y continúa con `N5`. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 

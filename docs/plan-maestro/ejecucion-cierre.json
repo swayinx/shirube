@@ -488,7 +488,8 @@
         "b2e130c",
         "94ea5e4",
         "e7c200d",
-        "1656d17"
+        "1656d17",
+        "0a524be"
       ],
       "evidence": [
         "output/verification/c03-20261024/c07-h03.log",
@@ -535,7 +536,7 @@
         "output/verification/stop-20261024/state.json"
       ],
       "blocker": null,
-      "progress": "C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1: 20/20 capítulos y 138/138 subtemas F.* promovidos a implemented-in-demo en curriculum-disposition.json, 64 lecciones ready de Fundamentos, 64/64 portadas SVG únicas de lección + 10/10 portadas de unidad, 4015 ítems totales en el catálogo, y 454 WAV únicos en public/audio/ con VOICEVOX 九州そら (speaker_id=16, 48 kHz, -3.0 dBFS), incluidos los 22 nuevos clips F.15–F.20 con reviewStatus 'sin revisar'. C07 permanece in_progress para completar la parte de N5.",
+      "progress": "C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1: 20/20 capítulos y 138/138 subtemas F.* promovidos a implemented-in-demo en curriculum-disposition.json, 64 lecciones ready de Fundamentos, 64/64 portadas SVG únicas de lección + 10/10 portadas de unidad, 4015 ítems totales en el catálogo, y 454 WAV únicos en public/audio/ con VOICEVOX 九州そら (speaker_id=16, 48 kHz, -3.0 dBFS), incluidos los 22 nuevos clips F.15–F.20 con reviewStatus 'sin revisar'. El 2026-12-19 (0a524be + parche fix) se integraron: estado incremental applyStudyEventToState con paridad exacta, IndexedDB v3 con migración de profileId vacío/ausente a 'default' e índice by_profileId, carga diferida de diálogos/casos, progresión gramatical P6->P5->P1 con enseñanza waveSize configurada por teachingWaveSizeGrammar y contraste guiado previo, y escritura progresiva demo->guided->ghost->free con soporte multi-carácter para dígrafos (demo/guided excluidos de FSRS). C07 permanece in_progress para completar la parte de N5.",
       "nextAction": "Revisar pronunciación de los clips nuevos F.15–F.20 ('sin revisar' -> revisado), confirmar commit de cierre de Fundamentos en C07 y continuar la consolidación de N5 en C07 antes de pasar a C08 (N4).",
       "remainingIssues": [
         {

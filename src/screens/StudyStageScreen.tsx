@@ -602,6 +602,25 @@ export default function StudyStageScreen({
     }
   }
 
+  const cleanWritingHitsForActiveItem = useMemo(() => {
+    if (!activeCard) return 0;
+    const itemId = activeCard.item.id;
+    let count = 0;
+    for (let i = 0; i < session.attempts.length; i++) {
+      const a = session.attempts[i]!;
+      if (
+        a.itemId === itemId &&
+        a.modality === 'handwriting' &&
+        a.correct &&
+        !a.assisted &&
+        !a.correction
+      ) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [activeCard, session.attempts]);
+
   const activeTeachingGrammarSchema =
     isTeachingExposureCard && activeCard ? getGrammarTeachingSchema(activeCard.item) : null;
   const activeGuidedContrast = useMemo(
@@ -701,7 +720,7 @@ export default function StudyStageScreen({
         return;
       }
 
-      if (e.key === 'Enter' && !isOnGuidedContrastStep) {
+      if (e.key === 'Enter' && (!isOnGuidedContrastStep || grammarContrastDone)) {
         const nowPerf =
           typeof performance !== 'undefined' ? performance.now() : Date.now();
         const decision = decideEnterKeyAction({
@@ -789,6 +808,7 @@ export default function StudyStageScreen({
     showingPreStudyContrast,
     isTeachingExposureCard,
     isOnGuidedContrastStep,
+    grammarContrastDone,
     evaluated,
     revealOpen,
     rawInput,
@@ -1881,7 +1901,7 @@ export default function StudyStageScreen({
               {isOnGuidedContrastStep
                 ? 'Práctica guiada (no cuenta como repaso independiente)'
                 : 'Observa y escucha'}
-              {!isOnGuidedContrastStep ? (
+              {!isOnGuidedContrastStep || grammarContrastDone ? (
                 <span className="hidden sm:inline"> · Pulsa Enter cuando estés listo</span>
               ) : null}
             </span>
@@ -2187,16 +2207,7 @@ export default function StudyStageScreen({
             <ManualWritingCanvas
               targetText={activeCard.item.jp}
               strokeHint={activeCard.item.strokeHint}
-              initialPhase={deriveInitialWritingPhase(
-                session.attempts.filter(
-                  (a) =>
-                    a.itemId === activeCard.item.id &&
-                    a.modality === 'handwriting' &&
-                    a.correct &&
-                    !a.assisted &&
-                    !a.correction
-                ).length
-              )}
+              initialPhase={deriveInitialWritingPhase(cleanWritingHitsForActiveItem)}
               onSelfChecked={(outcome, meta) => {
                 // Demo y Calco (con guía visible) nunca cuentan como recuperación independiente FSRS
                 if (!meta.isIndependent) {
