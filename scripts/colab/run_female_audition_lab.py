@@ -142,6 +142,7 @@ def select_audition_clips(manifest_entries: dict[str, dict[str, Any]]) -> list[d
 def render_audition_html(report: dict[str, Any], out_html: Path) -> None:
     voices: list[str] = report["voices"]
     rows: list[str] = []
+    cache_bust = int(time.time())
     for clip in report["clips"]:
         cid = html.escape(clip["id"])
         jp = html.escape(clip["jp"])
@@ -163,8 +164,8 @@ def render_audition_html(report: dict[str, Any], out_html: Path) -> None:
                 qa_badge = f'<div style="color:{color};font-size:12px;">QA {label} ({sim:.2f}): {tr}</div>'
             player = (
                 f'<audio controls preload="none" style="width:210px;height:32px;">'
-                f'<source src="{ogg_rel}" type="audio/ogg; codecs=opus">'
-                f'<source src="{m4a_rel}" type="audio/mp4">'
+                f'<source src="{ogg_rel}?v={cache_bust}" type="audio/ogg; codecs=opus">'
+                f'<source src="{m4a_rel}?v={cache_bust}" type="audio/mp4">'
                 f"</audio>"
                 if ogg_rel
                 else "<span>—</span>"
@@ -288,7 +289,7 @@ def main() -> int:
 
                     qa_info = None
                     if qa_runner is not None and clip["kind"] == "phrase":
-                        qa_info = qa_runner.verify_clip(norm_wav, clip["reading"])
+                        qa_info = qa_runner.verify_clip(norm_wav, clip["reading"], expected_jp=clip["jp"])
                         if not qa_info["passed"]:
                             print(
                                 f"  [qa-warn] {voice_key}/{cid}: esperado={hiragana_to_katakana(clip['reading'])} "

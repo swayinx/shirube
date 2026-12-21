@@ -134,10 +134,42 @@ def build_cuda12_env(extra_lib_dirs: list[str] | None = None) -> dict[str, str]:
     return env
 
 
+def _has_cublas12(lib_dirs: list[str]) -> bool:
+    for d in lib_dirs:
+        if any(Path(d).glob("libcublasLt.so.12*")):
+            return True
+    return False
+
+
+def _preload_cuda12_ctypes(lib_dirs: list[str]) -> None:
+    """Precarga librerías CUDA 12 en el proceso actual para ctranslate2/faster-whisper."""
+    import ctypes
+
+    target_patterns = (
+        "libcudart.so.12*",
+        "libcublasLt.so.12*",
+        "libcublas.so.12*",
+        "libcudnn.so.9*",
+        "libcudnn*.so.9*",
+    )
+    loaded: set[str] = set()
+    for d in lib_dirs:
+        path = Path(d)
+        for pattern in target_patterns:
+            for candidate in sorted(path.glob(pattern)):
+                if candidate.name in loaded or not candidate.is_file():
+                    continue
+                try:
+                    ctypes.CDLL(str(candidate), mode=ctypes.RTLD_GLOBAL)
+                    loaded.add(candidate.name)
+                except OSError:
+                    continue
+
+
 def ensure_cuda12_libs(install_missing: bool = True) -> dict[str, str]:
     """Instala runtimes CUDA 12 (sin degradar PyTorch) y exporta LD_LIBRARY_PATH."""
     lib_dirs = find_cuda12_lib_dirs()
-    if not lib_dirs and install_missing:
+    if not _has_cublas12(lib_dirs) and install_missing:
         packages = [
             "nvidia-cublas-cu12",
             "nvidia-cudnn-cu12",
@@ -150,10 +182,16 @@ def ensure_cuda12_libs(install_missing: bool = True) -> dict[str, str]:
         )
         lib_dirs = find_cuda12_lib_dirs()
 
-    env = build_cuda12_env(lib_dirs)
-    if lib_dirs:
+    # Priorizar directorios con librerías *.so.12 delante de CUDA 13
+    cu12_first = sorted(
+        lib_dirs,
+        key=lambda d: (0 if ("cu12" in d or any(Path(d).glob("*.so.12*"))) else 1, d),
+    )
+    env = build_cuda12_env(cu12_first)
+    if cu12_first:
         os.environ["LD_LIBRARY_PATH"] = env["LD_LIBRARY_PATH"]
-        print(f"[cuda12] LD_LIBRARY_PATH actualizado con {len(lib_dirs)} rutas nvidia/*/lib.")
+        _preload_cuda12_ctypes(cu12_first)
+        print(f"[cuda12] LD_LIBRARY_PATH actualizado con {len(cu12_first)} rutas nvidia/*/lib.")
     else:
         print("[cuda12] Aviso: no se encontraron rutas site-packages/nvidia/*/lib.")
     return env
@@ -345,17 +383,24 @@ def install_aivm_model(base_url: str, model_uuid: str) -> None:
 
 
 def resolve_speaker_id(base_url: str, speaker_name: str, style_name: str) -> int:
-    """Resuelve dinámicamente speaker_id desde GET /speakers por nombre y estilo exactos."""
+    """Resuelve dinámicamente speaker_id desde GET /speakers por nombre (exacto o prefijo) y estilo exacto."""
     speakers = _http_json(f"{base_url.rstrip('/')}/speakers", timeout_s=30)
     available: list[str] = []
+    prefix_match: int | None = None
     for sp in speakers:
         sp_name = str(sp.get("name") or "")
         for st in sp.get("styles") or []:
             st_name = str(st.get("name") or "")
             st_id = st.get("id")
             available.append(f"{sp_name}:{st_name}={st_id}")
-            if sp_name == speaker_name and st_name == style_name and isinstance(st_id, int):
+            if not isinstance(st_id, int) or st_name != style_name:
+                continue
+            if sp_name == speaker_name:
                 return st_id
+            if prefix_match is None and sp_name.startswith(speaker_name):
+                prefix_match = st_id
+    if prefix_match is not None:
+        return prefix_match
     raise LookupError(
         f"No se encontró speaker_name={speaker_name!r}, style_name={style_name!r}. "
         f"Disponibles: {', '.join(available) or '(ninguno)'}"
@@ -406,6 +451,57 @@ def is_isolated_mora_entry(entry_id: str, entry: dict[str, Any]) -> bool:
     return len(moras) == 1 and all(
         0x3040 <= ord(ch) <= 0x30FF for ch in "".join(moras)
     )
+
+
+KANA_TO_ROMAJI: dict[str, str] = {
+    "ア": "a", "イ": "i", "ウ": "u", "エ": "e", "オ": "o",
+    "カ": "ka", "キ": "ki", "ク": "ku", "ケ": "ke", "コ": "ko",
+    "サ": "sa", "シ": "shi", "ス": "su", "セ": "se", "ソ": "so",
+    "タ": "ta", "チ": "chi", "ツ": "tsu", "テ": "te", "ト": "to",
+    "ナ": "na", "ニ": "ni", "ヌ": "nu", "ネ": "ne", "ノ": "no",
+    "ハ": "ha", "ヒ": "hi", "フ": "fu", "ヘ": "he", "ホ": "ho",
+    "マ": "ma", "ミ": "mi", "ム": "mu", "メ": "me", "モ": "mo",
+    "ヤ": "ya", "ユ": "yu", "ヨ": "yo",
+    "ラ": "ra", "リ": "ri", "ル": "ru", "レ": "re", "ロ": "ro",
+    "ワ": "wa", "ヰ": "i", "ヱ": "e", "ヲ": "o", "ン": "n",
+    "ガ": "ga", "ギ": "gi", "グ": "gu", "ゲ": "ge", "ゴ": "go",
+    "ザ": "za", "ジ": "ji", "ズ": "zu", "ゼ": "ze", "ゾ": "zo",
+    "ダ": "da", "ヂ": "ji", "ヅ": "zu", "デ": "de", "ド": "do",
+    "バ": "ba", "ビ": "bi", "ブ": "bu", "ベ": "be", "ボ": "bo",
+    "パ": "pa", "ピ": "pi", "プ": "pu", "ペ": "pe", "ポ": "po",
+    "ヴ": "vu",
+    "キャ": "kya", "キュ": "kyu", "キョ": "kyo",
+    "シャ": "sha", "シュ": "shu", "ショ": "sho",
+    "チャ": "cha", "チュ": "chu", "チョ": "cho",
+    "ニャ": "nya", "ニュ": "nyu", "ニョ": "nyo",
+    "ヒャ": "hya", "ヒュ": "hyu", "ヒョ": "hyo",
+    "ミャ": "mya", "ミュ": "myu", "ミョ": "myo",
+    "リャ": "rya", "リュ": "ryu", "リョ": "ryo",
+    "ギャ": "gya", "ギュ": "gyu", "ギョ": "gyo",
+    "ジャ": "ja", "ジュ": "ju", "ジョ": "jo",
+    "ビャ": "bya", "ビュ": "byu", "ビョ": "byo",
+    "ピャ": "pya", "ピュ": "pyu", "ピョ": "pyo",
+    "ファ": "fa", "フィ": "fi", "フェ": "fe", "フォ": "fo",
+    "ティ": "ti", "ディ": "di", "トゥ": "tu", "ドゥ": "du",
+    "ウィ": "wi", "ウェ": "we", "ウォ": "wo",
+    "ヴァ": "va", "ヴィ": "vi", "ヴェ": "ve", "ヴォ": "vo",
+    "シェ": "she", "ジェ": "je", "チェ": "che",
+    "ツァ": "tsa", "ツィ": "tsi", "ツェ": "tse", "ツォ": "tso",
+}
+_MMS_FA_CACHE: dict[str, Any] = {}
+
+
+def kana_to_mms_romaji(kana: str) -> str:
+    """Convierte kana a romaji [a-z] compatible con torchaudio.pipelines.MMS_FA."""
+    kata = hiragana_to_katakana(PUNCT_RE.sub("", kana))
+    moras = split_moras(kata)
+    parts: list[str] = []
+    for m in moras:
+        if m in KANA_TO_ROMAJI:
+            parts.append(KANA_TO_ROMAJI[m])
+        elif len(m) > 1:
+            parts.extend(KANA_TO_ROMAJI.get(ch, "") for ch in m)
+    return re.sub(r"[^a-z]", "", "".join(parts))
 
 
 def build_mora_carrier(mora_kana: str) -> tuple[str, str]:
@@ -483,8 +579,13 @@ def probe_duration_ms(audio_path: Path) -> float:
     return float(proc.stdout.strip()) * 1000.0
 
 
-def _detect_speech_segments_rms(wav_path: Path, threshold_db: float = -38.0) -> list[tuple[float, float]]:
-    """Segmenta un WAV PCM mono/estéreo en intervalos activos usando RMS por ventana."""
+def _detect_speech_segments_rms(
+    wav_path: Path,
+    threshold_db: float = -38.0,
+    min_silence_s: float = 0.12,
+    min_speech_s: float = 0.04,
+) -> list[tuple[float, float]]:
+    """Segmenta un WAV PCM en islas activas fusionando silencios internos < min_silence_s."""
     with wave.open(str(wav_path), "rb") as wf:
         rate = wf.getframerate()
         nch = wf.getnchannels()
@@ -510,7 +611,7 @@ def _detect_speech_segments_rms(wav_path: Path, threshold_db: float = -38.0) -> 
         rms = math.sqrt(sum(float(x) * float(x) for x in chunk) / len(chunk))
         active.append(rms >= thresh_lin)
 
-    segments: list[tuple[float, float]] = []
+    raw_segments: list[tuple[float, float]] = []
     in_seg = False
     seg_start = 0
     for idx, flag in enumerate(active):
@@ -520,15 +621,136 @@ def _detect_speech_segments_rms(wav_path: Path, threshold_db: float = -38.0) -> 
         elif not flag and in_seg:
             s = (seg_start * win) / float(rate)
             e = (idx * win) / float(rate)
-            if (e - s) >= 0.04:
-                segments.append((s, e))
+            raw_segments.append((s, e))
             in_seg = False
     if in_seg:
         s = (seg_start * win) / float(rate)
         e = len(mono) / float(rate)
-        if (e - s) >= 0.04:
-            segments.append((s, e))
-    return segments
+        raw_segments.append((s, e))
+
+    if not raw_segments:
+        return []
+
+    # Fusionar gaps cortos (< min_silence_s) para no partir oclusivas sordas.
+    merged: list[tuple[float, float]] = [raw_segments[0]]
+    for s, e in raw_segments[1:]:
+        prev_s, prev_e = merged[-1]
+        if (s - prev_e) < min_silence_s:
+            merged[-1] = (prev_s, e)
+        else:
+            merged.append((s, e))
+
+    return [(s, e) for s, e in merged if (e - s) >= min_speech_s]
+
+
+def _get_mms_fa_bundle() -> tuple[Any, Any, Any, Any, int] | None:
+    """Carga y cachea torchaudio.pipelines.MMS_FA (builtin en Colab PyTorch)."""
+    if "bundle" in _MMS_FA_CACHE:
+        return _MMS_FA_CACHE["bundle"]
+    try:
+        import torch  # type: ignore[import-not-found]
+        import torchaudio  # type: ignore[import-not-found]
+
+        bundle = torchaudio.pipelines.MMS_FA
+        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print(f"[align] Cargando torchaudio.pipelines.MMS_FA en {device} ...", flush=True)
+        model = bundle.get_model().to(device).eval()
+        tokenizer = bundle.get_tokenizer()
+        aligner = bundle.get_aligner()
+        sr = int(bundle.sample_rate)
+        entry = (model, tokenizer, aligner, device, sr)
+        _MMS_FA_CACHE["bundle"] = entry
+        return entry
+    except Exception as exc:
+        print(f"[align] MMS_FA no disponible: {exc}", flush=True)
+        _MMS_FA_CACHE["bundle"] = None
+        return None
+
+
+def _align_with_mms_fa(
+    carrier_wav: Path,
+    target_mora: str,
+) -> tuple[float, float] | None:
+    """Alinea la mora objetivo dentro de la frase portadora con torchaudio MMS_FA."""
+    loaded = _get_mms_fa_bundle()
+    if loaded is None:
+        return None
+    model, tokenizer, aligner, device, target_sr = loaded
+
+    try:
+        import numpy as np  # type: ignore[import-not-found]
+        import torch  # type: ignore[import-not-found]
+
+        proc = subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                str(carrier_wav),
+                "-f",
+                "f32le",
+                "-acodec",
+                "pcm_f32le",
+                "-ar",
+                str(target_sr),
+                "-ac",
+                "1",
+                "-",
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+        samples = np.frombuffer(proc.stdout, dtype=np.float32).copy()
+        if samples.size == 0:
+            return None
+        waveform = torch.from_numpy(samples).unsqueeze(0).to(device)
+
+        mora_romaji = kana_to_mms_romaji(target_mora)
+        if not mora_romaji:
+            return None
+        is_n = normalize_kana_for_qa(target_mora) == "ン"
+        transcript = ["tsugi", "wa", "n"] if is_n else ["tsugi", "wa", mora_romaji, "desu"]
+
+        with torch.inference_mode():
+            emission, _ = model(waveform)
+        token_spans = aligner(emission[0], tokenizer(transcript))
+        if len(token_spans) < 3 or not token_spans[2]:
+            return None
+
+        target_spans = token_spans[2]
+        ratio = float(waveform.size(1)) / float(emission.size(1)) / float(target_sr)
+        start_s = float(target_spans[0].start) * ratio
+        end_s = float(target_spans[-1].end) * ratio
+        dur_s = end_s - start_s
+
+        # En MMS_FA, vocales aisladas y 'n' (1 letra) suelen emitir 1 frame pico (~20 ms).
+        # Expandir usando el hueco real entre 'wa' (idx 1) y 'desu' (idx 3) o ventana acústica.
+        if dur_s < 0.06:
+            wa_end = float(token_spans[1][-1].end) * ratio if token_spans[1] else max(0.35, start_s - 0.08)
+            left_bound = max(0.35, wa_end + 0.03)
+            if not is_n and len(token_spans) >= 4 and token_spans[3]:
+                desu_start = float(token_spans[3][0].start) * ratio
+                right_bound = max(end_s + 0.08, desu_start - 0.03)
+            else:
+                right_bound = end_s + 0.16
+            start_s = min(start_s - 0.05, max(left_bound, start_s - 0.09))
+            start_s = max(left_bound, start_s)
+            end_s = min(right_bound, max(end_s + 0.14, start_s + 0.16))
+            dur_s = end_s - start_s
+
+        if start_s < 0.35 or not (0.04 <= dur_s <= 0.75):
+            print(
+                f"[align] MMS_FA fuera de rango para {target_mora} ({mora_romaji}): "
+                f"{start_s:.3f}s..{end_s:.3f}s (dur={dur_s:.3f}s)",
+                flush=True,
+            )
+            return None
+        return (start_s, end_s)
+    except Exception as exc:
+        print(f"[align] Error MMS_FA ({target_mora}): {exc}", flush=True)
+        return None
 
 
 def _align_with_ctc(
@@ -592,25 +814,30 @@ def extract_mora_with_aligner(
     pad_ms: float = 20.0,
     fade_ms: float = 8.0,
 ) -> dict[str, Any]:
-    """Recorta la mora objetivo desde la frase portadora con pad y micro-fade."""
+    """Recorta la mora objetivo desde la frase portadora con MMS_FA CTC y micro-fade."""
     total_s = probe_duration_ms(carrier_wav) / 1000.0
-    method = "ctc-forced-aligner"
-    span = _align_with_ctc(carrier_wav, carrier_text, target_mora)
+    is_n = normalize_kana_for_qa(target_mora) == "ン"
+    method = "mms-fa-ctc"
+    span = _align_with_mms_fa(carrier_wav, target_mora)
 
     if span is None:
-        method = "rms-fallback"
-        segments = _detect_speech_segments_rms(carrier_wav)
-        is_n = normalize_kana_for_qa(target_mora) == "ン"
-        if is_n and segments:
-            span = segments[-1]
-        elif len(segments) >= 3:
-            span = segments[1]
-        elif len(segments) == 2:
-            span = segments[1] if is_n else segments[0]
-        elif segments:
-            span = segments[0]
+        span = _align_with_ctc(carrier_wav, carrier_text, target_mora)
+        method = "ctc-forced-aligner"
+
+    if span is None:
+        islands = _detect_speech_segments_rms(carrier_wav, min_silence_s=0.12)
+        if is_n and len(islands) >= 2:
+            span = islands[-1]
+            method = "rms-islands-n"
+        elif not is_n and len(islands) >= 3:
+            span = islands[1]
+            method = "rms-islands"
         else:
-            span = (0.0, total_s)
+            # Nunca devolver islands[0] ("次は").
+            start_guess = min(max(0.45, total_s * 0.40), max(0.0, total_s - 0.15))
+            end_guess = min(total_s, start_guess + 0.30)
+            span = (start_guess, end_guess)
+            method = "fallback-direct-needed"
 
     pad_s = pad_ms / 1000.0
     fade_s = fade_ms / 1000.0
@@ -796,6 +1023,16 @@ def _normalize_long_clip(in_wav: Path, out_wav: Path) -> dict[str, Any]:
         check=True,
     )
     stats = _extract_last_json_object(pass1.stderr)
+    numeric_keys = ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")
+    try:
+        vals = {k: float(str(stats.get(k, "nan"))) for k in numeric_keys}
+        valid = all(math.isfinite(v) for v in vals.values()) and vals["input_i"] > -60.0
+    except ValueError:
+        valid = False
+    if not valid:
+        print(f"[norm] loudnorm pass1 no finito ({stats.get('input_i')}); usando ruta corta/volumedetect.")
+        return _normalize_short_clip(in_wav, out_wav)
+
     af_pass2 = (
         f"loudnorm=I={TARGET_LUFS}:TP={TARGET_TP}:LRA={TARGET_LRA}"
         f":measured_I={stats['input_i']}"
@@ -921,30 +1158,75 @@ class KotobaWhisperQA:
         self._model = WhisperModel(self.model_id, device=device, compute_type=compute_type)
         return self._model
 
-    def verify_clip(self, wav_path: Path, expected_reading: str) -> dict[str, Any]:
+    def _load_wav_16k_float32(self, wav_path: Path) -> Any:
+        import numpy as np  # type: ignore[import-not-found]
+
+        proc = subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-i",
+                str(wav_path),
+                "-f",
+                "f32le",
+                "-acodec",
+                "pcm_f32le",
+                "-ar",
+                "16000",
+                "-ac",
+                "1",
+                "-",
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+        return np.frombuffer(proc.stdout, dtype=np.float32).copy()
+
+    def verify_clip(
+        self,
+        wav_path: Path,
+        expected_reading: str,
+        expected_jp: str | None = None,
+    ) -> dict[str, Any]:
         model = self._ensure_loaded()
+        audio_arr = self._load_wav_16k_float32(wav_path)
         segments, _info = model.transcribe(
-            str(wav_path),
+            audio_arr,
             language="ja",
             beam_size=1,
             vad_filter=False,
         )
         transcript = "".join(seg.text for seg in segments).strip()
-        exp_norm = normalize_kana_for_qa(expected_reading)
         got_norm = normalize_kana_for_qa(transcript)
-        similarity = (
-            SequenceMatcher(None, exp_norm, got_norm).ratio()
-            if exp_norm or got_norm
-            else 1.0
-        )
-        exact = exp_norm == got_norm
-        passed = exact or similarity >= self.min_similarity
+        candidates = [expected_reading]
+        if expected_jp and expected_jp != expected_reading:
+            candidates.append(expected_jp)
+
+        best_exp = expected_reading
+        best_exp_norm = normalize_kana_for_qa(expected_reading)
+        best_sim = -1.0
+        for cand in candidates:
+            cand_norm = normalize_kana_for_qa(cand)
+            sim = (
+                SequenceMatcher(None, cand_norm, got_norm).ratio()
+                if cand_norm or got_norm
+                else 1.0
+            )
+            if sim > best_sim:
+                best_sim = sim
+                best_exp = cand
+                best_exp_norm = cand_norm
+
+        exact = best_exp_norm == got_norm
+        passed = exact or best_sim >= self.min_similarity
         return {
             "passed": passed,
             "exact": exact,
-            "similarity": round(similarity, 4),
-            "expected": expected_reading,
-            "expectedNorm": exp_norm,
+            "similarity": round(best_sim, 4),
+            "expected": best_exp,
+            "expectedNorm": best_exp_norm,
             "transcript": transcript,
             "transcriptNorm": got_norm,
         }
