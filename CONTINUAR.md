@@ -14,8 +14,8 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: e78da7ed50dd8c0d02c63f27af77882145c4372f381e46bad6ad67bb808c06af -->
-**Actualización:** 2026-12-19T21:50:45.863Z. **Base Git anterior a esta generación:** `b24b2d2`.
+<!-- inputs-sha256: 076e757789d947919fe3ab1cf022667d59ad5f3b61d8b04f275a68dba016e3dc -->
+**Actualización:** 2026-12-21T00:16:00.484Z. **Base Git anterior a esta generación:** `854c4c2`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
@@ -81,9 +81,9 @@ Siguiente acción: Reutilizar en C14; repetir solo controles afectados por cambi
 Últimos commits: `e7c200d`, `1656d17`.
 Evidencia reciente: `output/verification/c06-native-probe-20261024/firefox-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/webkit-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/firefox-coordinate-check.json`.
 
-**C07 — Reparar y completar F más N5.** C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1. El 2026-12-19 (0a524be, d37f861, 37c0958, 156428c + perf UI/Worker) se integraron: estado incremental applyStudyEventToState, IndexedDB v3 con migración legacy a 'default' e índice by_profileId, diálogos/casos diferidos, knowledgeGraphNodes O(1), progresión gramatical P6->P5->P1, contrastes propios de Fundamentos (f12-wa-topic, f12-e-direction, f12-o-object) + n5-wo-object, escritura progresiva demo->guided->ghost->free con dígrafos, tipografía JP uniforme con carga bajo demanda, tema inicial sin destello, danger diferenciado de warning, CSS legado eliminado, animación study-edge-flash GPU-friendly, shadowing por onEnded real, caché inmutable en worker/index.ts y deploy automático verde en https://shirube.swayinx.workers.dev (Workers + D1 + Access Free, sin R2). C07 permanece in_progress para completar la parte de N5.
+**C07 — Reparar y completar F más N5.** C00–C06 cerradas localmente. Fundamentos (F.01–F.20) completado al 100 % el 2026-11-14 como mapa de referencia para N5–N1. El 2026-12-19/20 (0a524be..854c4c2) se integraron y verificaron en navegador real: sharding por nivel de catálogo, léxico, respuestas aceptadas, audio, corpus de frecuencias y exámenes JLPT (entry 69.18 KiB gz, arranque Fundamentos 190.81 KiB gz, 0 shards N4–N1 cargados al iniciar), diagnóstico genérico de confusión de conectores (grammar-contrast-diagnosis.ts), causas explícitas de rechazo + punto de inicio en ManualWritingCanvas.tsx, resiliencia offline/Access con cola persistente y reconexión automática online idempotente (study-sync.ts, study-sync.test.ts), CI en Node 24 y reporte accionable C07 (docs/completitud/reporte-cierre-c07.md). Despliegue automático verde en https://shirube.swayinx.workers.dev (Workers + D1 + Access Free, sin R2). C07 permanece in_progress para completar la parte de N5.
 Siguiente acción: Revisar pronunciación de los clips nuevos F.15–F.20 ('sin revisar' -> revisado), confirmar commit de cierre de Fundamentos en C07 y continuar la consolidación de N5 en C07 antes de pasar a C08 (N4).
-Últimos commits: `d37f861`, `37c0958`, `156428c`.
+Últimos commits: `babdfbc`, `c6a4f51`, `854c4c2`.
 Evidencia reciente: `output/verification/c07-f10-context-build-ui.log`; `output/playwright/c07-f01-20261024/f10-open-result.txt`; `output/verification/stop-20261024/state.json`.
 
 ### Tramos pendientes del curso

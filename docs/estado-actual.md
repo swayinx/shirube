@@ -4,9 +4,13 @@
 
 Histórico del punto de parada anterior (2026-10-24): HEAD previo `d997f28eeb1f` y checkpoint en [checkpoint](../output/verification/stop-20261024/state.json).
 
-**Actualización técnica — 2026-12-19 (`0a524be`, `d37f861`, `37c0958`, `156428c`, `a0fdf91` + swarm QA/C07):** Estado incremental `applyStudyEventToState` (`34.66 ms` mediana en 5.000 eventos; `0.088 ms` avg incremental), sharding por nivel (`Fundamentos`, `N5`–`N1`) de catálogo, léxico promovido, respuestas aceptadas y manifiesto de audio (`scripts/build-stage-shards.mjs`, `src/course/stage-loader.ts`, `src/generated/stage-shards/`, arranque inicial `223.24 KiB gzip` frente a `1,669.9 kB gzip` previos de chunks monolíticos, presupuesto verificado en `scripts/check-perf.mjs`). Ampliación Swarm (4 frentes): +8 contrastes gramaticales N5–N4 en `src/content/grammar-contrasts.json` (`n5-no-vs-wa`, `n5-mo-vs-wa`, `n5-to-vs-ya`, `n5-kara-vs-made`, `n4-temiru-vs-youtosuru`, `n4-kotoninaru-vs-kotonisuru`, `n4-yasui-vs-nikui`, `n4-nagara-vs-aidani`), auditoría de `tsconfig.json` `exclude` en [auditoria-deuda-ts.md](auditoria-deuda-ts.md) (0/38 archivos muertos; todos conservan consumidores reales), inventario accionable para cerrar `C07` en [reporte-cierre-c07.md](completitud/reporte-cierre-c07.md) y suite anti-regresión [qa-regressions-2026-12.test.ts](../tests/qa-regressions-2026-12.test.ts) (IDB v3, contrastes `f12`, escritura progresiva/dígrafos y contrato de temas). Despliegue automático activo en `.github/workflows/deploy.yml` hacia https://shirube.swayinx.workers.dev (Workers + D1 + Access Free, sin R2).
+**Actualización técnica — 2026-12-20 (`a0fdf91`, `e03fa3f`, `babdfbc`, `c6a4f51`, `854c4c2`):**
+- **Sharding real por nivel (`babdfbc`)**: `scripts/build-stage-shards.mjs` y `src/course/stage-loader.ts` particionan catálogo, léxico promovido, respuestas aceptadas, manifiesto de audio, corpus de frecuencias (`shard-frequency-corpus`, `35.23 KiB gz`) y simulacros JLPT (`shard-jlpt-n5..n1`) bajo demanda con caché en memoria y limpieza en `.catch()`. Arranque inicial `index` **`69.18 KiB gz`** (`<= 120 KiB`), arranque completo Fundamentos (`entry + stage-index + shards Fundamentos`) **`190.81 KiB gz`** (`<= 250 KiB`, frente a `~1,669.9 kB gz` monolíticos previos) y 20 shards N5–N1 diferidos (`1,375.14 KiB gz`). Replay `5.000` eventos: `36.98 ms` mediana (`<= 50 ms`); incremental `applyStudyEventToState`: `0.085 ms` avg / `0.117 ms` p95 (`<= 1 ms`).
+- **Pedagogía y escritura (`c6a4f51`)**: diagnóstico genérico 100 % dirigido por datos para confusiones de conectores/partículas en `src/learning/grammar-contrast-diagnosis.ts` (conectado a `StudyStageScreen.tsx`), causas concretas de rechazo guiado (`too_short`, `wrong_direction`, `wrong_position`, `shape_mismatch`) en `src/learning/stroke-matcher.ts` y marcador de punto de inicio en `src/ui/ManualWritingCanvas.tsx` con tokens de tema (`demo`/`guided` excluidos de FSRS).
+- **Resiliencia offline y CI (`854c4c2`)**: `src/learning/study-sync.ts`, `OneThingShell.tsx` y `TopContextBar.tsx` preservan eventos en IndexedDB v3 ante cortes de red (`TypeError`) o expiración de sesión Access (`401`/`403`/HTML), encolan reintentos automáticos en `window.addEventListener('online', ...)` e incluyen indicador discreto fuera de la pantalla de estudio (`src/learning/study-sync.test.ts`). `.github/workflows/deploy.yml` actualizado a Node 24 (`actions/checkout@v7`, `actions/setup-node@v7`, `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true`).
+- **QA real en navegador (`http://localhost:3000`, 2026-12-20)**: 0 errores de consola, 0 peticiones fallidas, 0 shards `N4`–`N1` descargados al entrar en Fundamentos, diagnóstico de confusión F12 (`を` respondido con `"tema"`) y rechazo `"Dirección invertida: sigue el punto de inicio."` con marcador `[data-stroke-start-marker]` verificados en vivo.
 
-**Actualizado:** 2026-12-19. **Situación actual:** C00–C06 cerradas localmente; C07 completó la etapa Fundamentos (`F.01–F.20` al 100 %) como mapa de referencia para `N5–N1` y continúa con `N5`. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-12-20. **Situación actual:** C00–C06 cerradas localmente; C07 completó la etapa Fundamentos (`F.01–F.20` al 100 %) como mapa de referencia para `N5–N1` y continúa con `N5` (inventario accionable en [reporte-cierre-c07.md](completitud/reporte-cierre-c07.md)). Despliegue automático activo en `https://shirube.swayinx.workers.dev` (Workers + D1 + Access Free, sin R2). El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
@@ -28,7 +32,7 @@ informes ajenos se preservan sin seguimiento. F08 corregida `d80be45` y F09 `06b
 
 **Gasto cero:** Workers/D1 y Zero Trust Free, R2 retirado y renovación cancelada. Static Assets autenticados; conservar privacidad al agotar cuota. Alerta US$0,01 no es tope duro. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
-Cloudflare, Access/OTP, D1 y GitHub privado/SSH están preparados. API/sync/offline tienen implementación y pruebas locales; resta su cierre e integración/remoto. No repetir preparación ni pedir correos/credenciales ya disponibles. [Relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
+Cloudflare, Access/OTP, D1 y GitHub privado/SSH están preparados y desplegados continuamente en `https://shirube.swayinx.workers.dev` mediante `.github/workflows/deploy.yml` (Node 24, Workers + D1 + Access Free, sin R2). API/sync/offline cuentan con pruebas unitarias de caída de red, expiración Access y reconexión idempotente. No repetir preparación ni pedir correos/credenciales ya disponibles. [Relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
 
 ## Base comprobada y límites
 
@@ -62,9 +66,7 @@ Worker/configuración en `/home/chris/Backups/cloudflare/nihongo-20261023`.
 El inventario posterior al retiro fue cero Workers/cero D1; ahora existe el D1
 nuevo de Shirube (`shirube-db`) y el Worker de producción protegido por Access en
 `https://shirube.swayinx.workers.dev` (deploy automático desde `main` vía
-`.github/workflows/deploy.yml`, previews deshabilitados). *(Nota histórica del
-2026-10-23: antes del despliegue continuo existía únicamente un Worker temporal
-503 vacío.)*
+`.github/workflows/deploy.yml`, previews deshabilitados).
 
 C01 cerrada: API focal con índice global de referencias y ciclos relacionados integrada
 (`c4f286d`, `fdcc2d5`), incluido ciclo externo aguas arriba. El baseline con hashes (`ff7c082`) retira la reconstrucción del CLI;
