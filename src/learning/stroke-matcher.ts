@@ -9,6 +9,8 @@ export interface StrokeMatchOptions {
   pointerType?: WritingPointerType;
   previousModelStrokes?: StrokePoint[][];
   previousUserStrokes?: StrokePoint[][];
+  /** Tamaño del viewBox de los puntos (100 para shards v2, 109 para v1). */
+  viewBox?: number;
 }
 
 export type StrokeFailureReason =
@@ -194,7 +196,7 @@ function meanDirectionCosine(a: StrokePoint[], b: StrokePoint[]): number {
 }
 
 /**
- * Valida un trazo del usuario (coordenadas 0..109) contra la mediana KanjiVG (0..109).
+ * Valida un trazo del usuario contra la mediana KanjiVG en el mismo viewBox (100 en v2, 109 en v1).
  * Restringe rotación Procrustes a ±11.25° para nunca confundir 一 vs 丨 ni trazos invertidos.
  */
 export function matchStroke(
@@ -203,6 +205,7 @@ export function matchStroke(
   options: StrokeMatchOptions = {}
 ): StrokeMatchResult {
   const leniency = leniencyForPointer(options.pointerType);
+  const viewBoxScale = (options.viewBox ?? 109) / 109;
   if (userRaw.length < 2 || modelRaw.length < 2) {
     return {
       matched: false,
@@ -217,7 +220,7 @@ export function matchStroke(
   const userLen = pathLength(userRaw);
   const modelLen = pathLength(modelRaw);
   // Puntos cortos (ten) permiten menor longitud absoluta, trazos largos exigen >= 35%
-  if (modelLen > 12 && userLen < modelLen * 0.35) {
+  if (modelLen > 12 * viewBoxScale && userLen < modelLen * 0.35) {
     return {
       matched: false,
       reason: 'too-short',
@@ -231,7 +234,7 @@ export function matchStroke(
   const userPts = resampleStroke(userRaw, RESAMPLE_N);
   const modelPts = resampleStroke(modelRaw, RESAMPLE_N);
 
-  const maxEndpointDist = 28 * leniency;
+  const maxEndpointDist = 28 * viewBoxScale * leniency;
   const dirCos = meanDirectionCosine(userPts, modelPts);
   const revStartDist = dist(userPts[0], modelPts[modelPts.length - 1]);
   const revEndDist = dist(userPts[userPts.length - 1], modelPts[0]);
@@ -287,7 +290,7 @@ export function matchStroke(
     const udy = currUserC.y - prevUserC.y;
     const mNorm = Math.hypot(mdx, mdy);
     const uNorm = Math.hypot(udx, udy);
-    if (mNorm > 10 && uNorm > 4) {
+    if (mNorm > 10 * viewBoxScale && uNorm > 4 * viewBoxScale) {
       const relCos = (mdx * udx + mdy * udy) / (mNorm * uNorm);
       if (relCos < -0.1) {
         return {

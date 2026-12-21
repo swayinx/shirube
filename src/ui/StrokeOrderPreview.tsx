@@ -3,6 +3,7 @@ import { Pause, Play } from 'lucide-react';
 import { cleanDisplayEs } from '../learning/exercise-engine';
 import {
   extractStrokeChars,
+  getStrokeViewBox,
   getStrokesForText,
   loadGlyphStrokes,
   type KanjivgGlyph
@@ -81,19 +82,23 @@ function GlyphStrokeBox({
     ? glyph.strokes.find((s) => s.index === activeIndex) ?? null
     : null;
 
+  const viewBox = getStrokeViewBox(glyph);
+  const mid = viewBox / 2;
+  const lineEnd = viewBox - 4;
+
   return (
     <div className="p-2 border border-line bg-canvas rounded-[var(--r-sm)] flex flex-col items-center gap-1.5">
       <svg
-        viewBox="0 0 109 109"
+        viewBox={`0 0 ${viewBox} ${viewBox}`}
         role="img"
         aria-label={`Orden de trazos de ${glyph.char}: ${glyph.strokes.length} trazos`}
         className={`${sizeClass} text-ink select-none`}
       >
         <line
-          x1="54.5"
+          x1={mid}
           y1="4"
-          x2="54.5"
-          y2="105"
+          x2={mid}
+          y2={lineEnd}
           stroke="currentColor"
           strokeOpacity="0.16"
           strokeDasharray="3 3"
@@ -101,9 +106,9 @@ function GlyphStrokeBox({
         />
         <line
           x1="4"
-          y1="54.5"
-          x2="105"
-          y2="54.5"
+          y1={mid}
+          x2={lineEnd}
+          y2={mid}
           stroke="currentColor"
           strokeOpacity="0.16"
           strokeDasharray="3 3"

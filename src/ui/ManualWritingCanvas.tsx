@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointer
 import { RotateCcw, Trash2 } from 'lucide-react';
 import {
   extractStrokeChars,
+  getStrokeViewBox,
   getStrokesForText,
   loadGlyphStrokes,
   type KanjivgGlyph
@@ -40,10 +41,10 @@ export interface ManualWritingCanvasProps {
 }
 
 const CANVAS_SIZE = 220;
-const KVG_SCALE = 109 / CANVAS_SIZE;
 
-function toKvgCoords(pts: StrokePoint[]): StrokePoint[] {
-  return pts.map((p) => ({ x: p.x * KVG_SCALE, y: p.y * KVG_SCALE }));
+function toKvgCoords(pts: StrokePoint[], viewBox: number): StrokePoint[] {
+  const scale = viewBox / CANVAS_SIZE;
+  return pts.map((p) => ({ x: p.x * scale, y: p.y * scale }));
 }
 
 /** Lienzo progresivo de escritura manual en 4 fases (Demo, Calco, Fantasma, Libre) con KanjiVG. */
@@ -83,7 +84,10 @@ export default function ManualWritingCanvas({
         if (!cancelled && g) setPrimaryGlyph(g);
       });
     }
-    return () => {
+    const strokeViewBox = getStrokeViewBox(primaryGlyph);
+  const strokeMid = strokeViewBox / 2;
+
+  return () => {
       cancelled = true;
     };
   }, [currentChar, syncGlyph]);
@@ -171,12 +175,13 @@ export default function ManualWritingCanvas({
           .slice(0, idx)
           .map((s) => (s.median ?? []).map(([x, y]) => ({ x, y })))
           .filter((m) => m.length >= 2);
-        const prevUsers = strokes.slice(0, idx).map((s) => toKvgCoords(s));
+        const prevUsers = strokes.slice(0, idx).map((s) => toKvgCoords(s, strokeViewBox));
 
-        const result = matchStroke(toKvgCoords(strokes[idx]), modelPts, {
+        const result = matchStroke(toKvgCoords(strokes[idx], strokeViewBox), modelPts, {
           pointerType: lastPointerTypeRef.current,
           previousModelStrokes: prevModels,
-          previousUserStrokes: prevUsers
+          previousUserStrokes: prevUsers,
+          viewBox: strokeViewBox
         });
 
         if (!result.matched) {
@@ -206,6 +211,9 @@ export default function ManualWritingCanvas({
 
   const activeGuidedIndex = strokes.length;
 
+  const strokeViewBox = getStrokeViewBox(primaryGlyph);
+  const strokeMid = strokeViewBox / 2;
+
   return (
     <div className="space-y-2 border border-line bg-canvas p-3 rounded-[var(--r-sm)] max-w-xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs">
@@ -228,7 +236,10 @@ export default function ManualWritingCanvas({
                   : p === 'ghost'
                     ? '3. Fantasma'
                     : '4. Libre';
-            return (
+            const strokeViewBox = getStrokeViewBox(primaryGlyph);
+  const strokeMid = strokeViewBox / 2;
+
+  return (
               <button
                 key={p}
                 type="button"
@@ -277,15 +288,15 @@ export default function ManualWritingCanvas({
           <div className="relative w-[176px] h-[176px] sm:w-[200px] sm:h-[200px] border border-line bg-paper rounded-[var(--r-sm)] shrink-0 overflow-hidden">
             {/* Cuadrícula 2x2 jūji rīdā + guías según fase (ocultas en Fase 4 libre) */}
             <svg
-              viewBox="0 0 109 109"
+              viewBox={`0 0 ${strokeViewBox} ${strokeViewBox}`}
               aria-hidden="true"
               className="absolute inset-0 w-full h-full pointer-events-none text-muted"
             >
               <line
-                x1="54.5"
+                x1={strokeMid}
                 y1="0"
-                x2="54.5"
-                y2="109"
+                x2={strokeMid}
+                y2={strokeViewBox}
                 stroke="currentColor"
                 strokeOpacity="0.2"
                 strokeDasharray="3 3"
@@ -293,9 +304,9 @@ export default function ManualWritingCanvas({
               />
               <line
                 x1="0"
-                y1="54.5"
-                x2="109"
-                y2="54.5"
+                y1={strokeMid}
+                x2={strokeViewBox}
+                y2={strokeMid}
                 stroke="currentColor"
                 strokeOpacity="0.2"
                 strokeDasharray="3 3"
@@ -312,7 +323,10 @@ export default function ManualWritingCanvas({
                             ? 0.55
                             : 0.16
                           : 0.14;
-                    return (
+                    const strokeViewBox = getStrokeViewBox(primaryGlyph);
+  const strokeMid = strokeViewBox / 2;
+
+  return (
                       <g key={st.index}>
                         <path
                           d={st.d}

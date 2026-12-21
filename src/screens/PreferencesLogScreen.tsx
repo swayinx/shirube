@@ -644,6 +644,48 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
               </p>
             )}
           </section>
+
+          <section aria-label="Créditos y licencias" className="pt-8 mt-8 border-t border-line">
+            <details className="group border border-line bg-paper rounded-[var(--r-sm)]">
+              <summary className="px-4 py-3 text-sm font-semibold text-ink cursor-pointer select-none list-none flex items-center justify-between gap-2">
+                <span>Créditos, licencias y aviso legal</span>
+                <span className="text-xs text-muted group-open:hidden">Mostrar</span>
+                <span className="text-xs text-muted hidden group-open:inline">Ocultar</span>
+              </summary>
+              <div className="px-4 pb-4 pt-2 border-t border-line space-y-3 text-xs text-muted leading-relaxed">
+                <p>
+                  <strong className="text-ink">Aviso legal (JLPT):</strong> Shirube es un proyecto
+                  independiente sin afiliación ni respaldo de JEES ni de Japan Foundation. Las
+                  bandas del curso no son requisitos oficiales y no garantizan la aprobación del
+                  examen.
+                </p>
+                <ul className="space-y-1.5 list-disc pl-4">
+                  <li>
+                    <strong className="text-ink">Voces (ACML 1.0):</strong> audio pre-generado en
+                    build-time con AivisSpeech (sin motor LGPL-3.0 ni pesos en el cliente).
+                    Créditos: 阿井田 茂, morioki, みちのくあいり y Dopoiro [声は(x.com/dopoiro)のAI].
+                  </li>
+                  <li>
+                    <strong className="text-ink">Prosodia libre:</strong> UniDic 3.1.0 (NINJAL, New
+                    BSD, sin sub-diccionarios CC BY-NC-SA), OpenJTalk / NAIST-JDIC (BSD-3-Clause) y
+                    Wiktionary JA vía Kaikki.org (CC BY-SA 4.0).
+                  </li>
+                  <li>
+                    <strong className="text-ink">Trazos y diccionarios:</strong> KanjiVG (CC BY-SA
+                    3.0) y EDRDG JMdict / KANJIDIC2 / KRADFILE (CC BY-SA 4.0).
+                  </li>
+                  <li>
+                    <strong className="text-ink">Distractores visuales:</strong> Lars Yencken
+                    kanji-confusion (CC BY 3.0) y siikamiika/similar-kanji (MIT).
+                  </li>
+                  <li>
+                    <strong className="text-ink">Interfaz y memoria:</strong> ts-fsrs (MIT),
+                    Tabler Core (MIT), Lucide (ISC) y Open Doodles (CC0).
+                  </li>
+                </ul>
+              </div>
+            </details>
+          </section>
         </div>
       </main>
     </div>

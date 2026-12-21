@@ -1,4 +1,9 @@
 // Cargador y parser de trazos vectoriales KanjiVG locales para kana y kanji.
+// Soporta schema v2 (cuantizado 0..100, shards por nivel vía index.json) con fallback a v1 (0..109, codePoint % 32).
+
+export const STROKE_VIEWBOX_V2 = 100;
+export const STROKE_VIEWBOX_V1 = 109;
+
 export interface KanjivgStroke {
   index: number;
   d: string;
@@ -13,9 +18,18 @@ export interface KanjivgGlyph {
   char: string;
   codeHex: string;
   strokes: KanjivgStroke[];
+  viewBox?: number;
   isSmallVariant?: boolean;
   elements?: string[];
   printDiffNote?: string;
+}
+
+interface StrokeIndexManifest {
+  schema?: string;
+  viewBox?: number;
+  shards?: Record<string, { count: number; bytes: number; sha256: string }>;
+  shardChars?: Record<string, string>;
+  charToShard?: Record<string, string>;
 }
 
 const PRINT_DIFF_NOTES: Record<string, string> = {
@@ -29,6 +43,12 @@ const PRINT_DIFF_NOTES: Record<string, string> = {
 
 const shardCache = new Map<string, Record<string, KanjivgGlyph>>();
 const inflightShards = new Map<string, Promise<Record<string, KanjivgGlyph>>>();
+
+let indexLoaded = false;
+let indexInflight: Promise<void> | null = null;
+let activeSchema: 'v1' | 'v2' = 'v1';
+let activeViewBox: number = STROKE_VIEWBOX_V1;
+const charToShardMap = new Map<string, string>();
 
 const SMALL_TO_NORMAL_KANA: Record<string, string> = {
   ぁ: 'あ',
@@ -55,16 +75,41 @@ const SMALL_TO_NORMAL_KANA: Record<string, string> = {
   ヶ: 'ケ'
 };
 
-const DAKUTEN_STROKES: Array<{ d: string; startX: number; startY: number }> = [
+const DAKUTEN_STROKES_V1: Array<{ d: string; startX: number; startY: number }> = [
   { d: 'M 83,16 c 2.8,2.6 5.4,6.4 6.8,9.8', startX: 83, startY: 16 },
   { d: 'M 91,11 c 2.8,2.5 5.4,6 6.8,9.4', startX: 91, startY: 11 }
 ];
 
-const HANDAKUTEN_STROKE: { d: string; startX: number; startY: number } = {
+const HANDAKUTEN_STROKE_V1: { d: string; startX: number; startY: number } = {
   d: 'M 90,12 a 5.2,5.2 0 1,0 0.01,0',
   startX: 90,
   startY: 12
 };
+
+const DAKUTEN_STROKES_V2: Array<{ d: string; startX: number; startY: number }> = [
+  { d: 'M76,15c3,2 5,6 6,9', startX: 76, startY: 15 },
+  { d: 'M83,10c3,2 5,6 6,9', startX: 83, startY: 10 }
+];
+
+const HANDAKUTEN_STROKE_V2: { d: string; startX: number; startY: number } = {
+  d: 'M83,11a5,5 0 1,0 0.01,0',
+  startX: 83,
+  startY: 11
+};
+
+export function getStrokeViewBox(glyph?: KanjivgGlyph | null): number {
+  return glyph?.viewBox ?? activeViewBox;
+}
+
+export function resetStrokeCacheForTests(): void {
+  shardCache.clear();
+  inflightShards.clear();
+  indexLoaded = false;
+  indexInflight = null;
+  activeSchema = 'v1';
+  activeViewBox = STROKE_VIEWBOX_V1;
+  charToShardMap.clear();
+}
 
 function toCodeHex(ch: string): string {
   const cp = ch.codePointAt(0);
@@ -73,6 +118,16 @@ function toCodeHex(ch: string): string {
 
 function clampCoord(val: number): number {
   return Math.max(9, Math.min(100, Math.round(val)));
+}
+
+function getExtraMarks(mark: string, viewBox: number) {
+  if (mark === '\u3099') {
+    return viewBox === STROKE_VIEWBOX_V2 ? DAKUTEN_STROKES_V2 : DAKUTEN_STROKES_V1;
+  }
+  if (mark === '\u309a') {
+    return [viewBox === STROKE_VIEWBOX_V2 ? HANDAKUTEN_STROKE_V2 : HANDAKUTEN_STROKE_V1];
+  }
+  return [];
 }
 
 /** Extrae trazos numerados y puntos iniciales desde un archivo SVG estándar de KanjiVG (0..109). */
@@ -106,7 +161,9 @@ export function parseKanjivgSvg(
 
   if (strokes.length === 0) return null;
   const printDiffNote = PRINT_DIFF_NOTES[char];
-  return printDiffNote ? { char, codeHex, strokes, printDiffNote } : { char, codeHex, strokes };
+  return printDiffNote
+    ? { char, codeHex, strokes, viewBox: STROKE_VIEWBOX_V1, printDiffNote }
+    : { char, codeHex, strokes, viewBox: STROKE_VIEWBOX_V1 };
 }
 
 function resolveCharGlyph(
@@ -138,12 +195,7 @@ function resolveCharGlyph(
     if (baseSvg) {
       const parsed = parseKanjivgSvg(baseSvg, rawChar, directHex);
       if (parsed) {
-        const extraMarks =
-          mark === '\u3099'
-            ? DAKUTEN_STROKES
-            : mark === '\u309a'
-              ? [HANDAKUTEN_STROKE]
-              : [];
+        const extraMarks = getExtraMarks(mark, STROKE_VIEWBOX_V1);
         const combined = [...parsed.strokes];
         for (const extra of extraMarks) {
           combined.push({
@@ -153,7 +205,12 @@ function resolveCharGlyph(
             startY: extra.startY
           });
         }
-        return { char: rawChar, codeHex: directHex, strokes: combined };
+        return {
+          char: rawChar,
+          codeHex: directHex,
+          strokes: combined,
+          viewBox: STROKE_VIEWBOX_V1
+        };
       }
     }
   }
@@ -167,7 +224,51 @@ export function extractStrokeChars(text: string): string[] {
   );
 }
 
-function getShardName(char: string): string | null {
+async function ensureStrokeIndexLoaded(): Promise<void> {
+  if (indexLoaded) return;
+  if (indexInflight) return indexInflight;
+  indexInflight = (async () => {
+    if (typeof fetch !== 'function') return;
+    try {
+      const resp = await fetch('/strokes/index.json');
+      if (!resp.ok) return;
+      const manifest = (await resp.json()) as StrokeIndexManifest;
+      if (manifest.schema === 'shirube.stroke-shards.v2') {
+        activeSchema = 'v2';
+        activeViewBox =
+          typeof manifest.viewBox === 'number' && manifest.viewBox > 0
+            ? manifest.viewBox
+            : STROKE_VIEWBOX_V2;
+        charToShardMap.clear();
+        if (manifest.charToShard) {
+          for (const [ch, shard] of Object.entries(manifest.charToShard)) {
+            charToShardMap.set(ch, shard);
+          }
+        }
+        if (manifest.shardChars) {
+          for (const [shard, chars] of Object.entries(manifest.shardChars)) {
+            for (const ch of chars) {
+              charToShardMap.set(ch, shard);
+            }
+          }
+        }
+      } else {
+        activeSchema = 'v1';
+        activeViewBox = STROKE_VIEWBOX_V1;
+      }
+    } catch {
+      // Fallback silencioso a v1 (codePoint % 32, viewBox 109)
+      activeSchema = 'v1';
+      activeViewBox = STROKE_VIEWBOX_V1;
+    } finally {
+      indexLoaded = true;
+      indexInflight = null;
+    }
+  })();
+  return indexInflight;
+}
+
+function getShardNameV1(char: string): string | null {
   const cp = char.codePointAt(0);
   if (cp === undefined) return null;
   return cp >= 0x3040 && cp <= 0x30ff
@@ -175,18 +276,48 @@ function getShardName(char: string): string | null {
     : `kanji-${(cp % 32).toString(16).padStart(2, '0')}.json`;
 }
 
+function resolveShardLookupChar(rawChar: string): string {
+  const smallBase = SMALL_TO_NORMAL_KANA[rawChar];
+  if (smallBase) return smallBase;
+  const decomposed = Array.from(rawChar.normalize('NFD'));
+  if (decomposed.length >= 2 && (decomposed[1] === '\u3099' || decomposed[1] === '\u309a')) {
+    return decomposed[0];
+  }
+  return rawChar;
+}
+
+function getShardName(char: string): string | null {
+  if (activeSchema === 'v2') {
+    const direct = charToShardMap.get(char);
+    if (direct) return direct;
+    const base = resolveShardLookupChar(char);
+    const baseShard = charToShardMap.get(base);
+    if (baseShard) return baseShard;
+    const cp = char.codePointAt(0);
+    if (cp !== undefined && cp >= 0x3040 && cp <= 0x30ff) {
+      return 'kana.json';
+    }
+    return 'strokes-extra.json';
+  }
+  return getShardNameV1(char);
+}
+
 function resolveGlyphFromShard(
   rawChar: string,
-  shard: Record<string, KanjivgGlyph>
+  shard: Record<string, KanjivgGlyph>,
+  viewBox: number
 ): KanjivgGlyph | null {
   const direct = shard[rawChar];
-  if (direct) return direct;
+  if (direct) {
+    return direct.viewBox ? direct : { ...direct, viewBox };
+  }
 
   const smallBase = SMALL_TO_NORMAL_KANA[rawChar];
   if (smallBase && shard[smallBase]) {
     return {
       ...shard[smallBase],
       char: rawChar,
+      viewBox: shard[smallBase].viewBox ?? viewBox,
       isSmallVariant: true
     };
   }
@@ -197,12 +328,8 @@ function resolveGlyphFromShard(
     const mark = decomposed[1];
     const baseGlyph = shard[baseChar];
     if (baseGlyph) {
-      const extraMarks =
-        mark === '\u3099'
-          ? DAKUTEN_STROKES
-          : mark === '\u309a'
-            ? [HANDAKUTEN_STROKE]
-            : [];
+      const vb = baseGlyph.viewBox ?? viewBox;
+      const extraMarks = getExtraMarks(mark, vb);
       if (extraMarks.length > 0) {
         const combined = [...baseGlyph.strokes];
         for (const extra of extraMarks) {
@@ -217,6 +344,7 @@ function resolveGlyphFromShard(
           ...baseGlyph,
           char: rawChar,
           codeHex: toCodeHex(rawChar),
+          viewBox: vb,
           strokes: combined
         };
       }
@@ -243,7 +371,7 @@ export function getStrokesForText(
       const shardName = getShardName(rawChar);
       const shard = shardName ? shardCache.get(shardName) : undefined;
       if (shard) {
-        glyph = resolveGlyphFromShard(rawChar, shard);
+        glyph = resolveGlyphFromShard(rawChar, shard, activeViewBox);
       }
     }
     if (glyph) {
@@ -255,8 +383,13 @@ export function getStrokesForText(
   return glyphs;
 }
 
-/** Carga perezosa de un glifo desde `/strokes/kana.json` o `/strokes/kanji-XX.json` con caché. */
+/**
+ * Carga perezosa de un glifo desde `/strokes/` con caché.
+ * En v2 resuelve el shard exacto por nivel mediante `index.json` en O(1);
+ * en fallback v1 usa `kana.json` o `kanji-XX.json` (`codePoint % 32`).
+ */
 export async function loadGlyphStrokes(char: string): Promise<KanjivgGlyph | null> {
+  await ensureStrokeIndexLoaded();
   const shardName = getShardName(char);
   if (!shardName) return null;
 
@@ -285,5 +418,5 @@ export async function loadGlyphStrokes(char: string): Promise<KanjivgGlyph | nul
     shard = await pending;
   }
 
-  return resolveGlyphFromShard(char, shard);
+  return resolveGlyphFromShard(char, shard, activeViewBox);
 }
