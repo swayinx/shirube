@@ -1,5 +1,38 @@
 import audioMetaData from '../generated/stage-shards/audio-meta.json';
+import {
+  AudioApackCache,
+  type ApackCodec,
+  MAX_RAM_PACKS,
+  APACK_DB_NAME,
+  APACK_PACKS_STORE,
+  APACK_META_STORE,
+  parseApackArchive,
+  buildApackArchive,
+  listStoredApackMeta,
+  clearStoredApackPacks,
+  deleteStoredApackPack,
+  getStoredApackMeta,
+  getStoredApackPack,
+  putStoredApackPack
+} from './apack-loader';
 import { AudioTarBundleCache } from './tar-bundle-loader';
+
+export {
+  AudioApackCache,
+  type ApackCodec,
+  MAX_RAM_PACKS,
+  APACK_DB_NAME,
+  APACK_PACKS_STORE,
+  APACK_META_STORE,
+  parseApackArchive,
+  buildApackArchive,
+  listStoredApackMeta,
+  clearStoredApackPacks,
+  deleteStoredApackPack,
+  getStoredApackMeta,
+  getStoredApackPack,
+  putStoredApackPack
+};
 
 export type AudioStageId = 'Fundamentos' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 const ALL_AUDIO_STAGES: readonly AudioStageId[] = ['Fundamentos', 'N5', 'N4', 'N3', 'N2', 'N1'];
@@ -17,6 +50,11 @@ export interface AudioManifestEntry {
   license: string;
   bundleUrl?: string;
   bundleEntry?: string;
+  apackOpusUrl?: string;
+  apackAacUrl?: string;
+  apackEntry?: string;
+  apackSha256?: string;
+  apackPackId?: string;
 }
 
 export interface AudioManifest {
@@ -140,8 +178,64 @@ export function resolveAudioUrl(audioAssetId?: string | null): string | undefine
   return versionTag ? `${basePath}?v=${versionTag}` : basePath;
 }
 
+/**
+ * Detecta el códec preferido por capacidad real del navegador (nunca por User-Agent).
+ * Devuelve `'opus'` cuando el elemento de audio reporta soporte de Ogg Opus; en caso contrario `'aac'`.
+ */
+export function detectPreferredAudioCodec(
+  audioEl?: { canPlayType?: (type: string) => string } | null
+): ApackCodec {
+  try {
+    const probe = audioEl ?? getSharedAudioElement() ?? (typeof Audio !== 'undefined' ? new Audio() : null);
+    if (probe && typeof probe.canPlayType === 'function') {
+      if (probe.canPlayType('audio/ogg; codecs="opus"') !== '') {
+        return 'opus';
+      }
+    }
+  } catch {
+    // Fallback seguro a AAC
+  }
+  return 'aac';
+}
+
+function ensurePlaybackAudioSession(): void {
+  try {
+    const nav =
+      typeof navigator !== 'undefined'
+        ? (navigator as Navigator & { audioSession?: { type?: string } })
+        : undefined;
+    if (nav?.audioSession && nav.audioSession.type !== 'playback') {
+      nav.audioSession.type = 'playback';
+    }
+  } catch {
+    // Safari antiguo o entorno sin audioSession API
+  }
+}
+
+function resolveApackPlaybackTarget(
+  entry?: AudioManifestEntry | null
+): { url: string; codec: ApackCodec; entryId: string; packId: string; sha256?: string } | null {
+  if (!entry || !entry.apackEntry) return null;
+  const preferred = detectPreferredAudioCodec();
+  const url =
+    preferred === 'opus'
+      ? entry.apackOpusUrl || entry.apackAacUrl
+      : entry.apackAacUrl || entry.apackOpusUrl;
+  if (!url) return null;
+  const codec: ApackCodec = url === entry.apackOpusUrl ? 'opus' : 'aac';
+  const packId = entry.apackPackId ? `${entry.apackPackId}:${codec}` : url;
+  return {
+    url,
+    codec,
+    entryId: entry.apackEntry,
+    packId,
+    sha256: entry.apackSha256
+  };
+}
+
+// WAV PCM silencioso exacto de 44 bytes para pre-desbloquear HTMLAudioElement en iOS.
 const SILENT_WAV_DATA_URI =
-  'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 
 let sharedAudioContext: AudioContext | null = null;
 let audioContextUnlocked = false;
@@ -196,6 +290,7 @@ export function subscribeAudioDebug(listener: (snap: AudioDebugSnapshot) => void
 
 let activeAudioPlayer: HTMLAudioElement | null = null;
 let activeBufferSource: AudioBufferSourceNode | null = null;
+let apackCache: AudioApackCache | null = null;
 let tarBundleCache: AudioTarBundleCache | null = null;
 let activePlaybackToken = 0;
 let activeSequenceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -208,11 +303,21 @@ function getOrCreateAudioContext(): AudioContext | null {
     (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (typeof AudioContextClass !== 'function') return null;
   try {
+    // No fijar sampleRate (ej. 48000): usar el nativo del dispositivo para compatibilidad iOS.
     sharedAudioContext = new AudioContextClass();
     return sharedAudioContext;
   } catch {
     return null;
   }
+}
+
+export function getApackCache(): AudioApackCache {
+  if (!apackCache) {
+    apackCache = new AudioApackCache({
+      audioContext: () => getOrCreateAudioContext()
+    });
+  }
+  return apackCache;
 }
 
 function getTarBundleCache(): AudioTarBundleCache {
@@ -309,6 +414,7 @@ export function unlockAudioOnUserGesture(): void {
   if (audioContextUnlocked && audioElementUnlocked && !pendingAutoplayItem) {
     return;
   }
+  ensurePlaybackAudioSession();
   try {
     const ctx = getOrCreateAudioContext();
     if (ctx && !audioContextUnlocked) {
@@ -414,6 +520,8 @@ export function stopAnyActiveAudio(): void {
 export function resetAudioStateForTests(): void {
   stopAnyActiveAudio();
   clearPendingAutoplay();
+  apackCache?.clear();
+  apackCache = null;
   tarBundleCache?.clear();
   tarBundleCache = null;
   sharedAudioElement = null;
@@ -436,6 +544,7 @@ function playHtmlAudioUrl(
     onEndedOrError?: () => void;
   }
 ): void {
+  ensurePlaybackAudioSession();
   try {
     const player = getSharedAudioElement() || new Audio(assetUrl);
     activeAudioPlayer = player;
@@ -512,6 +621,126 @@ function playHtmlAudioUrl(
   }
 }
 
+async function playApackAudio(
+  entry: AudioManifestEntry,
+  token: number,
+  options?: {
+    onEnded?: () => void;
+    clearPendingOnStart?: boolean;
+  }
+): Promise<boolean> {
+  const target = resolveApackPlaybackTarget(entry);
+  if (!target) return false;
+  ensurePlaybackAudioSession();
+  const ctx = getOrCreateAudioContext();
+  // Reanudar AudioContext dentro del mismo tick del gesto de usuario antes de cualquier await.
+  let resumePromise: Promise<void> | null = null;
+  if (ctx && ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+    resumePromise = ctx.resume().catch(() => {});
+  }
+
+  try {
+    if (resumePromise) {
+      await resumePromise;
+    }
+    const decoded = await getApackCache().getEntry(target.url, target.entryId, {
+      packId: target.packId,
+      sha256: target.sha256
+    });
+    if (activePlaybackToken !== token) return true;
+
+    if (decoded.kind === 'audio-buffer' && ctx && typeof ctx.createBufferSource === 'function') {
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        await ctx.resume();
+        if (activePlaybackToken !== token) return true;
+      }
+      if (ctx.state !== 'suspended') {
+        const channel0 =
+          typeof decoded.buffer.getChannelData === 'function'
+            ? decoded.buffer.getChannelData(0)
+            : null;
+        let peakAmplitude = 0;
+        if (channel0) {
+          for (let i = 0; i < channel0.length; i += 1) {
+            const abs = Math.abs(channel0[i]);
+            if (abs > peakAmplitude) peakAmplitude = abs;
+          }
+        }
+        const source = ctx.createBufferSource();
+        source.buffer = decoded.buffer;
+        source.connect(ctx.destination);
+        activeBufferSource = source;
+        source.onended = () => {
+          if (activePlaybackToken !== token) return;
+          if (activeBufferSource === source) {
+            activeBufferSource = null;
+          }
+          options?.onEnded?.();
+        };
+        source.start(0);
+        audioContextUnlocked = true;
+        if (options?.clearPendingOnStart) {
+          pendingAutoplayItem = null;
+        }
+        publishAudioDebug({
+          id: entry.id,
+          mode: 'webaudio',
+          ctxState: ctx.state,
+          durationSec: Number(decoded.buffer.duration.toFixed(3)),
+          peakAmplitude: Number(peakAmplitude.toFixed(4)),
+          url: target.url,
+          error: null,
+          at: Date.now()
+        });
+        return true;
+      }
+    }
+  } catch (err) {
+    if (typeof console !== 'undefined' && typeof console.warn === 'function') {
+      console.warn('[shirube:audio] .apack decodeAudioData falló, usando Blob fallback:', entry.id, err);
+    }
+  }
+
+  try {
+    const blob = await getApackCache().getBlob(target.url, target.entryId, {
+      packId: target.packId,
+      sha256: target.sha256
+    });
+    if (activePlaybackToken !== token) return true;
+    const blobUrl = URL.createObjectURL(blob);
+    playHtmlAudioUrl(blobUrl, token, {
+      audioAssetId: entry.id,
+      onEndedOrError: () => {
+        URL.revokeObjectURL(blobUrl);
+        options?.onEnded?.();
+      }
+    });
+    publishAudioDebug({
+      id: entry.id,
+      mode: 'html-blob',
+      ctxState: ctx?.state ?? 'none',
+      durationSec: entry.durationMs / 1000,
+      peakAmplitude: null,
+      url: target.url,
+      error: null,
+      at: Date.now()
+    });
+    return true;
+  } catch (err) {
+    publishAudioDebug({
+      id: entry.id,
+      mode: 'error',
+      ctxState: ctx?.state ?? 'none',
+      durationSec: 0,
+      peakAmplitude: 0,
+      url: target.url,
+      error: err instanceof Error ? err.message : String(err),
+      at: Date.now()
+    });
+    return false;
+  }
+}
+
 async function playBundleAudio(
   entry: AudioManifestEntry,
   token: number,
@@ -521,6 +750,7 @@ async function playBundleAudio(
   }
 ): Promise<boolean> {
   if (!entry.bundleUrl || !entry.bundleEntry) return false;
+  ensurePlaybackAudioSession();
   const ctx = getOrCreateAudioContext();
   // Reanudar AudioContext dentro del mismo tick del gesto de usuario antes de cualquier await de red
   let resumePromise: Promise<void> | null = null;
@@ -639,44 +869,61 @@ export function playTeachingAudio(
   }
 
   const token = activePlaybackToken;
-  if (entry?.bundleUrl && entry?.bundleEntry) {
-    void playBundleAudio(entry, token, {
+  const fallbackToTarOrFile = () => {
+    if (activePlaybackToken !== token) return;
+    if (entry?.bundleUrl && entry?.bundleEntry) {
+      void playBundleAudio(entry, token, {
+        clearPendingOnStart: true,
+        onEnded
+      }).then((played) => {
+        if (!played && activePlaybackToken === token) {
+          if (assetUrl) {
+            playHtmlAudioUrl(assetUrl, token, {
+              audioAssetId,
+              pendingOnBlock,
+              onEndedOrError: onEnded
+            });
+          } else {
+            onEnded?.();
+          }
+        }
+      });
+      return;
+    }
+    if (assetUrl) {
+      playHtmlAudioUrl(assetUrl, token, {
+        audioAssetId,
+        pendingOnBlock,
+        onEndedOrError: onEnded
+      });
+    } else {
+      onEnded?.();
+    }
+  };
+
+  if (resolveApackPlaybackTarget(entry)) {
+    void playApackAudio(entry!, token, {
       clearPendingOnStart: true,
       onEnded
     }).then((played) => {
       if (!played && activePlaybackToken === token) {
-        if (assetUrl) {
-          playHtmlAudioUrl(assetUrl, token, {
-            audioAssetId,
-            pendingOnBlock,
-            onEndedOrError: onEnded
-          });
-        } else {
-          onEnded?.();
-        }
+        fallbackToTarOrFile();
       }
     });
     return;
   }
 
-  if (assetUrl) {
-    playHtmlAudioUrl(assetUrl, token, {
-      audioAssetId,
-      pendingOnBlock,
-      onEndedOrError: onEnded
-    });
-  } else {
-    onEnded?.();
-  }
+  fallbackToTarOrFile();
 }
 
 /**
  * Motor de audio unificado:
  * Reproduce exclusivamente activos registrados en el manifiesto de audio, priorizando
- * bundles `.tar` por nivel (`AudioTarBundleCache`: `.mp3`, `.wav` o `.m4a` decodificados
- * con Web Audio `decodeAudioData` y fallback a `Blob` en `HTMLAudioElement`), o la URL
- * directa del archivo mediante `HTMLAudioElement`. En caso de bloqueo de autoplay del
- * navegador, encola la ficha activa para reintentar en el primer gesto del usuario.
+ * packs binarios `.apack` (Opus/AAC en IndexedDB + LRU RAM de 4 packs), después bundles
+ * `.tar` legacy (`AudioTarBundleCache`: `.mp3`, `.wav` o `.m4a` decodificados con Web Audio
+ * `decodeAudioData` y fallback a `Blob` en `HTMLAudioElement`), y por último la URL directa
+ * del archivo mediante `HTMLAudioElement`. En caso de bloqueo de autoplay del navegador,
+ * encola la ficha activa para reintentar en el primer gesto del usuario.
  * No utiliza `speechSynthesis` del navegador.
  */
 export function playUnifiedItemAudio(
@@ -742,7 +989,10 @@ export function playAudioAssetSequence(assetIds: string[], pauseMs = 90): boolea
       url: resolveAudioUrl(id)
     }))
     .filter(
-      (item) => Boolean(item.url) || Boolean(item.entry?.bundleUrl && item.entry?.bundleEntry)
+      (item) =>
+        Boolean(item.url) ||
+        Boolean(resolveApackPlaybackTarget(item.entry)) ||
+        Boolean(item.entry?.bundleUrl && item.entry?.bundleEntry)
     );
   if (resolvedItems.length === 0) return false;
 
@@ -767,29 +1017,41 @@ export function playAudioAssetSequence(assetIds: string[], pauseMs = 90): boolea
       }
     };
 
-    if (current.entry?.bundleUrl && current.entry?.bundleEntry) {
-      void playBundleAudio(current.entry, token, { onEnded: advance }).then((played) => {
+    const fallbackToTarOrFile = () => {
+      if (activePlaybackToken !== token) return;
+      if (current.entry?.bundleUrl && current.entry?.bundleEntry) {
+        void playBundleAudio(current.entry, token, { onEnded: advance }).then((played) => {
+          if (played || activePlaybackToken !== token) return;
+          if (current.url) {
+            playHtmlAudioUrl(current.url, token, {
+              audioAssetId: current.id,
+              onEndedOrError: advance
+            });
+          } else {
+            advance();
+          }
+        });
+        return;
+      }
+      if (current.url) {
+        playHtmlAudioUrl(current.url, token, {
+          audioAssetId: current.id,
+          onEndedOrError: advance
+        });
+      } else {
+        advance();
+      }
+    };
+
+    if (resolveApackPlaybackTarget(current.entry)) {
+      void playApackAudio(current.entry!, token, { onEnded: advance }).then((played) => {
         if (played || activePlaybackToken !== token) return;
-        if (current.url) {
-          playHtmlAudioUrl(current.url, token, {
-            audioAssetId: current.id,
-            onEndedOrError: advance
-          });
-        } else {
-          advance();
-        }
+        fallbackToTarOrFile();
       });
       return;
     }
 
-    if (current.url) {
-      playHtmlAudioUrl(current.url, token, {
-        audioAssetId: current.id,
-        onEndedOrError: advance
-      });
-    } else {
-      advance();
-    }
+    fallbackToTarOrFile();
   };
 
   playAt(0);

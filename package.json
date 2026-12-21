@@ -30,7 +30,7 @@
     "audit:content": "npx tsx scripts/audit-content.mjs",
     "check:content": "npx tsx scripts/check-content.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npx tsx --test src/learning/study-event-log.test.ts src/learning/study-sync.test.ts src/learning/stroke-matcher.test.ts src/learning/kanjivg-strokes.test.ts src/audio/pitch-pattern.test.ts src/course/mastery-confidence.test.ts test/study-flow.test.mjs test/card-state-machine.test.mjs test/tanda3-audit.test.mjs test/tanda4-recall.test.mjs test/tanda5-completeness.test.mjs test/fundamentos-completeness.test.mjs test/audio-system.test.mjs test/audio-quality.test.mjs",
+    "test": "npx tsx --test src/learning/study-event-log.test.ts src/learning/study-sync.test.ts src/learning/stroke-matcher.test.ts src/learning/kanjivg-strokes.test.ts src/audio/pitch-pattern.test.ts src/course/mastery-confidence.test.ts src/audio/apack-loader.test.ts src/jlpt/mock-store.test.ts test/study-flow.test.mjs test/card-state-machine.test.mjs test/tanda3-audit.test.mjs test/tanda4-recall.test.mjs test/tanda5-completeness.test.mjs test/fundamentos-completeness.test.mjs test/audio-system.test.mjs test/audio-quality.test.mjs",
     "build": "npm run prepare:course && npm run check:themes && npm run check:jp && npm run check:content && npm run typecheck && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "typecheck:ui": "tsc --noEmit",
@@ -86,7 +86,7 @@
     "generate:validation-catalog": "node scripts/generate-validation-catalog.mjs",
     "check:validation-catalog": "node scripts/generate-validation-catalog.mjs --check",
     "generate:worker-media-index": "node scripts/generate-worker-media-index.mjs",
-    "check:worker": "node scripts/generate-worker-media-index.mjs --check && vitest run tests/worker-auth.test.ts tests/worker-events.test.ts && tsc --noEmit -p worker/tsconfig.json"
+    "check:worker": "node scripts/generate-worker-media-index.mjs --check && vitest run tests/worker-auth.test.ts tests/worker-events.test.ts tests/worker-mock-attempts.test.ts && tsc --noEmit -p worker/tsconfig.json"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -97,7 +97,7 @@
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.3.5",
-    "ts-fsrs": "5.4.2",
+    "ts-fsrs": "6.0.1",
     "wanakana": "5.3.1"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -17,13 +17,16 @@ import {
   ensureAudioStageLoaded,
   isAudioStageLoaded,
   playAudioAssetById,
+  playTeachingAudio,
   stopAnyActiveAudio
 } from '../audio';
 import {
   JLPT_LEVELS,
   JLPT_MONDAI_LABELS_ES,
   JLPT_OFFICIAL_SPECS,
+  getListeningPauseMs,
   hasPlayableQuestionAudio,
+  shouldUseBlankListeningCanvas,
   type JlptExam,
   type JlptLevel,
   type JlptQuestion,
@@ -35,6 +38,16 @@ import {
   type JlptExamRunMode,
   type JlptPacingStatus
 } from '../jlpt/exam-scoring';
+import {
+  createMockAttemptId,
+  getOptInReviewQueueFromMock,
+  listMockAttempts,
+  saveMockAttempt,
+  updateMockErrorTag,
+  updateMockOptInReviewIds,
+  type MockErrorTag,
+  type StoredMockAttempt
+} from '../jlpt/mock-store';
 import Jp from '../ui/Jp';
 
 export interface JlptMockScreenProps {
@@ -42,8 +55,27 @@ export interface JlptMockScreenProps {
   initialLevel?: JlptLevel;
 }
 
-type MockPhase = 'intro' | 'exam' | 'report';
+type MockPhase = 'intro' | 'exam' | 'mock_review';
 type ReviewFilter = 'all' | 'missed';
+
+const ERROR_TAG_OPTIONS: ReadonlyArray<{
+  tag: MockErrorTag;
+  label: string;
+  description: string;
+}> = [
+  { tag: 'A', label: 'Tipo A', description: 'Desconocimiento' },
+  { tag: 'B', label: 'Tipo B', description: 'Velocidad/distracción' },
+  { tag: 'C', label: 'Tipo C', description: 'Trampa/confusión' }
+];
+
+function formatAttemptDate(iso: string): string {
+  const date = new Date(iso);
+  if (!Number.isFinite(date.getTime())) return iso;
+  return date.toLocaleString('es-ES', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
+  });
+}
 
 const examCache = new Map<JlptLevel, JlptExam>();
 const examLoadPromises = new Map<JlptLevel, Promise<JlptExam>>();
@@ -194,6 +226,13 @@ export default function JlptMockScreen({
     () => examCache.get(initialLevel) ?? null
   );
   const [examLoadError, setExamLoadError] = useState<string | null>(null);
+  const [examStartedAt, setExamStartedAt] = useState<string | null>(null);
+  const [activeAttempt, setActiveAttempt] = useState<StoredMockAttempt | null>(null);
+  const [attemptHistory, setAttemptHistory] = useState<StoredMockAttempt[]>([]);
+  const [listeningPauseLeft, setListeningPauseLeft] = useState<number | null>(null);
+  const [listeningPauseDone, setListeningPauseDone] = useState(false);
+  const activeQuestionIdRef = useRef<string | null>(null);
+  const phaseRef = useRef<MockPhase>('intro');
 
   useEffect(() => {
     let cancelled = false;
@@ -234,13 +273,45 @@ export default function JlptMockScreen({
   const pauseAllowed = canPauseInMode(runMode);
   const isStrictMode = runMode === 'strict_exam';
 
-  const report = useMemo(() => {
-    if (phase !== 'report') return null;
-    return scoreJlptExam(exam, answers, {
-      sectionElapsedSeconds: sectionElapsed,
-      runMode
-    });
-  }, [phase, exam, answers, sectionElapsed, runMode]);
+  activeQuestionIdRef.current = currentQuestion?.id ?? null;
+  phaseRef.current = phase;
+
+  useEffect(() => {
+    let cancelled = false;
+    void listMockAttempts()
+      .then((items) => {
+        if (!cancelled) setAttemptHistory(items);
+      })
+      .catch(() => {
+        // Silencioso si IndexedDB no está disponible
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    setListeningPauseLeft(null);
+    setListeningPauseDone(false);
+  }, [currentQuestion?.id, sectionIndex, phase]);
+
+  useEffect(() => {
+    if (listeningPauseLeft === null || listeningPauseLeft <= 0) return;
+    const timerId = window.setInterval(() => {
+      setListeningPauseLeft((prev) => {
+        if (prev === null || prev <= 1) {
+          setListeningPauseDone(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => {
+      window.clearInterval(timerId);
+    };
+  }, [listeningPauseLeft]);
+
+  const report = phase === 'mock_review' ? (activeAttempt?.report ?? null) : null;
 
   const missingAudioCount = useMemo(() => {
     void audioManifestVersion;
@@ -260,15 +331,46 @@ export default function JlptMockScreen({
     stopAnyActiveAudio();
     setConfirmAbandon(false);
     setIsPaused(false);
+    setListeningPauseLeft(null);
+    setListeningPauseDone(false);
     if (sectionIndex + 1 < exam.sections.length) {
       const nextIdx = sectionIndex + 1;
       setSectionIndex(nextIdx);
       setQuestionIndex(0);
       setSecondsLeft(exam.sections[nextIdx].timeLimitSeconds);
     } else {
-      setPhase('report');
+      const finishedReport = scoreJlptExam(exam, answers, {
+        sectionElapsedSeconds: sectionElapsed,
+        runMode
+      });
+      const completedAt = new Date().toISOString();
+      const attempt: StoredMockAttempt = {
+        attemptId: createMockAttemptId(exam.id),
+        examId: exam.id,
+        level: exam.level,
+        runMode,
+        evaluationMode: finishedReport.evaluationMode,
+        startedAt: examStartedAt ?? completedAt,
+        completedAt,
+        scoreTotal: finishedReport.totalScaledScore,
+        passed: finishedReport.passed,
+        report: finishedReport,
+        errorTags: {},
+        optInReviewIds: []
+      };
+      setActiveAttempt(attempt);
+      setAttemptHistory((prev) => [attempt, ...prev.filter((a) => a.attemptId !== attempt.attemptId)]);
+      setPhase('mock_review');
+      void saveMockAttempt(attempt)
+        .then((saved) => {
+          setActiveAttempt((curr) => (curr?.attemptId === saved.attemptId ? saved : curr));
+          setAttemptHistory((prev) => [saved, ...prev.filter((a) => a.attemptId !== saved.attemptId)]);
+        })
+        .catch(() => {
+          // Ya permanece visible en estado local si IndexedDB falla
+        });
     }
-  }, [exam.sections, sectionIndex]);
+  }, [exam, answers, sectionElapsed, runMode, sectionIndex, examStartedAt]);
 
   useEffect(() => {
     if (phase !== 'exam' || (pauseAllowed && isPaused) || !currentSection) return;
@@ -336,6 +438,10 @@ export default function JlptMockScreen({
     setIsPaused(false);
     setConfirmAbandon(false);
     setReviewFilter('all');
+    setListeningPauseLeft(null);
+    setListeningPauseDone(false);
+    setActiveAttempt(null);
+    setExamStartedAt(new Date().toISOString());
     setPhase('exam');
   };
 
@@ -343,16 +449,99 @@ export default function JlptMockScreen({
     stopAnyActiveAudio();
     setIsPaused(false);
     setConfirmAbandon(false);
+    setListeningPauseLeft(null);
+    setListeningPauseDone(false);
     setPhase('intro');
+  };
+
+  const openHistoryAttempt = (attempt: StoredMockAttempt) => {
+    stopAnyActiveAudio();
+    setReviewFilter('all');
+    setActiveAttempt(attempt);
+    if (attempt.level !== level) {
+      setLevel(attempt.level);
+    }
+    setPhase('mock_review');
+  };
+
+  const handleTagError = async (questionId: string, tag: MockErrorTag) => {
+    if (!activeAttempt) return;
+    const current = activeAttempt.errorTags[questionId];
+    const nextTag: MockErrorTag | null = current === tag ? null : tag;
+    const nextTags = { ...activeAttempt.errorTags };
+    if (nextTag === null) {
+      delete nextTags[questionId];
+    } else {
+      nextTags[questionId] = nextTag;
+    }
+    const nextOptIn =
+      nextTag !== 'A' && activeAttempt.optInReviewIds
+        ? activeAttempt.optInReviewIds.filter((id) => id !== questionId)
+        : activeAttempt.optInReviewIds;
+    const optimistic: StoredMockAttempt = {
+      ...activeAttempt,
+      errorTags: nextTags,
+      optInReviewIds: nextOptIn
+    };
+    setActiveAttempt(optimistic);
+    setAttemptHistory((prev) =>
+      prev.map((a) => (a.attemptId === optimistic.attemptId ? optimistic : a))
+    );
+    const persisted = await updateMockErrorTag(activeAttempt.attemptId, questionId, nextTag).catch(
+      () => null
+    );
+    if (persisted) {
+      setActiveAttempt((curr) => (curr?.attemptId === persisted.attemptId ? persisted : curr));
+      setAttemptHistory((prev) =>
+        prev.map((a) => (a.attemptId === persisted.attemptId ? persisted : a))
+      );
+    }
+  };
+
+  const handleToggleOptInReview = async (questionId: string) => {
+    if (!activeAttempt || activeAttempt.errorTags[questionId] !== 'A') return;
+    const currentIds = activeAttempt.optInReviewIds ?? [];
+    const nextIds = currentIds.includes(questionId)
+      ? currentIds.filter((id) => id !== questionId)
+      : [...currentIds, questionId];
+    const optimistic: StoredMockAttempt = {
+      ...activeAttempt,
+      optInReviewIds: nextIds
+    };
+    setActiveAttempt(optimistic);
+    setAttemptHistory((prev) =>
+      prev.map((a) => (a.attemptId === optimistic.attemptId ? optimistic : a))
+    );
+    const persisted = await updateMockOptInReviewIds(activeAttempt.attemptId, nextIds).catch(
+      () => null
+    );
+    if (persisted) {
+      setActiveAttempt((curr) => (curr?.attemptId === persisted.attemptId ? persisted : curr));
+      setAttemptHistory((prev) =>
+        prev.map((a) => (a.attemptId === persisted.attemptId ? persisted : a))
+      );
+    }
   };
 
   const handlePlayListening = (question: JlptQuestion) => {
     if (isStrictMode && playedOnceIds[question.id]) return;
     if (!hasPlayableQuestionAudio(question)) return;
-    const started = playAudioAssetById(question.audioAssetId);
-    if (started && isStrictMode) {
+    setListeningPauseLeft(null);
+    setListeningPauseDone(false);
+    if (isStrictMode) {
       setPlayedOnceIds((prev) => ({ ...prev, [question.id]: true }));
     }
+    const pauseSeconds = Math.max(1, Math.ceil(getListeningPauseMs(question) / 1000));
+    playTeachingAudio('', question.audioAssetId ?? undefined, undefined, () => {
+      if (
+        isStrictMode &&
+        phaseRef.current === 'exam' &&
+        activeQuestionIdRef.current === question.id
+      ) {
+        setListeningPauseDone(false);
+        setListeningPauseLeft(pauseSeconds);
+      }
+    });
   };
 
   const questionMap = useMemo(() => {
@@ -572,6 +761,44 @@ export default function JlptMockScreen({
               </button>
             </div>
           </section>
+
+          {attemptHistory.length > 0 && (
+            <details className="rounded-lg border border-line bg-paper px-5 py-3">
+              <summary className="cursor-pointer text-sm font-semibold text-ink">
+                Historial de simulacros guardados ({attemptHistory.length})
+              </summary>
+              <div className="mt-3 divide-y divide-line border-t border-line">
+                {attemptHistory.map((item) => {
+                  const pct = Math.round(item.report.overallAccuracy * 100);
+                  const modeLabel = item.runMode === 'strict_exam' ? 'Estricto' : 'Guiado';
+                  const scoreLabel =
+                    item.evaluationMode === 'diagnostic_sample' || item.scoreTotal === null
+                      ? `${pct}%`
+                      : `${item.scoreTotal}/${item.report.totalMaxScore}`;
+                  return (
+                    <div
+                      key={item.attemptId}
+                      className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm"
+                    >
+                      <div className="min-w-0">
+                        <p className="font-semibold text-ink">
+                          JLPT {item.level} · {modeLabel} · {scoreLabel}
+                        </p>
+                        <p className="text-meta text-muted">{formatAttemptDate(item.completedAt)}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openHistoryAttempt(item)}
+                        className="rounded border border-line bg-surface-alt px-3 py-1 text-meta text-ink hover:bg-paper"
+                      >
+                        Abrir revisión
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </details>
+          )}
         </div>
       </div>
     );
@@ -582,6 +809,7 @@ export default function JlptMockScreen({
     const isLastInSection = questionIndex === currentSection.questions.length - 1;
     const isLastSection = sectionIndex === exam.sections.length - 1;
     const isListening = currentQuestion.section === 'listening';
+    const useBlankCanvas = shouldUseBlankListeningCanvas(currentQuestion.mondai, runMode);
     const hasAudio = hasPlayableQuestionAudio(currentQuestion);
     const alreadyPlayed = Boolean(playedOnceIds[currentQuestion.id]);
     const listeningLocked = isStrictMode && alreadyPlayed;
@@ -711,28 +939,32 @@ export default function JlptMockScreen({
               </div>
 
               <div className="space-y-4">
-                <h2 className="text-h2 text-ink">{renderMixedJp(currentQuestion.promptEs)}</h2>
+                {!useBlankCanvas && (
+                  <>
+                    <h2 className="text-h2 text-ink">{renderMixedJp(currentQuestion.promptEs)}</h2>
 
-                {currentQuestion.passageJp && (
-                  <div className="rounded border border-line bg-surface-alt p-4 space-y-2">
-                    {currentQuestion.passageTitleJp && (
-                      <p className="text-sm font-semibold text-ink">
-                        <Jp>{currentQuestion.passageTitleJp}</Jp>
+                    {currentQuestion.passageJp && (
+                      <div className="rounded border border-line bg-surface-alt p-4 space-y-2">
+                        {currentQuestion.passageTitleJp && (
+                          <p className="text-sm font-semibold text-ink">
+                            <Jp>{currentQuestion.passageTitleJp}</Jp>
+                          </p>
+                        )}
+                        <p className="whitespace-pre-line text-body leading-relaxed text-ink">
+                          <Jp>{currentQuestion.passageJp}</Jp>
+                        </p>
+                      </div>
+                    )}
+
+                    {currentQuestion.promptJp && (
+                      <p className="rounded border border-line bg-surface-alt px-4 py-3 text-lg leading-relaxed text-ink">
+                        <Jp>{currentQuestion.promptJp}</Jp>
                       </p>
                     )}
-                    <p className="whitespace-pre-line text-body leading-relaxed text-ink">
-                      <Jp>{currentQuestion.passageJp}</Jp>
-                    </p>
-                  </div>
-                )}
 
-                {currentQuestion.promptJp && (
-                  <p className="rounded border border-line bg-surface-alt px-4 py-3 text-lg leading-relaxed text-ink">
-                    <Jp>{currentQuestion.promptJp}</Jp>
-                  </p>
+                    {currentQuestion.mondai === 'star-reorder' && renderStarSlots(currentQuestion)}
+                  </>
                 )}
-
-                {currentQuestion.mondai === 'star-reorder' && renderStarSlots(currentQuestion)}
 
                 {isListening && (
                   <div className="rounded border border-line bg-surface-alt p-4 space-y-2.5">
@@ -740,7 +972,9 @@ export default function JlptMockScreen({
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <span className="text-sm text-ink">
                           {isStrictMode
-                            ? 'Audio en simulacro estricto: una sola pasada, sin rebobinar ni transcripción.'
+                            ? useBlankCanvas
+                              ? 'Lienzo despejado de escucha: una sola pasada, sin texto hasta la revisión.'
+                              : 'Audio en simulacro estricto: una sola pasada, sin rebobinar ni transcripción.'
                             : 'Audio en práctica guiada: puedes reproducirlo de nuevo sin mostrar la transcripción.'}
                         </span>
                         <button
@@ -767,42 +1001,85 @@ export default function JlptMockScreen({
                         <p>{currentQuestion.audioNoteEs}</p>
                       </div>
                     )}
+                    {isStrictMode && listeningPauseLeft !== null && listeningPauseLeft > 0 && (
+                      <p
+                        role="status"
+                        aria-live="polite"
+                        className="font-mono text-meta text-muted"
+                      >
+                        Pausa de respuesta: {listeningPauseLeft} s
+                      </p>
+                    )}
+                    {isStrictMode && listeningPauseDone && (
+                      <p role="status" aria-live="polite" className="text-meta text-muted">
+                        Pausa completada. Selecciona tu respuesta y continúa.
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
 
-              <div className="space-y-2" role="radiogroup" aria-label="Opciones de respuesta">
-                {currentQuestion.options.map((opt, idx) => {
-                  const isSelected = selectedIdx === idx;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      onClick={() => selectOption(idx)}
-                      className={`flex w-full items-center gap-3 rounded border px-4 py-3 text-left text-sm transition-colors ${
-                        isSelected
-                          ? 'border-brand bg-brand-soft text-ink'
-                          : 'border-line bg-paper text-ink hover:bg-surface-alt'
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border text-meta font-semibold ${
+              {useBlankCanvas ? (
+                <div
+                  className="grid grid-cols-2 gap-3 sm:grid-cols-4 py-4"
+                  role="radiogroup"
+                  aria-label="Opciones de respuesta"
+                >
+                  {currentQuestion.options.map((opt, idx) => {
+                    const isSelected = selectedIdx === idx;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        aria-label={`Opción ${idx + 1}`}
+                        onClick={() => selectOption(idx)}
+                        className={`flex h-16 items-center justify-center rounded border font-mono text-lg font-semibold transition-colors ${
                           isSelected
                             ? 'border-brand bg-brand text-brand-ink'
-                            : 'border-line bg-surface-alt text-muted'
+                            : 'border-line bg-paper text-ink hover:bg-surface-alt'
                         }`}
                       >
                         {idx + 1}
-                      </span>
-                      <span className="text-body text-ink">
-                        {renderOptionText(opt.text, opt.textLang)}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-2" role="radiogroup" aria-label="Opciones de respuesta">
+                  {currentQuestion.options.map((opt, idx) => {
+                    const isSelected = selectedIdx === idx;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => selectOption(idx)}
+                        className={`flex w-full items-center gap-3 rounded border px-4 py-3 text-left text-sm transition-colors ${
+                          isSelected
+                            ? 'border-brand bg-brand-soft text-ink'
+                            : 'border-line bg-paper text-ink hover:bg-surface-alt'
+                        }`}
+                      >
+                        <span
+                          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border text-meta font-semibold ${
+                            isSelected
+                              ? 'border-brand bg-brand text-brand-ink'
+                              : 'border-line bg-surface-alt text-muted'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className="text-body text-ink">
+                          {renderOptionText(opt.text, opt.textLang)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
                 <button
@@ -848,11 +1125,13 @@ export default function JlptMockScreen({
     );
   }
 
-  if (phase === 'report' && report) {
+  if (phase === 'mock_review' && report && activeAttempt) {
     const visibleReviews =
       reviewFilter === 'missed'
         ? report.questionReviews.filter((r) => !r.isCorrect)
         : report.questionReviews;
+    const optInTypeAQueue = getOptInReviewQueueFromMock(activeAttempt);
+    const allTypeACount = Object.values(activeAttempt.errorTags).filter((t) => t === 'A').length;
 
     const isDiagnostic = report.evaluationMode === 'diagnostic_sample';
     const overallPct = Math.round(report.overallAccuracy * 100);
@@ -1057,6 +1336,38 @@ export default function JlptMockScreen({
             <p className="border-t border-line pt-3 text-meta text-muted">
               {report.disclaimerEs}
             </p>
+            <div className="rounded border border-line bg-surface-alt px-3.5 py-2.5 text-meta text-ink">
+              Este simulacro se guarda de forma aislada y no altera el FSRS diario ni registra eventos automáticos de estudio.
+            </div>
+          </section>
+
+          <section className="rounded-lg border border-line bg-paper p-5 space-y-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-sm font-semibold text-ink">
+                Ítems Tipo A marcados (opt-in)
+              </h2>
+              <span className="font-mono text-meta text-muted">
+                {optInTypeAQueue.length} marcados · {allTypeACount} Tipo A totales
+              </span>
+            </div>
+            {optInTypeAQueue.length === 0 ? (
+              <p className="text-meta text-muted">
+                Etiqueta una pregunta fallada como Tipo A (Desconocimiento) y márcala si deseas conservarla en esta lista de repaso opt-in.
+              </p>
+            ) : (
+              <ul className="space-y-1 text-meta text-ink">
+                {optInTypeAQueue.map((item) => (
+                  <li key={item.questionId}>
+                    <span className="font-mono font-semibold">{item.questionId}</span>
+                    {' · '}
+                    {JLPT_MONDAI_LABELS_ES[item.mondai]}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="text-meta text-muted">
+              Lista manual de referencia: no escribe automáticamente en el FSRS.
+            </p>
           </section>
 
           <section className="space-y-4">
@@ -1192,6 +1503,43 @@ export default function JlptMockScreen({
                     )}
 
                     <p className="text-sm text-ink">{renderMixedJp(rev.explanationEs)}</p>
+
+                    {!rev.isCorrect && (
+                      <div className="space-y-2 border-t border-line pt-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-meta font-semibold text-muted">Clasificar error:</span>
+                          {ERROR_TAG_OPTIONS.map((opt) => {
+                            const selected = activeAttempt.errorTags[rev.questionId] === opt.tag;
+                            return (
+                              <button
+                                key={opt.tag}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() => void handleTagError(rev.questionId, opt.tag)}
+                                className={`rounded border px-2.5 py-1 text-meta transition-colors ${
+                                  selected
+                                    ? 'border-brand bg-brand text-brand-ink font-semibold'
+                                    : 'border-line bg-surface-alt text-ink hover:bg-paper'
+                                }`}
+                              >
+                                {opt.label}: {opt.description}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {activeAttempt.errorTags[rev.questionId] === 'A' && (
+                          <label className="inline-flex cursor-pointer items-center gap-2 text-meta text-ink">
+                            <input
+                              type="checkbox"
+                              checked={Boolean(activeAttempt.optInReviewIds?.includes(rev.questionId))}
+                              onChange={() => void handleToggleOptInReview(rev.questionId)}
+                              className="h-4 w-4 accent-brand"
+                            />
+                            Marcar para revisar después (opt-in, no altera FSRS)
+                          </label>
+                        )}
+                      </div>
+                    )}
 
                     <details className="border-t border-line pt-2">
                       <summary className="cursor-pointer text-meta font-semibold text-muted hover:text-ink">

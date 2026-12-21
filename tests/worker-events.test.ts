@@ -155,6 +155,12 @@ describe('authenticated API and assets', () => {
     expect((await handleRequest(req('/api/v2/events'), env(), identity)).status).toBe(404);
     expect((await handleRequest(req('/assets/app.js', { method: 'POST' }), env(), identity)).status).toBe(405);
     expect((await handleRequest(req('/api/v1/events', { method: 'DELETE' }), env(), identity)).status).toBe(405);
+    const hashedPack = await handleRequest(req('/audio/packs/fundamentos.opus.a1b2c3d4e5f6.apack'), env(), identity);
+    expect(hashedPack.headers.get('Cache-Control')).toBe('private, max-age=31536000, immutable');
+    const versionedPack = await handleRequest(req('/audio/packs/fundamentos.apack?v=deadbeef'), env(), identity);
+    expect(versionedPack.headers.get('Cache-Control')).toBe('private, max-age=31536000, immutable');
+    const unhashedPack = await handleRequest(req('/audio/packs/fundamentos.apack'), env(), identity);
+    expect(unhashedPack.headers.get('Cache-Control')).toBe('private, max-age=86400');
   });
   it('rejects a changed account between identity lookup and event transfer', async () => {
     const headers = { [limits.ownerHeader]:'router-bob', 'Content-Type':'application/json' };

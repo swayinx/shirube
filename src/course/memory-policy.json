@@ -3,11 +3,11 @@
   "policyVersion": "shirube-fsrs-binary-v1",
   "package": {
     "name": "ts-fsrs",
-    "version": "5.4.2"
+    "version": "6.0.1"
   },
   "modelVersion": "FSRS-6",
-  "parameterSet": "ts-fsrs-5.4.2-default-21",
-  "source": "https://github.com/open-spaced-repetition/ts-fsrs/tree/v5.4.2/packages/fsrs",
+  "parameterSet": "ts-fsrs-6.0.1-fsrs6-default-21",
+  "source": "https://github.com/open-spaced-repetition/ts-fsrs/tree/v6.0.1/packages/fsrs",
   "ratingMap": {
     "correct": "Good",
     "wrong": "Again",
@@ -52,6 +52,50 @@
     ],
     "relearning_steps": [
       "10m"
+    ]
+  },
+  "retentionByModality": {
+    "kanji-reading": 0.88,
+    "kana-reading": 0.88,
+    "reading-meaning": 0.88,
+    "listening": 0.85,
+    "grammar-cloze": 0.85,
+    "production": 0.82,
+    "handwriting": 0.8
+  },
+  "leechPolicy": {
+    "lapsesThresholdByModality": {
+      "kanji-reading": 8,
+      "kana-reading": 8,
+      "reading-meaning": 8,
+      "listening": 8,
+      "grammar-cloze": 8,
+      "production": 6,
+      "handwriting": 5
+    },
+    "minDifficultyForLeech": 8.5,
+    "recentLapsesWindowDays": 30,
+    "recentLapsesTrigger": 3
+  },
+  "modalityUnlockMinStabilityDays": {
+    "kanji-reading": 0,
+    "kana-reading": 0,
+    "reading-meaning": 0,
+    "listening": 3,
+    "grammar-cloze": 5,
+    "production": 7,
+    "handwriting": 14
+  },
+  "siblingDispersion": {
+    "minIntervalDays": 2.5,
+    "productivePriorityOrder": [
+      "handwriting",
+      "production",
+      "grammar-cloze",
+      "listening",
+      "kanji-reading",
+      "reading-meaning",
+      "kana-reading"
     ]
   },
   "recoveryRetention": 0.86,

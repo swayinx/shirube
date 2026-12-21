@@ -1747,3 +1747,387 @@ test('FIX IDB v3: migra registros legacy sin profileId o vacío a default para n
   }
 });
 
+test('FASE 1 FSRS-6: scheduler usa modelo FSRS-6 explícito con 21 pesos y respeta techo de retención en recoveryMode', async () => {
+  const {
+    ACTIVE_FSRS_MODEL_VERSION,
+    createShirubeScheduler,
+    FSRS6_EXPECTED_WEIGHT_COUNT,
+    getSchedulerForModality,
+    MEMORY_POLICY,
+    resolveModalityRetention
+  } = await import('../course/fsrs-scheduler');
+  const { FSRS6_DEFAULT_WEIGHTS } = await import('ts-fsrs/models/fsrs-6');
+
+  assert.equal(MEMORY_POLICY.modelVersion, 'FSRS-6');
+  assert.equal(ACTIVE_FSRS_MODEL_VERSION, 'fsrs-6');
+
+  const scheduler = createShirubeScheduler();
+  assert.equal(scheduler.parameters.w.length, FSRS6_EXPECTED_WEIGHT_COUNT);
+  assert.deepEqual(scheduler.parameters.w, FSRS6_DEFAULT_WEIGHTS);
+  assert.equal(scheduler.parameters.enable_fuzz, false);
+  assert.equal(scheduler.parameters.enable_short_term, true);
+  assert.deepEqual(scheduler.parameters.learning_steps, ['1m', '10m']);
+  assert.deepEqual(scheduler.parameters.relearning_steps, ['10m']);
+  assert.equal(scheduler.parameters.maximum_interval, 36500);
+
+  // Recovery retention nunca supera la meta de la modalidad activa
+  assert.equal(resolveModalityRetention('kana-reading', false), 0.88);
+  assert.equal(resolveModalityRetention('kana-reading', true), 0.86);
+  assert.equal(resolveModalityRetention('handwriting', false), 0.8);
+  assert.equal(resolveModalityRetention('handwriting', true), 0.8);
+  assert.equal(resolveModalityRetention('production', true), 0.82);
+
+  // Caché en memoria por (modality, recoveryMode)
+  assert.equal(
+    getSchedulerForModality('handwriting', { recoveryMode: false }),
+    getSchedulerForModality('handwriting', { recoveryMode: false })
+  );
+  assert.notEqual(
+    getSchedulerForModality('handwriting', { recoveryMode: false }),
+    getSchedulerForModality('kana-reading', { recoveryMode: false })
+  );
+});
+
+test('FASE 1 DETERMINISMO: eventos con mismo timestamp y distinto id producen exactamente el mismo estado en cualquier permutación', () => {
+  const sameAt = '2026-12-10T12:00:00.000Z';
+  const evA: StudyLogEvent = {
+    id: 'evt-alpha',
+    kind: 'attempt',
+    schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+    profileId: 'default',
+    itemId: 'a',
+    pieceType: 'kana',
+    lessonId: 'lesson-f01-vocales',
+    phase: 'practice',
+    exerciseType: 'P4',
+    cueKind: 'kana',
+    expectedScript: 'romaji',
+    conversionOn: false,
+    at: sameAt,
+    rawGiven: 'a',
+    normalizedGiven: 'a',
+    expected: 'a',
+    correct: true,
+    usedReveal: false,
+    attemptNumber: 1,
+    derivedRating: 'Good',
+    confusedWithItemId: null,
+    versionPolitica: CURRENT_POLICY_VERSION
+  };
+  const evB: StudyLogEvent = {
+    id: 'evt-beta',
+    kind: 'attempt',
+    schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+    profileId: 'default',
+    itemId: 'a',
+    pieceType: 'kana',
+    lessonId: 'lesson-f01-vocales',
+    phase: 'practice',
+    exerciseType: 'P4',
+    cueKind: 'kana',
+    expectedScript: 'romaji',
+    conversionOn: false,
+    at: sameAt,
+    rawGiven: 'x',
+    normalizedGiven: 'x',
+    expected: 'a',
+    correct: false,
+    usedReveal: false,
+    attemptNumber: 2,
+    derivedRating: 'Again',
+    confusedWithItemId: null,
+    versionPolitica: CURRENT_POLICY_VERSION
+  };
+
+  const stateAB = replayStudyEventsToState([evA, evB]);
+  const stateBA = replayStudyEventsToState([evB, evA]);
+
+  assert.deepEqual(
+    { ...stateBA, session: { ...stateBA.session, updatedAt: stateAB.session.updatedAt } },
+    stateAB
+  );
+  // Orden canónico: evt-alpha (Good) antes de evt-beta (Again), por lo que lastRating final es Again
+  assert.equal(stateAB.fsrsCardsByItemModality['a::kana-reading']?.lastRating, 'Again');
+  assert.equal(stateBA.fsrsCardsByItemModality['a::kana-reading']?.lastRating, 'Again');
+});
+
+test('FASE 1 RETENCION POR MODALIDAD: handwriting (0.80) programa intervalos mayores que kana-reading (0.88) ante la misma secuencia Good', () => {
+  const baseMs = Date.parse('2026-11-01T10:00:00.000Z');
+  const offsetsMinutes = [0, 11, 2 * 1440, 10 * 1440];
+  const makeGoodEvents = (prefix: string, exType: 'HW' | 'P4', expectedScript: 'kana' | 'romaji'): StudyLogEvent[] =>
+    offsetsMinutes.map((min, idx) => ({
+      id: `${prefix}-${idx + 1}`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: 'a',
+      pieceType: 'kana',
+      lessonId: 'lesson-f01-vocales',
+      phase: idx === 0 ? 'practice' : 'review',
+      exerciseType: exType,
+      cueKind: 'kana',
+      expectedScript,
+      conversionOn: false,
+      at: new Date(baseMs + min * 60_000).toISOString(),
+      rawGiven: 'a',
+      normalizedGiven: 'a',
+      expected: 'a',
+      correct: true,
+      usedReveal: false,
+      attemptNumber: idx + 1,
+      derivedRating: 'Good',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    }));
+
+  const hwState = replayStudyEventsToState(makeGoodEvents('ret-hw', 'HW', 'kana'));
+  const kanaState = replayStudyEventsToState(makeGoodEvents('ret-kana', 'P4', 'romaji'));
+
+  const hwCard = hwState.fsrsCardsByItemModality['a::handwriting']!;
+  const kanaCard = kanaState.fsrsCardsByItemModality['a::kana-reading']!;
+  assert.ok(hwCard && kanaCard);
+
+  const lastEventMs = baseMs + offsetsMinutes[offsetsMinutes.length - 1]! * 60_000;
+  const hwIntervalDays = (Date.parse(hwCard.dueIso) - lastEventMs) / 86_400_000;
+  const kanaIntervalDays = (Date.parse(kanaCard.dueIso) - lastEventMs) / 86_400_000;
+  assert.ok(
+    hwIntervalDays > kanaIntervalDays,
+    `handwriting (${hwIntervalDays.toFixed(2)} d) debe programar intervalo mayor que kana-reading (${kanaIntervalDays.toFixed(2)} d)`
+  );
+});
+
+test('FASE 1 LEECHES GRANULARES: cruzar umbral en handwriting solo suspende item::handwriting y deja activa item::kana-reading', async () => {
+  const { buildReviewQueueFromCards, getSuspendedLeechCards } = await import('../course/reviews');
+  const events: StudyLogEvent[] = [];
+  let cursorMs = Date.parse('2026-10-01T10:00:00.000Z');
+  let seq = 1;
+
+  const pushAttempt = (
+    exType: 'HW' | 'P4',
+    correct: boolean,
+    advanceMs: number
+  ) => {
+    cursorMs += advanceMs;
+    events.push({
+      id: `leech-${seq++}`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId: 'a',
+      pieceType: 'kana',
+      lessonId: 'lesson-f01-vocales',
+      phase: 'review',
+      exerciseType: exType,
+      cueKind: 'kana',
+      expectedScript: exType === 'HW' ? 'kana' : 'romaji',
+      conversionOn: false,
+      at: new Date(cursorMs).toISOString(),
+      rawGiven: correct ? 'a' : 'x',
+      normalizedGiven: correct ? 'a' : 'x',
+      expected: 'a',
+      correct,
+      usedReveal: false,
+      attemptNumber: seq,
+      derivedRating: correct ? 'Good' : 'Again',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    });
+  };
+
+  // Graduar a::kana-reading (activa)
+  pushAttempt('P4', true, 0);
+  pushAttempt('P4', true, 15 * 60_000);
+
+  // Provocar 5 lapsos en a::handwriting (umbral HW = 5) dentro de 30 d (recentLapses30d >= 3)
+  for (let i = 0; i < 5; i++) {
+    pushAttempt('HW', true, 15 * 60_000);
+    pushAttempt('HW', true, 15 * 60_000);
+    pushAttempt('HW', false, 24 * 60 * 60_000);
+  }
+
+  const state = replayStudyEventsToState(events);
+  const hwCard = state.fsrsCardsByItemModality['a::handwriting']!;
+  const kanaCard = state.fsrsCardsByItemModality['a::kana-reading']!;
+
+  assert.equal(hwCard.lapses >= 5, true, `Se esperaban >=5 lapsos en HW, obtuvo ${hwCard.lapses}`);
+  assert.equal(hwCard.leechSuspended, true, 'a::handwriting debe quedar leechSuspended: true');
+  assert.equal(kanaCard.leechSuspended, false, 'a::kana-reading debe seguir activa');
+  assert.ok((hwCard.recentLapseTimestamps?.length ?? 0) >= 3);
+
+  const suspendedList = getSuspendedLeechCards(state.fsrsCardsByItemModality);
+  assert.deepEqual(
+    suspendedList.map((e) => e.key),
+    ['a::handwriting']
+  );
+
+  // La cola regular excluye handwriting suspendida pero mantiene la modalidad receptiva de 'a'
+  const queue = buildReviewQueueFromCards(
+    state.session,
+    state.fsrsCardsByItemModality,
+    new Date(cursorMs + 30 * 86_400_000)
+  );
+  const entriesForA = [...queue.dueNow, ...queue.dueSoon, ...queue.stable].filter(
+    (r) => r.item.id === 'a'
+  );
+  assert.equal(
+    entriesForA.some((r) => r.fsrsModality === 'handwriting'),
+    false,
+    'a::handwriting suspendida no debe entrar en la cola regular'
+  );
+  assert.equal(
+    entriesForA.some((r) => r.fsrsModality === 'kana-reading'),
+    true,
+    'a::kana-reading activa debe seguir en la cola regular'
+  );
+});
+
+test('FASE 1 DISPERSION + DESBLOQUEO + PARIDAD: lote mixto con hermanos, lapsos y dispersión dueEffectiveAt mantiene paridad replay vs incremental', async () => {
+  const { isDerivedModalityUnlockedForItem } = await import('../course/eligibility');
+  const { buildReviewQueueFromCards } = await import('../course/reviews');
+
+  const events: StudyLogEvent[] = [];
+  const t0 = Date.parse('2026-10-01T10:00:00.000Z');
+  let idSeq = 1;
+  const add = (
+    itemId: string,
+    exType: 'P6' | 'P4' | 'P1' | 'P2' | 'HW',
+    correct: boolean,
+    atMs: number,
+    pieceType: 'palabra' | 'kana' = 'palabra'
+  ) => {
+    events.push({
+      id: `mix-${String(idSeq++).padStart(3, '0')}`,
+      kind: 'attempt',
+      schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+      profileId: 'default',
+      itemId,
+      pieceType,
+      lessonId: 'lesson-f01-palabras',
+      phase: 'review',
+      exerciseType: exType,
+      cueKind: exType === 'P2' ? 'audio' : exType === 'P6' ? 'jp_meaning' : exType === 'P4' ? 'kana' : 'meaning',
+      expectedScript: exType === 'P6' ? 'spanish' : exType === 'P4' ? 'romaji' : 'kana',
+      conversionOn: exType !== 'P6' && exType !== 'HW' && exType !== 'P4',
+      at: new Date(atMs).toISOString(),
+      rawGiven: correct ? 'ok' : 'bad',
+      normalizedGiven: correct ? 'ok' : 'bad',
+      expected: 'ok',
+      correct,
+      usedReveal: false,
+      attemptNumber: idSeq,
+      derivedRating: correct ? 'Good' : 'Again',
+      confusedWithItemId: null,
+      versionPolitica: CURRENT_POLICY_VERSION
+    });
+  };
+
+  // Graduar ie::reading-meaning, ie::production e ie::handwriting para provocar colisión en Review
+  add('ie', 'P6', true, t0);
+  add('ie', 'P6', true, t0 + 15 * 60_000);
+  add('ie', 'P1', true, t0 + 20 * 60_000);
+  add('ie', 'P1', true, t0 + 35 * 60_000);
+  add('ie', 'HW', true, t0 + 40 * 60_000);
+  add('ie', 'HW', true, t0 + 55 * 60_000);
+
+  // Añadir lapsos mixtos y escucha en otro ítem
+  add('ai', 'P2', true, t0 + 86_400_000);
+  add('ai', 'P2', true, t0 + 86_400_000 + 15 * 60_000);
+  add('ai', 'P2', false, t0 + 3 * 86_400_000);
+  add('ie', 'P1', false, t0 + 10 * 86_400_000);
+  add('ie', 'P1', true, t0 + 10 * 86_400_000 + 15 * 60_000);
+  add('ie', 'P1', true, t0 + 11 * 86_400_000);
+
+  // Verificar burying productivo > receptivo en buildReviewQueueFromCards con 'a' (objetivos reading, listening y keyboard)
+  add('a', 'P4', true, t0, 'kana');
+  add('a', 'P4', true, t0 + 15 * 60_000, 'kana');
+  add('a', 'P2', true, t0 + 20 * 60_000, 'kana');
+  add('a', 'P2', true, t0 + 35 * 60_000, 'kana');
+  add('a', 'P1', true, t0 + 40 * 60_000, 'kana');
+  add('a', 'P1', true, t0 + 55 * 60_000, 'kana');
+
+  const orderedEvents = [...events].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
+  const replayed = replayStudyEventsToState(events);
+  let incremental = createEmptyReplayedState();
+  for (const ev of orderedEvents) {
+    incremental = applyStudyEventToState(incremental, ev);
+  }
+
+  assert.deepEqual(
+    { ...incremental, session: { ...incremental.session, updatedAt: replayed.session.updatedAt } },
+    replayed,
+    'Paridad bit a bit entre replayStudyEventsToState y applyStudyEventToState en lote mixto con hermanos y lapsos'
+  );
+
+  // Verificar dispersión proactiva >= 2.5 d sin alterar dueIso crudo
+  const ieSiblings = ['ie::handwriting', 'ie::production', 'ie::reading-meaning']
+    .map((k) => replayed.fsrsCardsByItemModality[k]!)
+    .filter(Boolean);
+  assert.equal(ieSiblings.length, 3);
+  const effectiveTimes = ieSiblings.map((c) => Date.parse(c.dueEffectiveAt ?? c.dueIso)).sort((a, b) => a - b);
+  for (let i = 1; i < effectiveTimes.length; i++) {
+    const gapDays = (effectiveTimes[i]! - effectiveTimes[i - 1]!) / 86_400_000;
+    assert.ok(gapDays >= 2.49, `Los hermanos deben dispersarse >= 2.5 d (obtuvo ${gapDays.toFixed(2)} d)`);
+  }
+
+  // Verificar burying productivo > receptivo en buildReviewQueueFromCards cuando todas vencen el mismo día
+  const queue = buildReviewQueueFromCards(
+    replayed.session,
+    replayed.fsrsCardsByItemModality,
+    new Date(t0 + 60 * 86_400_000)
+  );
+  const aDue = queue.dueNow.filter((r) => r.item.id === 'a');
+  assert.equal(aDue.length, 1, 'Máximo 1 modalidad de a debe entrar en dueNow por día');
+  assert.equal(aDue[0]?.fsrsModality, 'production', 'production debe priorizarse sobre listening y kana-reading');
+
+  // Verificar desbloqueo escalonado por modalidad
+  assert.equal(
+    isDerivedModalityUnlockedForItem({
+      itemId: 'test-n5',
+      targetModality: 'handwriting',
+      fsrsCardsByItemModality: { 'test-n5::reading-meaning': { stabilityDays: 5 } },
+      stage: 'N5'
+    }),
+    false
+  );
+  assert.equal(
+    isDerivedModalityUnlockedForItem({
+      itemId: 'test-n5',
+      targetModality: 'handwriting',
+      fsrsCardsByItemModality: { 'test-n5::reading-meaning': { stabilityDays: 14 } },
+      stage: 'N5'
+    }),
+    true
+  );
+  // No bloquea Fundamentos ni ítems sin tarjeta previa de reconocimiento ni tarjetas ya iniciadas
+  assert.equal(
+    isDerivedModalityUnlockedForItem({
+      itemId: 'a',
+      targetModality: 'handwriting',
+      fsrsCardsByItemModality: { 'a::kana-reading': { stabilityDays: 1 } },
+      stage: 'Fundamentos'
+    }),
+    true
+  );
+  assert.equal(
+    isDerivedModalityUnlockedForItem({
+      itemId: 'solo-hw',
+      targetModality: 'handwriting',
+      fsrsCardsByItemModality: {},
+      stage: 'N5'
+    }),
+    true
+  );
+  assert.equal(
+    isDerivedModalityUnlockedForItem({
+      itemId: 'started-hw',
+      targetModality: 'handwriting',
+      fsrsCardsByItemModality: {
+        'started-hw::reading-meaning': { stabilityDays: 1 },
+        'started-hw::handwriting': { stabilityDays: 2 }
+      },
+      stage: 'N5'
+    }),
+    true
+  );
+});
+

@@ -116,6 +116,13 @@ export const JLPT_READING_SCORING_MONDAI: ReadonlySet<JlptMondaiFormat> = new Se
   'reading-info'
 ]);
 
+export const DEFAULT_POST_REPEAT_PAUSE_MS = 7000;
+
+export const BLANK_LISTENING_CANVAS_MONDAI: ReadonlySet<JlptMondaiFormat> = new Set([
+  'listening-gist',
+  'listening-immediate'
+]);
+
 export interface JlptOfficialLevelSpec {
   level: JlptLevel;
   structureType: 'two_block_unified' | 'three_block';
@@ -292,6 +299,7 @@ export interface JlptQuestion {
   transcriptJp?: string;
   audioAssetId?: string | null;
   audioNoteEs?: string;
+  postRepeatPauseMs?: number;
   starReorder?: JlptStarReorderSpec;
   options: JlptOption[];
   correctIndex: number;
@@ -341,6 +349,23 @@ export function getQuestionScoringBlock(
 export function hasPlayableQuestionAudio(question: Pick<JlptQuestion, 'audioAssetId'>): boolean {
   if (!question.audioAssetId) return false;
   return hasAudioAsset(question.audioAssetId);
+}
+
+export function shouldUseBlankListeningCanvas(
+  mondaiFormat: JlptMondaiFormat,
+  runMode: 'strict_exam' | 'guided_practice'
+): boolean {
+  return runMode === 'strict_exam' && BLANK_LISTENING_CANVAS_MONDAI.has(mondaiFormat);
+}
+
+export function getListeningPauseMs(
+  question: Pick<JlptQuestion, 'postRepeatPauseMs'>
+): number {
+  const value = question.postRepeatPauseMs;
+  if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
+    return Math.round(value);
+  }
+  return DEFAULT_POST_REPEAT_PAUSE_MS;
 }
 
 export function flattenExamQuestions(exam: JlptExam): JlptQuestion[] {
@@ -548,6 +573,17 @@ export function validateJlptExam(exam: JlptExam): JlptValidationIssue[] {
       }
 
       if (q.section === 'listening') {
+        if (
+          q.postRepeatPauseMs !== undefined &&
+          (typeof q.postRepeatPauseMs !== 'number' ||
+            !Number.isFinite(q.postRepeatPauseMs) ||
+            q.postRepeatPauseMs <= 0)
+        ) {
+          issues.push({
+            path: `${qPath}.postRepeatPauseMs`,
+            message: 'postRepeatPauseMs debe ser un número positivo en milisegundos.'
+          });
+        }
         if (!q.transcriptJp || !q.transcriptJp.trim()) {
           issues.push({
             path: `${qPath}.transcriptJp`,

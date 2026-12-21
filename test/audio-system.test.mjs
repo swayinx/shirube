@@ -724,3 +724,177 @@ test('AudioTarBundleCache: reproduce .m4a vía AudioContext.decodeAudioData() y 
     delete globalThis.Audio;
   }
 });
+
+test('Prioridad .apack (opus/aac por capacidad), audioSession=playback y fallback a archivo', async () => {
+  const { buildApackArchive } = await import('../src/audio/apack-loader.ts');
+  const opusBuf = buildApackArchive('opus', [
+    { id: 'apack-clip', bytes: new Uint8Array([0x4f, 0x67, 0x67, 0x53]) }
+  ]);
+  const aacBuf = buildApackArchive('aac', [
+    { id: 'apack-clip', bytes: new Uint8Array([0x00, 0x00, 0x00, 0x18]) }
+  ]);
+
+  let requestedUrls = [];
+  let decodeCalls = 0;
+  let startedSources = 0;
+  let htmlPlayedUrls = [];
+  let canPlayOpus = 'probably';
+  let failApackFetch = false;
+  const fakeAudioSession = { type: 'auto' };
+
+  class MockAudioContext {
+    constructor() {
+      this.state = 'running';
+      this.destination = {};
+    }
+    resume() {
+      return Promise.resolve();
+    }
+    decodeAudioData() {
+      decodeCalls++;
+      return Promise.resolve({ duration: 0.3 });
+    }
+    createBuffer() {
+      return {};
+    }
+    createBufferSource() {
+      return {
+        buffer: null,
+        onended: null,
+        connect() {},
+        start() {
+          startedSources++;
+        },
+        stop() {},
+        disconnect() {}
+      };
+    }
+  }
+
+  class CapAudioPlayer {
+    constructor(url) {
+      this._attrSrc = url || '';
+      this.paused = true;
+      this.readyState = 4;
+      this.currentTime = 0;
+      this.onended = null;
+      this.onerror = null;
+    }
+    canPlayType(mime) {
+      return mime === 'audio/ogg; codecs="opus"' ? canPlayOpus : '';
+    }
+    getAttribute(name) {
+      return name === 'src' ? this._attrSrc : null;
+    }
+    setAttribute() {}
+    get src() {
+      return this._attrSrc;
+    }
+    set src(v) {
+      this._attrSrc = v;
+    }
+    play() {
+      this.paused = false;
+      htmlPlayedUrls.push(this._attrSrc);
+      return Promise.resolve();
+    }
+    pause() {
+      this.paused = true;
+    }
+  }
+
+  const origWindow = globalThis.window;
+  const origDoc = globalThis.document;
+  const origFetch = globalThis.fetch;
+  const origNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+
+  globalThis.window = {
+    AudioContext: MockAudioContext,
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { audioSession: fakeAudioSession }
+  });
+  globalThis.Audio = CapAudioPlayer;
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    requestedUrls.push(url);
+    if (failApackFetch) {
+      return { ok: false, status: 503 };
+    }
+    if (url.includes('opus')) {
+      return new Response(opusBuf.slice(0), { status: 200 });
+    }
+    return new Response(aacBuf.slice(0), { status: 200 });
+  };
+
+  const {
+    AUDIO_MANIFEST,
+    playUnifiedItemAudio,
+    stopAnyActiveAudio,
+    resetAudioStateForTests
+  } = await import('../src/audio/index.ts');
+
+  const id = '__test_apack_priority__';
+  AUDIO_MANIFEST.entries[id] = {
+    id,
+    file: 'public/audio/vowel-a.wav',
+    jp: 'あ',
+    reading: 'あ',
+    romaji: 'a',
+    durationMs: 300,
+    sha256: 'apackhash001',
+    origin: 'sintesis-local',
+    reviewStatus: 'sin revisar',
+    license: 'VOICEVOX',
+    apackOpusUrl: '/audio/packs/fundamentos.opus.apack',
+    apackAacUrl: '/audio/packs/fundamentos.aac.apack',
+    apackEntry: 'apack-clip',
+    apackPackId: 'test-priority'
+  };
+
+  try {
+    // 1. Con soporte opus -> usa apackOpusUrl y fija audioSession.type = 'playback'
+    resetAudioStateForTests();
+    canPlayOpus = 'probably';
+    playUnifiedItemAudio({ id, jp: 'あ', reading: 'あ', audioAssetId: id }, { force: true });
+    await new Promise((r) => setTimeout(r, 25));
+    assert.equal(requestedUrls[0], '/audio/packs/fundamentos.opus.apack');
+    assert.equal(fakeAudioSession.type, 'playback');
+    assert.equal(decodeCalls, 1);
+    assert.equal(startedSources, 1);
+    assert.equal(htmlPlayedUrls.length, 0);
+
+    // 2. Sin soporte opus -> usa apackAacUrl
+    resetAudioStateForTests();
+    requestedUrls = [];
+    canPlayOpus = '';
+    playUnifiedItemAudio({ id, jp: 'あ', reading: 'あ', audioAssetId: id }, { force: true });
+    await new Promise((r) => setTimeout(r, 25));
+    assert.equal(requestedUrls[0], '/audio/packs/fundamentos.aac.apack');
+    assert.equal(startedSources, 2);
+
+    // 3. Si falla .apack -> fallback limpio a archivo WAV
+    resetAudioStateForTests();
+    failApackFetch = true;
+    playUnifiedItemAudio({ id, jp: 'あ', reading: 'あ', audioAssetId: id }, { force: true });
+    await new Promise((r) => setTimeout(r, 25));
+    assert.equal(htmlPlayedUrls.length, 1);
+    assert.ok(htmlPlayedUrls[0].includes('/audio/vowel-a.wav'));
+  } finally {
+    delete AUDIO_MANIFEST.entries[id];
+    stopAnyActiveAudio();
+    resetAudioStateForTests();
+    globalThis.window = origWindow;
+    globalThis.document = origDoc;
+    globalThis.fetch = origFetch;
+    if (origNav) {
+      Object.defineProperty(globalThis, 'navigator', origNav);
+    } else {
+      delete globalThis.navigator;
+    }
+    delete globalThis.Audio;
+  }
+});

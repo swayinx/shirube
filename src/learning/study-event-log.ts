@@ -1,4 +1,4 @@
-import { createEmptyCard, Rating, type Card } from 'ts-fsrs';
+import { createEmptyCard, Rating, type Card, type Grade } from 'ts-fsrs';
 import {
   applySiblingBurying,
   computeFireImplicitCredits,
@@ -6,7 +6,18 @@ import {
   type FireEdge,
   type FireModality
 } from '../course/fire-propagation';
-import { createShirubeScheduler, MEMORY_POLICY } from '../course/fsrs-scheduler';
+import {
+  computeSiblingDueEffectiveIsoMap,
+  createShirubeScheduler,
+  evaluateLeechStatus,
+  getCachedSchedulerForModality,
+  getModalityPriorityRank,
+  getSchedulerForModality,
+  MEMORY_POLICY,
+  updateRecentLapseTimestamps,
+  type FsrsModalityKey,
+  type SiblingDispersionEntry
+} from '../course/fsrs-scheduler';
 import {
   itemFor,
   items,
@@ -24,8 +35,12 @@ import {
 } from '../course/eligibility';
 import {
   buildReviewQueueFromCards,
-  projectCardsByModalityFromSession
+  getSuspendedLeechCards,
+  projectCardsByModalityFromSession,
+  type SuspendedLeechCard
 } from '../course/reviews';
+
+export { getSuspendedLeechCards, type SuspendedLeechCard };
 import { freshSession, type Attempt, type PresentationRecord, type Session } from '../course/session';
 import {
   chooseExerciseType,
@@ -59,6 +74,10 @@ const IDB_STORE_NAME = 'events';
 export type StudyPhaseKind = 'teaching' | 'practice' | 'review';
 export type DerivedFsrsRating = 'Again' | 'Hard' | 'Good' | 'Easy';
 
+const EMPTY_RECENT_LAPSE_TIMESTAMPS: readonly string[] = Object.freeze([]);
+const EMPTY_RECENT_LAPSE_MS: readonly number[] = Object.freeze([]);
+const RECENT_LAPSE_WINDOW_MS =
+  Math.max(1, MEMORY_POLICY.leechPolicy?.recentLapsesWindowDays ?? 30) * 86_400_000;
 const VALID_EXERCISE_TYPES = new Set<string>(['P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'HW']);
 
 export interface StudyAttemptEvent {
@@ -131,6 +150,9 @@ export interface ReplayedFsrsCardState {
   lastRating: DerivedFsrsRating;
   lastReviewIso: string;
   dueIso: string;
+  leechSuspended?: boolean;
+  recentLapseTimestamps?: string[];
+  dueEffectiveAt?: string;
 }
 
 export interface WeakPointEntry {
@@ -184,14 +206,7 @@ export interface AdaptiveDeckCard {
   waveLabelEs?: string;
 }
 
-export type FsrsModalityKey =
-  | 'production'
-  | 'listening'
-  | 'kanji-reading'
-  | 'kana-reading'
-  | 'grammar-cloze'
-  | 'reading-meaning'
-  | 'handwriting';
+export type { FsrsModalityKey };
 
 export function exerciseTypeToFsrsModality(exType: ExerciseType | 'HW'): FsrsModalityKey {
   switch (exType) {
@@ -374,7 +389,13 @@ export function setFsrsRecoveryMode(enabled: boolean): void {
 const normalScheduler = createShirubeScheduler(reviewPolicy.fsrsRequestRetention);
 const recoveryScheduler = createShirubeScheduler(MEMORY_POLICY.recoveryRetention);
 
-export function getActiveStudyScheduler(recoveryMode: boolean = getFsrsRecoveryMode()) {
+export function getActiveStudyScheduler(
+  recoveryMode: boolean = getFsrsRecoveryMode(),
+  modality?: FsrsModalityKey
+) {
+  if (modality) {
+    return getSchedulerForModality(modality, { recoveryMode });
+  }
   return recoveryMode ? recoveryScheduler : normalScheduler;
 }
 
@@ -423,10 +444,21 @@ export function normalizeStoredStudyEvent(
   return ev;
 }
 
-function sortStudyEventsChronologically<T extends { at: string }>(events: readonly T[]): T[] {
+function compareStudyEventsChronologically(
+  a: { at: string; id: string },
+  b: { at: string; id: string }
+): number {
+  if (a.at !== b.at) return a.at < b.at ? -1 : 1;
+  if (a.id !== b.id) return a.id < b.id ? -1 : 1;
+  return 0;
+}
+
+function sortStudyEventsChronologically<T extends { at: string; id: string }>(
+  events: readonly T[]
+): T[] {
   for (let i = 1; i < events.length; i++) {
-    if (events[i - 1]!.at.localeCompare(events[i]!.at) > 0) {
-      return [...events].sort((a, b) => a.at.localeCompare(b.at));
+    if (compareStudyEventsChronologically(events[i - 1]!, events[i]!) > 0) {
+      return [...events].sort(compareStudyEventsChronologically);
     }
   }
   return events as T[];
@@ -565,9 +597,7 @@ export function deriveDeterministicRating(
   });
 }
 
-function toTsFsrsRating(
-  derived: DerivedFsrsRating
-): Rating.Again | Rating.Hard | Rating.Good | Rating.Easy {
+function toTsFsrsRating(derived: DerivedFsrsRating): Grade {
   if (derived === 'Again') return Rating.Again;
   if (derived === 'Hard') return Rating.Hard;
   if (derived === 'Easy') return Rating.Easy;
@@ -1394,7 +1424,8 @@ export function buildAdaptiveBatchDeck(
 
   const orderedDue = orderBacklogByDescendingRetrievability(
     reviewQueue.dueNow.map((rev) => {
-      const dueAtMs = rev.dueAt ? Date.parse(rev.dueAt) : nowMs;
+      const effectiveDueIso = rev.dueEffectiveAt ?? rev.dueAt;
+      const dueAtMs = effectiveDueIso ? Date.parse(effectiveDueIso) : nowMs;
       const lastMs = rev.lastReviewedAt ? Date.parse(rev.lastReviewedAt) : NaN;
       const elapsedDays = Number.isFinite(lastMs)
         ? Math.max(0, (nowMs - lastMs) / 86_400_000)
@@ -1424,13 +1455,32 @@ export function buildAdaptiveBatchDeck(
         itemId: rev.item.id,
         lemmaKey: rev.item.jp,
         retrievability,
-        dueAtMs: Number.isFinite(dueAtMs) ? dueAtMs : nowMs
+        dueAtMs: Number.isFinite(dueAtMs) ? dueAtMs : nowMs,
+        modalityPriority: getModalityPriorityRank(rev.fsrsModality ?? rev.modality)
       };
     })
   );
 
+  // Priorizar modalidades productivas sobre receptivas cuando dos hermanos coinciden en el mismo día
+  const bestByItemDay = new Map<string, (typeof orderedDue)[number]>();
+  for (const entry of orderedDue) {
+    const dayKey = `${entry.itemId}::${Math.floor(entry.dueAtMs / 86_400_000)}`;
+    const prev = bestByItemDay.get(dayKey);
+    if (
+      !prev ||
+      entry.modalityPriority < prev.modalityPriority ||
+      (entry.modalityPriority === prev.modalityPriority && entry.retrievability > prev.retrievability)
+    ) {
+      bestByItemDay.set(dayKey, entry);
+    }
+  }
+  const siblingFilteredDue = orderedDue.filter((entry) => {
+    const dayKey = `${entry.itemId}::${Math.floor(entry.dueAtMs / 86_400_000)}`;
+    return bestByItemDay.get(dayKey) === entry;
+  });
+
   const { active: activeDueReviews } = applySiblingBurying(
-    orderedDue,
+    siblingFilteredDue,
     studiedRecentlyByItem,
     nowMs,
     MEMORY_POLICY.siblingBuryWindowHours
@@ -1763,6 +1813,64 @@ interface RawFsrsCardEntry {
   lastRating: DerivedFsrsRating;
   lastAt: string;
   directIndependentReps: number;
+  recentLapseTimestamps: readonly string[];
+  recentLapseMs: readonly number[];
+  leechSuspended: boolean;
+}
+
+function advanceRecentLapses(
+  existing: RawFsrsCardEntry | undefined,
+  eventAtIso: string,
+  eventMs: number,
+  didLapse: boolean
+): { timestamps: readonly string[]; ms: readonly number[] } {
+  const prevTimestamps = existing?.recentLapseTimestamps ?? EMPTY_RECENT_LAPSE_TIMESTAMPS;
+  const prevMs = existing?.recentLapseMs ?? EMPTY_RECENT_LAPSE_MS;
+  if (!didLapse && prevTimestamps.length === 0) {
+    return { timestamps: EMPTY_RECENT_LAPSE_TIMESTAMPS, ms: EMPTY_RECENT_LAPSE_MS };
+  }
+  if (prevMs.length !== prevTimestamps.length) {
+    const timestamps = updateRecentLapseTimestamps(prevTimestamps, eventAtIso, eventMs, didLapse);
+    return {
+      timestamps,
+      ms: timestamps.length > 0 ? timestamps.map((ts) => Date.parse(ts)) : EMPTY_RECENT_LAPSE_MS
+    };
+  }
+  const cutoffMs = eventMs - RECENT_LAPSE_WINDOW_MS;
+  let allSurvive = true;
+  for (let i = 0; i < prevMs.length; i++) {
+    const tsMs = prevMs[i]!;
+    if (!Number.isFinite(tsMs) || tsMs < cutoffMs || tsMs > eventMs) {
+      allSurvive = false;
+      break;
+    }
+  }
+  if (allSurvive) {
+    if (!didLapse) {
+      return { timestamps: prevTimestamps, ms: prevMs };
+    }
+    return {
+      timestamps: [...prevTimestamps, eventAtIso],
+      ms: [...prevMs, eventMs]
+    };
+  }
+  const nextTimestamps: string[] = [];
+  const nextMs: number[] = [];
+  for (let i = 0; i < prevMs.length; i++) {
+    const tsMs = prevMs[i]!;
+    if (Number.isFinite(tsMs) && tsMs >= cutoffMs && tsMs <= eventMs) {
+      nextTimestamps.push(prevTimestamps[i]!);
+      nextMs.push(tsMs);
+    }
+  }
+  if (didLapse) {
+    nextTimestamps.push(eventAtIso);
+    nextMs.push(eventMs);
+  }
+  if (nextTimestamps.length === 0) {
+    return { timestamps: EMPTY_RECENT_LAPSE_TIMESTAMPS, ms: EMPTY_RECENT_LAPSE_MS };
+  }
+  return { timestamps: nextTimestamps, ms: nextMs };
 }
 
 interface ReplayInternals {
@@ -1844,7 +1952,11 @@ export function createEmptyReplayedState(initialLessonId?: string): ReplayedStud
   return state;
 }
 
-function projectRawCardEntry(entry: RawFsrsCardEntry): ReplayedFsrsCardState {
+function projectRawCardEntry(
+  entry: RawFsrsCardEntry,
+  dueEffectiveAt?: string
+): ReplayedFsrsCardState {
+  const dueIso = entry.card.due.toISOString();
   return {
     itemId: entry.itemId,
     stabilityDays: Number(entry.card.stability.toFixed(4)),
@@ -1853,8 +1965,75 @@ function projectRawCardEntry(entry: RawFsrsCardEntry): ReplayedFsrsCardState {
     lapses: entry.card.lapses,
     lastRating: entry.lastRating,
     lastReviewIso: entry.lastAt,
-    dueIso: entry.card.due.toISOString()
+    dueIso,
+    leechSuspended: entry.leechSuspended,
+    recentLapseTimestamps:
+      entry.recentLapseTimestamps.length > 0 ? [...entry.recentLapseTimestamps] : [],
+    dueEffectiveAt: dueEffectiveAt ?? dueIso
   };
+}
+
+function projectItemModalitiesWithDispersion(
+  itemId: string,
+  internals: ReplayInternals,
+  fsrsCardsByItemModality: Record<string, ReplayedFsrsCardState>,
+  fsrsCards: Record<string, ReplayedFsrsCardState>,
+  onlyChangedModKey?: string
+): void {
+  const modKeys = internals.cardModKeysByItemId.get(itemId);
+  if (!modKeys || modKeys.length === 0) return;
+
+  if (modKeys.length === 1) {
+    const modKey = modKeys[0]!;
+    const entry = internals.rawCardsByModality.get(modKey);
+    if (!entry) return;
+    const projected = projectRawCardEntry(entry, entry.card.due.toISOString());
+    fsrsCardsByItemModality[modKey] = projected;
+    fsrsCards[itemId] = projected;
+    return;
+  }
+
+  const dispersionEntries: SiblingDispersionEntry[] = [];
+  for (let i = 0; i < modKeys.length; i++) {
+    const modKey = modKeys[i]!;
+    const entry = internals.rawCardsByModality.get(modKey);
+    if (!entry) continue;
+    dispersionEntries.push({
+      modKey,
+      modality: entry.modality,
+      state: entry.card.state,
+      dueMs: entry.card.due.getTime(),
+      dueIso: entry.card.due.toISOString()
+    });
+  }
+  const effectiveMap = computeSiblingDueEffectiveIsoMap(dispersionEntries);
+
+  let minCard: ReplayedFsrsCardState | undefined;
+  for (let i = 0; i < modKeys.length; i++) {
+    const modKey = modKeys[i]!;
+    const entry = internals.rawCardsByModality.get(modKey);
+    if (!entry) continue;
+    const nextDueEffective = effectiveMap.get(modKey) ?? entry.card.due.toISOString();
+    const existingProjected = fsrsCardsByItemModality[modKey];
+    let projected: ReplayedFsrsCardState;
+    if (
+      onlyChangedModKey &&
+      modKey !== onlyChangedModKey &&
+      existingProjected &&
+      existingProjected.dueEffectiveAt === nextDueEffective
+    ) {
+      projected = existingProjected;
+    } else {
+      projected = projectRawCardEntry(entry, nextDueEffective);
+      fsrsCardsByItemModality[modKey] = projected;
+    }
+    if (!minCard || projected.stabilityDays < minCard.stabilityDays) {
+      minCard = projected;
+    }
+  }
+  if (minCard) {
+    fsrsCards[itemId] = minCard;
+  }
 }
 
 function isLessonMasteredFromIndex(
@@ -1878,31 +2057,11 @@ function isLessonMasteredFromIndex(
   return false;
 }
 
-function updateItemAggregateFsrsCard(
-  itemId: string,
-  internals: ReplayInternals,
-  fsrsCardsByItemModality: Record<string, ReplayedFsrsCardState>,
-  fsrsCards: Record<string, ReplayedFsrsCardState>
-): void {
-  const modKeys = internals.cardModKeysByItemId.get(itemId);
-  if (!modKeys || modKeys.length === 0) return;
-  let minCard: ReplayedFsrsCardState | undefined;
-  for (let i = 0; i < modKeys.length; i++) {
-    const card = fsrsCardsByItemModality[modKeys[i]!];
-    if (card && (!minCard || card.stabilityDays < minCard.stabilityDays)) {
-      minCard = card;
-    }
-  }
-  if (minCard) {
-    fsrsCards[itemId] = minCard;
-  }
-}
-
 function applyNormalizedStudyEventInPlace(
   internals: ReplayInternals,
   state: ReplayedStudyState,
   ev: StudyLogEvent,
-  activeScheduler: ReturnType<typeof getActiveStudyScheduler>,
+  recoveryMode: boolean,
   options: { projectFsrsImmediately: boolean; syncCompletedLessonsImmediately: boolean }
 ): boolean {
   const { session } = state;
@@ -2089,8 +2248,9 @@ function applyNormalizedStudyEventInPlace(
     }
   }
 
-  // Actualizar tarjeta FSRS determinista AISLADA por (itemId, modality).
+  // Actualizar tarjeta FSRS-6 determinista AISLADA por (itemId, modality) con retención escalonada.
   const reviewDate = new Date(ev.at);
+  const reviewMs = reviewDate.getTime();
   const fsrsModality = exerciseTypeToFsrsModality(exType);
   const modKey = modalityCardKey(ev.itemId, fsrsModality);
   const existing = internals.rawCardsByModality.get(modKey);
@@ -2101,7 +2261,24 @@ function applyNormalizedStudyEventInPlace(
     const rating = toTsFsrsRating(
       mustRecordAgain || isRequeuedCleanRetry ? 'Again' : derivedRating
     );
-    const outcome = activeScheduler.next(baseCard, reviewDate, rating);
+    const modalityScheduler = getCachedSchedulerForModality(fsrsModality, recoveryMode);
+    const outcome = modalityScheduler.next(baseCard, reviewDate, rating);
+    const didLapse = outcome.card.lapses > baseCard.lapses;
+    const { timestamps: recentLapseTimestamps, ms: recentLapseMs } = advanceRecentLapses(
+      existing,
+      ev.at,
+      reviewMs,
+      didLapse
+    );
+    const leechSuspended =
+      outcome.card.lapses > 0
+        ? evaluateLeechStatus({
+            modality: fsrsModality,
+            lapses: outcome.card.lapses,
+            difficulty: outcome.card.difficulty,
+            recentLapsesInWindow: recentLapseTimestamps.length
+          })
+        : false;
     const nextEntry: RawFsrsCardEntry = {
       itemId: ev.itemId,
       modality: fsrsModality,
@@ -2109,7 +2286,10 @@ function applyNormalizedStudyEventInPlace(
       lastRating: mustRecordAgain || isRequeuedCleanRetry ? 'Again' : derivedRating,
       lastAt: ev.at,
       directIndependentReps:
-        (existing?.directIndependentReps ?? 0) + (isIndependentClean ? 1 : 0)
+        (existing?.directIndependentReps ?? 0) + (isIndependentClean ? 1 : 0),
+      recentLapseTimestamps,
+      recentLapseMs,
+      leechSuspended
     };
     internals.rawCardsByModality.set(modKey, nextEntry);
     const itemModKeys = internals.cardModKeysByItemId.get(ev.itemId);
@@ -2119,12 +2299,12 @@ function applyNormalizedStudyEventInPlace(
       itemModKeys.push(modKey);
     }
     if (options.projectFsrsImmediately) {
-      state.fsrsCardsByItemModality[modKey] = projectRawCardEntry(nextEntry);
-      updateItemAggregateFsrsCard(
+      projectItemModalitiesWithDispersion(
         ev.itemId,
         internals,
         state.fsrsCardsByItemModality,
-        state.fsrsCards
+        state.fsrsCards,
+        modKey
       );
     }
   }
@@ -2193,11 +2373,11 @@ export function replayStudyEventsToState(
   const sorted = sortStudyEventsChronologically(events);
   const state = createEmptyReplayedState(initialLessonId);
   const internals = replayInternalsByState.get(state)!;
-  const activeScheduler = getActiveStudyScheduler();
+  const recoveryMode = getFsrsRecoveryMode();
 
   for (let i = 0; i < sorted.length; i++) {
     const ev = normalizeStoredStudyEvent(sorted[i]!, defaultProfileId);
-    applyNormalizedStudyEventInPlace(internals, state, ev, activeScheduler, {
+    applyNormalizedStudyEventInPlace(internals, state, ev, recoveryMode, {
       projectFsrsImmediately: false,
       syncCompletedLessonsImmediately: false
     });
@@ -2212,15 +2392,13 @@ export function replayStudyEventsToState(
   }
   state.session.completedLessonIds = Array.from(internals.completedLessonsSet);
 
-  for (const [modKey, entry] of internals.rawCardsByModality.entries()) {
-    const projected = projectRawCardEntry(entry);
-    state.fsrsCardsByItemModality[modKey] = projected;
-
-    // Resumen agregado conservador por ítem: mínima estabilidad entre modalidades practicadas (nunca máxima)
-    const prevAgg = state.fsrsCards[entry.itemId];
-    if (!prevAgg || projected.stabilityDays < prevAgg.stabilityDays) {
-      state.fsrsCards[entry.itemId] = projected;
-    }
+  for (const itemId of internals.cardModKeysByItemId.keys()) {
+    projectItemModalitiesWithDispersion(
+      itemId,
+      internals,
+      state.fsrsCardsByItemModality,
+      state.fsrsCards
+    );
   }
 
   state.weakPoints = computeWeakPointsFromAttempts(internals.attemptsByItem);
@@ -2248,7 +2426,7 @@ export function applyStudyEventToState(
     createEmptyReplayInternals(currentState.session.completedLessonIds);
 
   const nextInternals = cloneReplayInternals(prevInternals);
-  const activeScheduler = getActiveStudyScheduler();
+  const recoveryMode = getFsrsRecoveryMode();
 
   if (ev.kind === 'exposure') {
     const presKey = `${ev.lessonId}:${ev.itemId}`;
@@ -2267,7 +2445,7 @@ export function applyStudyEventToState(
       },
       exposedItemIds: nextExposed
     };
-    applyNormalizedStudyEventInPlace(nextInternals, nextState, ev, activeScheduler, {
+    applyNormalizedStudyEventInPlace(nextInternals, nextState, ev, recoveryMode, {
       projectFsrsImmediately: true,
       syncCompletedLessonsImmediately: true
     });
@@ -2283,7 +2461,7 @@ export function applyStudyEventToState(
         ...currentState.session
       }
     };
-    applyNormalizedStudyEventInPlace(nextInternals, nextState, ev, activeScheduler, {
+    applyNormalizedStudyEventInPlace(nextInternals, nextState, ev, recoveryMode, {
       projectFsrsImmediately: true,
       syncCompletedLessonsImmediately: true
     });
@@ -2343,7 +2521,7 @@ export function applyStudyEventToState(
     validLatenciesByExercise: nextValidLatenciesByExercise
   };
 
-  applyNormalizedStudyEventInPlace(nextInternals, nextState, ev, activeScheduler, {
+  applyNormalizedStudyEventInPlace(nextInternals, nextState, ev, recoveryMode, {
     projectFsrsImmediately: true,
     syncCompletedLessonsImmediately: true
   });

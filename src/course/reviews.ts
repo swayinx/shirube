@@ -1,5 +1,14 @@
-import { createEmptyCard, Rating, type Card as FsrsCard } from 'ts-fsrs';
-import { createShirubeScheduler, MEMORY_POLICY } from './fsrs-scheduler';
+import { createEmptyCard, Rating, type Card as FsrsCard, type Grade } from 'ts-fsrs';
+import {
+  computeSiblingDueEffectiveIsoMap,
+  evaluateLeechStatus,
+  getModalityPriorityRank,
+  getSchedulerForModality,
+  MEMORY_POLICY,
+  updateRecentLapseTimestamps,
+  type FsrsModalityKey,
+  type SiblingDispersionEntry
+} from './fsrs-scheduler';
 import reviewPolicy from './review-policy.json';
 import {
   items,
@@ -19,16 +28,26 @@ export interface ItemReviewState {
   item: Item;
   objectiveId: string;
   modality: Modality;
+  fsrsModality?: FsrsModalityKey;
   status: ReviewStatus;
   dueAt: string | null;
+  dueEffectiveAt?: string | null;
   lastReviewedAt: string | null;
   stabilityDays: number;
   difficulty: number;
   reps: number;
   lapses: number;
+  leechSuspended?: boolean;
   independentCount: number;
   assistedCount: number;
   recommendedTask: Task;
+}
+
+export interface SuspendedLeechCard {
+  key: string;
+  itemId: string;
+  modality: FsrsModalityKey;
+  card: PrecomputedFsrsCard;
 }
 
 export interface ObjectiveReviewGroup {
@@ -92,16 +111,9 @@ export function resolveDailyReviewQuota(load: ReviewLoadPreset = getReviewLoadPr
   return map?.[load] ?? reviewPolicy.maxDailyRecommendedReviews ?? 30;
 }
 
-const normalScheduler = createShirubeScheduler(reviewPolicy.fsrsRequestRetention);
-const recoveryScheduler = createShirubeScheduler(MEMORY_POLICY.recoveryRetention);
-
 function readActiveRecoveryMode(explicit?: boolean): boolean {
   if (typeof explicit === 'boolean') return explicit;
   return readStorageSafe(FSRS_RECOVERY_KEY) === 'true';
-}
-
-function getReviewScheduler(recoveryMode: boolean) {
-  return recoveryMode ? recoveryScheduler : normalScheduler;
 }
 
 function buildReviewTask(item: Item, objective: Objective): Task {
@@ -157,7 +169,7 @@ function buildReviewTask(item: Item, objective: Objective): Task {
   };
 }
 
-function attemptFsrsModality(att: Attempt): string {
+function attemptFsrsModality(att: Attempt): FsrsModalityKey {
   if (att.exerciseType === 'P1') return 'production';
   if (att.exerciseType === 'P2') return 'listening';
   if (att.exerciseType === 'P3') return 'kanji-reading';
@@ -168,25 +180,31 @@ function attemptFsrsModality(att: Attempt): string {
   if (att.modality === 'handwriting') return 'handwriting';
   if (att.modality === 'listening') return 'listening';
   if (att.modality === 'reading') return 'reading-meaning';
-  if (att.modality === 'speaking') return 'speaking';
   return 'production';
 }
 
-function objectiveModalityToCardKeys(itemId: string, modality: Modality): string[] {
-  if (modality === 'listening') return [`${itemId}::listening`];
-  if (modality === 'handwriting') return [`${itemId}::handwriting`];
-  if (modality === 'speaking') return [`${itemId}::speaking`];
+function objectiveModalityToCardKeys(itemId: string, modality: Modality): Array<{ key: string; fsrsModality: FsrsModalityKey }> {
+  if (modality === 'listening') return [{ key: `${itemId}::listening`, fsrsModality: 'listening' }];
+  if (modality === 'handwriting') return [{ key: `${itemId}::handwriting`, fsrsModality: 'handwriting' }];
+  if (modality === 'speaking') return [];
   if (modality === 'production' || modality === 'keyboard') {
-    return [`${itemId}::production`, `${itemId}::grammar-cloze`];
+    return [
+      { key: `${itemId}::production`, fsrsModality: 'production' },
+      { key: `${itemId}::grammar-cloze`, fsrsModality: 'grammar-cloze' }
+    ];
   }
-  return [`${itemId}::reading-meaning`, `${itemId}::kanji-reading`, `${itemId}::kana-reading`];
+  return [
+    { key: `${itemId}::reading-meaning`, fsrsModality: 'reading-meaning' },
+    { key: `${itemId}::kanji-reading`, fsrsModality: 'kanji-reading' },
+    { key: `${itemId}::kana-reading`, fsrsModality: 'kana-reading' }
+  ];
 }
 
 function attemptMatchesObjectiveModality(att: Attempt, objectiveModality: Modality): boolean {
   const fsrsMod = attemptFsrsModality(att);
   if (objectiveModality === 'listening') return fsrsMod === 'listening';
   if (objectiveModality === 'handwriting') return fsrsMod === 'handwriting';
-  if (objectiveModality === 'speaking') return fsrsMod === 'speaking';
+  if (objectiveModality === 'speaking') return false;
   if (objectiveModality === 'production' || objectiveModality === 'keyboard') {
     return fsrsMod === 'production' || fsrsMod === 'grammar-cloze';
   }
@@ -198,26 +216,37 @@ function attemptMatchesObjectiveModality(att: Attempt, objectiveModality: Modali
 }
 
 /**
- * Proyecta tarjetas FSRS aisladas por (itemId, modality) a partir de `session.attempts`
+ * Proyecta tarjetas FSRS-6 aisladas por (itemId, modality) a partir de `session.attempts`
  * usando la misma política que `replayStudyEventsToState`:
+ * - Retención escalonada por modalidad (respetando recoveryMode <= retención de modalidad).
  * - `!correct` o `usedReveal` (`assisted && !correction`) SIEMPRE actualizan la tarjeta con `Rating.Again`.
  * - Reintentos limpios reencolados (`correct && correction`) no avanzan estabilidad positiva.
+ * - Metadatos de leech y dispersión determinista `dueEffectiveAt` entre hermanos.
  */
 export function projectCardsByModalityFromSession(
   session: Session,
   recoveryMode: boolean = readActiveRecoveryMode()
 ): Record<string, PrecomputedFsrsCard> {
-  const scheduler = getReviewScheduler(recoveryMode);
   const sorted = [...session.attempts].sort(
-    (a, b) => new Date(a.at).getTime() - new Date(b.at).getTime()
+    (a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)
   );
   const raw = new Map<
     string,
-    { itemId: string; card: FsrsCard; lastRating: string; lastAt: string }
+    {
+      itemId: string;
+      modality: FsrsModalityKey;
+      card: FsrsCard;
+      lastRating: string;
+      lastAt: string;
+      recentLapseTimestamps: readonly string[];
+      leechSuspended: boolean;
+    }
   >();
+  const keysByItem = new Map<string, string[]>();
 
   for (const att of sorted) {
     const attemptDate = new Date(att.at);
+    const attemptMs = attemptDate.getTime();
     const mod = attemptFsrsModality(att);
     const key = `${att.itemId}::${mod}`;
     const existing = raw.get(key);
@@ -227,7 +256,7 @@ export function projectCardsByModalityFromSession(
     const isRevealOrFailure = !att.correct || (att.assisted && !att.correction);
 
     if (isRevealOrFailure || !isRequeuedCleanRetry || !existing) {
-      let rating = Rating.Again;
+      let rating: Grade = Rating.Again;
       let lastRating = 'Again';
       if (!isRevealOrFailure && !isRequeuedCleanRetry && independent(att)) {
         if (att.rating === 'Easy') {
@@ -238,28 +267,72 @@ export function projectCardsByModalityFromSession(
           lastRating = 'Good';
         }
       }
+      const scheduler = getSchedulerForModality(mod, { recoveryMode });
       const outcome = scheduler.next(baseCard, attemptDate, rating);
+      const didLapse = outcome.card.lapses > baseCard.lapses;
+      const recentLapseTimestamps = updateRecentLapseTimestamps(
+        existing?.recentLapseTimestamps,
+        att.at,
+        attemptMs,
+        didLapse
+      );
+      const leechSuspended = evaluateLeechStatus({
+        modality: mod,
+        lapses: outcome.card.lapses,
+        difficulty: outcome.card.difficulty,
+        recentLapsesInWindow: recentLapseTimestamps.length
+      });
       raw.set(key, {
         itemId: att.itemId,
+        modality: mod,
         card: outcome.card,
         lastRating,
-        lastAt: att.at
+        lastAt: att.at,
+        recentLapseTimestamps,
+        leechSuspended
       });
+      const itemKeys = keysByItem.get(att.itemId);
+      if (!itemKeys) {
+        keysByItem.set(att.itemId, [key]);
+      } else if (!itemKeys.includes(key)) {
+        itemKeys.push(key);
+      }
     }
   }
 
   const out: Record<string, PrecomputedFsrsCard> = {};
-  for (const [key, entry] of raw.entries()) {
-    out[key] = {
-      itemId: entry.itemId,
-      stabilityDays: Number(entry.card.stability.toFixed(4)),
-      difficulty: Number(entry.card.difficulty.toFixed(4)),
-      reps: entry.card.reps,
-      lapses: entry.card.lapses,
-      lastRating: entry.lastRating,
-      lastReviewIso: entry.lastAt,
-      dueIso: entry.card.due.toISOString()
-    };
+  for (const [, itemKeys] of keysByItem.entries()) {
+    const entries: SiblingDispersionEntry[] = [];
+    for (let i = 0; i < itemKeys.length; i++) {
+      const modKey = itemKeys[i]!;
+      const entry = raw.get(modKey)!;
+      entries.push({
+        modKey,
+        modality: entry.modality,
+        state: entry.card.state,
+        dueMs: entry.card.due.getTime(),
+        dueIso: entry.card.due.toISOString()
+      });
+    }
+    const effectiveMap = computeSiblingDueEffectiveIsoMap(entries);
+    for (let i = 0; i < itemKeys.length; i++) {
+      const modKey = itemKeys[i]!;
+      const entry = raw.get(modKey)!;
+      const dueIso = entry.card.due.toISOString();
+      out[modKey] = {
+        itemId: entry.itemId,
+        stabilityDays: Number(entry.card.stability.toFixed(4)),
+        difficulty: Number(entry.card.difficulty.toFixed(4)),
+        reps: entry.card.reps,
+        lapses: entry.card.lapses,
+        lastRating: entry.lastRating,
+        lastReviewIso: entry.lastAt,
+        dueIso,
+        dueEffectiveAt: effectiveMap.get(modKey) ?? dueIso,
+        leechSuspended: entry.leechSuspended,
+        recentLapseTimestamps: [...entry.recentLapseTimestamps]
+      };
+    }
   }
   return out;
 }
@@ -285,23 +358,65 @@ export interface PrecomputedFsrsCard {
   lastRating: string;
   lastReviewIso: string;
   dueIso: string;
+  leechSuspended?: boolean;
+  recentLapseTimestamps?: string[];
+  dueEffectiveAt?: string;
+}
+
+/**
+ * Selector dedicado para la clínica de leeches: expone exclusivamente las tarjetas
+ * `${itemId}::${modality}` suspendidas por `leechSuspended === true`.
+ */
+export function getSuspendedLeechCards(
+  fsrsCardsByItemModality: Record<string, PrecomputedFsrsCard>
+): SuspendedLeechCard[] {
+  const suspended: SuspendedLeechCard[] = [];
+  for (const [key, card] of Object.entries(fsrsCardsByItemModality)) {
+    if (card.leechSuspended !== true) continue;
+    const sepIdx = key.lastIndexOf('::');
+    const itemId = sepIdx >= 0 ? key.slice(0, sepIdx) : card.itemId;
+    const modality = (sepIdx >= 0 ? key.slice(sepIdx + 2) : 'production') as FsrsModalityKey;
+    suspended.push({ key, itemId, modality, card });
+  }
+  suspended.sort(
+    (a, b) =>
+      b.card.lapses - a.card.lapses ||
+      a.itemId.localeCompare(b.itemId) ||
+      a.modality.localeCompare(b.modality)
+  );
+  return suspended;
 }
 
 function selectPrecomputedCard(
   cardsByModality: Record<string, PrecomputedFsrsCard>,
   itemId: string,
   modality: Modality
-): PrecomputedFsrsCard | undefined {
-  const candidates = objectiveModalityToCardKeys(itemId, modality)
-    .map((k) => cardsByModality[k])
-    .filter((c): c is PrecomputedFsrsCard => Boolean(c));
-  if (candidates.length === 0) return undefined;
-  return candidates.sort((a, b) => a.stabilityDays - b.stabilityDays)[0];
+): { card: PrecomputedFsrsCard; fsrsModality: FsrsModalityKey } | { suspendedOnly: true } | undefined {
+  const mapped = objectiveModalityToCardKeys(itemId, modality);
+  const existing: Array<{ card: PrecomputedFsrsCard; fsrsModality: FsrsModalityKey }> = [];
+  for (let i = 0; i < mapped.length; i++) {
+    const entry = mapped[i]!;
+    const card = cardsByModality[entry.key];
+    if (card) {
+      existing.push({ card, fsrsModality: entry.fsrsModality });
+    }
+  }
+  if (existing.length === 0) return undefined;
+
+  const active = existing.filter((e) => e.card.leechSuspended !== true);
+  if (active.length === 0) {
+    return { suspendedOnly: true };
+  }
+  return active.sort((a, b) => a.card.stabilityDays - b.card.stabilityDays)[0];
 }
 
 /**
  * Construye la cola de repasos consumiendo directamente las tarjetas FSRS precomputadas
  * por (itemId, modality) — sin re-ejecutar replayAttemptsWithFsrs (fuente única de verdad).
+ * - Excluye tarjetas con `leechSuspended === true` de la cola regular.
+ * - Evalúa vencimientos con `dueEffectiveAt ?? dueIso`.
+ * - Aplica burying diario reactivo en `dueNow` (máx. 1 modalidad por `itemId` al día,
+ *   priorizando modalidades productivas sobre receptivas).
  */
 export function buildReviewQueueFromCards(
   session: Session,
@@ -312,6 +427,7 @@ export function buildReviewQueueFromCards(
   const effectiveNow = now ?? new Date();
   const reviewLoad = options?.reviewLoad ?? getReviewLoadPreference();
   const nowTime = effectiveNow.getTime();
+  const buryWindowMs = Math.max(0, MEMORY_POLICY.siblingBuryWindowHours ?? 20) * 3_600_000;
   const allStates: ItemReviewState[] = [];
   const seenKeys = new Set<string>();
 
@@ -331,21 +447,28 @@ export function buildReviewQueueFromCards(
       const item = itemFor(itemId);
       if (!item) continue;
 
-      const pre = selectPrecomputedCard(fsrsCardsByItemModality, itemId, objective.modality);
+      const selected = selectPrecomputedCard(fsrsCardsByItemModality, itemId, objective.modality);
+      if (selected && 'suspendedOnly' in selected) {
+        // Excluida de la cola regular por leechSuspended === true (disponible en getSuspendedLeechCards)
+        continue;
+      }
+
       const itemAttempts = attemptsByItem.get(itemId) ?? [];
 
-      if (!pre) {
+      if (!selected) {
         allStates.push({
           item,
           objectiveId: objective.id,
           modality: objective.modality,
           status: 'unscheduled',
           dueAt: null,
+          dueEffectiveAt: null,
           lastReviewedAt: null,
           stabilityDays: 0,
           difficulty: 0,
           reps: 0,
           lapses: 0,
+          leechSuspended: false,
           independentCount: 0,
           assistedCount: 0,
           recommendedTask: buildReviewTask(item, objective)
@@ -353,7 +476,9 @@ export function buildReviewQueueFromCards(
         continue;
       }
 
-      const dueTime = Date.parse(pre.dueIso);
+      const { card: pre, fsrsModality } = selected;
+      const effectiveDueIso = pre.dueEffectiveAt ?? pre.dueIso;
+      const dueTime = Date.parse(effectiveDueIso);
       const hoursUntilDue = (dueTime - nowTime) / (1000 * 60 * 60);
       const modalityAttempts = itemAttempts.filter((a) =>
         attemptMatchesObjectiveModality(a, objective.modality)
@@ -374,13 +499,16 @@ export function buildReviewQueueFromCards(
         item,
         objectiveId: objective.id,
         modality: objective.modality,
+        fsrsModality,
         status,
-        dueAt: pre.dueIso,
+        dueAt: effectiveDueIso,
+        dueEffectiveAt: effectiveDueIso,
         lastReviewedAt: pre.lastReviewIso,
         stabilityDays: Number(pre.stabilityDays.toFixed(1)),
         difficulty: Number(pre.difficulty.toFixed(1)),
         reps: pre.reps,
         lapses: pre.lapses,
+        leechSuspended: false,
         independentCount,
         assistedCount,
         recommendedTask: buildReviewTask(item, objective)
@@ -388,10 +516,47 @@ export function buildReviewQueueFromCards(
     }
   }
 
-  const dailyQuota = resolveDailyReviewQuota(reviewLoad);
-  const dueNow = allStates
+  // Burying reactivo en dueNow: máx. 1 modalidad por itemId dentro de la ventana diaria,
+  // priorizando modalidades productivas (handwriting/production) sobre receptivas.
+  const rawOverdue = allStates
     .filter((s) => s.status === 'overdue')
-    .sort((a, b) => (a.dueAt ?? '').localeCompare(b.dueAt ?? ''))
+    .sort((a, b) => {
+      const prioDiff =
+        getModalityPriorityRank(a.fsrsModality ?? a.modality) -
+        getModalityPriorityRank(b.fsrsModality ?? b.modality);
+      if (prioDiff !== 0) return prioDiff;
+      return (a.dueAt ?? '').localeCompare(b.dueAt ?? '');
+    });
+
+  const acceptedDueByItem = new Map<string, number[]>();
+  const dedupedOverdue: ItemReviewState[] = [];
+  for (const state of rawOverdue) {
+    const dueMs = state.dueAt ? Date.parse(state.dueAt) : nowTime;
+    const effectiveMs = Number.isFinite(dueMs) ? dueMs : nowTime;
+    const existingMs = acceptedDueByItem.get(state.item.id);
+    if (
+      existingMs &&
+      existingMs.some((otherMs) => Math.abs(effectiveMs - otherMs) < buryWindowMs || (effectiveMs <= nowTime && otherMs <= nowTime))
+    ) {
+      continue;
+    }
+    if (existingMs) {
+      existingMs.push(effectiveMs);
+    } else {
+      acceptedDueByItem.set(state.item.id, [effectiveMs]);
+    }
+    dedupedOverdue.push(state);
+  }
+
+  const dailyQuota = resolveDailyReviewQuota(reviewLoad);
+  const dueNow = dedupedOverdue
+    .sort(
+      (a, b) =>
+        (a.dueAt ?? '').localeCompare(b.dueAt ?? '') ||
+        getModalityPriorityRank(a.fsrsModality ?? a.modality) -
+          getModalityPriorityRank(b.fsrsModality ?? b.modality) ||
+        a.item.id.localeCompare(b.item.id)
+    )
     .slice(0, dailyQuota);
 
   const dueSoon = allStates

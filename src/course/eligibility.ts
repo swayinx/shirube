@@ -9,7 +9,41 @@ import {
   type Objective
 } from './catalog';
 import { reviewSummaryForItem } from './reviews';
+import { MEMORY_POLICY, type FsrsModalityKey } from './fsrs-scheduler';
 import { independent, type Attempt, type Session } from './session';
+
+const RECOGNITION_MODALITIES: readonly FsrsModalityKey[] = [
+  'kanji-reading',
+  'kana-reading',
+  'reading-meaning'
+];
+
+/**
+ * Desbloqueo escalonado por modalidad derivada (escucha 3d, gramática 5d, producción 7d, trazo 14d).
+ * No bloquea Fundamentos, no bloquea ítems sin tarjeta previa de reconocimiento ni tarjetas ya iniciadas.
+ */
+export function isDerivedModalityUnlockedForItem(params: {
+  itemId: string;
+  targetModality: FsrsModalityKey;
+  fsrsCardsByItemModality: Record<string, { stabilityDays: number }>;
+  stage?: string;
+}): boolean {
+  const { itemId, targetModality, fsrsCardsByItemModality, stage } = params;
+  if (stage === 'Fundamentos') return true;
+  if (fsrsCardsByItemModality[`${itemId}::${targetModality}`]) return true;
+  const minStability = MEMORY_POLICY.modalityUnlockMinStabilityDays?.[targetModality] ?? 0;
+  if (minStability <= 0) return true;
+
+  let maxRecognitionStability = -1;
+  for (let i = 0; i < RECOGNITION_MODALITIES.length; i++) {
+    const recCard = fsrsCardsByItemModality[`${itemId}::${RECOGNITION_MODALITIES[i]!}`];
+    if (recCard && recCard.stabilityDays > maxRecognitionStability) {
+      maxRecognitionStability = recCard.stabilityDays;
+    }
+  }
+  if (maxRecognitionStability < 0) return true;
+  return maxRecognitionStability >= minStability;
+}
 
 export const MIN_MASTERY_STABILITY_DAYS =
   (reviewPolicy as { minMasteryStabilityDays?: number }).minMasteryStabilityDays ?? 7;
