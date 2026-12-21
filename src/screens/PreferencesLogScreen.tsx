@@ -663,7 +663,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                   <li>
                     <strong className="text-ink">Voces (ACML 1.0):</strong> audio pre-generado en
                     build-time con AivisSpeech (sin motor LGPL-3.0 ni pesos en el cliente).
-                    Créditos: 阿井田 茂, morioki, みちのくあいり y Dopoiro [声は(x.com/dopoiro)のAI].
+                    Créditos: <Jp>阿井田 茂</Jp>, morioki, <Jp>みちのくあいり</Jp> y Dopoiro [<Jp>声は</Jp>(x.com/dopoiro)<Jp>の</Jp>AI].
                   </li>
                   <li>
                     <strong className="text-ink">Prosodia libre:</strong> UniDic 3.1.0 (NINJAL, New
