@@ -847,19 +847,23 @@ def extract_mora_with_aligner(
     fade_out_st = max(0.0, dur_s - fade_s)
 
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    af = f"afade=t=in:st=0:d={fade_s:.4f},afade=t=out:st={fade_out_st:.4f}:d={fade_s:.4f}"
+    af = (
+        f"asetpts=PTS-STARTPTS,"
+        f"afade=t=in:st=0:d={fade_s:.4f},"
+        f"afade=t=out:st={fade_out_st:.4f}:d={fade_s:.4f}"
+    )
     subprocess.run(
         [
             "ffmpeg",
             "-y",
             "-v",
             "error",
-            "-i",
-            str(carrier_wav),
             "-ss",
             f"{start_s:.4f}",
             "-t",
             f"{dur_s:.4f}",
+            "-i",
+            str(carrier_wav),
             "-af",
             af,
             "-ar",
