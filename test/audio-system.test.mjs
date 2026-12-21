@@ -1,50 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y fallback ordenado a Web Speech API', async () => {
-  let spokenUtterances = [];
+test('Sistema de audio: voz única desde manifest sin speechSynthesis del navegador', async () => {
   let audioContextResumed = false;
-  let speechSynthesisResumed = false;
   let playedAudioUrls = [];
-
-  class FakeSpeechSynthesisUtterance {
-    constructor(text) {
-      this.text = text;
-      this.lang = '';
-      this.rate = 1;
-      this.voice = null;
-      this.onstart = null;
-      this.onerror = null;
-    }
-  }
-
-  const mockVoices = [
-    { name: 'David (English)', lang: 'en-US' },
-    { name: 'Google 日本語', lang: 'ja-JP' },
-    { name: 'Kyoko', lang: 'ja-JP' }
-  ];
-
-  const fakeSpeechSynthesis = {
-    paused: false,
-    speaking: false,
-    resume() {
-      speechSynthesisResumed = true;
-      fakeSpeechSynthesis.paused = false;
-    },
-    cancel() {
-      fakeSpeechSynthesis.speaking = false;
-    },
-    getVoices() {
-      return mockVoices;
-    },
-    speak(utterance) {
-      spokenUtterances.push(utterance);
-      fakeSpeechSynthesis.speaking = true;
-      if (typeof utterance.onstart === 'function') {
-        utterance.onstart();
-      }
-    }
-  };
 
   class FakeAudioContext {
     constructor() {
@@ -87,13 +46,10 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
     pause() {}
   }
 
-  // Establecer entorno global simulado
   const origWindow = globalThis.window;
   const origDoc = globalThis.document;
 
   globalThis.window = {
-    speechSynthesis: fakeSpeechSynthesis,
-    SpeechSynthesisUtterance: FakeSpeechSynthesisUtterance,
     AudioContext: FakeAudioContext,
     addEventListener: () => {},
     removeEventListener: () => {}
@@ -102,22 +58,14 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
 
   const {
     ensureAudioStageLoaded,
-    resolveJapaneseVoice,
     playUnifiedItemAudio,
     unlockAudioOnUserGesture,
-    resetCachedJapaneseVoice,
     stopAnyActiveAudio
   } = await import('../src/audio/index.ts');
 
   await ensureAudioStageLoaded('Fundamentos');
-  resetCachedJapaneseVoice();
 
-  // 1. Verificar selección determinista de la voz canónica uniforme
-  const canonicalVoice = resolveJapaneseVoice();
-  assert(canonicalVoice !== null, 'Debe resolver una voz japonesa');
-  assert.equal(canonicalVoice.name, 'Google 日本語', 'Debe seleccionar determinísticamente la voz canónica');
-
-  // 2. Probar reproducción de una vocal (vowel-a): debe usar el archivo WAV con voz Mei
+  // 1. Probar reproducción de una vocal (vowel-a)
   playedAudioUrls = [];
   playUnifiedItemAudio(
     {
@@ -129,10 +77,10 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
     { force: true }
   );
 
-  assert.equal(playedAudioUrls.length, 1, 'vowel-a debe reproducir el archivo WAV unificado');
+  assert.equal(playedAudioUrls.length, 1, 'vowel-a debe reproducir el archivo del manifest');
   assert(playedAudioUrls[0].includes('vowel-a'), 'Debe cargar el asset de vowel-a');
 
-  // 3. Probar reproducción de un kana consonante (kana-ka): debe usar el archivo WAV con voz Mei
+  // 2. Probar reproducción de un kana consonante (kana-ka)
   playedAudioUrls = [];
   playUnifiedItemAudio(
     {
@@ -144,10 +92,10 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
     { force: true }
   );
 
-  assert.equal(playedAudioUrls.length, 1, 'kana-ka debe reproducir el archivo WAV unificado');
+  assert.equal(playedAudioUrls.length, 1, 'kana-ka debe reproducir el archivo del manifest');
   assert(playedAudioUrls[0].includes('kana-ka'), 'Debe cargar el asset de kana-ka');
 
-  // 4. Probar reproducción de una palabra del vocabulario (word-watashi): debe usar el archivo WAV con voz Mei
+  // 3. Probar reproducción de una palabra del vocabulario (word-watashi)
   playedAudioUrls = [];
   playUnifiedItemAudio(
     {
@@ -159,11 +107,11 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
     { force: true }
   );
 
-  assert.equal(playedAudioUrls.length, 1, 'word-watashi debe reproducir el archivo WAV unificado');
+  assert.equal(playedAudioUrls.length, 1, 'word-watashi debe reproducir el archivo del manifest');
   assert(playedAudioUrls[0].includes('word-watashi'), 'Debe cargar el asset de word-watashi');
 
-  // 5. Probar ítem extendido sin WAV registrado: NO recurre a Web Speech API mixto para preservar voz única
-  spokenUtterances = [];
+  // 4. Probar ítem sin audio en manifest: no reproduce nada ni recurre a speechSynthesis
+  playedAudioUrls = [];
   playUnifiedItemAudio(
     {
       id: 'extended-item-without-wav',
@@ -174,9 +122,9 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
     { force: true }
   );
 
-  assert.equal(spokenUtterances.length, 0, 'Ítems sin WAV no deben recurrir a Web Speech API mixto');
+  assert.equal(playedAudioUrls.length, 0, 'Ítems sin audio registrado no deben emitir reproducción');
 
-  // 6. Autoplay sin doble reproducción al interactuar el usuario:
+  // 5. Autoplay sin doble reproducción al interactuar el usuario
   playedAudioUrls = [];
   playUnifiedItemAudio(
     {
@@ -188,13 +136,12 @@ test('Sistema de audio: voz única y consistente (HTS Voice Mei 48kHz en WAV) y 
     { autoPlay: true, force: true }
   );
   assert.equal(playedAudioUrls.length, 1, 'Autoplay debe disparar la emisión de la ficha presentada');
-  // Simular click o tecleo del usuario tras presentar la ficha
   unlockAudioOnUserGesture();
   assert.equal(playedAudioUrls.length, 1, 'La interacción del usuario no debe duplicar la reproducción de la ficha');
+  assert.equal(audioContextResumed, true, 'El gesto de usuario debe reanudar el AudioContext');
 
-  // 7. Parar audio activo limpia emisiones y estado
+  // 6. Parar audio activo limpia emisiones y estado
   stopAnyActiveAudio();
-  assert.equal(fakeSpeechSynthesis.speaking, false, 'stopAnyActiveAudio debe cancelar cualquier audio activo');
 
   // Restaurar entorno
   globalThis.window = origWindow;
@@ -684,6 +631,90 @@ test('AudioTarBundleCache: reproduce .m4a vía AudioContext.decodeAudioData() y 
     await new Promise((r) => setTimeout(r, 20));
     assert.equal(htmlPlayedUrls.length, 1, 'El 2do clip WAV debe reproducirse vía HTMLAudioElement');
     assert.ok(htmlPlayedUrls[0].includes('vowel-a.wav'));
+  // 4. Entradas .mp3 y .wav dentro de .tar funcionan con decodeAudioData y Blob fallback
+  const mp3Bytes = new Uint8Array([0xff, 0xfb, 0x90, 0x00]);
+  const wavBytes = new Uint8Array([0x52, 0x49, 0x46, 0x46]);
+  const mixedTarBuffer = buildMinimalTar([
+    { name: 'clip-a.mp3', data: mp3Bytes },
+    { name: 'clip-b.wav', data: wavBytes }
+  ]);
+  const prevFetch = globalThis.fetch;
+  const prevCreateObjectURL = globalThis.URL?.createObjectURL;
+  const prevRevokeObjectURL = globalThis.URL?.revokeObjectURL;
+  const createdBlobs = [];
+  globalThis.fetch = async () => ({
+    ok: true,
+    status: 200,
+    arrayBuffer: async () => mixedTarBuffer.slice(0)
+  });
+  globalThis.URL.createObjectURL = (blob) => {
+    createdBlobs.push(blob);
+    return `blob:mock-${createdBlobs.length}`;
+  };
+  globalThis.URL.revokeObjectURL = () => {};
+
+  const mp3Id = '__test_bundled_mp3__';
+  const wavId = '__test_bundled_wav__';
+  AUDIO_MANIFEST.entries[mp3Id] = {
+    id: mp3Id,
+    file: 'public/audio/clip-a.mp3',
+    jp: 'あ',
+    reading: 'あ',
+    romaji: 'a',
+    durationMs: 300,
+    sha256: 'mp3hash000111',
+    origin: 'sintesis-local',
+    reviewStatus: 'sin revisar',
+    license: 'AivisSpeech',
+    bundleUrl: '/audio/bundles/mixed-bundle.tar',
+    bundleEntry: 'clip-a.mp3'
+  };
+  AUDIO_MANIFEST.entries[wavId] = {
+    id: wavId,
+    file: 'public/audio/clip-b.wav',
+    jp: 'い',
+    reading: 'い',
+    romaji: 'i',
+    durationMs: 300,
+    sha256: 'wavhash000111',
+    origin: 'sintesis-local',
+    reviewStatus: 'sin revisar',
+    license: 'AivisSpeech',
+    bundleUrl: '/audio/bundles/mixed-bundle.tar',
+    bundleEntry: 'clip-b.wav'
+  };
+
+  try {
+    resetAudioStateForTests();
+    startedSources = [];
+    htmlPlayedUrls = [];
+    playUnifiedItemAudio({ id: mp3Id, jp: 'あ', reading: 'あ', audioAssetId: mp3Id }, { force: true });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(startedSources.length, 1, 'Debe decodificar .mp3 dentro de .tar con AudioContext');
+
+    playUnifiedItemAudio({ id: wavId, jp: 'い', reading: 'い', audioAssetId: wavId }, { force: true });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(startedSources.length, 2, 'Debe decodificar .wav dentro de .tar con AudioContext');
+
+    // Forzar Blob fallback eliminando AudioContext
+    const savedAudioContext = globalThis.window.AudioContext;
+    delete globalThis.window.AudioContext;
+    resetAudioStateForTests();
+    playUnifiedItemAudio({ id: mp3Id, jp: 'あ', reading: 'あ', audioAssetId: mp3Id }, { force: true });
+    await new Promise((r) => setTimeout(r, 20));
+    playUnifiedItemAudio({ id: wavId, jp: 'い', reading: 'い', audioAssetId: wavId }, { force: true });
+    await new Promise((r) => setTimeout(r, 20));
+    assert.equal(createdBlobs.length, 2, 'Debe crear Blob URL para .mp3 y .wav cuando no hay AudioContext');
+    assert.equal(createdBlobs[0].type, 'audio/mpeg', 'El Blob .mp3 debe tener MIME audio/mpeg');
+    assert.equal(createdBlobs[1].type, 'audio/wav', 'El Blob .wav debe tener MIME audio/wav');
+    globalThis.window.AudioContext = savedAudioContext;
+  } finally {
+    delete AUDIO_MANIFEST.entries[mp3Id];
+    delete AUDIO_MANIFEST.entries[wavId];
+    globalThis.fetch = prevFetch;
+    if (prevCreateObjectURL) globalThis.URL.createObjectURL = prevCreateObjectURL;
+    if (prevRevokeObjectURL) globalThis.URL.revokeObjectURL = prevRevokeObjectURL;
+  }
   } finally {
     delete AUDIO_MANIFEST.entries[testId];
     resetAudioStateForTests();

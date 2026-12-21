@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import {
-  canUseBrowserJapaneseTts,
   hasAudioAsset,
   playAudioAssetById,
-  playUnifiedItemAudio,
-  speakJapaneseWithBrowserTts
+  playUnifiedItemAudio
 } from '../audio';
 import {
   didacticUnits,
@@ -767,7 +765,6 @@ export default function RouteTimelineScreen({
                                   const it = itemFor(id);
                                   if (!it) return null;
                                   const hasWav = isAudioAvailableForItem(it);
-                                  const hasTts = canUseBrowserJapaneseTts();
                                   const noteText =
                                     it.grammarNote ?? it.contrastNote;
                                   const exSentence =
@@ -790,7 +787,7 @@ export default function RouteTimelineScreen({
                                               : it.romaji}
                                           </div>
                                         </div>
-                                        {hasWav || hasTts ? (
+                                        {hasWav ? (
                                           <button
                                             type="button"
                                             onClick={() =>
@@ -1086,18 +1083,11 @@ export default function RouteTimelineScreen({
                                           {turn.jp}
                                         </Jp>
                                       </div>
-                                      {hasTurnAsset ||
-                                      canUseBrowserJapaneseTts() ? (
+                                      {hasTurnAsset ? (
                                         <button
                                           type="button"
                                           onClick={() => {
-                                            if (hasTurnAsset) {
-                                              playAudioAssetById(turnAudioId);
-                                            } else {
-                                              speakJapaneseWithBrowserTts(
-                                                turn.jp
-                                              );
-                                            }
+                                            playAudioAssetById(turnAudioId);
                                           }}
                                           className="inline-flex items-center gap-1 text-xs text-muted hover:text-ink cursor-pointer shrink-0"
                                           aria-label={`Escuchar turno de ${turn.speaker}`}

@@ -282,3 +282,46 @@ test('AudioTarBundleCache surfaces HTTP and missing-entry errors', async () => {
     /not found/
   );
 });
+
+test('AudioTarBundleCache lists, decodes, and infers MIME types for .mp3 and .wav entries in .tar', async () => {
+  const mp3Data = makePatternBytes(128, 9);
+  const wavData = makePatternBytes(256, 21);
+  const tarBuffer = buildTarArchive([
+    { name: 'kana-ke.mp3', data: mp3Data },
+    { name: 'vowel-a.wav', data: wavData },
+    { name: 'notes.txt', data: new TextEncoder().encode('skip') }
+  ]);
+
+  const mockFetch = (async () => ({
+    ok: true,
+    status: 200,
+    arrayBuffer: async () => tarBuffer.slice(0)
+  })) as unknown as typeof fetch;
+
+  const cache = new AudioTarBundleCache({
+    audioContext: null,
+    fetchFn: mockFetch
+  });
+
+  const listed = await cache.listAudioEntries('/bundles/mixed.tar');
+  assert.deepEqual(listed, ['kana-ke.mp3', 'vowel-a.wav']);
+
+  const mp3Entry = await cache.getEntry('/bundles/mixed.tar', 'kana-ke.mp3');
+  assert.equal(mp3Entry.kind, 'blob');
+  if (mp3Entry.kind === 'blob') {
+    assert.equal(mp3Entry.blob.type, 'audio/mpeg');
+    assert.deepEqual(new Uint8Array(await mp3Entry.blob.arrayBuffer()), mp3Data);
+  }
+
+  const wavEntry = await cache.getEntry('/bundles/mixed.tar', 'vowel-a.wav');
+  assert.equal(wavEntry.kind, 'blob');
+  if (wavEntry.kind === 'blob') {
+    assert.equal(wavEntry.blob.type, 'audio/wav');
+    assert.deepEqual(new Uint8Array(await wavEntry.blob.arrayBuffer()), wavData);
+  }
+
+  const mp3Blob = await cache.getBlob('/bundles/mixed.tar', 'kana-ke.mp3');
+  const wavBlob = await cache.getBlob('/bundles/mixed.tar', 'vowel-a.wav');
+  assert.equal(mp3Blob.type, 'audio/mpeg');
+  assert.equal(wavBlob.type, 'audio/wav');
+});

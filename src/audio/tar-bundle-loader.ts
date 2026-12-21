@@ -194,12 +194,26 @@ function resolveDefaultAudioContext(): AudioContext | null {
   return new Ctor();
 }
 
+function inferAudioMimeType(fileName: string, fallbackMime: string): string {
+  const lower = fileName.toLowerCase();
+  if (lower.endsWith('.mp3')) {
+    return 'audio/mpeg';
+  }
+  if (lower.endsWith('.wav')) {
+    return 'audio/wav';
+  }
+  if (lower.endsWith('.m4a')) {
+    return 'audio/mp4';
+  }
+  return fallbackMime;
+}
+
 /**
- * Downloads uncompressed `.tar` audio bundles, extracts individual `.m4a` files,
+ * Downloads uncompressed `.tar` audio bundles, extracts individual `.mp3`, `.wav`, or `.m4a` files,
  * and decodes them via `AudioContext.decodeAudioData()` with per-entry `AudioBuffer`
  * caching (or `Blob` fallback when `AudioContext` is unavailable).
  *
- * Decoding each `.m4a` individually avoids iOS Safari audio-sprite seek drift.
+ * Decoding each entry individually avoids iOS Safari audio-sprite seek drift.
  */
 export class AudioTarBundleCache {
   private readonly rawBundles = new Map<string, Map<string, Uint8Array>>();
@@ -305,7 +319,7 @@ export class AudioTarBundleCache {
     const entries = await this.loadBundle(bundleUrl);
     return Array.from(entries.keys()).filter((name) => {
       const lower = name.toLowerCase();
-      return lower.endsWith('.mp3') || lower.endsWith('.m4a');
+      return lower.endsWith('.mp3') || lower.endsWith('.wav') || lower.endsWith('.m4a');
     });
   }
 
@@ -346,9 +360,7 @@ export class AudioTarBundleCache {
         };
       } else {
         const blobCopy = match.bytes.slice();
-        const inferredMime = match.resolvedName.toLowerCase().endsWith('.mp3')
-          ? 'audio/mpeg'
-          : this.mimeType;
+        const inferredMime = inferAudioMimeType(match.resolvedName, this.mimeType);
         decoded = {
           kind: 'blob',
           name: match.resolvedName,
@@ -390,9 +402,7 @@ export class AudioTarBundleCache {
     if (cached?.kind === 'blob') {
       return cached.blob;
     }
-    const inferredMime = match.resolvedName.toLowerCase().endsWith('.mp3')
-      ? 'audio/mpeg'
-      : this.mimeType;
+    const inferredMime = inferAudioMimeType(match.resolvedName, this.mimeType);
     return new Blob([match.bytes.slice()], { type: inferredMime });
   }
 

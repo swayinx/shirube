@@ -302,13 +302,6 @@ function stopActivePlaybackInternal(): void {
       // ignore
     }
   }
-  if ('speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // ignore
-    }
-  }
 }
 
 export function unlockAudioOnUserGesture(): void {
@@ -373,11 +366,6 @@ export function unlockAudioOnUserGesture(): void {
       }
     }
 
-  if ('speechSynthesis' in window) {
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-    }
   } catch {
     // Entorno sin audio activo
   }
@@ -385,13 +373,7 @@ export function unlockAudioOnUserGesture(): void {
   // Si había una reproducción automática pendiente retenida por restricciones de autoplay,
   // dispararla solo si el audio no está ya en curso de reproducción para evitar audios dobles.
   if (pendingAutoplayItem) {
-    if (
-      activeAudioPlayer ||
-      activeBufferSource ||
-      (typeof window !== 'undefined' &&
-        'speechSynthesis' in window &&
-        window.speechSynthesis.speaking)
-    ) {
+    if (activeAudioPlayer || activeBufferSource) {
       pendingAutoplayItem = null;
       return;
     }
@@ -438,133 +420,6 @@ export function resetAudioStateForTests(): void {
   sharedAudioContext = null;
   audioContextUnlocked = false;
   audioElementUnlocked = false;
-  cachedJapaneseVoice = null;
-}
-
-let cachedJapaneseVoice: SpeechSynthesisVoice | null = null;
-
-/**
- * Selección determinista y unificada de la voz japonesa (ja-JP) para toda la aplicación.
- * Prioriza una voz natural de alta fidelidad y la fija de manera consistente para evitar
- * alteraciones tímbricas entre kanas, vocabulario y pantallas.
- */
-export function resolveJapaneseVoice(): SpeechSynthesisVoice | null {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
-  if (cachedJapaneseVoice) return cachedJapaneseVoice;
-  const voices = window.speechSynthesis.getVoices?.() ?? [];
-  if (voices.length === 0) return null;
-
-  const jaVoices = voices.filter((v) => {
-    const lang = (v.lang || '').replace('_', '-').toLowerCase();
-    return lang === 'ja-jp' || lang.startsWith('ja');
-  });
-
-  if (jaVoices.length === 0) {
-    const nameMatch = voices.find((v) => /japanese|nihongo/i.test(v.name));
-    if (nameMatch) {
-      cachedJapaneseVoice = nameMatch;
-      return cachedJapaneseVoice;
-    }
-    return null;
-  }
-
-  // Selección canónica uniforme: preferir voz natural/online estándar o la primera ja-JP disponible
-  const preferred =
-    jaVoices.find((v) => /google\s*日本語/i.test(v.name)) ||
-    jaVoices.find((v) => /kyoko/i.test(v.name)) ||
-    jaVoices.find((v) => /nanami/i.test(v.name)) ||
-    jaVoices.find((v) => /natural/i.test(v.name)) ||
-    jaVoices.find((v) => /ayumi|haruka|sayaka/i.test(v.name)) ||
-    jaVoices.find((v) => (v.lang || '').replace('_', '-').toLowerCase() === 'ja-jp') ||
-    jaVoices[0];
-
-  cachedJapaneseVoice = preferred ?? jaVoices[0] ?? null;
-  return cachedJapaneseVoice;
-}
-
-export function resetCachedJapaneseVoice(): void {
-  cachedJapaneseVoice = null;
-}
-
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  try {
-    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
-      resetCachedJapaneseVoice();
-      resolveJapaneseVoice();
-    });
-  } catch {
-    window.speechSynthesis.onvoiceschanged = () => {
-      resetCachedJapaneseVoice();
-      resolveJapaneseVoice();
-    };
-  }
-}
-
-/**
- * Comprueba si el navegador actual dispone de Web Speech API para pronunciación de referencia (ja-JP).
- * Nota: Nunca habilita ejercicios P2 de dictado; P2 exige siempre archivo WAV registrado en manifest.json.
- */
-export function canUseBrowserJapaneseTts(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    'speechSynthesis' in window &&
-    typeof window.SpeechSynthesisUtterance !== 'undefined'
-  );
-}
-
-/**
- * Reproduce una lectura japonesa mediante Web Speech API (ja-JP) con entonación natural y la voz canónica unificada.
- */
-export function speakJapaneseWithBrowserTts(japaneseReading: string): boolean {
-  if (!canUseBrowserJapaneseTts()) return false;
-  try {
-    stopActivePlaybackInternal();
-    const cleanText = japaneseReading.trim();
-    if (!cleanText) return false;
-
-    if (window.speechSynthesis.paused) {
-      window.speechSynthesis.resume();
-    }
-
-    const jaVoice = resolveJapaneseVoice();
-    if (!jaVoice) {
-      return false;
-    }
-
-    return speakWithResolvedVoice(cleanText, jaVoice);
-  } catch {
-    return false;
-  }
-}
-
-function speakWithResolvedVoice(
-  cleanText: string,
-  voice: SpeechSynthesisVoice | null
-): boolean {
-  if (!voice) return false;
-  try {
-    const utterance = new window.SpeechSynthesisUtterance(cleanText);
-    utterance.lang = 'ja-JP';
-    utterance.rate = 0.88;
-    utterance.voice = voice;
-    utterance.onstart = () => {
-      if (pendingAutoplayItem && (pendingAutoplayItem.item.reading || pendingAutoplayItem.item.jp).trim() === cleanText) {
-        pendingAutoplayItem = null;
-      }
-    };
-    utterance.onerror = (ev) => {
-      // Si el fallo no fue por bloqueo de autoplay, descartar reintento
-      if (ev && (ev as SpeechSynthesisErrorEvent).error !== 'not-allowed') {
-        if (pendingAutoplayItem && (pendingAutoplayItem.item.reading || pendingAutoplayItem.item.jp).trim() === cleanText) {
-          pendingAutoplayItem = null;
-        }
-      }
-    };
-    window.speechSynthesis.speak(utterance);
-    return true;
-  } catch {
-    return false;
-  }
 }
 
 type PendingAutoplaySpec = {
@@ -817,10 +672,12 @@ export function playTeachingAudio(
 
 /**
  * Motor de audio unificado:
- * Aplica una única voz uniforme (ja-JP-NanamiNeural 48kHz) para todas las pronunciaciones de kanas y vocabulario.
- * 1. Si el ítem tiene un archivo WAV en el manifiesto, lo reproduce directamente con HTML5 Audio.
- * 2. Si es un ítem extendido sin archivo WAV previo, recurre a Web Speech API si el sistema cuenta con voz ja-JP confirmada.
- * 3. En caso de restricciones de autoplay del navegador, encola la ficha activa solo si play() fue rechazado.
+ * Reproduce exclusivamente activos registrados en el manifiesto de audio, priorizando
+ * bundles `.tar` por nivel (`AudioTarBundleCache`: `.mp3`, `.wav` o `.m4a` decodificados
+ * con Web Audio `decodeAudioData` y fallback a `Blob` en `HTMLAudioElement`), o la URL
+ * directa del archivo mediante `HTMLAudioElement`. En caso de bloqueo de autoplay del
+ * navegador, encola la ficha activa para reintentar en el primer gesto del usuario.
+ * No utiliza `speechSynthesis` del navegador.
  */
 export function playUnifiedItemAudio(
   item: { id?: string; reading?: string; jp: string; audioAssetId?: string | null },
@@ -858,7 +715,7 @@ export function playUnifiedItemAudio(
   const entry = getAudioManifestEntry(item.audioAssetId);
   const textToSpeak = (item.reading || item.jp).trim();
 
-  // 1. Reproducir únicamente archivo WAV verificado del manifest (voz única unificada, sin fallback robótico del navegador)
+  // 1. Reproducir únicamente activos registrados en el manifest (voz única unificada, sin speechSynthesis)
   if (entry) {
     playTeachingAudio(
       textToSpeak,

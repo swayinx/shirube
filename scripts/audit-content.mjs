@@ -46,6 +46,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
+const CATALOG_INDEX_PATH = path.join(
+  ROOT,
+  'src/generated/stage-shards/catalog-index.json'
+);
 const COBERTURA_PATH = path.join(ROOT, 'docs/material/cobertura.json');
 const COBERTURA_1000_PATH = path.join(
   ROOT,
@@ -149,12 +153,49 @@ function getViableExercises(item) {
 }
 
 function main() {
+  const catalogIndex = JSON.parse(fs.readFileSync(CATALOG_INDEX_PATH, 'utf8'));
   const cobertura = JSON.parse(fs.readFileSync(COBERTURA_PATH, 'utf8'));
   const cobertura1000 = JSON.parse(
     fs.readFileSync(COBERTURA_1000_PATH, 'utf8')
   );
   const kanjiInv = JSON.parse(fs.readFileSync(KANJI_INV_PATH, 'utf8'));
   const fuentes = JSON.parse(fs.readFileSync(FUENTES_PATH, 'utf8'));
+
+  const catalogIndexTotals = {
+    completenessItems: catalogIndex.totals?.completenessItems ?? 0,
+    promotedItems: catalogIndex.totals?.promotedItems ?? 0,
+    shardedItems:
+      (catalogIndex.totals?.completenessItems ?? 0) +
+      (catalogIndex.totals?.promotedItems ?? 0),
+    completenessLessons: catalogIndex.totals?.completenessLessons ?? 0,
+    promotedLessons: catalogIndex.totals?.promotedLessons ?? 0,
+    shardedLessons:
+      (catalogIndex.totals?.completenessLessons ?? 0) +
+      (catalogIndex.totals?.promotedLessons ?? 0),
+    acceptedMeanings: catalogIndex.totals?.acceptedMeanings ?? 0,
+    audioEntries: catalogIndex.totals?.audioEntries ?? 0
+  };
+  const shardedItemIds = new Set(
+    Object.values(catalogIndex.itemIdsByStage || {}).flat()
+  );
+  const shardedLessonIds = new Set(
+    Object.values(catalogIndex.lessonIdsByStage || {}).flat()
+  );
+  const baseItemsCount = items.filter((item) => !shardedItemIds.has(item.id)).length;
+  const shardedItemsHydratedCount = items.length - baseItemsCount;
+  const baseLessonsCount = lessons.filter((l) => !shardedLessonIds.has(l.id)).length;
+  const shardedLessonsHydratedCount = lessons.length - baseLessonsCount;
+
+  if (shardedItemsHydratedCount !== catalogIndexTotals.shardedItems) {
+    throw new Error(
+      `Desajuste de ítems sharded: catalog-index.json=${catalogIndexTotals.shardedItems} vs hidratados=${shardedItemsHydratedCount}`
+    );
+  }
+  if (shardedLessonsHydratedCount !== catalogIndexTotals.shardedLessons) {
+    throw new Error(
+      `Desajuste de lecciones sharded: catalog-index.json=${catalogIndexTotals.shardedLessons} vs hidratadas=${shardedLessonsHydratedCount}`
+    );
+  }
 
   const itemLessonsMap = new Map();
   for (const lesson of allCatalogLessons) {
@@ -600,6 +641,12 @@ function main() {
     generatedAt: new Date().toISOString(),
     totalCatalogItemsWithLesson: itemsAuditMatrix.length,
     totalReadyLessons: lessons.length,
+    catalogIndexTotals: {
+      ...catalogIndexTotals,
+      baseItemsCount,
+      baseLessonsCount,
+      stageSummary: catalogIndex.stageSummary ?? {}
+    },
     qualityChecks: {
       duplicateItemIdsCount: duplicateItemIds.length,
       duplicateLessonIdsCount: duplicateLessonIds.length,
@@ -664,7 +711,7 @@ function main() {
         status: 'BLOQUEADO_PARCIAL',
         affectedItemsCount: 3489,
         reason:
-          `Los 208 kana, los 60 ítems troncales, los 160 ítems de gramática/diálogos/casos y los 5 numerales sin kanji cuentan con archivo WAV en prototipo-ui/assets/audio/ (${AUDIO_MANIFEST.filesGeneratedCount} archivos WAV en disco = ${AUDIO_MANIFEST.entriesCount} IDs en src/audio/manifest.json: 5 grabaciones originales verificadas y ${AUDIO_MANIFEST.filesGeneratedCount - 5} síntesis formánticas locales marcadas como "sin revisar"). Los 3.489 ítems con kanji de Lotes 3, 4, 5 y 7 no tienen archivo WAV individual; usan síntesis de voz japonesa del navegador (TTS) cuando está disponible.`,
+          `Los 208 kana, los 60 ítems troncales, los 160 ítems de gramática/diálogos/casos y los 5 numerales sin kanji cuentan con archivo en public/audio/ (${AUDIO_MANIFEST.filesGeneratedCount} archivos en disco; ${AUDIO_MANIFEST.entriesCount} IDs en src/audio/manifest.json). Los ítems sin archivo de audio registrado quedan sin botón de audio y sin síntesis de voz del navegador hasta completar su generación offline y revisión humana.`,
         requiredToUnblock:
           'Incorporar grabaciones libres verificadas (ej. Lingua Libre CC BY-SA 4.0) o aprobar síntesis offline revisada para el vocabulario nf01/nf02.'
       },
@@ -786,12 +833,6 @@ function main() {
   );
 
   const totalEditorialChapters = Object.values(editorialChaptersByStage).reduce((s, r) => s + r.totalChapters, 0);
-  const generatedItemsCount = items.filter((item) => Boolean(item.batchId)).length;
-  const baseItemsCount = items.length - generatedItemsCount;
-  const baseLessonsCount = lessons.filter(
-    (l) => l.batchId === 'lote-2-base-f-n5' || l.batchId === 'lote-6-base-n4-n1'
-  ).length;
-  const generatedLessonsCount = lessons.length - baseLessonsCount;
 
   const resumenMd = `# Auditoría de completitud del temario — Shirube
 
@@ -809,7 +850,7 @@ Generado automáticamente por \`npm run audit:content\` (\`scripts/audit-content
 | **N1** | ${catalogByLevelAndType.N1.kana} | ${catalogByLevelAndType.N1.palabra} | ${catalogByLevelAndType.N1.kanji} | ${catalogByLevelAndType.N1.frase} | ${catalogByLevelAndType.N1.gramática} | **${catalogByLevelAndType.N1.total}** | ${lessons.filter((l) => l.stage === 'N1').length} | ${wordsDataOnlyByLevel.N1 + kanjiInvDataOnlyByLevel.N1} | ${editorialChaptersByStage.N1.chaptersWithRealLesson} / ${editorialChaptersByStage.N1.totalChapters} | ${editorialChaptersByStage.N1.subtopicsWithRealLesson} / ${editorialChaptersByStage.N1.subtopics} |
 | **Total** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.kana, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.palabra, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.kanji, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.frase, 0)}** | **${Object.values(catalogByLevelAndType).reduce((s, r) => s + r.gramática, 0)}** | **${itemsAuditMatrix.length}** | **${lessons.length}** | **${Object.values(wordsDataOnlyByLevel).reduce((a, b) => a + b, 0) + Object.values(kanjiInvDataOnlyByLevel).reduce((a, b) => a + b, 0)}** | **${totalChaptersWithRealLesson} / ${totalEditorialChapters}** | **${totalSubtopicsWithRealLesson} / ${totalSubtopicsEditorial}** |
 
-*Nota sobre reconciliación del catálogo:* El catálogo activo (\`src/course/catalog.ts\`) integra **${baseItemsCount} ítems base** (en **${baseLessonsCount} pasos base**) más **${generatedItemsCount} ítems generados** (en **${generatedLessonsCount} pasos generados** por \`scripts/build-completeness-batches.mjs\`), sumando exactamente **${itemsAuditMatrix.length} ítems** y **${lessons.length} pasos \`ready\`**.
+*Nota sobre reconciliación del catálogo:* El índice sharded (\`src/generated/stage-shards/catalog-index.json\`) aporta **${catalogIndexTotals.shardedItems} ítems** (${catalogIndexTotals.completenessItems} de completitud + ${catalogIndexTotals.promotedItems} promovidos) en **${catalogIndexTotals.shardedLessons} lecciones** (${catalogIndexTotals.completenessLessons} de completitud + ${catalogIndexTotals.promotedLessons} promovidas); junto con los **${baseItemsCount} ítems base** (en **${baseLessonsCount} pasos base**) definidos en \`src/course/catalog.ts\`, el catálogo hidratado suma exactamente **${itemsAuditMatrix.length} ítems** y **${lessons.length} pasos \`ready\`**.
 
 *Nota sobre el índice editorial:* De los **${totalEditorialChapters} capítulos** (**${totalSubtopicsEditorial} subtemas**, incluyendo 20 capítulos transversales), **${totalChaptersWithRealLesson}** capítulos y **${totalSubtopicsWithRealLesson}** subtemas cuentan con lección real en el catálogo (\`Fundamentos\`: **${editorialChaptersByStage.Fundamentos.chaptersWithRealLesson} / ${editorialChaptersByStage.Fundamentos.totalChapters}** capítulos y **${editorialChaptersByStage.Fundamentos.subtopicsWithRealLesson} / ${editorialChaptersByStage.Fundamentos.subtopics}** subtemas); los restantes pertenecen a bloques gramaticales/discursivos N4–N1 y transversales registrados como \`BLOQUEADO\` en \`docs/completitud/bloqueos.json\`.
 
@@ -821,7 +862,7 @@ Generado automáticamente por \`npm run audit:content\` (\`scripts/audit-content
 | **Katakana completo** | **${areaCounts.katakana.total} / 104** | ${areaCounts.katakana.basicos} básicos, ${areaCounts.katakana.dakutenHandakuten} dakuten/handakuten, ${areaCounts.katakana.yoon} yōon |
 | **Palabras nf01 + nf02 en lección** | **993 / 993** | 498 \`nf01\` (Lote 3) + 495 \`nf02\` (Lote 5) |
 | **Kanji freq 1–2501 en lección** | **2.501 / 2.501** | 500 \`freq 1–500\` (Lote 4) + 500 \`freq 501–1000\` (Lote 5) + 1.501 \`freq 1001–2501\` (Lote 7) |
-| **Archivos WAV en manifest** | **${AUDIO_MANIFEST.filesGeneratedCount} / ${AUDIO_MANIFEST.entriesCount}** | Correspondencia 1 a 1 (${AUDIO_MANIFEST.filesGeneratedCount} archivos WAV en disco = ${AUDIO_MANIFEST.entriesCount} IDs en manifest), **${AUDIO_MANIFEST.apiCallsCount}** llamadas a API externa |
+| **Archivos de audio en manifest** | **${AUDIO_MANIFEST.filesGeneratedCount} / ${AUDIO_MANIFEST.entriesCount}** | ${AUDIO_MANIFEST.filesGeneratedCount} archivos individuales en \`public/audio/\`, ${AUDIO_MANIFEST.entriesCount} IDs en manifest (incluyendo bundles), **${AUDIO_MANIFEST.apiCallsCount}** llamadas a API externa |
 | **IDs duplicados / sin lectura o glosa** | **${duplicateItemIds.length + duplicateLessonIds.length} / ${itemsMissingReadingOrMeaning.length}** | 0 duplicados, 0 ítems vacíos |
 | **Pistas ambiguas / anticopia fallida** | **${ambiguousCues.length} / ${contradictoryOrCopyViolations.length}** | 0 pistas ambiguas, 0 violaciones anticopia |
 | **Prerrequisitos cíclicos / fuera de 4–8 ítems** | **${unreachableOrCyclicLessons.length} / ${lessonsOutOfSizeBounds.length}** | DAG válido, todas las lecciones tienen entre 4 y 8 ítems |
