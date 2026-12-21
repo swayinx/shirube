@@ -54,6 +54,8 @@ import {
 } from '../learning/study-event-log';
 import {
   broadcastLocalTabSync,
+  markProfileSyncPending,
+  registerAutoOnlineSync,
   resolveConfiguredSyncEndpoint,
   type StudySyncResult,
   subscribeToLocalTabSync,
@@ -488,6 +490,33 @@ export const OneThingShell: FC = () => {
   }, []);
 
   useEffect(() => {
+    if (!resolveConfiguredSyncEndpoint()) return;
+    let cancelled = false;
+    const unsubAutoOnline = registerAutoOnlineSync({
+      getProfileId: () => activeProfileId,
+      onSyncResult: async (res) => {
+        if (cancelled) return;
+        setLastSyncResult(res);
+        const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
+        if (changed) {
+          await ensureStagesForEvents(res.events, 'Fundamentos');
+          if (cancelled) return;
+          setEvents(res.events);
+          setReplayed(
+            res.events.length === 0
+              ? createEmptyReplayedState()
+              : replayStudyEventsToState(res.events)
+          );
+        }
+      }
+    });
+    return () => {
+      cancelled = true;
+      unsubAutoOnline();
+    };
+  }, [activeProfileId]);
+
+  useEffect(() => {
     applyTheme(activeTheme.id, { persist: false });
   }, [activeTheme]);
 
@@ -644,7 +673,12 @@ export const OneThingShell: FC = () => {
       };
       setEvents((prev) => [...prev, ev]);
       setReplayed((prev) => applyStudyEventToState(prev, ev));
-      void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
+      void appendStudyEvent(ev).then(() => {
+        if (resolveConfiguredSyncEndpoint()) {
+          markProfileSyncPending(activeProfileId, 1);
+        }
+        broadcastLocalTabSync(activeProfileId);
+      });
     },
     [activeProfileId]
   );
@@ -660,7 +694,12 @@ export const OneThingShell: FC = () => {
       };
       setEvents((prev) => [...prev, ev]);
       setReplayed((prev) => applyStudyEventToState(prev, ev));
-      void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
+      void appendStudyEvent(ev).then(() => {
+        if (resolveConfiguredSyncEndpoint()) {
+          markProfileSyncPending(activeProfileId, 1);
+        }
+        broadcastLocalTabSync(activeProfileId);
+      });
     },
     [activeProfileId]
   );
@@ -686,7 +725,10 @@ export const OneThingShell: FC = () => {
       setReplayed((prev) => applyStudyEventToState(prev, ev));
       void appendStudyEvent(ev).then(() => {
         broadcastLocalTabSync(activeProfileId);
-        if (action === 'complete' && resolveConfiguredSyncEndpoint()) {
+        if (resolveConfiguredSyncEndpoint()) {
+          markProfileSyncPending(activeProfileId, 1);
+        }
+        if ((action === 'complete' || action === 'exit_midway') && resolveConfiguredSyncEndpoint()) {
           void synchronizeProfileEvents({ profileId: activeProfileId }).then(async (res) => {
             setLastSyncResult(res);
             const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));

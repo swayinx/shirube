@@ -9,6 +9,7 @@ import {
 } from './study-event-log';
 
 export type StudySyncMode = 'local-only' | 'synced' | 'offline-fallback';
+export type OfflineFallbackReason = 'network' | 'auth_expired' | 'server_error';
 
 export interface StudySyncResult {
   mode: StudySyncMode;
@@ -19,11 +20,22 @@ export interface StudySyncResult {
   pushedCount: number;
   syncedAt: string;
   messageEs: string;
+  fallbackReason?: OfflineFallbackReason;
+  pendingSyncCount?: number;
+}
+
+export interface SyncStatusSnapshot {
+  pending: boolean;
+  pendingCount: number;
+  isOfflineOrDegraded: boolean;
+  fallbackReason: OfflineFallbackReason | null;
+  messageEs: string | null;
 }
 
 const BROADCAST_CHANNEL_NAME = 'shirube.study-sync.v1';
 const STORAGE_SIGNAL_KEY = 'shirube.study-sync.signal.v1';
 const SYNC_CURSOR_STORAGE_PREFIX = 'shirube.study-sync.cursor.v1';
+const PENDING_SYNC_STORAGE_KEY = 'shirube.study-sync.pending.v1';
 const WORKER_MAX_BATCH_EVENTS = 50;
 const TAB_SYNC_SOURCE_ID = `tab-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -56,6 +68,174 @@ class HttpStatusError extends Error {
   ) {
     super(message);
   }
+}
+
+class NonJsonAuthRedirectError extends Error {
+  constructor(message: string) {
+    super(message);
+  }
+}
+
+const syncStatusByProfile = new Map<string, SyncStatusSnapshot>();
+const syncStatusListeners = new Set<() => void>();
+const inFlightSyncByKey = new Map<string, Promise<StudySyncResult>>();
+
+function notifySyncStatusListeners(): void {
+  for (const listener of syncStatusListeners) {
+    try {
+      listener();
+    } catch {
+      // Ignorar errores de suscriptores externos
+    }
+  }
+}
+
+function readPendingSyncMap(): Record<string, number> {
+  const storage = getSafeLocalStorage();
+  if (!storage) return {};
+  try {
+    const raw = storage.getItem(PENDING_SYNC_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object') return {};
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof v === 'number' && v > 0) {
+        out[k] = Math.floor(v);
+      }
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
+function writePendingSyncMap(next: Record<string, number>): void {
+  const storage = getSafeLocalStorage();
+  if (!storage) return;
+  try {
+    if (Object.keys(next).length === 0) {
+      storage.removeItem(PENDING_SYNC_STORAGE_KEY);
+    } else {
+      storage.setItem(PENDING_SYNC_STORAGE_KEY, JSON.stringify(next));
+    }
+  } catch {
+    // Ignorar errores de cuota
+  }
+}
+
+export function markProfileSyncPending(
+  profileId: string = resolveDefaultProfileId(),
+  increment = 1
+): void {
+  const map = readPendingSyncMap();
+  const nextCount = Math.max(1, (map[profileId] ?? 0) + Math.max(1, increment));
+  map[profileId] = nextCount;
+  writePendingSyncMap(map);
+
+  const prev = syncStatusByProfile.get(profileId);
+  const browserOffline =
+    typeof navigator !== 'undefined' && navigator.onLine === false;
+  syncStatusByProfile.set(profileId, {
+    pending: true,
+    pendingCount: nextCount,
+    isOfflineOrDegraded: Boolean(prev?.isOfflineOrDegraded || browserOffline),
+    fallbackReason: prev?.fallbackReason ?? (browserOffline ? 'network' : null),
+    messageEs:
+      prev?.messageEs ??
+      (browserOffline
+        ? 'Sin conexión; cambios guardados en este dispositivo.'
+        : 'Cambios pendientes de sincronizar.')
+  });
+  notifySyncStatusListeners();
+}
+
+export function clearProfileSyncPending(
+  profileId: string = resolveDefaultProfileId()
+): void {
+  const map = readPendingSyncMap();
+  if (profileId in map) {
+    delete map[profileId];
+    writePendingSyncMap(map);
+  }
+  syncStatusByProfile.set(profileId, {
+    pending: false,
+    pendingCount: 0,
+    isOfflineOrDegraded: false,
+    fallbackReason: null,
+    messageEs: null
+  });
+  notifySyncStatusListeners();
+}
+
+export function hasPendingProfileSync(
+  profileId: string = resolveDefaultProfileId()
+): boolean {
+  const snap = syncStatusByProfile.get(profileId);
+  if (snap?.pending) return true;
+  const map = readPendingSyncMap();
+  return (map[profileId] ?? 0) > 0;
+}
+
+export function getSyncStatusSnapshot(
+  profileId: string = resolveDefaultProfileId()
+): SyncStatusSnapshot {
+  const existing = syncStatusByProfile.get(profileId);
+  if (existing) return existing;
+  const map = readPendingSyncMap();
+  const count = map[profileId] ?? 0;
+  const browserOffline =
+    typeof navigator !== 'undefined' && navigator.onLine === false;
+  return {
+    pending: count > 0,
+    pendingCount: count,
+    isOfflineOrDegraded: count > 0 && browserOffline,
+    fallbackReason: count > 0 && browserOffline ? 'network' : null,
+    messageEs:
+      count > 0 && browserOffline
+        ? 'Sin conexión; cambios guardados en este dispositivo.'
+        : null
+  };
+}
+
+export function subscribeSyncStatus(listener: () => void): () => void {
+  syncStatusListeners.add(listener);
+  return () => {
+    syncStatusListeners.delete(listener);
+  };
+}
+
+function classifyOfflineFallbackReason(err: unknown): OfflineFallbackReason {
+  if (err instanceof HttpStatusError) {
+    if (err.status === 401 || err.status === 403) {
+      return 'auth_expired';
+    }
+    if (err.status >= 500) {
+      return 'server_error';
+    }
+  }
+  if (err instanceof NonJsonAuthRedirectError) {
+    return 'auth_expired';
+  }
+  return 'network';
+}
+
+function estimateUnsyncedLocalCount(
+  endpoint: string,
+  profileId: string,
+  localEvents: readonly StudyLogEvent[]
+): number {
+  if (localEvents.length === 0) return 0;
+  if (isWorkerEventsEndpoint(endpoint)) {
+    const stored = readStoredWorkerSyncState(endpoint, profileId);
+    if (stored) {
+      const syncedSet = new Set(stored.syncedIds);
+      const unsynced = localEvents.filter((ev) => !syncedSet.has(ev.id)).length;
+      if (unsynced > 0) return unsynced;
+    }
+  }
+  const map = readPendingSyncMap();
+  return map[profileId] ?? (isWorkerEventsEndpoint(endpoint) ? localEvents.length : 0);
 }
 
 function formatRecordCountEs(count: number): string {
@@ -317,56 +497,76 @@ export async function synchronizeProfileEvents(options?: {
 }): Promise<StudySyncResult> {
   const profileId = options?.profileId || resolveDefaultProfileId();
   const endpoint = resolveConfiguredSyncEndpoint(options?.endpointOverride);
-  const localBefore = await loadAllStudyEvents(profileId);
-  const nowIso = new Date().toISOString();
+  const lockKey = `${endpoint ?? 'local'}::${profileId}`;
 
-  if (!endpoint) {
-    return {
-      mode: 'local-only',
-      endpoint: null,
-      profileId,
-      events: localBefore,
-      pulledCount: 0,
-      pushedCount: 0,
-      syncedAt: nowIso,
-      messageEs: `Guardado en este dispositivo (${formatRecordCountEs(localBefore.length)}).`
-    };
+  if (!options?.fetcher) {
+    const inFlight = inFlightSyncByKey.get(lockKey);
+    if (inFlight) {
+      return inFlight;
+    }
   }
 
-  const fetchImpl =
-    options?.fetcher ?? (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : null);
+  const runSync = async (): Promise<StudySyncResult> => {
+    const localBefore = await loadAllStudyEvents(profileId);
+    const nowIso = new Date().toISOString();
 
-  if (!fetchImpl) {
-    return {
-      mode: 'local-only',
-      endpoint,
-      profileId,
-      events: localBefore,
-      pulledCount: 0,
-      pushedCount: 0,
-      syncedAt: nowIso,
-      messageEs: `Guardado en este dispositivo (${formatRecordCountEs(localBefore.length)}).`
+    if (!endpoint) {
+      return {
+        mode: 'local-only',
+        endpoint: null,
+        profileId,
+        events: localBefore,
+        pulledCount: 0,
+        pushedCount: 0,
+        syncedAt: nowIso,
+        pendingSyncCount: 0,
+        messageEs: `Guardado en este dispositivo (${formatRecordCountEs(localBefore.length)}).`
+      };
+    }
+
+    const fetchImpl =
+      options?.fetcher ?? (typeof fetch !== 'undefined' ? fetch.bind(globalThis) : null);
+
+    if (!fetchImpl) {
+      return {
+        mode: 'local-only',
+        endpoint,
+        profileId,
+        events: localBefore,
+        pulledCount: 0,
+        pushedCount: 0,
+        syncedAt: nowIso,
+        pendingSyncCount: 0,
+        messageEs: `Guardado en este dispositivo (${formatRecordCountEs(localBefore.length)}).`
+      };
+    }
+
+    const fetchJson = async (url: string): Promise<unknown> => {
+      const res = await fetchImpl(url, {
+        method: 'GET',
+        credentials: 'same-origin',
+        redirect: 'error',
+        headers: {
+          Accept: 'application/json',
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        cache: 'no-store'
+      });
+      if (!res.ok) {
+        throw new HttpStatusError(res.status, `HTTP ${res.status}`);
+      }
+      if (res.type === 'opaqueredirect' || res.redirected) {
+        throw new NonJsonAuthRedirectError('Redirección de autenticación detectada.');
+      }
+      const contentType = res.headers.get('content-type') ?? '';
+      if (!contentType.includes('application/json')) {
+        if (contentType.includes('text/html')) {
+          throw new NonJsonAuthRedirectError('Respuesta HTML de portal de acceso.');
+        }
+        throw new Error('Respuesta no JSON del endpoint de sincronización.');
+      }
+      return res.json();
     };
-  }
-
-  const fetchJson = async (url: string): Promise<unknown> => {
-    const res = await fetchImpl(url, {
-      method: 'GET',
-      headers: {
-        Accept: 'application/json',
-        'X-Requested-With': 'XMLHttpRequest'
-      },
-      cache: 'no-store'
-    });
-    if (!res.ok) {
-      throw new HttpStatusError(res.status, `HTTP ${res.status}`);
-    }
-    const contentType = res.headers.get('content-type') ?? '';
-    if (!contentType.includes('application/json')) {
-      throw new Error('Respuesta no JSON del endpoint de sincronización.');
-    }
-    return res.json();
-  };
 
   try {
     const separator = endpoint.includes('?') ? '&' : '?';
@@ -564,6 +764,8 @@ export async function synchronizeProfileEvents(options?: {
       const postBatch = async (body: string) => {
         const postRes = await fetchImpl(endpoint, {
           method: 'POST',
+          credentials: 'same-origin',
+          redirect: 'error',
           headers: {
             'Content-Type': 'application/json',
             Accept: 'application/json',
@@ -574,6 +776,9 @@ export async function synchronizeProfileEvents(options?: {
         });
         if (!postRes.ok) {
           throw new HttpStatusError(postRes.status, `HTTP ${postRes.status} al enviar lote`);
+        }
+        if (postRes.type === 'opaqueredirect' || postRes.redirected) {
+          throw new NonJsonAuthRedirectError('Redirección de autenticación al enviar lote.');
         }
       };
 
@@ -631,6 +836,8 @@ export async function synchronizeProfileEvents(options?: {
       broadcastLocalTabSync(profileId);
     }
 
+    clearProfileSyncPending(profileId);
+
     const messageEs =
       newFromRemote.length === 0 && deltaToPush.length === 0
         ? `Todo al día (${formatRecordCountEs(mergedEvents.length)}).`
@@ -644,9 +851,30 @@ export async function synchronizeProfileEvents(options?: {
       pulledCount: newFromRemote.length,
       pushedCount: deltaToPush.length,
       syncedAt: new Date().toISOString(),
+      pendingSyncCount: 0,
       messageEs
     };
-  } catch {
+  } catch (err) {
+    const fallbackReason = classifyOfflineFallbackReason(err);
+    const pendingSyncCount = estimateUnsyncedLocalCount(endpoint, profileId, localBefore);
+    if (pendingSyncCount > 0) {
+      const map = readPendingSyncMap();
+      map[profileId] = pendingSyncCount;
+      writePendingSyncMap(map);
+    }
+    const messageEs =
+      fallbackReason === 'auth_expired'
+        ? `Sesión remota caducada; tu progreso sigue seguro en este dispositivo (${formatRecordCountEs(localBefore.length)}).`
+        : `Sin conexión; tu progreso sigue guardado en este dispositivo (${formatRecordCountEs(localBefore.length)}).`;
+    syncStatusByProfile.set(profileId, {
+      pending: pendingSyncCount > 0,
+      pendingCount: pendingSyncCount,
+      isOfflineOrDegraded: true,
+      fallbackReason,
+      messageEs
+    });
+    notifySyncStatusListeners();
+
     return {
       mode: 'offline-fallback',
       endpoint,
@@ -655,7 +883,79 @@ export async function synchronizeProfileEvents(options?: {
       pulledCount: 0,
       pushedCount: 0,
       syncedAt: nowIso,
-      messageEs: `Sin conexión; tu progreso sigue guardado en este dispositivo (${formatRecordCountEs(localBefore.length)}).`
+      fallbackReason,
+      pendingSyncCount,
+      messageEs
     };
   }
+  };
+
+  if (options?.fetcher) {
+    return runSync();
+  }
+  const promise = runSync().finally(() => {
+    if (inFlightSyncByKey.get(lockKey) === promise) {
+      inFlightSyncByKey.delete(lockKey);
+    }
+  });
+  inFlightSyncByKey.set(lockKey, promise);
+  return promise;
+}
+
+/**
+ * Registra reconexión automática (`window.addEventListener('online', ...)`) y degradación
+ * offline para re-sincronizar de forma idempotente los eventos pendientes en IndexedDB v3.
+ */
+export function registerAutoOnlineSync(options: {
+  getProfileId: () => string;
+  endpointOverride?: string;
+  fetcher?: typeof fetch;
+  eventTarget?: Pick<Window, 'addEventListener' | 'removeEventListener'>;
+  onSyncResult?: (res: StudySyncResult) => void;
+}): () => void {
+  const target =
+    options.eventTarget ?? (typeof window !== 'undefined' ? window : null);
+  if (!target) {
+    return () => {};
+  }
+
+  const onOnline = () => {
+    const endpoint = resolveConfiguredSyncEndpoint(options.endpointOverride);
+    if (!endpoint) return;
+    const profileId = options.getProfileId();
+    void synchronizeProfileEvents({
+      profileId,
+      endpointOverride: options.endpointOverride,
+      fetcher: options.fetcher
+    })
+      .then((res) => {
+        options.onSyncResult?.(res);
+      })
+      .catch(() => {
+        // `synchronizeProfileEvents` captura internamente y preserva la cola local
+      });
+  };
+
+  const onOffline = () => {
+    const profileId = options.getProfileId();
+    const map = readPendingSyncMap();
+    const count = map[profileId] ?? 0;
+    const prev = syncStatusByProfile.get(profileId);
+    syncStatusByProfile.set(profileId, {
+      pending: count > 0 || Boolean(prev?.pending),
+      pendingCount: Math.max(count, prev?.pendingCount ?? 0),
+      isOfflineOrDegraded: true,
+      fallbackReason: 'network',
+      messageEs: 'Sin conexión; tu progreso se guarda en este dispositivo.'
+    });
+    notifySyncStatusListeners();
+  };
+
+  target.addEventListener('online', onOnline);
+  target.addEventListener('offline', onOffline);
+
+  return () => {
+    target.removeEventListener('online', onOnline);
+    target.removeEventListener('offline', onOffline);
+  };
 }

@@ -1,7 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { type Lesson } from '../course/catalog';
 import { formatLocationWithinLevel } from '../course/frequency-coverage';
+import { loadProfileRegistry } from '../learning/profile-store';
+import {
+  getSyncStatusSnapshot,
+  subscribeSyncStatus,
+  type SyncStatusSnapshot
+} from '../learning/study-sync';
 import Jp from './Jp';
 
 export type ScreenId = 'hoy' | 'estudio' | 'mapa' | 'cobertura' | 'ajustes';
@@ -43,6 +49,22 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
     activeScreen === 'hoy' ? null : formatLocationWithinLevel(currentLesson);
   const isDark = activeThemeId === 'sumi-oscuro';
 
+  const [syncStatus, setSyncStatus] = useState<SyncStatusSnapshot>(() =>
+    getSyncStatusSnapshot(loadProfileRegistry().activeProfileId)
+  );
+
+  useEffect(() => {
+    const refresh = () => {
+      setSyncStatus(getSyncStatusSnapshot(loadProfileRegistry().activeProfileId));
+    };
+    refresh();
+    return subscribeSyncStatus(refresh);
+  }, []);
+
+  const showPendingSyncChip = syncStatus.isOfflineOrDegraded && syncStatus.pending;
+  const pendingSyncLabel =
+    syncStatus.fallbackReason === 'auth_expired' ? 'Sesión pendiente' : 'Sync pendiente';
+
   return (
     <>
       {/* Móvil (<= 640px): Cabecera superior compacta con marca Shirube y botón de alternar tema */}
@@ -58,16 +80,30 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
           <span className="text-xs font-bold tracking-wider uppercase text-muted">Shirube</span>
         </button>
 
-        {onToggleTheme ? (
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center -mr-2 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
-          >
-            {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-        ) : null}
+        <div className="flex items-center gap-2">
+          {showPendingSyncChip ? (
+            <button
+              type="button"
+              data-sync-pending="true"
+              onClick={() => onNavigate('ajustes')}
+              title={syncStatus.messageEs ?? 'Cambios guardados localmente pendientes de sincronizar'}
+              className="px-2 py-0.5 border border-warn bg-warn-soft text-warn rounded-[var(--r-sm)] text-[11px] font-semibold cursor-pointer"
+            >
+              {pendingSyncLabel}
+            </button>
+          ) : null}
+
+          {onToggleTheme ? (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center -mr-2 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          ) : null}
+        </div>
       </div>
 
       {/* Escritorio (> 640px): Barra superior visible con los 4 destinos con texto de cuerpo */}
@@ -95,6 +131,18 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
               >
                 {locationLabel}
               </span>
+            ) : null}
+
+            {showPendingSyncChip ? (
+              <button
+                type="button"
+                data-sync-pending="true"
+                onClick={() => onNavigate('ajustes')}
+                title={syncStatus.messageEs ?? 'Cambios guardados localmente pendientes de sincronizar'}
+                className="px-2.5 py-1 border border-warn bg-warn-soft text-warn rounded-[var(--r-sm)] text-xs font-semibold shrink-0 cursor-pointer transition-colors"
+              >
+                {pendingSyncLabel}
+              </button>
             ) : null}
           </div>
 
