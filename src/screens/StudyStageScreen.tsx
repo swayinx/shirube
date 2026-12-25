@@ -2049,26 +2049,34 @@ export default function StudyStageScreen({
           <div className="my-auto py-3 text-center space-y-2">
             {activeExercise?.exerciseType === 'P2' ? (
               <div className="py-1 flex flex-col items-center gap-2.5">
-                <button
-                  type="button"
-                  onPointerDown={() => clearPendingAutoplay()}
-                  onClick={() => {
-                    playUnifiedItemAudio(activeCard.item, { force: true });
-                    if (!evaluated && practiceModality === 'keyboard') {
-                      inputRef.current?.focus();
-                    }
-                  }}
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-[var(--r-sm)] border border-brand bg-brand-soft hover:bg-brand text-brand hover:text-brand-ink transition-colors cursor-pointer"
-                  aria-label="Reproducir dictado en japonés"
-                >
-                  <Volume2 className="w-6 h-6 shrink-0" />
-                  <span className="text-base sm:text-lg font-bold">
-                    Reproducir audio
-                  </span>
-                </button>
-                <p className="text-xs text-muted">
-                  Escucha con atención y escribe lo que oigas en japonés
-                </p>
+                {canPlayItemAudio(activeCard.item) ? (
+                  <>
+                    <button
+                      type="button"
+                      onPointerDown={() => clearPendingAutoplay()}
+                      onClick={() => {
+                        playUnifiedItemAudio(activeCard.item, { force: true });
+                        if (!evaluated && practiceModality === 'keyboard') {
+                          inputRef.current?.focus();
+                        }
+                      }}
+                      className="inline-flex items-center gap-3 px-6 py-3.5 rounded-[var(--r-sm)] border border-brand bg-brand-soft hover:bg-brand text-brand hover:text-brand-ink transition-colors cursor-pointer"
+                      aria-label="Reproducir dictado en japonés"
+                    >
+                      <Volume2 className="w-6 h-6 shrink-0" />
+                      <span className="text-base sm:text-lg font-bold">
+                        Reproducir audio
+                      </span>
+                    </button>
+                    <p className="text-xs text-muted">
+                      Escucha con atención y escribe lo que oigas en japonés
+                    </p>
+                  </>
+                ) : (
+                  <p role="status" className="text-sm text-muted">
+                    Audio no disponible para esta pieza.
+                  </p>
+                )}
               </div>
             ) : activeExercise?.cuePrimaryIsJp ? (
               <Jp

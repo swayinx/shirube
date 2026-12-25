@@ -37,6 +37,13 @@ export {
 export type AudioStageId = 'Fundamentos' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 const ALL_AUDIO_STAGES: readonly AudioStageId[] = ['Fundamentos', 'N5', 'N4', 'N3', 'N2', 'N1'];
 
+export interface AudioDialogueTurnTimestamp {
+  speaker: string;
+  display_text?: string;
+  start_ms: number;
+  end_ms: number;
+}
+
 export interface AudioManifestEntry {
   id: string;
   file: string;
@@ -48,6 +55,10 @@ export interface AudioManifestEntry {
   origin: 'archivo' | 'voz-verificada' | 'sintesis-local' | 'ninguno';
   reviewStatus: 'revisado-fuente' | 'sin revisar';
   license: string;
+  display_text?: string;
+  audio_path?: string | null;
+  audio_hash?: string;
+  turns?: AudioDialogueTurnTimestamp[] | null;
   bundleUrl?: string;
   bundleEntry?: string;
   apackOpusUrl?: string;
@@ -161,20 +172,59 @@ export function getAudioManifestEntry(
 }
 
 /**
- * Devuelve true solo si existe una entrada verificada o generada en el manifest de audio.
- * Regla Parte 2.1: Si un ítem no tiene audio en el manifest, su ficha no muestra botón de audio
- * y P2 no se ofrece para él.
+ * Devuelve true solo si existe una entrada reproducible en el manifest de audio.
+ * Ítems sin audio aislado (ej. `っ` con `audio_path: null`) devuelven false.
  */
 export function hasAudioAsset(audioAssetId?: string | null): boolean {
-  return Boolean(getAudioManifestEntry(audioAssetId));
+  const entry = getAudioManifestEntry(audioAssetId);
+  if (!entry) return false;
+  if (entry.apackEntry && (entry.apackOpusUrl || entry.apackAacUrl)) return true;
+  if (entry.bundleUrl && entry.bundleEntry) return true;
+  if (typeof entry.audio_path === 'string' && entry.audio_path.trim().length > 0) return true;
+  if (entry.audio_path === null && !entry.file?.trim()) return false;
+  return Boolean(entry.file && entry.file.trim().length > 0);
+}
+
+export function getAudioDialogueTurns(
+  audioAssetId?: string | null
+): AudioDialogueTurnTimestamp[] | null {
+  const entry = getAudioManifestEntry(audioAssetId);
+  if (!entry || !Array.isArray(entry.turns) || entry.turns.length === 0) return null;
+  return entry.turns;
+}
+
+export function findActiveTurnIndex(
+  turns: readonly AudioDialogueTurnTimestamp[] | null | undefined,
+  currentMs: number
+): number {
+  if (!turns || turns.length === 0 || !Number.isFinite(currentMs) || currentMs < 0) return -1;
+  for (let i = 0; i < turns.length; i += 1) {
+    const turn = turns[i]!;
+    if (currentMs >= turn.start_ms && currentMs <= turn.end_ms) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 export function resolveAudioUrl(audioAssetId?: string | null): string | undefined {
   const entry = getAudioManifestEntry(audioAssetId);
-  if (!entry || !entry.file || !entry.file.trim()) return undefined;
-  const versionTag = entry.sha256 ? entry.sha256.slice(0, 12) : '';
-  const fileName = entry.file.split('/').pop();
-  const basePath = fileName ? `/audio/${fileName}` : `/${entry.file.replace(/^public\//, '')}`;
+  if (!entry) return undefined;
+  const preferredPath =
+    typeof entry.audio_path === 'string' && entry.audio_path.trim().length > 0
+      ? entry.audio_path.trim()
+      : entry.audio_path === null && !entry.file?.trim()
+        ? ''
+        : (entry.file ?? '').trim();
+  if (!preferredPath) return undefined;
+  const versionTag = (entry.audio_hash || entry.sha256 || '').slice(0, 12);
+  const cleaned = preferredPath.replace(/^\/+/, '').replace(/^public\//, '');
+  const basePath = cleaned.startsWith('audio/')
+    ? `/${cleaned}`
+    : (() => {
+        const fileName = cleaned.split('/').pop();
+        return fileName ? `/audio/${fileName}` : `/${cleaned}`;
+      })();
   return versionTag ? `${basePath}?v=${versionTag}` : basePath;
 }
 
@@ -384,6 +434,7 @@ function stopActivePlaybackInternal(): void {
     try {
       player.onended = null;
       player.onerror = null;
+      player.ontimeupdate = null;
     } catch {
       // ignore
     }
@@ -542,6 +593,8 @@ function playHtmlAudioUrl(
     audioAssetId?: string;
     pendingOnBlock?: PendingAutoplaySpec;
     onEndedOrError?: () => void;
+    onError?: () => void;
+    onTimeUpdate?: (currentMs: number) => void;
   }
 ): void {
   ensurePlaybackAudioSession();
@@ -560,6 +613,13 @@ function playHtmlAudioUrl(
     } catch {
       // ignore InvalidStateError antes de cargar metadatos
     }
+    player.ontimeupdate = options?.onTimeUpdate
+      ? () => {
+          if (activePlaybackToken !== token) return;
+          const ms = Math.max(0, Math.round((player.currentTime || 0) * 1000));
+          options.onTimeUpdate?.(ms);
+        }
+      : null;
     player.onended = () => {
       if (activePlaybackToken !== token) return;
       if (options?.onEndedOrError) {
@@ -582,6 +642,7 @@ function playHtmlAudioUrl(
           player.error?.code ?? 'unknown'
         );
       }
+      options?.onError?.();
       if (options?.onEndedOrError) {
         options.onEndedOrError();
       } else if (activeAudioPlayer === player) {
@@ -617,7 +678,8 @@ function playHtmlAudioUrl(
         });
     }
   } catch {
-    // Entorno sin constructor Audio activo
+    options?.onError?.();
+    options?.onEndedOrError?.();
   }
 }
 
@@ -980,7 +1042,15 @@ export function playUnifiedItemAudio(
  * o AudioContext (cuando la entrada define `bundleUrl`/`bundleEntry`), con pausas breves entre clips
  * y cancelación instantánea vía `stopAnyActiveAudio()`.
  */
-export function playAudioAssetSequence(assetIds: string[], pauseMs = 90): boolean {
+export function playAudioAssetSequence(
+  assetIds: string[],
+  pauseMs = 90,
+  callbacks?: {
+    onEnded?: () => void;
+    onError?: () => void;
+    onTimeUpdate?: (currentMs: number) => void;
+  }
+): boolean {
   if (typeof window === 'undefined') return false;
   const resolvedItems = assetIds
     .map((id) => ({
@@ -1012,8 +1082,11 @@ export function playAudioAssetSequence(assetIds: string[], pauseMs = 90): boolea
           activeSequenceTimer = null;
           playAt(index + 1);
         }, pauseMs);
-      } else if (activeAudioPlayer) {
-        activeAudioPlayer = null;
+      } else {
+        if (activeAudioPlayer) {
+          activeAudioPlayer = null;
+        }
+        callbacks?.onEnded?.();
       }
     };
 
@@ -1025,9 +1098,12 @@ export function playAudioAssetSequence(assetIds: string[], pauseMs = 90): boolea
           if (current.url) {
             playHtmlAudioUrl(current.url, token, {
               audioAssetId: current.id,
-              onEndedOrError: advance
+              onEndedOrError: advance,
+              onError: callbacks?.onError,
+              onTimeUpdate: callbacks?.onTimeUpdate
             });
           } else {
+            callbacks?.onError?.();
             advance();
           }
         });
@@ -1036,9 +1112,12 @@ export function playAudioAssetSequence(assetIds: string[], pauseMs = 90): boolea
       if (current.url) {
         playHtmlAudioUrl(current.url, token, {
           audioAssetId: current.id,
-          onEndedOrError: advance
+          onEndedOrError: advance,
+          onError: callbacks?.onError,
+          onTimeUpdate: callbacks?.onTimeUpdate
         });
       } else {
+        callbacks?.onError?.();
         advance();
       }
     };
@@ -1058,8 +1137,15 @@ export function playAudioAssetSequence(assetIds: string[], pauseMs = 90): boolea
   return true;
 }
 
-export function playAudioAssetById(assetId?: string | null): boolean {
+export function playAudioAssetById(
+  assetId?: string | null,
+  callbacks?: {
+    onEnded?: () => void;
+    onError?: () => void;
+    onTimeUpdate?: (currentMs: number) => void;
+  }
+): boolean {
   if (!assetId) return false;
-  return playAudioAssetSequence([assetId], 0);
+  return playAudioAssetSequence([assetId], 0, callbacks);
 }
 

@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ArrowLeft, Check, Eye, EyeOff, Square, Volume2 } from 'lucide-react';
-import { playAudioAssetSequence, stopAnyActiveAudio } from '../audio';
+import {
+  findActiveTurnIndex,
+  playAudioAssetById,
+  playAudioAssetSequence,
+  stopAnyActiveAudio
+} from '../audio';
 import { ensureStageReady } from '../course/stage-loader';
 import {
   TEXT_BANDS,
@@ -81,6 +86,8 @@ export default function TextsPracticeScreen({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [transcriptVisible, setTranscriptVisible] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [activeTurnIndex, setActiveTurnIndex] = useState(-1);
+  const [audioLoadError, setAudioLoadError] = useState<string | null>(null);
   const [checkedCriteria, setCheckedCriteria] = useState<Record<number, boolean>>({});
   const [selfAssessment, setSelfAssessment] = useState<TextSelfAssessment>('partial');
   const [lastClosedAttempt, setLastClosedAttempt] =
@@ -144,6 +151,8 @@ export default function TextsPracticeScreen({
   const resetTaskState = () => {
     stopAnyActiveAudio();
     setIsPlayingAudio(false);
+    setActiveTurnIndex(-1);
+    setAudioLoadError(null);
     setAnswerDraft('');
     setIsSubmitted(false);
     setTranscriptVisible(false);
@@ -173,10 +182,33 @@ export default function TextsPracticeScreen({
     if (isPlayingAudio) {
       stopAnyActiveAudio();
       setIsPlayingAudio(false);
+      setActiveTurnIndex(-1);
       return;
     }
-    const started = playAudioAssetSequence(activePassage.availableAudioRefs);
+    setAudioLoadError(null);
+    const callbacks = {
+      onEnded: () => {
+        setIsPlayingAudio(false);
+        setActiveTurnIndex(-1);
+      },
+      onError: () => {
+        setIsPlayingAudio(false);
+        setActiveTurnIndex(-1);
+        setAudioLoadError('No se pudo cargar el audio de este pasaje.');
+      },
+      onTimeUpdate: (currentMs: number) => {
+        if (activePassage.dialogueTurns) {
+          setActiveTurnIndex(findActiveTurnIndex(activePassage.dialogueTurns, currentMs));
+        }
+      }
+    };
+    const started = activePassage.dialogueAudioId
+      ? playAudioAssetById(activePassage.dialogueAudioId, callbacks)
+      : playAudioAssetSequence(activePassage.availableAudioRefs, 90, callbacks);
     setIsPlayingAudio(started);
+    if (!started) {
+      setAudioLoadError('No se pudo iniciar la reproducción de audio.');
+    }
   };
 
   const handleSubmitClosed = () => {
@@ -397,6 +429,12 @@ export default function TextsPracticeScreen({
                   </p>
                 )}
 
+                {audioLoadError && (
+                  <p role="status" className="text-sm text-warn border border-line rounded-[var(--r-sm)] px-4 py-2.5 bg-canvas">
+                    {audioLoadError}
+                  </p>
+                )}
+
                 {showTranscript ? (
                   <div className="space-y-3 pt-1">
                     {canToggleTranscript && (
@@ -410,14 +448,26 @@ export default function TextsPracticeScreen({
                       </button>
                     )}
                     <div className="space-y-2.5 border-t border-line pt-3">
-                      {(activePassage.turns ?? []).map((turn) => (
-                        <div key={turn.audioRef} className="space-y-0.5">
-                          <span className="text-xs text-muted">{turn.speaker}</span>
-                          <Jp as="p" className="text-lg leading-relaxed text-ink">
-                            {turn.transcript}
-                          </Jp>
-                        </div>
-                      ))}
+                      {(activePassage.turns ?? []).map((turn, idx) => {
+                        const isActiveTurn = activeTurnIndex === idx;
+                        const speakerLabel = activePassage.dialogueTurns?.[idx]?.speaker ?? turn.speaker;
+                        return (
+                          <div
+                            key={turn.audioRef || `${idx}-${speakerLabel}`}
+                            aria-current={isActiveTurn ? 'true' : undefined}
+                            className={
+                              isActiveTurn
+                                ? 'space-y-0.5 rounded-[var(--r-sm)] border border-brand bg-brand-soft px-3 py-2'
+                                : 'space-y-0.5 px-1 py-0.5'
+                            }
+                          >
+                            <span className="text-xs text-muted">{speakerLabel}</span>
+                            <Jp as="p" className="text-lg leading-relaxed text-ink">
+                              {turn.transcript}
+                            </Jp>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 ) : (

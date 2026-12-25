@@ -1,4 +1,8 @@
-import { hasAudioAsset } from '../audio';
+import {
+  getAudioDialogueTurns,
+  hasAudioAsset,
+  type AudioDialogueTurnTimestamp
+} from '../audio';
 import {
   normalizeForAnswerEvaluation,
   normalizeForSpanishEvaluation
@@ -99,10 +103,12 @@ export interface LoadedTextPassage {
   body?: string;
   turns?: TextDialogueTurn[];
   tasks: TextTask[];
-  /** Verdadero únicamente cuando todos los turnos tienen audio registrado en el manifest. */
+  /** Verdadero cuando existe pista de diálogo unificada o todos los turnos tienen audio en manifest. */
   hasAudio: boolean;
   availableAudioRefs: string[];
   missingAudioRefs: string[];
+  dialogueAudioId?: string;
+  dialogueTurns?: AudioDialogueTurnTimestamp[] | null;
 }
 
 export interface TextDomainSummary {
@@ -202,10 +208,11 @@ function hydratePassage(file: RawTextFile, raw: RawTextPassage): LoadedTextPassa
   const allAudioRefs = turns ? turns.map((turn) => turn.audioRef).filter(Boolean) : [];
   const availableAudioRefs = allAudioRefs.filter((ref) => hasAudioAsset(ref));
   const missingAudioRefs = allAudioRefs.filter((ref) => !hasAudioAsset(ref));
+  const hasUnifiedDialogue = hasAudioAsset(raw.id);
+  const dialogueTurns = hasUnifiedDialogue ? getAudioDialogueTurns(raw.id) : null;
   const hasAudio =
     raw.kind === 'listening' &&
-    allAudioRefs.length > 0 &&
-    missingAudioRefs.length === 0;
+    (hasUnifiedDialogue || (allAudioRefs.length > 0 && missingAudioRefs.length === 0));
 
   return {
     id: raw.id,
@@ -226,7 +233,9 @@ function hydratePassage(file: RawTextFile, raw: RawTextPassage): LoadedTextPassa
     tasks: raw.tasks,
     hasAudio,
     availableAudioRefs,
-    missingAudioRefs
+    missingAudioRefs,
+    dialogueAudioId: hasUnifiedDialogue ? raw.id : undefined,
+    dialogueTurns
   };
 }
 
