@@ -1,4 +1,4 @@
-"""Pipeline TTS japonés para Shirube (Irodori-TTS v5-Small + VOICEVOX Nemo + Kotoba-Whisper QA)."""
+"""Pipeline TTS japonés para Shirube (Google Gemini 3.8 TTS + Kotoba-Whisper QA)."""
 
 from .text_normalizer import (
     MORA_OVERRIDES,

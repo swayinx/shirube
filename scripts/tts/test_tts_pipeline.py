@@ -18,12 +18,6 @@ from scripts.tts.build_manifest import (  # noqa: E402
     build_manifest_records,
     validate_manifest_records,
 )
-from scripts.tts.colab_synthesize import (  # noqa: E402
-    assemble_dialogue_turns,
-    concatenate_wavs_with_silence,
-    validate_mf_args,
-)
-from scripts.tts.generate_moras_lane_a import validate_mora_wav  # noqa: E402
 from scripts.tts.qa_and_master import (  # noqa: E402
     evaluate_qa_thresholds,
     run_retry_ladder,
@@ -100,18 +94,6 @@ class TestLaneAMoraRules:
         assert normalize_tts_input("っ", "A_mora") == ""
         assert to_expected_kana("っ", lane="A_mora") == ""
 
-    def test_mora_wav_duration_validation(self, tmp_path: Path) -> None:
-        good_wav = tmp_path / "good.wav"
-        short_wav = tmp_path / "short.wav"
-        long_wav = tmp_path / "long.wav"
-        _write_silent_wav(good_wav, 420)
-        _write_silent_wav(short_wav, 120)
-        _write_silent_wav(long_wav, 950)
-
-        assert validate_mora_wav(good_wav)["valid"] is True
-        assert validate_mora_wav(short_wav)["ok_duration"] is False
-        assert validate_mora_wav(long_wav)["ok_duration"] is False
-
 
 class TestKanaCERAndQA:
     def test_wakaru_equivalence_gives_zero_cer(self) -> None:
@@ -181,40 +163,6 @@ class TestKanaCERAndQA:
         assert attempts[0][1] == 11
         assert attempts[1][1] == 12
         assert attempts[2][0] == "ワカル"
-
-
-class TestDialogueAssemblyAndMFGuard:
-    def test_dialogue_start_end_ms_calculation(self) -> None:
-        spans = assemble_dialogue_turns([1200, 900, 1500], [450, 550])
-        assert spans == [
-            {"start_ms": 0, "end_ms": 1200},
-            {"start_ms": 1650, "end_ms": 2550},
-            {"start_ms": 3100, "end_ms": 4600},
-        ]
-
-    def test_dialogue_wav_concatenation_preserves_timestamps(self, tmp_path: Path) -> None:
-        t0 = tmp_path / "t0.wav"
-        t1 = tmp_path / "t1.wav"
-        t2 = tmp_path / "t2.wav"
-        out = tmp_path / "dlg.wav"
-        _write_silent_wav(t0, 500)
-        _write_silent_wav(t1, 700)
-        _write_silent_wav(t2, 600)
-
-        spans = concatenate_wavs_with_silence([t0, t1, t2], out, silence_ms_between=[400, 500])
-        assert spans == [(0, 500), (900, 1600), (2100, 2700)]
-        with wave.open(str(out), "rb") as wf:
-            total_ms = int(round((wf.getnframes() / wf.getframerate()) * 1000))
-        assert total_ms == 2700
-
-    def test_mf_forbids_voice_caption_and_requires_ref_wav(self, tmp_path: Path) -> None:
-        ref = tmp_path / "ref.wav"
-        with pytest.raises(ValueError, match="voice-caption"):
-            validate_mf_args(True, ref, "some caption")
-        with pytest.raises(ValueError, match="ref-wav"):
-            validate_mf_args(True, None, None)
-        # Válido con ref-wav y sin caption.
-        validate_mf_args(True, ref, None)
 
 
 class TestBuildManifestOnRepoCatalog:

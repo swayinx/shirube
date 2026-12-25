@@ -17,6 +17,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 BATCH_ROOT = REPO_ROOT / "output/tts/gemini_batch"
 PROGRESS_PATH = BATCH_ROOT / "progress.jsonl"
+DIALOGUES_PROGRESS_PATH = BATCH_ROOT / "dialogues_progress.jsonl"
 PUBLIC_AUDIO = REPO_ROOT / "public/audio"
 MANIFEST_PATH = REPO_ROOT / "src/audio/manifest.json"
 
@@ -39,16 +40,24 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_latest_progress() -> dict[str, dict[str, Any]]:
-    if not PROGRESS_PATH.exists():
-        raise FileNotFoundError(f"No existe {PROGRESS_PATH}")
+def load_latest_progress(include_dialogues: bool = False) -> dict[str, dict[str, Any]]:
     records: dict[str, dict[str, Any]] = {}
-    for line in PROGRESS_PATH.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        rec = json.loads(line)
-        records[rec["id"]] = rec
+    if PROGRESS_PATH.exists():
+        for line in PROGRESS_PATH.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            records[rec["id"]] = rec
+    if include_dialogues and DIALOGUES_PROGRESS_PATH.exists():
+        for line in DIALOGUES_PROGRESS_PATH.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            records[rec["id"]] = rec
+    if not records:
+        raise FileNotFoundError(f"Sin registros en {PROGRESS_PATH}")
     return records
 
 
@@ -69,11 +78,12 @@ def load_qa_passed_ids(qa_audit_path: Path | None) -> set[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Integra clips Gemini 3.8 TTS en public/audio/ y src/audio/manifest.json")
     parser.add_argument("--qa-audit", type=Path, default=None, help="qa_audit.jsonl para promover passed=true a revisado-fuente")
+    parser.add_argument("--include-dialogues", action="store_true", help="Integra también dialogues_progress.jsonl (Carril C con turns)")
     parser.add_argument("--rebuild-shards", action="store_true", help="Ejecuta npm run prepare:course tras actualizar manifest")
     args = parser.parse_args()
 
     PUBLIC_AUDIO.mkdir(parents=True, exist_ok=True)
-    records = load_latest_progress()
+    records = load_latest_progress(include_dialogues=args.include_dialogues)
     qa_passed = load_qa_passed_ids(args.qa_audit)
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     entries: dict[str, dict[str, Any]] = manifest.setdefault("entries", {})
@@ -129,22 +139,26 @@ def main() -> int:
             entry["reviewStatus"] = "sin revisar"
         entry["license"] = f"Google Gemini 3.8 TTS ({voice} · Tokio 23 años · Opus 24kHz -16 LUFS)"
         entry["generatorNote"] = f"Gemini {model} · {voice} · 24kHz mono 28kbps Opus -16 LUFS"
+        if isinstance(rec.get("turns"), list):
+            entry["turns"] = rec["turns"]
         entries[item_id] = entry
         integrated += 1
 
     # Garantizar paridad de kana-sokuon (sin audio aislado).
     sokuon = entries.get("kana-sokuon") or {
         "id": "kana-sokuon",
-        "jp": "っ / ッ",
+        "jp": "っ",
         "reading": "っ",
         "romaji": "",
     }
     for key in LEGACY_BUNDLE_KEYS:
         sokuon.pop(key, None)
     sokuon["id"] = "kana-sokuon"
+    sokuon["jp"] = "っ"
     sokuon["file"] = ""
     sokuon["audio_path"] = None
     sokuon["durationMs"] = 0
+    sokuon["sha256"] = ""
     sokuon["origin"] = "ninguno"
     sokuon["reviewStatus"] = "sin revisar"
     sokuon["license"] = "Sin audio aislado (sokuon)"

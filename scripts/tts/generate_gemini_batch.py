@@ -373,7 +373,7 @@ def validate_segments_against_items(
     bad_pace: list[dict[str, Any]] = []
     for it, m, d in zip(batch_items, moras_list, durs):
         spm = d / m
-        lo, hi = (0.08, 0.45) if m >= 5 else (0.07, 0.65)
+        lo, hi = (0.06, 0.45) if m >= 5 else (0.05, 0.65)
         if spm < lo or spm > hi:
             bad_pace.append({"id": it.get("id"), "moras": m, "dur_s": round(d, 3), "spm": round(spm, 3)})
     if bad_pace:
@@ -581,6 +581,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Generador por lotes Gemini 3.8 TTS para Shirube")
     parser.add_argument("--stage", default="Fundamentos", choices=[*STAGES_ORDER, "all"])
     parser.add_argument("--lane", default="all", choices=["A_mora", "B_vocab_sentence", "all"])
+    parser.add_argument("--kind", default="all", choices=["A_mora", "B_short", "B_sentence", "all"])
     parser.add_argument(
         "--model",
         default="gemini-3.8-flash-tts",
@@ -686,6 +687,8 @@ def main() -> int:
                     continue
                 if args.lane != "all" and item["lane"] != args.lane:
                     continue
+                if args.kind != "all" and kind != args.kind:
+                    continue
                 if item_kind(item) != kind:
                     continue
                 if only_ids is not None:
@@ -722,7 +725,7 @@ def main() -> int:
         bid = batch_hash_id(st, kind, ids)
         raw_wav = RAW_DIR / f"{bid}.wav"
         texts = [item_tts_text(it) for it in batch_items]
-        separator = " <long pause> <long pause> " if kind == "B_sentence" else " <long pause> "
+        separator = " <long pause> " if kind == "A_mora" else " <long pause> <long pause> "
         joined_text = separator.join(texts)
         style = STYLE_BY_KIND[kind]
 

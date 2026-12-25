@@ -117,11 +117,18 @@ def _build_record(
         expected_kana = ""
         audio_path: str | None = None
     else:
-        tts_input = "" if lane == LANE_C and turns else normalize_tts_input(display_text, lane)
+        use_reading_source = (
+            lane == LANE_B
+            and entry_id.startswith("gram-pat-")
+            and bool(reading_hint)
+            and bool(re.search(r"[A-Za-z]", display_text))
+        )
+        tts_source = reading_hint if (use_reading_source and reading_hint) else display_text
+        tts_input = "" if lane == LANE_C and turns else normalize_tts_input(tts_source, lane)
         expected_kana = (
             ""
             if lane == LANE_C and turns
-            else to_expected_kana(display_text, reading_hint=reading_hint, lane=lane)
+            else to_expected_kana(tts_source, reading_hint=reading_hint, lane=lane)
         )
         safe_id = re.sub(r"[^A-Za-z0-9._-]+", "_", entry_id).strip("_")
         audio_path = f"audio/{safe_id}.opus"
