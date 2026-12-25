@@ -1,7 +1,9 @@
 import {
+  ensureAudioStageLoaded,
   getAudioDialogueTurns,
   hasAudioAsset,
-  type AudioDialogueTurnTimestamp
+  type AudioDialogueTurnTimestamp,
+  type AudioStageId
 } from '../audio';
 import {
   normalizeForAnswerEvaluation,
@@ -194,7 +196,7 @@ const textFileLoaders = import.meta.glob<RawTextFile>('../content/texts/*.json',
   import: 'default'
 });
 
-const fileCache = new Map<string, Promise<LoadedTextPassage[]>>();
+const fileCache = new Map<string, Promise<RawTextFile | null>>();
 
 function parseLevelFromFilePath(filePath: string): TextBand | undefined {
   const match = FILE_LEVEL_RE.exec(filePath);
@@ -239,16 +241,14 @@ function hydratePassage(file: RawTextFile, raw: RawTextPassage): LoadedTextPassa
   };
 }
 
-function loadTextFile(filePath: string): Promise<LoadedTextPassage[]> {
+function loadTextFile(filePath: string): Promise<RawTextFile | null> {
   const cached = fileCache.get(filePath);
   if (cached) return cached;
 
   const loader = textFileLoaders[filePath];
-  if (!loader) return Promise.resolve([]);
+  if (!loader) return Promise.resolve(null);
 
-  const promise = loader().then((rawFile) =>
-    (rawFile.passages ?? []).map((raw) => hydratePassage(rawFile, raw))
-  );
+  const promise = loader();
   fileCache.set(filePath, promise);
   return promise;
 }
@@ -357,8 +357,17 @@ export async function loadTextPassages(
 
   if (candidatePaths.length === 0) return [];
 
-  const fileResults = await Promise.all(candidatePaths.map((filePath) => loadTextFile(filePath)));
-  const allLoaded = fileResults.flat();
+  const rawFiles = (await Promise.all(candidatePaths.map((filePath) => loadTextFile(filePath)))).filter(
+    (rawFile): rawFile is RawTextFile => rawFile !== null
+  );
+  const stagesToEnsure: AudioStageId[] = Array.from(
+    new Set(rawFiles.map((rawFile) => rawFile.level).filter((lvl) => TEXT_BANDS.includes(lvl)))
+  );
+  await Promise.all(stagesToEnsure.map((stage) => ensureAudioStageLoaded(stage)));
+
+  const allLoaded = rawFiles.flatMap((rawFile) =>
+    (rawFile.passages ?? []).map((raw) => hydratePassage(rawFile, raw))
+  );
 
   return allLoaded.filter((passage) => {
     if (level && passage.level !== level) return false;

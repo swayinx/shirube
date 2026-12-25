@@ -241,3 +241,35 @@ class TestBuildManifestOnRepoCatalog:
         # Serialización JSON válida en UTF-8.
         encoded = json.dumps(by_id["kana-ha"], ensure_ascii=False)
         assert "は / ハ" in encoded
+
+
+class TestShiftDetectionAndBatchAlignment:
+    def test_detect_batch_shift_flags_off_by_one(self) -> None:
+        from scripts.tts.text_normalizer import detect_batch_shift
+
+        batch = [
+            {"id": "a", "expected_kana": "アリガトー", "hypothesis": "スミマセン"},
+            {"id": "b", "expected_kana": "スミマセン", "hypothesis": "オハヨーゴザイマス"},
+            {"id": "c", "expected_kana": "オハヨーゴザイマス", "hypothesis": "オハヨーゴザイマス"},
+        ]
+        flagged = detect_batch_shift(batch)
+        ids = {f["id"] for f in flagged}
+        assert "a" in ids and "b" in ids
+        assert "c" not in ids
+
+    def test_validate_segments_against_items_checks_pace_and_correlation(self) -> None:
+        from scripts.tts.generate_gemini_batch import validate_segments_against_items
+
+        good_items = [
+            {"id": f"i{k}", "expected_kana": "ア" * (2 if k % 2 == 0 else 6)}
+            for k in range(12)
+        ]
+        good_durs = [0.28 if k % 2 == 0 else 0.85 for k in range(12)]
+        ok, meta = validate_segments_against_items(good_items, good_durs)
+        assert ok is True
+        assert meta["pearson_r"] >= 0.65
+
+        inverted_durs = [0.85 if k % 2 == 0 else 0.28 for k in range(12)]
+        ok_bad, meta_bad = validate_segments_against_items(good_items, inverted_durs)
+        assert ok_bad is False
+        assert meta_bad["reason"] in ("item_pace_out_of_bounds", "low_duration_mora_correlation")

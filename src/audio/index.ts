@@ -65,6 +65,8 @@ export interface AudioManifestEntry {
   apackAacUrl?: string;
   apackEntry?: string;
   apackSha256?: string;
+  apackOpusSha256?: string;
+  apackAacSha256?: string;
   apackPackId?: string;
 }
 
@@ -178,10 +180,10 @@ export function getAudioManifestEntry(
 export function hasAudioAsset(audioAssetId?: string | null): boolean {
   const entry = getAudioManifestEntry(audioAssetId);
   if (!entry) return false;
+  if (entry.audio_path === null) return false;
   if (entry.apackEntry && (entry.apackOpusUrl || entry.apackAacUrl)) return true;
   if (entry.bundleUrl && entry.bundleEntry) return true;
   if (typeof entry.audio_path === 'string' && entry.audio_path.trim().length > 0) return true;
-  if (entry.audio_path === null && !entry.file?.trim()) return false;
   return Boolean(entry.file && entry.file.trim().length > 0);
 }
 
@@ -210,12 +212,11 @@ export function findActiveTurnIndex(
 export function resolveAudioUrl(audioAssetId?: string | null): string | undefined {
   const entry = getAudioManifestEntry(audioAssetId);
   if (!entry) return undefined;
+  if (entry.audio_path === null) return undefined;
   const preferredPath =
     typeof entry.audio_path === 'string' && entry.audio_path.trim().length > 0
       ? entry.audio_path.trim()
-      : entry.audio_path === null && !entry.file?.trim()
-        ? ''
-        : (entry.file ?? '').trim();
+      : (entry.file ?? '').trim();
   if (!preferredPath) return undefined;
   const versionTag = (entry.audio_hash || entry.sha256 || '').slice(0, 12);
   const cleaned = preferredPath.replace(/^\/+/, '').replace(/^public\//, '');
@@ -279,7 +280,10 @@ function resolveApackPlaybackTarget(
     codec,
     entryId: entry.apackEntry,
     packId,
-    sha256: entry.apackSha256
+    sha256:
+      codec === 'opus'
+        ? (entry.apackOpusSha256 ?? entry.apackSha256)
+        : (entry.apackAacSha256 ?? entry.apackSha256)
   };
 }
 
@@ -344,6 +348,7 @@ let apackCache: AudioApackCache | null = null;
 let tarBundleCache: AudioTarBundleCache | null = null;
 let activePlaybackToken = 0;
 let activeSequenceTimer: ReturnType<typeof setTimeout> | null = null;
+let activeProgressInterval: ReturnType<typeof setInterval> | null = null;
 
 function getOrCreateAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -415,6 +420,10 @@ function stopActivePlaybackInternal(): void {
   if (activeSequenceTimer !== null) {
     clearTimeout(activeSequenceTimer);
     activeSequenceTimer = null;
+  }
+  if (activeProgressInterval !== null) {
+    clearInterval(activeProgressInterval);
+    activeProgressInterval = null;
   }
   if (activeAudioPlayer) {
     const player = activeAudioPlayer;
@@ -688,6 +697,7 @@ async function playApackAudio(
   token: number,
   options?: {
     onEnded?: () => void;
+    onTimeUpdate?: (currentMs: number) => void;
     clearPendingOnStart?: boolean;
   }
 ): Promise<boolean> {
@@ -733,13 +743,35 @@ async function playApackAudio(
         source.connect(ctx.destination);
         activeBufferSource = source;
         source.onended = () => {
+          if (activeProgressInterval !== null) {
+            clearInterval(activeProgressInterval);
+            activeProgressInterval = null;
+          }
           if (activePlaybackToken !== token) return;
           if (activeBufferSource === source) {
             activeBufferSource = null;
           }
           options?.onEnded?.();
         };
+        const startedAt = typeof ctx.currentTime === 'number' ? ctx.currentTime : 0;
         source.start(0);
+        if (options?.onTimeUpdate) {
+          if (activeProgressInterval !== null) {
+            clearInterval(activeProgressInterval);
+          }
+          options.onTimeUpdate(0);
+          activeProgressInterval = setInterval(() => {
+            if (activePlaybackToken !== token) {
+              if (activeProgressInterval !== null) {
+                clearInterval(activeProgressInterval);
+                activeProgressInterval = null;
+              }
+              return;
+            }
+            const now = typeof ctx.currentTime === 'number' ? ctx.currentTime : startedAt;
+            options.onTimeUpdate?.(Math.round(Math.max(0, now - startedAt) * 1000));
+          }, 60);
+        }
         audioContextUnlocked = true;
         if (options?.clearPendingOnStart) {
           pendingAutoplayItem = null;
@@ -772,6 +804,7 @@ async function playApackAudio(
     const blobUrl = URL.createObjectURL(blob);
     playHtmlAudioUrl(blobUrl, token, {
       audioAssetId: entry.id,
+      onTimeUpdate: options?.onTimeUpdate,
       onEndedOrError: () => {
         URL.revokeObjectURL(blobUrl);
         options?.onEnded?.();
@@ -808,6 +841,7 @@ async function playBundleAudio(
   token: number,
   options?: {
     onEnded?: () => void;
+    onTimeUpdate?: (currentMs: number) => void;
     clearPendingOnStart?: boolean;
   }
 ): Promise<boolean> {
@@ -849,13 +883,35 @@ async function playBundleAudio(
         source.connect(ctx.destination);
         activeBufferSource = source;
         source.onended = () => {
+          if (activeProgressInterval !== null) {
+            clearInterval(activeProgressInterval);
+            activeProgressInterval = null;
+          }
           if (activePlaybackToken !== token) return;
           if (activeBufferSource === source) {
             activeBufferSource = null;
           }
           options?.onEnded?.();
         };
+        const startedAt = typeof ctx.currentTime === 'number' ? ctx.currentTime : 0;
         source.start(0);
+        if (options?.onTimeUpdate) {
+          if (activeProgressInterval !== null) {
+            clearInterval(activeProgressInterval);
+          }
+          options.onTimeUpdate(0);
+          activeProgressInterval = setInterval(() => {
+            if (activePlaybackToken !== token) {
+              if (activeProgressInterval !== null) {
+                clearInterval(activeProgressInterval);
+                activeProgressInterval = null;
+              }
+              return;
+            }
+            const now = typeof ctx.currentTime === 'number' ? ctx.currentTime : startedAt;
+            options.onTimeUpdate?.(Math.round(Math.max(0, now - startedAt) * 1000));
+          }, 60);
+        }
         audioContextUnlocked = true;
         if (options?.clearPendingOnStart) {
           pendingAutoplayItem = null;
@@ -885,6 +941,7 @@ async function playBundleAudio(
     const blobUrl = URL.createObjectURL(blob);
     playHtmlAudioUrl(blobUrl, token, {
       audioAssetId: entry.id,
+      onTimeUpdate: options?.onTimeUpdate,
       onEndedOrError: () => {
         URL.revokeObjectURL(blobUrl);
         options?.onEnded?.();
@@ -1123,7 +1180,10 @@ export function playAudioAssetSequence(
     };
 
     if (resolveApackPlaybackTarget(current.entry)) {
-      void playApackAudio(current.entry!, token, { onEnded: advance }).then((played) => {
+      void playApackAudio(current.entry!, token, {
+        onEnded: advance,
+        onTimeUpdate: callbacks?.onTimeUpdate
+      }).then((played) => {
         if (played || activePlaybackToken !== token) return;
         fallbackToTarOrFile();
       });

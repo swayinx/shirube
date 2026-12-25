@@ -106,14 +106,14 @@ export default function TextsPracticeScreen({
     setIsLoading(true);
     setLoadError(null);
 
-    Promise.all([
-      loadTextPassages({
-        level: selectedLevel,
-        kind: kindFilter === 'all' ? undefined : kindFilter
-      }),
-      ensureStageReady(selectedLevel)
-    ])
-      .then(([loaded]) => {
+    ensureStageReady(selectedLevel)
+      .then(() =>
+        loadTextPassages({
+          level: selectedLevel,
+          kind: kindFilter === 'all' ? undefined : kindFilter
+        })
+      )
+      .then((loaded) => {
         if (cancelled) return;
         setPassages(loaded);
         setIsLoading(false);

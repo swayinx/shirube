@@ -138,7 +138,7 @@ async function installShell(identity, manifest, generation = identityGeneration)
       const response = await fetch(new Request(url, { credentials: 'same-origin', redirect: 'manual' }));
       if (response.status !== 200 || response.redirected || response.type === 'opaqueredirect' ||
           response.headers.has('Set-Cookie') ||
-          (response.headers.get('content-type') || '').toLowerCase().includes('text/html') && /\.(?:js|css|json|woff2?|ogg|mp3|wav)$/iu.test(url.pathname))
+          (response.headers.get('content-type') || '').toLowerCase().includes('text/html') && /\.(?:js|css|json|woff2?|ogg|opus|m4a|mp3|wav|apack)$/iu.test(url.pathname))
         throw new Error(`No se pudo descargar ${file.path}.`);
       await stage.put(url.href, await verifiedAsset(response, file));
     }
@@ -230,7 +230,7 @@ function cacheableRuntime(request, response) {
       request.headers.has('Authorization') || response.headers.has('Set-Cookie') ||
       (response.headers.get('content-type') || '').toLowerCase().includes('text/html')) return false;
   if (request.destination && ['script', 'style', 'image', 'font', 'audio', 'video'].includes(request.destination)) return true;
-  return /\.(?:json|js|css|svg|png|webp|woff2?|ogg|mp3|wav)$/iu.test(new URL(request.url).pathname);
+  return /\.(?:json|js|css|svg|png|webp|woff2?|ogg|opus|m4a|mp3|wav|apack)$/iu.test(new URL(request.url).pathname);
 }
 
 async function handlePrivateAsset(request) {
@@ -276,7 +276,7 @@ async function serveFromCache(request, identity, online = false) {
     await notify('cache-miss', 'Esta lección o este recurso no se descargó antes del corte.');
     return new Response(isNavigation ? 'Esta lección no está disponible sin conexión. Vuelve a la app cuando tengas conexión.' : 'Recurso no descargado para uso sin conexión.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }
-  if (request.headers.has('Range') && /\.(?:ogg|mp3|wav)$/iu.test(url.pathname)) {
+  if (request.headers.has('Range') && /\.(?:ogg|opus|m4a|mp3|wav)$/iu.test(url.pathname)) {
     const headers = new Headers(request.headers);
     const range = headers.get('Range');
     headers.delete('Range');

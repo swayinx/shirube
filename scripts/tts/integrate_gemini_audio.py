@@ -4,9 +4,11 @@ en public/audio/ y src/audio/manifest.json, reemplazando archivos legacy."""
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -50,15 +52,36 @@ def load_latest_progress() -> dict[str, dict[str, Any]]:
     return records
 
 
+def load_qa_passed_ids(qa_audit_path: Path | None) -> set[str]:
+    passed: set[str] = set()
+    if qa_audit_path is None or not qa_audit_path.is_file():
+        return passed
+    for line in qa_audit_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        rec = json.loads(line)
+        if rec.get("id") and rec.get("passed") is True:
+            passed.add(str(rec["id"]))
+    return passed
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Integra clips Gemini 3.8 TTS en public/audio/ y src/audio/manifest.json")
+    parser.add_argument("--qa-audit", type=Path, default=None, help="qa_audit.jsonl para promover passed=true a revisado-fuente")
+    parser.add_argument("--rebuild-shards", action="store_true", help="Ejecuta npm run prepare:course tras actualizar manifest")
+    args = parser.parse_args()
+
     PUBLIC_AUDIO.mkdir(parents=True, exist_ok=True)
     records = load_latest_progress()
+    qa_passed = load_qa_passed_ids(args.qa_audit)
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     entries: dict[str, dict[str, Any]] = manifest.setdefault("entries", {})
 
     integrated = 0
     replaced_wav = 0
     created_entries = 0
+    reviewed_count = 0
     missing_src: list[str] = []
 
     for item_id, rec in records.items():
@@ -80,7 +103,7 @@ def main() -> int:
         entry = entries.get(item_id) or {
             "id": item_id,
             "jp": rec.get("display_text") or "",
-            "reading": rec.get("tts_input") or "",
+            "reading": "",
             "romaji": "",
         }
         if not existed:
@@ -92,17 +115,40 @@ def main() -> int:
         voice = rec.get("voice") or "ja-jp-csagent-8"
         model = rec.get("model") or "gemini-3.8-flash-tts"
         entry["id"] = item_id
+        entry["display_text"] = rec.get("display_text") or entry.get("jp") or ""
         entry["file"] = f"public/audio/{item_id}.opus"
         entry["audio_path"] = f"audio/{item_id}.opus"
         entry["audio_hash"] = digest[:12]
         entry["sha256"] = digest
         entry["durationMs"] = int(rec.get("duration_ms") or 0)
         entry["origin"] = "sintesis-local"
-        entry["reviewStatus"] = "sin revisar"
+        if item_id in qa_passed:
+            entry["reviewStatus"] = "revisado-fuente"
+            reviewed_count += 1
+        else:
+            entry["reviewStatus"] = "sin revisar"
         entry["license"] = f"Google Gemini 3.8 TTS ({voice} · Tokio 23 años · Opus 24kHz -16 LUFS)"
         entry["generatorNote"] = f"Gemini {model} · {voice} · 24kHz mono 28kbps Opus -16 LUFS"
         entries[item_id] = entry
         integrated += 1
+
+    # Garantizar paridad de kana-sokuon (sin audio aislado).
+    sokuon = entries.get("kana-sokuon") or {
+        "id": "kana-sokuon",
+        "jp": "っ / ッ",
+        "reading": "っ",
+        "romaji": "",
+    }
+    for key in LEGACY_BUNDLE_KEYS:
+        sokuon.pop(key, None)
+    sokuon["id"] = "kana-sokuon"
+    sokuon["file"] = ""
+    sokuon["audio_path"] = None
+    sokuon["durationMs"] = 0
+    sokuon["origin"] = "ninguno"
+    sokuon["reviewStatus"] = "sin revisar"
+    sokuon["license"] = "Sin audio aislado (sokuon)"
+    entries["kana-sokuon"] = sokuon
 
     if missing_src:
         raise RuntimeError(f"Faltan {len(missing_src)} archivos fuente en {BATCH_ROOT}: {missing_src[:10]}")
@@ -123,10 +169,13 @@ def main() -> int:
     opus_count = sum(1 for p in PUBLIC_AUDIO.iterdir() if p.is_file() and p.suffix == ".opus")
     wav_count = sum(1 for p in PUBLIC_AUDIO.iterdir() if p.is_file() and p.suffix == ".wav")
     print(
-        f"INTEGRATED: {integrated} clips ({created_entries} entradas nuevas) | "
+        f"INTEGRATED: {integrated} clips ({created_entries} entradas nuevas, {reviewed_count} revisado-fuente) | "
         f"replaced_wav={replaced_wav} | filesGeneratedCount={files_generated_count} | "
         f"entriesCount={len(entries)} | public/audio opus={opus_count}, wav={wav_count}"
     )
+
+    if args.rebuild_shards:
+        subprocess.run(["npm", "run", "prepare:course"], cwd=str(REPO_ROOT), check=True)
     return 0
 
 

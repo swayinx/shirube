@@ -35,6 +35,7 @@ if str(REPO_ROOT) not in sys.path:
 from scripts.tts.text_normalizer import (  # noqa: E402
     compute_kana_cer,
     count_moras,
+    detect_batch_shift,
     to_expected_kana,
 )
 
@@ -344,6 +345,137 @@ def _load_progress_turns(progress_path: Path) -> dict[str, list[dict[str, Any]]]
     return turns_by_id
 
 
+def _decode_opus_padded_wav(opus_path: Path, out_wav: Path, pad_ms: int = 350) -> None:
+    pad_s = pad_ms / 1000.0
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-i",
+            str(opus_path),
+            "-af",
+            f"adelay={pad_ms}|{pad_ms},apad=pad_dur={pad_s:.3f}",
+            "-ar",
+            "16000",
+            "-ac",
+            "1",
+            "-c:a",
+            "pcm_s16le",
+            str(out_wav),
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+
+def _audit_opus_clips(args: argparse.Namespace) -> int:
+    import tempfile
+
+    public_audio = REPO_ROOT / "public/audio"
+    app_manifest = json.loads((REPO_ROOT / "src/audio/manifest.json").read_text(encoding="utf-8"))
+    app_entries: dict[str, dict[str, Any]] = app_manifest.get("entries", {})
+    rows_by_id = {r["id"]: r for r in _load_manifest(args.manifest)}
+
+    batch_of: dict[str, str] = {}
+    order_of: dict[str, int] = {}
+    progress_file = REPO_ROOT / "output/tts/gemini_batch/progress.jsonl"
+    if progress_file.is_file():
+        for idx, line in enumerate(progress_file.read_text(encoding="utf-8").splitlines()):
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            if rec.get("id"):
+                batch_of[rec["id"]] = str(rec.get("batch_id") or "")
+                order_of[rec["id"]] = idx
+
+    router = None if args.skip_asr else KotobaASRRouter(args.device, args.compute_type)
+    opus_ids = [
+        eid
+        for eid, entry in app_entries.items()
+        if str(entry.get("file") or "").endswith(".opus") and (public_audio / f"{eid}.opus").is_file()
+    ]
+    opus_ids.sort(key=lambda i: (batch_of.get(i, ""), order_of.get(i, 999999), i))
+
+    results: list[dict[str, Any]] = []
+    by_batch: dict[str, list[dict[str, Any]]] = {}
+
+    with tempfile.TemporaryDirectory(prefix="shirube_qa_opus_") as tmpdir:
+        tmp_wav = Path(tmpdir) / "probe.wav"
+        for eid in opus_ids:
+            opus_path = public_audio / f"{eid}.opus"
+            row = rows_by_id.get(eid) or {}
+            lane = str(row.get("lane") or "B_vocab_sentence")
+            expected = str(row.get("expected_kana") or app_entries[eid].get("reading") or app_entries[eid].get("jp") or "")
+            dur_ms = int(app_entries[eid].get("durationMs") or _probe_audio_duration_ms(opus_path))
+            _decode_opus_padded_wav(opus_path, tmp_wav, pad_ms=350)
+            hyp = router.transcribe(tmp_wav, "B_vocab_sentence") if router is not None else ""
+            if lane == "A_mora":
+                cer = compute_kana_cer(hyp, expected) if router is not None else 0.0
+                ok_dur = 120 <= dur_ms <= 900
+                passed = ok_dur and (cer == 0.0 if router is not None else True)
+                rec = {
+                    "id": eid,
+                    "lane": lane,
+                    "batch_id": batch_of.get(eid, ""),
+                    "expected_kana": expected,
+                    "hypothesis": hyp,
+                    "kana_cer": round(cer, 4),
+                    "duration_ms": dur_ms,
+                    "passed": passed,
+                    "failure_kind": None if passed else ("DURATION_OUT_OF_RANGE" if not ok_dur else "READ_MISMATCH"),
+                }
+            else:
+                qa = evaluate_qa_thresholds(
+                    lane="B_vocab_sentence",
+                    hypothesis_text=hyp,
+                    expected_kana=expected,
+                    duration_ms=dur_ms,
+                )
+                cer = float(qa["kana_cer"])
+                if qa["passed"]:
+                    fkind = None
+                elif cer >= 0.50:
+                    fkind = "CRITICAL_SHIFT"
+                elif not qa["ok_cer"]:
+                    fkind = "READ_MISMATCH"
+                else:
+                    fkind = "PACE_OUTLIER"
+                rec = {
+                    **qa,
+                    "id": eid,
+                    "lane": lane,
+                    "batch_id": batch_of.get(eid, ""),
+                    "expected_kana": expected,
+                    "duration_ms": dur_ms,
+                    "failure_kind": fkind,
+                }
+            results.append(rec)
+            bid = rec["batch_id"]
+            if bid:
+                by_batch.setdefault(bid, []).append(rec)
+
+    shifted_ids: set[str] = set()
+    for bid, group in by_batch.items():
+        if len(group) < 2:
+            continue
+        for flag in detect_batch_shift(group):
+            shifted_ids.add(str(flag["id"]))
+    for rec in results:
+        if rec["id"] in shifted_ids:
+            rec["passed"] = False
+            rec["failure_kind"] = "SHIFT_DETECTED"
+
+    args.qa_report.parent.mkdir(parents=True, exist_ok=True)
+    args.qa_report.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in results), encoding="utf-8")
+    regen_path = args.qa_report.parent / "regen_queue.jsonl"
+    regen = [r for r in results if not r["passed"]]
+    regen_path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in regen), encoding="utf-8")
+    print(f"[qa_and_master --audit-opus] audited={len(results)}, failed={len(regen)}, shifts={len(shifted_ids)}, report={args.qa_report}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="QA ASR Kotoba-Whisper + masterización Opus.")
     parser.add_argument("--manifest", type=Path, default=REPO_ROOT / "output/tts/manifest.jsonl")
@@ -356,8 +488,12 @@ def main() -> int:
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--compute-type", default="float16")
     parser.add_argument("--skip-asr", action="store_true")
+    parser.add_argument("--audit-opus", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
+
+    if args.audit_opus:
+        return _audit_opus_clips(args)
 
     rows = _load_manifest(args.manifest)
     progress_path = args.progress or (args.raw_dir.parent / "progress.jsonl")

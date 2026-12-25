@@ -630,7 +630,7 @@ test('AudioTarBundleCache: reproduce .m4a vía AudioContext.decodeAudioData() y 
     startedSources[0].onended?.();
     await new Promise((r) => setTimeout(r, 20));
     assert.equal(htmlPlayedUrls.length, 1, 'El 2do clip WAV debe reproducirse vía HTMLAudioElement');
-    assert.ok(htmlPlayedUrls[0].includes('vowel-a.wav'));
+    assert.match(htmlPlayedUrls[0], /\/audio\/vowel-a\.(?:opus|wav)/);
   // 4. Entradas .mp3 y .wav dentro de .tar funcionan con decodeAudioData y Blob fallback
   const mp3Bytes = new Uint8Array([0xff, 0xfb, 0x90, 0x00]);
   const wavBytes = new Uint8Array([0x52, 0x49, 0x46, 0x46]);
@@ -896,5 +896,113 @@ test('Prioridad .apack (opus/aac por capacidad), audioSession=playback y fallbac
       delete globalThis.navigator;
     }
     delete globalThis.Audio;
+  }
+});
+
+test('audio_path: null tiene precedencia sobre claves legacy y .apack emite onTimeUpdate', async () => {
+  const { buildApackArchive } = await import('../src/audio/apack-loader.ts');
+  const {
+    AUDIO_MANIFEST,
+    hasAudioAsset,
+    resolveAudioUrl,
+    playAudioAssetById,
+    stopAnyActiveAudio,
+    resetAudioStateForTests
+  } = await import('../src/audio/index.ts');
+
+  const nullId = '__test_null_audio_path__';
+  AUDIO_MANIFEST.entries[nullId] = {
+    id: nullId,
+    file: 'public/audio/vowel-a.wav',
+    audio_path: null,
+    jp: 'っ',
+    reading: 'っ',
+    romaji: '',
+    durationMs: 0,
+    sha256: 'nullhash',
+    origin: 'ninguno',
+    reviewStatus: 'sin revisar',
+    license: 'none',
+    bundleUrl: '/audio/bundles/legacy.tar',
+    bundleEntry: 'legacy.mp3',
+    apackOpusUrl: '/audio/packs/legacy.opus.apack',
+    apackEntry: 'legacy'
+  };
+
+  const origWindow = globalThis.window;
+  const origFetch = globalThis.fetch;
+  const apackId = '__test_apack_timeupdate__';
+  const apackBuf = buildApackArchive('opus', [{ id: 't-clip', bytes: new Uint8Array([1, 2, 3, 4]) }]);
+
+  class TimeMockAudioContext {
+    constructor() {
+      this.state = 'running';
+      this.currentTime = 0;
+      this.destination = {};
+    }
+    resume() {
+      this.state = 'running';
+      return Promise.resolve();
+    }
+    decodeAudioData() {
+      return Promise.resolve({ duration: 0.5 });
+    }
+    createBufferSource() {
+      return {
+        buffer: null,
+        onended: null,
+        connect() {},
+        start: () => {
+          this.currentTime = 0.12;
+        },
+        stop() {},
+        disconnect() {}
+      };
+    }
+  }
+
+  globalThis.window = {
+    AudioContext: TimeMockAudioContext,
+    addEventListener: () => {},
+    removeEventListener: () => {}
+  };
+  globalThis.fetch = async () => new Response(apackBuf.slice(0), { status: 200 });
+
+  AUDIO_MANIFEST.entries[apackId] = {
+    id: apackId,
+    file: '',
+    jp: 'あ',
+    reading: 'あ',
+    romaji: 'a',
+    durationMs: 500,
+    sha256: 'tu001',
+    origin: 'sintesis-local',
+    reviewStatus: 'sin revisar',
+    license: 'Gemini',
+    apackOpusUrl: '/audio/packs/timeupdate.opus.apack',
+    apackEntry: 't-clip',
+    apackPackId: 'test-tu'
+  };
+
+  try {
+    assert.equal(hasAudioAsset(nullId), false, 'audio_path: null debe devolver hasAudioAsset false incluso con bundleUrl/apackOpusUrl');
+    assert.equal(resolveAudioUrl(nullId), undefined, 'audio_path: null debe devolver resolveAudioUrl undefined');
+
+    resetAudioStateForTests();
+    const updates = [];
+    const started = playAudioAssetById(apackId, {
+      onTimeUpdate: (ms) => updates.push(ms)
+    });
+    assert.equal(started, true);
+    await new Promise((r) => setTimeout(r, 95));
+    stopAnyActiveAudio();
+    assert.ok(updates.length >= 1, `onTimeUpdate debe dispararse durante reproducción .apack (recibido ${updates.length})`);
+  } finally {
+    delete AUDIO_MANIFEST.entries[nullId];
+    delete AUDIO_MANIFEST.entries[apackId];
+    stopAnyActiveAudio();
+    resetAudioStateForTests();
+    globalThis.window = origWindow;
+    globalThis.fetch = origFetch;
   }
 });

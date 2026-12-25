@@ -35,9 +35,15 @@ if (flags.includes('--install')) {
 }
 
 const staged = flags.includes('--staged');
-const read = path => staged
-  ? execFileSync('git', ['show', `:${path}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-  : readFileSync(resolve(root, path), 'utf8');
+const isTracked = path =>
+  spawnSync('git', ['ls-files', '--error-unmatch', '--', path], { cwd: root, stdio: 'ignore' }).status === 0;
+const read = path => {
+  if (staged && isTracked(path)) {
+    return execFileSync('git', ['show', `:${path}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  }
+  const abs = resolve(root, path);
+  return existsSync(abs) ? readFileSync(abs, 'utf8') : '';
+};
 const source = Object.fromEntries(inputs.map(path => [path, read(path)]));
 const original = read(destination);
 if (original.split(begin).length !== 2 || original.split(end).length !== 2 || original.indexOf(begin) > original.indexOf(end)) {
@@ -149,6 +155,6 @@ if (flags.includes('--check')) {
     throw new Error('CONTINUAR.md tiene cambios sin preparar: preservados. Revisarlos y usar git add CONTINUAR.md antes de confirmar.');
   }
   writeFileSync(resolve(root, destination), updated);
-  if (staged) git('add', '--', destination);
+  if (staged && isTracked(destination)) git('add', '--', destination);
   console.log('CONTINUAR.md actualizado desde ' + (staged ? 'las fuentes preparadas para commit.' : 'las fuentes del checkout.'));
 }

@@ -718,6 +718,51 @@ def compute_kana_cer(
     return dist / max(1, len(ref_norm))
 
 
+def detect_batch_shift(
+    batch_results: list[dict[str, Any]],
+    g2p_fn: Callable[[str], str] | None = None,
+) -> list[dict[str, Any]]:
+    """Detecta posibles desplazamientos off-by-one dentro de un mismo lote.
+
+    Espera dicts con ``id``, ``hypothesis`` y ``expected_kana`` en el orden del lote.
+    Marca ``SHIFT_DETECTED`` cuando ``cer_self >= 0.50`` y un vecino (``i-1`` o ``i+1``)
+    coincide con ``cer <= 0.15``.
+    """
+    flagged: list[dict[str, Any]] = []
+    n = len(batch_results)
+    for idx, row in enumerate(batch_results):
+        hyp = str(row.get("hypothesis") or "")
+        ref = str(row.get("expected_kana") or "")
+        cer_self = compute_kana_cer(hyp, ref, g2p_fn=g2p_fn)
+        if cer_self < 0.50:
+            continue
+        cer_prev = (
+            compute_kana_cer(hyp, str(batch_results[idx - 1].get("expected_kana") or ""), g2p_fn=g2p_fn)
+            if idx > 0
+            else 1.0
+        )
+        cer_next = (
+            compute_kana_cer(hyp, str(batch_results[idx + 1].get("expected_kana") or ""), g2p_fn=g2p_fn)
+            if idx + 1 < n
+            else 1.0
+        )
+        best = min(cer_prev, cer_next)
+        if best <= 0.15:
+            matched_idx = idx - 1 if cer_prev <= cer_next else idx + 1
+            flagged.append(
+                {
+                    "id": row.get("id"),
+                    "index": idx,
+                    "status": "SHIFT_DETECTED",
+                    "cer_self": round(cer_self, 4),
+                    "matched_neighbor_id": batch_results[matched_idx].get("id"),
+                    "matched_offset": matched_idx - idx,
+                    "cer_neighbor": round(best, 4),
+                }
+            )
+    return flagged
+
+
 def count_moras(kana: str) -> int:
     """Cuenta moras fonológicas en una cadena katakana/hiragana."""
     kata = _PUNCT_STRIP_RE.sub("", hiragana_to_katakana(kana))

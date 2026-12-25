@@ -13,6 +13,7 @@ import base64
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import shutil
@@ -28,6 +29,10 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from scripts.tts.text_normalizer import count_moras  # noqa: E402
 MANIFEST_PATH = REPO_ROOT / "output/tts/manifest.jsonl"
 SHARDS_DIR = REPO_ROOT / "src/generated/stage-shards"
 OUT_ROOT = REPO_ROOT / "output/tts/gemini_batch"
@@ -44,12 +49,9 @@ DEFAULT_RPM_SLEEP_S = 22.0
 SHORT_CHAR_LIMIT = 12
 
 STYLE_BY_KIND = {
-    "A_mora": (
-        "Clear, neutral Tokyo Japanese female teacher pronouncing isolated gojuon "
-        "kana chart syllables one by one with crisp articulation"
-    ),
-    "B_short": "Calm, clear Tokyo Japanese female teacher, natural educational pace",
-    "B_sentence": "Natural, warm Tokyo Japanese female speaker, clear educational pacing",
+    "A_mora": "Calm, clear, crisp isolated syllable articulation",
+    "B_short": "Warm, gentle, relaxed, clear natural pace",
+    "B_sentence": "Warm, gentle, relaxed, natural conversational clarity",
 }
 
 DURATION_BOUNDS = {
@@ -59,7 +61,7 @@ DURATION_BOUNDS = {
 }
 
 NOISE_CANDIDATES = (-36, -34, -38, -32, -40)
-MIN_SIL_CANDIDATES = (0.90, 0.80, 0.70, 1.05, 0.60, 1.15, 0.50, 1.30, 0.45, 0.40, 0.35, 0.30, 0.25)
+MIN_SIL_CANDIDATES = (1.10, 0.95, 0.85, 0.75, 0.65, 0.55)
 
 
 def utc_now() -> str:
@@ -349,8 +351,47 @@ def detect_speech_segments(wav_path: Path, total_dur: float, noise_db: int, min_
     return segments
 
 
+def pearson_r(xs: list[float], ys: list[float]) -> float:
+    n = len(xs)
+    if n < 2 or len(ys) != n:
+        return 1.0
+    mx = sum(xs) / n
+    my = sum(ys) / n
+    vx = sum((x - mx) ** 2 for x in xs)
+    vy = sum((y - my) ** 2 for y in ys)
+    if vx <= 1e-12 or vy <= 1e-12:
+        return 1.0
+    cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+    return cov / math.sqrt(vx * vy)
+
+
+def validate_segments_against_items(
+    batch_items: list[dict[str, Any]], durs: list[float]
+) -> tuple[bool, dict[str, Any]]:
+    """Valida s/mora por ítem y correlación de Pearson para prevenir desalineación silenciosa."""
+    moras_list = [max(1, count_moras(it.get("expected_kana") or item_tts_text(it))) for it in batch_items]
+    bad_pace: list[dict[str, Any]] = []
+    for it, m, d in zip(batch_items, moras_list, durs):
+        spm = d / m
+        lo, hi = (0.08, 0.45) if m >= 5 else (0.07, 0.65)
+        if spm < lo or spm > hi:
+            bad_pace.append({"id": it.get("id"), "moras": m, "dur_s": round(d, 3), "spm": round(spm, 3)})
+    if bad_pace:
+        return False, {"reason": "item_pace_out_of_bounds", "bad_items": bad_pace[:5]}
+
+    if len(batch_items) >= 10:
+        mean_m = sum(moras_list) / len(moras_list)
+        std_m = math.sqrt(sum((m - mean_m) ** 2 for m in moras_list) / len(moras_list))
+        if std_m >= 1.0:
+            r_val = pearson_r([float(m) for m in moras_list], durs)
+            if r_val < 0.65:
+                return False, {"reason": "low_duration_mora_correlation", "pearson_r": round(r_val, 3), "std_moras": round(std_m, 3)}
+            return True, {"pearson_r": round(r_val, 3)}
+    return True, {}
+
+
 def find_exact_segments(
-    wav_path: Path, expected: int, kind: str
+    wav_path: Path, expected: int, kind: str, batch_items: list[dict[str, Any]] | None = None
 ) -> tuple[list[tuple[float, float]] | None, dict[str, Any]]:
     total_dur = probe_duration_s(wav_path)
     min_d, max_d = DURATION_BOUNDS[kind]
@@ -363,12 +404,21 @@ def find_exact_segments(
                 durs = [e - s for s, e in segs]
                 bad = [round(d, 3) for d in durs if d < min_d or d > max_d]
                 if not bad:
+                    extra_meta: dict[str, Any] = {}
+                    if batch_items and kind != "A_mora":
+                        ok_align, extra_meta = validate_segments_against_items(batch_items, durs)
+                        if not ok_align:
+                            best_debug["attempts"].append(
+                                {"noise_db": noise_db, "min_sil": min_sil, "count": len(segs), **extra_meta}
+                            )
+                            continue
                     return segs, {
                         "noise_db": noise_db,
                         "min_sil": min_sil,
                         "total_dur_s": round(total_dur, 3),
                         "min_seg_s": round(min(durs), 3),
                         "max_seg_s": round(max(durs), 3),
+                        **extra_meta,
                     }
                 best_debug["attempts"].append(
                     {"noise_db": noise_db, "min_sil": min_sil, "count": len(segs), "out_of_bounds": bad[:6]}
@@ -541,8 +591,23 @@ def main() -> int:
     parser.add_argument("--max-requests", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--rpm-sleep", type=float, default=DEFAULT_RPM_SLEEP_S)
+    parser.add_argument("--only-ids", type=Path, default=None, help="Archivo .jsonl o texto plano (1 ID por línea) para regenerar solo esos IDs")
     parser.add_argument("--resplit-only", action="store_true")
     args = parser.parse_args()
+
+    only_ids: set[str] | None = None
+    if args.only_ids:
+        only_ids = set()
+        for line in args.only_ids.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if line.startswith("{"):
+                obj = json.loads(line)
+                if obj.get("id"):
+                    only_ids.add(str(obj["id"]))
+            else:
+                only_ids.add(line)
 
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
     RAW_DIR.mkdir(parents=True, exist_ok=True)
@@ -585,7 +650,7 @@ def main() -> int:
                 continue
             batch_items = [by_id[i] for i in ids]
             kind = entry["kind"]
-            segs, meta = find_exact_segments(raw_wav, len(batch_items), kind)
+            segs, meta = find_exact_segments(raw_wav, len(batch_items), kind, batch_items=batch_items)
             if segs is None:
                 entry["debug"] = meta
                 still_failed.append(entry)
@@ -623,7 +688,10 @@ def main() -> int:
                     continue
                 if item_kind(item) != kind:
                     continue
-                if item_id in progress:
+                if only_ids is not None:
+                    if item_id not in only_ids:
+                        continue
+                elif item_id in progress:
                     continue
                 group.append(item)
             if not group:
@@ -654,7 +722,8 @@ def main() -> int:
         bid = batch_hash_id(st, kind, ids)
         raw_wav = RAW_DIR / f"{bid}.wav"
         texts = [item_tts_text(it) for it in batch_items]
-        joined_text = " <long pause> ".join(texts)
+        separator = " <long pause> <long pause> " if kind == "B_sentence" else " <long pause> "
+        joined_text = separator.join(texts)
         style = STYLE_BY_KIND[kind]
 
         if raw_wav.exists() and raw_wav.stat().st_size > 10_000:
@@ -678,7 +747,7 @@ def main() -> int:
             write_wav_normalized(audio_b, mime, raw_wav)
 
         total_dur = probe_duration_s(raw_wav)
-        segs, meta = find_exact_segments(raw_wav, len(batch_items), kind)
+        segs, meta = find_exact_segments(raw_wav, len(batch_items), kind, batch_items=batch_items)
         if segs is None:
             failed_batches += 1
             fail_rec = {
