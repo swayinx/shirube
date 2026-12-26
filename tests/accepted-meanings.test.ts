@@ -17,7 +17,7 @@ interface AcceptedMeaningsArtifact {
 
 const ROOT = process.cwd();
 const GENERATED_PATH = path.join(ROOT, 'src/content/accepted-meanings.generated.json');
-const SCRIPT_PATH = path.join(ROOT, 'scripts/enrich-accepted-meanings.mjs');
+const SCRIPT_PATH = path.join(ROOT, 'scripts/enrich-accepted-meanings.ts');
 
 function normalizeForSpanishCheck(text: string): string {
   return text
@@ -34,7 +34,7 @@ function loadArtifact(): AcceptedMeaningsArtifact {
   return JSON.parse(raw) as AcceptedMeaningsArtifact;
 }
 
-describe('accepted-meanings.generated.json y enrich-accepted-meanings.mjs', () => {
+describe('accepted-meanings.generated.json y enrich-accepted-meanings.ts', () => {
   it('cumple el esquema, no está vacío y mantiene itemCount consistente', () => {
     expect(fs.existsSync(GENERATED_PATH)).toBe(true);
     const data = loadArtifact();

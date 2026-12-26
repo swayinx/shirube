@@ -1,6 +1,14 @@
 import { lazy, Suspense, useEffect, useMemo, useReducer, useRef, useState, type FormEvent } from 'react';
 import { Check, Moon, Sun, Volume2, X } from 'lucide-react';
-import { itemFor, items as catalogItems, lessonFor, type Item, type Lesson } from '../course/catalog';
+import {
+  itemFor,
+  items as catalogItems,
+  lessonFor,
+  lessons,
+  type Item,
+  type Lesson
+} from '../course/catalog';
+import { evaluateLessonEligibility } from '../course/eligibility';
 import {
   GRAMMAR_BLOCK_INTRO,
   getGrammarTeachingSchema
@@ -50,6 +58,7 @@ import {
 } from '../learning/study-event-log';
 import {
   clearPendingAutoplay,
+  ensureAudioStageLoaded,
   getLastAudioDebug,
   playUnifiedItemAudio,
   stopAnyActiveAudio,
@@ -260,6 +269,7 @@ export default function StudyStageScreen({
   onRecordAttemptEvent,
   onSessionLifecycle,
   onOpenWritingLab,
+  onAdvanceToLesson,
   onExit
 }: {
   session: Session;
@@ -288,12 +298,14 @@ export default function StudyStageScreen({
     totalCardsPlanned: number
   ) => void;
   onOpenWritingLab?: (itemId?: string) => void;
+  onAdvanceToLesson?: (lessonId: string) => void;
   onExit: () => void;
 }) {
   const [prosodyEntries, setProsodyEntries] = useState<Record<string, ProsodyEntry>>(
     () => prosodyEntriesCache ?? {}
   );
   const [acceptedMeaningsReady, setAcceptedMeaningsReady] = useState(false);
+  const [audioStageReady, setAudioStageReady] = useState(false);
   const [devAudioDebug, setDevAudioDebug] = useState<AudioDebugSnapshot | null>(() =>
     isDevAudioDebugEnabled() ? getLastAudioDebug() : null
   );
@@ -302,13 +314,20 @@ export default function StudyStageScreen({
     let active = true;
     const stage = lesson.stage ?? 'Fundamentos';
     setAcceptedMeaningsReady(false);
-    void ensureAcceptedMeaningsLoaded(stage)
-      .then(() => {
+    setAudioStageReady(false);
+    void Promise.all([
+      ensureAcceptedMeaningsLoaded(stage).then(() => {
         if (active) setAcceptedMeaningsReady(true);
+      }),
+      ensureAudioStageLoaded(stage).then(() => {
+        if (active) setAudioStageReady(true);
       })
-      .catch(() => {
-        if (active) setAcceptedMeaningsReady(false);
-      });
+    ]).catch(() => {
+      if (active) {
+        setAcceptedMeaningsReady(false);
+        setAudioStageReady(false);
+      }
+    });
     return () => {
       active = false;
     };
@@ -427,11 +446,12 @@ export default function StudyStageScreen({
       !acknowledgedContrastKeys.has(activeCard.key)
   );
 
-  // Parte 1.2: Fase teaching (primera exposición): muestra introducción de bloque al llegar a gramática
+  // Parte 1.2: Fase teaching (primera exposición) + red de seguridad fail-closed:
+  // si una ficha del paso actual aún no fue expuesta, jamás se evalúa sin enseñarla antes.
   const isTeachingExposureCard = Boolean(
     activeCard &&
-      activeCard.phase === 'teaching' &&
-      !localExposedIds[activeCard.item.id]
+      !localExposedIds[activeCard.item.id] &&
+      (activeCard.phase === 'teaching' || activeCard.lessonId === activeLesson.id)
   );
 
   const showingGrammarBlockIntro = Boolean(
@@ -484,7 +504,15 @@ export default function StudyStageScreen({
       fsrsCardsByItemModality,
       stage: item.stage
     });
-  }, [activeCard, isTeachingExposureCard, localAttemptCounts, localLastExerciseByItem, fsrsCardsByItemModality, acceptedMeaningsReady]);
+  }, [
+    activeCard,
+    isTeachingExposureCard,
+    localAttemptCounts,
+    localLastExerciseByItem,
+    fsrsCardsByItemModality,
+    acceptedMeaningsReady,
+    audioStageReady
+  ]);
 
   useEffect(() => {
     if (exitTimerRef.current !== null) {
@@ -670,19 +698,26 @@ export default function StudyStageScreen({
     if (nextIdx >= deck.length) {
       // Solo encadena automáticamente si el usuario activó explícitamente repaso continuo infinito
       if (continuousReviewMode) {
-        const assurance = evaluateBlockAssurance(session.attempts, activeLesson.itemIds);
+        const assurance = evaluateBlockAssurance(
+          session.attempts,
+          activeLesson.itemIds,
+          fsrsCardsByItemModality
+        );
         const nextSlot = 3 + continuationRoundsCount;
         setContinuationRoundsCount((c) => c + 1);
         const lastPlayedItem = deck[deck.length - 1]?.item.id ?? null;
         const targetIds = assurance.isBlockAssured
           ? activeLesson.itemIds
           : assurance.pendingItemIds;
+        const exposedSet = new Set<string>(Object.keys(localExposedIds));
         const nextCards = buildContinuationRoundCards(
           activeLesson,
           targetIds,
           lastPlayedItem,
           Math.random,
-          nextSlot
+          nextSlot,
+          [],
+          exposedSet
         );
         setDeck((prev) => [...prev, ...nextCards]);
         setCardIndex(nextIdx);
@@ -1102,8 +1137,12 @@ export default function StudyStageScreen({
     const candidateText = evaluation.finalCandidate || rawInput.trim();
 
     const item = activeCard.item;
+    const allowedConfusionIds = new Set<string>([
+      ...Object.keys(localExposedIds),
+      ...activeLesson.itemIds
+    ]);
     const confusedId = !isCorrect
-      ? detectConfusedItem(item.id, candidateText)
+      ? detectConfusedItem(item.id, candidateText, allowedConfusionIds)
       : null;
     const confusedItem = confusedId ? itemFor(confusedId) : undefined;
 
@@ -1272,12 +1311,15 @@ export default function StudyStageScreen({
     const nextSlot = 3 + continuationRoundsCount;
     setContinuationRoundsCount((c) => c + 1);
     const lastPlayedItem = deck[deck.length - 1]?.item.id ?? null;
+    const exposedSet = new Set<string>(Object.keys(localExposedIds));
     const nextCards = buildContinuationRoundCards(
       activeLesson,
       pendingItemIds,
       lastPlayedItem,
       Math.random,
-      nextSlot
+      nextSlot,
+      [],
+      exposedSet
     );
     const nextIndex = deck.length;
     setDeck((prev) => [...prev, ...nextCards]);
@@ -1295,12 +1337,15 @@ export default function StudyStageScreen({
     const nextSlot = 3 + continuationRoundsCount;
     setContinuationRoundsCount((c) => c + 1);
     const lastPlayedItem = deck[deck.length - 1]?.item.id ?? null;
+    const exposedSet = new Set<string>(Object.keys(localExposedIds));
     const nextCards = buildContinuationRoundCards(
       activeLesson,
       activeLesson.itemIds,
       lastPlayedItem,
       Math.random,
-      nextSlot
+      nextSlot,
+      [],
+      exposedSet
     );
     const nextIndex = deck.length;
     setDeck((prev) => [...prev, ...nextCards]);
@@ -1314,11 +1359,28 @@ export default function StudyStageScreen({
 
   // Pantalla de cierre de tanda
   if (batchFinished) {
-    const assurance = evaluateBlockAssurance(session.attempts, activeLesson.itemIds);
+    const assurance = evaluateBlockAssurance(
+      session.attempts,
+      activeLesson.itemIds,
+      fsrsCardsByItemModality
+    );
     const consolidatedCount = assurance.assuredCount;
     const isStepCompleted =
       session.completedLessonIds.includes(activeLesson.id) ||
       lesson.id !== activeLesson.id;
+    const activeLessonIdx = lessons.findIndex((l) => l.id === activeLesson.id);
+    const nextUnlockedLesson =
+      activeLessonIdx >= 0
+        ? lessons
+            .slice(activeLessonIdx + 1)
+            .find((cand) => evaluateLessonEligibility(session, cand).status !== 'locked') ?? null
+        : null;
+    const canAdvanceToNextUnlocked = Boolean(
+      lesson.id === activeLesson.id &&
+        assurance.isBlockAssured &&
+        nextUnlockedLesson &&
+        onAdvanceToLesson
+    );
 
     return (
       <main className="study-viewport-grid max-w-2xl mx-auto px-5">
@@ -1412,6 +1474,10 @@ export default function StudyStageScreen({
               <p className="text-xs text-brand font-bold text-center pt-1">
                 Siguiente paso desbloqueado: {renderMixedJpText(lesson.title)}
               </p>
+            ) : canAdvanceToNextUnlocked && nextUnlockedLesson ? (
+              <p className="text-xs text-brand font-bold text-center pt-1">
+                Siguiente paso desbloqueado: {renderMixedJpText(nextUnlockedLesson.title)}
+              </p>
             ) : null}
           </div>
 
@@ -1424,6 +1490,15 @@ export default function StudyStageScreen({
                 className="w-full sm:flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
               >
                 Reforzar pendientes
+              </button>
+            ) : canAdvanceToNextUnlocked && nextUnlockedLesson && onAdvanceToLesson ? (
+              <button
+                ref={finishActionBtnRef}
+                type="button"
+                onClick={() => onAdvanceToLesson(nextUnlockedLesson.id)}
+                className="w-full sm:flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
+              >
+                Siguiente paso
               </button>
             ) : (
               <button
@@ -1455,7 +1530,36 @@ export default function StudyStageScreen({
     );
   }
 
-  if (!activeCard) return null;
+  if (!activeCard) {
+    return (
+      <main className="study-viewport-grid max-w-2xl mx-auto px-5">
+        <header className="flex items-center justify-between text-xs text-muted h-10">
+          <button
+            type="button"
+            onClick={onExit}
+            className="text-xs text-muted hover:text-ink py-1 cursor-pointer shrink-0"
+          >
+            Salir
+          </button>
+        </header>
+        <section
+          aria-label="Sin fichas pendientes"
+          className="my-auto flex flex-col items-center justify-center text-center space-y-4"
+        >
+          <div className="ficha-papel w-full max-w-md p-6 space-y-3">
+            <h1 className="text-lg font-bold text-ink">No hay fichas pendientes en esta tanda.</h1>
+            <button
+              type="button"
+              onClick={onExit}
+              className="py-2.5 px-5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
+            >
+              Volver a Hoy
+            </button>
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   const progressPercent = Math.round(((cardIndex + 1) / Math.max(1, totalCards)) * 100);
   const previousConfusedId = lastConfusedByItem[activeCard.item.id];
@@ -2214,7 +2318,8 @@ export default function StudyStageScreen({
             (() => {
               const liveStat = evaluateBlockAssurance(
                 session.attempts,
-                [activeCard.item.id]
+                [activeCard.item.id],
+                fsrsCardsByItemModality
               ).itemStats[activeCard.item.id];
               const cleanTotal = liveStat?.independentCleanHits ?? 0;
               const requiredTotal = liveStat?.requiredHits ?? 3;

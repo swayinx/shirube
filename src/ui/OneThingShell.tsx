@@ -45,6 +45,7 @@ import {
 import {
   appendStudyEvent,
   applyStudyEventToState,
+  countActiveStudyEvents,
   createEmptyReplayedState,
   ensureFireEdgesLoaded,
   loadAllStudyEvents,
@@ -519,6 +520,7 @@ export const OneThingShell: FC = () => {
   const [lastSyncResult, setLastSyncResult] = useState<StudySyncResult | null>(null);
   const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
   const [catalogRevision, setCatalogRevision] = useState(0);
+  const [resetEpoch, setResetEpoch] = useState(0);
   const isHydrating = hydratedProfileId !== activeProfileId || isLoadingDevPreview;
 
   useEffect(() => {
@@ -539,6 +541,9 @@ export const OneThingShell: FC = () => {
         if (changed) {
           await ensureStagesForEvents(res.events, 'Fundamentos');
           if (cancelled) return;
+          if (countActiveStudyEvents(res.events) === 0) {
+            setResetEpoch((prev) => prev + 1);
+          }
           setEvents(res.events);
           setReplayed(
             res.events.length === 0
@@ -686,6 +691,9 @@ export const OneThingShell: FC = () => {
               if (changed) {
                 await ensureStagesForEvents(res.events, 'Fundamentos');
                 if (cancelled) return;
+                if (countActiveStudyEvents(res.events) === 0) {
+                  setResetEpoch((prev) => prev + 1);
+                }
                 setEvents(res.events);
                 setReplayed(
                   res.events.length === 0
@@ -713,6 +721,9 @@ export const OneThingShell: FC = () => {
           if (!cancelled && !sameEventLog(eventsRef.current, reloaded)) {
             await ensureStagesForEvents(reloaded, 'Fundamentos');
             if (cancelled) return;
+            if (countActiveStudyEvents(reloaded) === 0) {
+              setResetEpoch((prev) => prev + 1);
+            }
             setEvents(reloaded);
             setReplayed(
               reloaded.length === 0
@@ -992,6 +1003,9 @@ export const OneThingShell: FC = () => {
     if (changed) {
       await ensureStagesForEvents(res.events, 'Fundamentos');
       if (syncEpoch !== profileEpochRef.current) return res;
+      if (countActiveStudyEvents(res.events) === 0) {
+        setResetEpoch((prev) => prev + 1);
+      }
       setEvents(res.events);
       setReplayed(
         res.events.length === 0
@@ -1098,6 +1112,7 @@ export const OneThingShell: FC = () => {
       ) : screen === 'estudio' ? (
         <Suspense fallback={<ScreenSkeleton screen="estudio" />}>
           <LazyStudyStageScreen
+            key={`${activeProfileId}:${resetEpoch}`}
             session={replayed.session}
             lesson={currentLesson}
             weakPoints={replayed.weakPoints}
@@ -1119,6 +1134,7 @@ export const OneThingShell: FC = () => {
               setWritingLabInitialItemId(itemId ?? null);
               setActiveSubView('trazos');
             }}
+            onAdvanceToLesson={handleSelectLessonFromMap}
             onExit={() => handleNavigate('hoy')}
           />
         </Suspense>
@@ -1199,6 +1215,9 @@ export const OneThingShell: FC = () => {
                 onEventsImported={(nextEvents) => {
                   const importEpoch = profileEpochRef.current;
                   const importProfileId = activeProfileId;
+                  if (countActiveStudyEvents(nextEvents) === 0) {
+                    setResetEpoch((prev) => prev + 1);
+                  }
                   void ensureStagesForEvents(nextEvents, 'Fundamentos').then(() => {
                     if (importEpoch !== profileEpochRef.current) return;
                     setEvents(nextEvents);

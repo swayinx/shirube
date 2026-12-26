@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { defineConfig, type Plugin } from 'vite';
@@ -214,11 +215,53 @@ function shirubeLocalSyncPlugin(): Plugin {
   };
 }
 
+/**
+ * Sirve `src/sw.ts` en `/sw.js` durante `vite dev` eliminando tipos sin inyectar HMR.
+ * En `vite build`, Rollup compila `src/sw.ts` directamente a `dist/sw.js`.
+ */
+function shirubeServiceWorkerPlugin(): Plugin {
+  const swSourcePath = path.resolve(process.cwd(), 'src', 'sw.ts');
+  return {
+    name: 'shirube-service-worker',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const urlObj = new URL(req.url ?? '/', 'http://localhost:3000');
+        if (urlObj.pathname === '/sw.js' && (req.method === 'GET' || req.method === 'HEAD')) {
+          void fs
+            .readFile(swSourcePath, 'utf8')
+            .then((source) => {
+              const code = stripTypeScriptTypes(source, { mode: 'strip' });
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+              res.setHeader('Cache-Control', 'no-store');
+              res.setHeader('Service-Worker-Allowed', '/');
+              res.end(req.method === 'HEAD' ? undefined : code);
+            })
+            .catch((err) => {
+              server.config.logger.error(`Error compilando /sw.js desde src/sw.ts: ${String(err)}`);
+              res.statusCode = 500;
+              res.end('Error al compilar el Service Worker');
+            });
+          return;
+        }
+        next();
+      });
+    }
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), shirubeLocalSyncPlugin()],
+  plugins: [react(), tailwindcss(), shirubeLocalSyncPlugin(), shirubeServiceWorkerPlugin()],
   build: {
     rollupOptions: {
+      input: {
+        main: path.resolve(process.cwd(), 'index.html'),
+        sw: path.resolve(process.cwd(), 'src/sw.ts')
+      },
       output: {
+        entryFileNames(chunkInfo) {
+          return chunkInfo.name === 'sw' ? 'sw.js' : 'assets/[name]-[hash].js';
+        },
         manualChunks(id) {
           const normalized = id.replace(/\\/g, '/');
           if (

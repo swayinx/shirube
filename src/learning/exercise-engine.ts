@@ -87,11 +87,14 @@ export function classifyPieceType(item: Item | undefined, isSentenceTask = false
   if (item.kind === 'kanji') {
     return 'kanji';
   }
+  if (item.stage === 'Fundamentos') {
+    return 'palabra';
+  }
   if (
     item.batchId !== 'lote-3-nf01' &&
     item.batchId !== 'lote-5-nf02-kanji1000' &&
     (/[\u4e00-\u9faf\u3400-\u4dbf]/.test(item.jp) ||
-      (item.stage !== 'Fundamentos' && Boolean(item.kanjiExposure)))
+      Boolean(item.kanjiExposure))
   ) {
     return 'kanji';
   }

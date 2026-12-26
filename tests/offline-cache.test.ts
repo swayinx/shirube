@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { stripTypeScriptTypes } from 'node:module';
 import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { createHash, webcrypto } from 'node:crypto';
@@ -59,7 +60,8 @@ async function harness(options: { me?: () => Response | Promise<Response>; failP
     clients: { async matchAll() { return [{ postMessage: (value: unknown) => messages.push(value) }]; }, async claim() {} },
     addEventListener(type: string, handler: (event: any) => void) { listeners.set(type, handler); },
   };
-  vm.runInNewContext(await readFile(new URL('../public/sw.js', import.meta.url), 'utf8'), {
+  const swSource = await readFile(new URL('../src/sw.ts', import.meta.url), 'utf8');
+  vm.runInNewContext(stripTypeScriptTypes(swSource, { mode: 'strip' }), {
     self, caches, fetch: fetcher, Request, Response, Headers, URL, Date, Number, RegExp, String, crypto: webcrypto, TextEncoder,
   });
   const dispatch = async (type: string, event: any) => listeners.get(type)?.(event);
@@ -286,13 +288,13 @@ it('genera un hash de artefacto con imports estáticos/css y excluye imports din
       'assets/course.ts': { file: 'assets/course.js' },
       'assets/dynamic.js': { file: 'assets/dynamic.js' },
     }));
-    execFileSync(process.execPath, ['scripts/generate-offline-manifest.mjs', '--root', root], { cwd: process.cwd() });
+    execFileSync(process.execPath, ['scripts/generate-offline-manifest.ts', '--root', root], { cwd: process.cwd() });
     const generated = JSON.parse(await readFile(path.join(root, 'offline-manifest.json'), 'utf8'));
     assert.equal(generated.schema, 1);
     assert.match(generated.version, /^[a-f0-9]{64}$/u);
     assert.deepEqual(generated.files.map((file: { path: string }) => file.path), [
       'assets/bootstrap.js', 'assets/course.js', 'assets/main.css', 'assets/main.js', 'index.html',
     ]);
-    assert.doesNotThrow(() => execFileSync(process.execPath, ['scripts/generate-offline-manifest.mjs', '--root', root, '--check'], { cwd: process.cwd() }));
+    assert.doesNotThrow(() => execFileSync(process.execPath, ['scripts/generate-offline-manifest.ts', '--root', root, '--check'], { cwd: process.cwd() }));
   } finally { await rm(root, { recursive: true, force: true }); }
 });

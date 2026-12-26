@@ -10,11 +10,12 @@ import { ThemeDefinition } from '../theme';
 import profileContract from '../learning/profile-contract.json';
 import type { ProfileRegistry } from '../learning/profile-store';
 import {
-  clearAllStudyEvents,
+  countActiveStudyEvents,
   getFsrsRecoveryMode,
   importStudyLogFromJson,
   readLegacyLocalStorageDump,
   replayStudyEventsToState,
+  resetProfileProgress,
   resolveDefaultProfileId,
   serializeStudyLogToJson,
   setFsrsRecoveryMode,
@@ -22,6 +23,8 @@ import {
   StudyLogEvent
 } from '../learning/study-event-log';
 import {
+  markProfileSyncPending,
+  resetProfileSyncState,
   resolveConfiguredSyncEndpoint,
   type StudySyncResult
 } from '../learning/study-sync';
@@ -105,12 +108,25 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
     'tu perfil';
   const configuredEndpoint = resolveConfiguredSyncEndpoint();
 
+  const activeEvents = useMemo(() => {
+    let lastResetIdx = -1;
+    for (let i = events.length - 1; i >= 0; i -= 1) {
+      const ev = events[i]!;
+      if (ev.kind === 'session_lifecycle' && ev.action === 'reset') {
+        lastResetIdx = i;
+        break;
+      }
+    }
+    return lastResetIdx >= 0 ? events.slice(lastResetIdx + 1) : events;
+  }, [events]);
+  const activeEventsCount = useMemo(() => countActiveStudyEvents(events), [events]);
+
   const stats = useMemo(() => {
     const replayed = replayedState ?? replayStudyEventsToState(events);
     const queue = reviewQueue ?? buildReviewQueue(replayed.session);
     let attemptsCount = 0;
     let exposuresCount = 0;
-    for (const ev of events) {
+    for (const ev of activeEvents) {
       if (ev.kind === 'attempt') attemptsCount += 1;
       else if (ev.kind === 'exposure') exposuresCount += 1;
     }
@@ -179,8 +195,28 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   };
 
   const handleConfirmReset = async () => {
-    const cleared = await clearAllStudyEvents(activeProfileId);
+    resetProfileSyncState(activeProfileId, configuredEndpoint ?? undefined);
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.removeItem('shirube.text-attempts.v1');
+        window.localStorage.removeItem('shirube.p6-equivalence-flags.v1');
+      }
+    } catch (_err) {
+      // Best-effort: ignorar errores de almacenamiento restringido al limpiar registros auxiliares.
+    }
+    const hasSync = Boolean(configuredEndpoint);
+    const cleared = await resetProfileProgress(activeProfileId, {
+      recordTombstone: hasSync
+    });
     onEventsImported(cleared);
+    if (hasSync) {
+      markProfileSyncPending(activeProfileId, 1);
+      if (onSyncNow) {
+        void onSyncNow(configuredEndpoint ?? undefined).catch(() => {
+          // Best-effort: el tombstone ya quedó persistido en IndexedDB y se enviará al reconectar.
+        });
+      }
+    }
     setConfirmingReset(false);
     setStatusMessage(`Progreso de ${activeProfileName} reiniciado.`);
   };
@@ -472,7 +508,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                 {recoveryMode ? 'Activado' : 'Desactivado'}
               </button>
             </div>
-            {events.length === 0 ? (
+            {activeEventsCount === 0 ? (
               <p className="text-sm text-muted">
                 Aún no hay práctica registrada en este perfil.
               </p>
@@ -529,7 +565,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
               </h2>
               <span className="text-xs text-muted">
                 {configuredEndpoint ? 'Sincronización activa' : 'Solo en este dispositivo'}
-                {events.length > 0 ? ` · ${events.length} registros` : ''}
+                {activeEventsCount > 0 ? ` · ${activeEventsCount} registros` : ''}
               </span>
             </div>
 

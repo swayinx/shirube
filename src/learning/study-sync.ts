@@ -322,6 +322,40 @@ function clearStoredWorkerSyncState(endpoint: string, profileId: string): void {
   }
 }
 
+/**
+ * Limpia el estado de sincronización (cola pendiente y cursores D1 almacenados)
+ * para un perfil. Se invoca al reiniciar el progreso para evitar resincronizar
+ * cursores obsoletos.
+ */
+export function resetProfileSyncState(
+  profileId: string = resolveDefaultProfileId(),
+  endpointOverride?: string
+): void {
+  clearProfileSyncPending(profileId);
+  const resolvedEndpoint = endpointOverride ?? resolveConfiguredSyncEndpoint();
+  if (resolvedEndpoint) {
+    clearStoredWorkerSyncState(resolvedEndpoint, profileId);
+  }
+  const storage = getSafeLocalStorage();
+  if (!storage) return;
+  try {
+    const prefix = `${SYNC_CURSOR_STORAGE_PREFIX}:`;
+    const suffix = `:${encodeURIComponent(profileId)}`;
+    const keysToDelete: string[] = [];
+    for (let i = 0; i < storage.length; i += 1) {
+      const k = storage.key(i);
+      if (k && k.startsWith(prefix) && k.endsWith(suffix)) {
+        keysToDelete.push(k);
+      }
+    }
+    for (const k of keysToDelete) {
+      storage.removeItem(k);
+    }
+  } catch (_err) {
+    // Ignorar errores de almacenamiento restringido
+  }
+}
+
 function isWorkerEventsEndpoint(endpoint: string): boolean {
   try {
     const pathname = new URL(endpoint, 'https://shirube.local').pathname;

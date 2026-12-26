@@ -9,7 +9,7 @@ import {
 } from '../src/content/grammar-schemas';
 
 const ROOT = process.cwd();
-const SCRIPT_PATH = path.join(ROOT, 'scripts/check-n3-n1-readiness.mjs');
+const SCRIPT_PATH = path.join(ROOT, 'scripts/check-n3-n1-readiness.ts');
 
 interface ReadinessReport {
   schema: string;
@@ -64,7 +64,7 @@ interface ReadinessReport {
   >;
 }
 
-describe('check-n3-n1-readiness.mjs', () => {
+describe('check-n3-n1-readiness.ts', () => {
   it('ejecuta en modo --json saliendo con 0 y devuelve métricas honestas para N3, N2 y N1', () => {
     const raw = execFileSync(process.execPath, [SCRIPT_PATH, '--json'], {
       cwd: ROOT,

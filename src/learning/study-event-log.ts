@@ -37,6 +37,13 @@ import {
   MIN_MASTERY_STABILITY_DAYS
 } from '../course/eligibility';
 import {
+  enforceDeckPrerequisiteInvariants,
+  getItemComponentPrerequisiteIds,
+  getLessonOrderIndex,
+  getPrimaryLessonForItem,
+  isItemEligibleForReviewInLesson
+} from '../course/prerequisite-graph';
+import {
   buildReviewQueueFromCards,
   getSuspendedLeechCards,
   projectCardsByModalityFromSession,
@@ -133,7 +140,7 @@ export interface StudySessionLifecycleEvent {
   schemaVersion: typeof STUDY_LOG_SCHEMA_VERSION;
   profileId: string;
   lessonId: string;
-  action: 'start' | 'complete' | 'exit_midway';
+  action: 'start' | 'complete' | 'exit_midway' | 'reset';
   cardsCompleted: number;
   totalCardsPlanned: number;
   at: string;
@@ -467,6 +474,27 @@ function sortStudyEventsChronologically<T extends { at: string; id: string }>(
   return events as T[];
 }
 
+function sliceEventsAfterLastReset<T extends StudyLogEvent>(events: readonly T[]): T[] {
+  let lastResetIdx = -1;
+  for (let i = events.length - 1; i >= 0; i--) {
+    const ev = events[i]!;
+    if (ev.kind === 'session_lifecycle' && ev.action === 'reset') {
+      lastResetIdx = i;
+      break;
+    }
+  }
+  return lastResetIdx >= 0 ? events.slice(lastResetIdx + 1) : (events as T[]);
+}
+
+/**
+ * Cuenta únicamente los eventos activos posteriores al último tombstone `action: 'reset'`.
+ */
+export function countActiveStudyEvents(events: readonly StudyLogEvent[]): number {
+  if (events.length === 0) return 0;
+  const sorted = sortStudyEventsChronologically(events);
+  return sliceEventsAfterLastReset(sorted).length;
+}
+
 export function latencyBucketKey(
   pieceType: StudyPieceType,
   exerciseType: ExerciseType
@@ -613,7 +641,8 @@ function toTsFsrsRating(derived: DerivedFsrsRating): Grade {
  */
 export function detectConfusedItem(
   targetItemId: string,
-  normalizedGiven: string
+  normalizedGiven: string,
+  allowedItemIds?: ReadonlySet<string>
 ): string | null {
   const clean = normalizedGiven.trim().toLowerCase();
   if (!clean) return null;
@@ -635,6 +664,7 @@ export function detectConfusedItem(
 
   for (const candidate of items) {
     if (candidate.id === targetItemId) continue;
+    if (allowedItemIds && !allowedItemIds.has(candidate.id)) continue;
     const forms = [
       candidate.jp.toLowerCase(),
       candidate.reading.toLowerCase(),
@@ -997,13 +1027,23 @@ export interface BlockAssuranceSummary {
 
 /**
  * Calcula cuántas modalidades distintas admite un ítem según el motor de ejercicios
- * (2 si alterna P4/P2, P1/P2, P3/P1 o P5/P1; 1 si solo dispone de un tipo).
+ * (2 si alterna P4/P2, P1/P2, P3/P1 o P5/P1; 1 si solo dispone de un tipo o si las
+ * modalidades derivadas están aún bloqueadas por estabilidad FSRS).
  */
-export function getRequiredModalitiesForItem(itemId: string): number {
+export function getRequiredModalitiesForItem(
+  itemId: string,
+  fsrsCardsByItemModality?: Record<string, { stabilityDays: number }>
+): number {
   const item = itemFor(itemId);
   if (!item) return 1;
-  const firstType = chooseExerciseType(item, 1);
-  const secondType = chooseExerciseType(item, 2, { lastExerciseType: firstType });
+  const opts = fsrsCardsByItemModality
+    ? { fsrsCardsByItemModality, stage: item.stage }
+    : undefined;
+  const firstType = chooseExerciseType(item, 1, opts);
+  const secondType = chooseExerciseType(item, 2, {
+    ...opts,
+    lastExerciseType: firstType
+  });
   return firstType !== secondType ? 2 : 1;
 }
 
@@ -1041,7 +1081,8 @@ export function evaluateBlockAssurance(
     taskId?: string;
     modality?: string;
   }[],
-  lessonItemIds: string[]
+  lessonItemIds: string[],
+  fsrsCardsByItemModality?: Record<string, { stabilityDays: number }>
 ): BlockAssuranceSummary {
   const modalitiesByItem: Record<string, Set<string>> = {};
   const itemStats: Record<string, ItemAssuranceDetail> = {};
@@ -1053,7 +1094,7 @@ export function evaluateBlockAssurance(
       lastCorrect: false,
       distinctExerciseTypes: [],
       requiredHits: REQUIRED_CLEAN_HITS_PER_ITEM,
-      requiredModalities: getRequiredModalitiesForItem(id),
+      requiredModalities: getRequiredModalitiesForItem(id, fsrsCardsByItemModality),
       isAssured: false,
       missingReasonsEs: []
     };
@@ -1160,12 +1201,12 @@ function selectSpiralBridgeItems(
     const prevLesson = lessons[lIdx]!;
     if (prevLesson.id === currentLesson.id) continue;
     const isPriorOrder = currentLessonIdx >= 0 ? lIdx < currentLessonIdx : false;
-    const isLessonCompleted = completedSet.has(prevLesson.id);
-    if (!isPriorOrder && !isLessonCompleted) continue;
+    if (!isPriorOrder) continue;
 
     for (const itemId of prevLesson.itemIds) {
       if (currentSet.has(itemId) || excludeIds.has(itemId)) continue;
-      if (!isLessonCompleted && !exposedIds.has(itemId)) continue;
+      if (!exposedIds.has(itemId)) continue;
+      if (!isItemEligibleForReviewInLesson(itemId, currentLesson, session, exposedIds)) continue;
 
       const it = itemFor(itemId);
       if (!it) continue;
@@ -1221,7 +1262,8 @@ export function buildContinuationRoundCards(
   lastItemId: string | null = null,
   rng: () => number = Math.random,
   exerciseSlotNumber: number = 4,
-  bridgeItemIds: string[] = []
+  bridgeItemIds: string[] = [],
+  exposedIds?: ReadonlySet<string>
 ): AdaptiveDeckCard[] {
   const poolEntries: Array<{ itemId: string; isBridge: boolean }> = targetItemIds.map(
     (itemId) => ({ itemId, isBridge: false })
@@ -1237,8 +1279,17 @@ export function buildContinuationRoundCards(
     }
   }
 
+  const lessonOrder = getLessonOrderIndex(lesson.id);
   for (const bridgeId of bridgeItemIds) {
     if (includedIds.has(bridgeId)) continue;
+    const ownerLesson = getPrimaryLessonForItem(bridgeId);
+    const ownerOrder = ownerLesson ? getLessonOrderIndex(ownerLesson.id) : -1;
+    if (!ownerLesson || lessonOrder < 0 || ownerOrder < 0 || ownerOrder >= lessonOrder) {
+      continue;
+    }
+    if (exposedIds && !exposedIds.has(bridgeId)) {
+      continue;
+    }
     poolEntries.push({ itemId: bridgeId, isBridge: true });
     includedIds.add(bridgeId);
     if (poolEntries.length >= targetItemIds.length + 2) break;
@@ -1297,9 +1348,12 @@ export function buildAdaptiveBatchDeck(
 
   // Modo solo puntos débiles ("Reforzar ahora")
   if (options?.weakPointsOnly) {
+    const hasClosedComponents = (id: string): boolean =>
+      getItemComponentPrerequisiteIds(id).every((prereqId) => exposedIds.has(prereqId));
     const weakDeck: AdaptiveDeckCard[] = [];
     for (const wp of weakPoints) {
       if (seenItemIds.has(wp.item.id)) continue;
+      if (!exposedIds.has(wp.item.id) || !hasClosedComponents(wp.item.id)) continue;
       seenItemIds.add(wp.item.id);
       weakDeck.push({
         key: `wp-${wp.item.id}`,
@@ -1319,9 +1373,18 @@ export function buildAdaptiveBatchDeck(
       });
 
       if (wp.confusedWithItem && !seenItemIds.has(wp.confusedWithItem.id)) {
-        seenItemIds.add(wp.confusedWithItem.id);
         const pairLesson =
-          lessons.find((l) => l.itemIds.includes(wp.confusedWithItem!.id)) ?? lesson;
+          getPrimaryLessonForItem(wp.confusedWithItem.id) ??
+          lessons.find((l) => l.itemIds.includes(wp.confusedWithItem!.id)) ??
+          lesson;
+        if (
+          !exposedIds.has(wp.confusedWithItem.id) ||
+          !hasClosedComponents(wp.confusedWithItem.id) ||
+          !isItemEligibleForReviewInLesson(wp.confusedWithItem.id, pairLesson, session, exposedIds)
+        ) {
+          continue;
+        }
+        seenItemIds.add(wp.confusedWithItem.id);
         weakDeck.push({
           key: `wp-pair-${wp.confusedWithItem.id}`,
           item: wp.confusedWithItem,
@@ -1346,6 +1409,7 @@ export function buildAdaptiveBatchDeck(
   const weakCards: AdaptiveDeckCard[] = [];
   for (const wp of weakPoints.slice(0, maxWeak)) {
     if (seenItemIds.has(wp.item.id)) continue;
+    if (!isItemEligibleForReviewInLesson(wp.item.id, lesson, session, exposedIds)) continue;
     seenItemIds.add(wp.item.id);
     weakCards.push({
       key: `wp-${wp.item.id}`,
@@ -1365,6 +1429,9 @@ export function buildAdaptiveBatchDeck(
     });
 
     if (wp.confusedWithItem && !seenItemIds.has(wp.confusedWithItem.id)) {
+      if (!isItemEligibleForReviewInLesson(wp.confusedWithItem.id, lesson, session, exposedIds)) {
+        continue;
+      }
       seenItemIds.add(wp.confusedWithItem.id);
       const pairLesson =
         lessons.find((l) => l.itemIds.includes(wp.confusedWithItem!.id)) ?? lesson;
@@ -1392,15 +1459,21 @@ export function buildAdaptiveBatchDeck(
     options?.fsrsCardsByItemModality ??
     projectCardsByModalityFromSession(session, getFsrsRecoveryMode());
   const reviewQueue = buildReviewQueueFromCards(session, modalityCards);
-  const overdueItemIds = new Set<string>();
+  const eligibleOverdueItemIds = new Set<string>();
   for (const group of reviewQueue.groups) {
     for (const st of group.items) {
-      if (st.status === 'overdue') {
-        overdueItemIds.add(st.item.id);
+      if (
+        st.status === 'overdue' &&
+        isItemEligibleForReviewInLesson(st.item.id, lesson, session, exposedIds)
+      ) {
+        eligibleOverdueItemIds.add(st.item.id);
       }
     }
   }
-  const totalOverdueCount = Math.max(reviewQueue.dueNow.length, overdueItemIds.size);
+  const eligibleDueNow = reviewQueue.dueNow.filter((rev) =>
+    isItemEligibleForReviewInLesson(rev.item.id, lesson, session, exposedIds)
+  );
+  const totalOverdueCount = Math.max(eligibleDueNow.length, eligibleOverdueItemIds.size);
   const stageBand =
     lesson.stage === 'Fundamentos' ? 'F' : (lesson.stage ?? 'F');
   const freezeThreshold =
@@ -1426,7 +1499,7 @@ export function buildAdaptiveBatchDeck(
   }
 
   const orderedDue = orderBacklogByDescendingRetrievability(
-    reviewQueue.dueNow.map((rev) => {
+    eligibleDueNow.map((rev) => {
       const effectiveDueIso = rev.dueEffectiveAt ?? rev.dueAt;
       const dueAtMs = effectiveDueIso ? Date.parse(effectiveDueIso) : nowMs;
       const lastMs = rev.lastReviewedAt ? Date.parse(rev.lastReviewedAt) : NaN;
@@ -1499,6 +1572,7 @@ export function buildAdaptiveBatchDeck(
     const rev = entry.rev;
     const it = rev.item;
     if (!it || seenItemIds.has(it.id)) continue;
+    if (!isItemEligibleForReviewInLesson(it.id, lesson, session, exposedIds)) continue;
     seenItemIds.add(it.id);
     const revLesson =
       lessons.find((l) => l.id === rev.recommendedTask.lessonId) ??
@@ -1602,7 +1676,7 @@ export function buildAdaptiveBatchDeck(
 
   // Cuando hay backlog alto (>= backlogFreezeNewThreshold), congelar tarjetas nuevas y priorizar repasos
   if (backlogFreezeNew) {
-    return shuffledExtra;
+    return enforceDeckPrerequisiteInvariants(shuffledExtra, lesson, session, exposedIds);
   }
 
   // Cuando todos los ítems ya fueron expuestos, mantener modo repaso mixto acotado al tope de ronda
@@ -1645,7 +1719,12 @@ export function buildAdaptiveBatchDeck(
     const maxTasks =
       (practicePolicy.maxTasksPerRoundByBand as Record<string, number>)[bandKey] ??
       practicePolicy.defaultMaxTasksPerRound;
-    return combinedPractice.slice(0, maxTasks);
+    return enforceDeckPrerequisiteInvariants(
+      combinedPractice.slice(0, maxTasks),
+      lesson,
+      session,
+      exposedIds
+    );
   }
 
   // Modo aprendizaje progresivo por micro-oleadas (enseñar 2–3 ítems → practicarlos; ítems grammar respetan teachingWaveSizeGrammar)
@@ -1817,7 +1896,7 @@ export function buildAdaptiveBatchDeck(
     extraIdx++;
   }
 
-  return deck;
+  return enforceDeckPrerequisiteInvariants(deck, lesson, session, exposedIds);
 }
 
 interface RawFsrsCardEntry {
@@ -2100,6 +2179,9 @@ function applyNormalizedStudyEventInPlace(
   const { session } = state;
 
   if (ev.kind === 'session_lifecycle') {
+    if (ev.action === 'reset') {
+      return false;
+    }
     session.currentLessonId = ev.lessonId;
     if (ev.action === 'complete' || ev.action === 'exit_midway') {
       const targetLesson = lessonFor(ev.lessonId);
@@ -2424,12 +2506,13 @@ export function replayStudyEventsToState(
 ): ReplayedStudyState {
   const defaultProfileId = resolveDefaultProfileId();
   const sorted = sortStudyEventsChronologically(events);
+  const activeEvents = sliceEventsAfterLastReset(sorted);
   const state = createEmptyReplayedState(initialLessonId);
   const internals = replayInternalsByState.get(state)!;
   const recoveryMode = getFsrsRecoveryMode();
 
-  for (let i = 0; i < sorted.length; i++) {
-    const ev = normalizeStoredStudyEvent(sorted[i]!, defaultProfileId);
+  for (let i = 0; i < activeEvents.length; i++) {
+    const ev = normalizeStoredStudyEvent(activeEvents[i]!, defaultProfileId);
     applyNormalizedStudyEventInPlace(internals, state, ev, recoveryMode, {
       projectFsrsImmediately: false,
       syncCompletedLessonsImmediately: false
@@ -2507,6 +2590,9 @@ export function applyStudyEventToState(
   }
 
   if (ev.kind === 'session_lifecycle') {
+    if (ev.action === 'reset') {
+      return createEmptyReplayedState();
+    }
     const prevCompletedSize = nextInternals.completedLessonsSet.size;
     const nextState: ReplayedStudyState = {
       ...currentState,
@@ -2997,9 +3083,44 @@ export async function importStudyLogFromJson(
   return loadAllStudyEvents(targetProfileId);
 }
 
+export function createProfileResetEvent(
+  profileId: string = resolveDefaultProfileId(),
+  now: string = new Date().toISOString()
+): StudySessionLifecycleEvent {
+  return {
+    id: `evt-reset-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+    kind: 'session_lifecycle',
+    schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+    profileId,
+    lessonId: lessons[0]?.id ?? 'lesson-f01-vocales',
+    action: 'reset',
+    cardsCompleted: 0,
+    totalCardsPlanned: 0,
+    at: now
+  };
+}
+
 export async function clearAllStudyEvents(profileId?: string): Promise<StudyLogEvent[]> {
   cancelScheduledFlush();
   const defaultId = resolveDefaultProfileId();
+  if (!profileId) {
+    pendingFlushQueue.length = 0;
+    memoryEventsFallback.clear();
+  } else {
+    for (let i = pendingFlushQueue.length - 1; i >= 0; i--) {
+      if (matchesProfileFilter(pendingFlushQueue[i]!, profileId, defaultId)) {
+        pendingFlushQueue.splice(i, 1);
+      }
+    }
+    for (const [id, ev] of memoryEventsFallback.entries()) {
+      if (matchesProfileFilter(ev, profileId, defaultId)) {
+        memoryEventsFallback.delete(id);
+      }
+    }
+  }
+  if (activeFlushPromise) {
+    await activeFlushPromise.catch(() => {});
+  }
   if (!profileId) {
     pendingFlushQueue.length = 0;
     memoryEventsFallback.clear();
@@ -3047,6 +3168,40 @@ export async function clearAllStudyEvents(profileId?: string): Promise<StudyLogE
   } catch {
     return [];
   }
+}
+
+/**
+ * Reinicia atómicamente el progreso de un perfil:
+ * 1. Drena cualquier flush en vuelo y borra eventos locales en IndexedDB/memoria.
+ * 2. Opcionalmente registra un tombstone append-only (`action: 'reset'`) para que cualquier
+ *    sincronización futura con el backend inmutable D1 ignore todos los eventos anteriores.
+ */
+export async function resetProfileProgress(
+  profileId: string = resolveDefaultProfileId(),
+  options?: { recordTombstone?: boolean; now?: string }
+): Promise<StudyLogEvent[]> {
+  let maxAtMs = 0;
+  try {
+    const existing = await loadAllStudyEvents(profileId);
+    for (const ev of existing) {
+      const ms = Date.parse(ev.at);
+      if (Number.isFinite(ms) && ms > maxAtMs) {
+        maxAtMs = ms;
+      }
+    }
+  } catch (_err) {
+    // Best-effort: si no se pudo leer el máximo previo, se usará Date.now().
+  }
+  await clearAllStudyEvents(profileId);
+  if (options?.recordTombstone === false) {
+    return [];
+  }
+  const safeNow =
+    options?.now ?? new Date(Math.max(Date.now(), maxAtMs + 1000)).toISOString();
+  const resetEvent = createProfileResetEvent(profileId, safeNow);
+  await appendStudyEvent(resetEvent);
+  await flushPendingStudyEvents();
+  return [resetEvent];
 }
 
 export function readLegacyLocalStorageDump(): string | null {
