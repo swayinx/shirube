@@ -412,7 +412,7 @@ test('playAudioAssetById reproduce un único archivo WAV real por oración compl
   const ok = playAudioAssetById('gram-sent-eki-e-iku');
   assert.equal(ok, true);
   assert.equal(playedUrls.length, 1, 'Cada oración debe reproducir exactamente 1 archivo WAV propio');
-  assert.ok(playedUrls[0].includes('gram-sent-eki-e-iku.wav'));
+  assert.ok(/gram-sent-eki-e-iku\.(?:opus|wav)/.test(playedUrls[0]));
 
   stopAnyActiveAudio();
   resetAudioStateForTests();

@@ -130,21 +130,36 @@ def build_stage_map(rows: list[dict[str, Any]], by_id: dict[str, dict[str, Any]]
             if item_id not in stage_of:
                 stage_of[item_id] = st
                 ordered.append(item_id)
+    for st in STAGES_ORDER:
+        audio_shard = SHARDS_DIR / f"audio-{st}.json"
+        if not audio_shard.exists():
+            continue
+        data = json.loads(audio_shard.read_text(encoding="utf-8"))
+        entries = data.get("entries") or {}
+        if not isinstance(entries, dict):
+            continue
+        for item_id in entries:
+            row = by_id.get(item_id)
+            if not row or item_id in stage_of or not row.get("audio_path") or row["lane"] == "C_dialogue":
+                continue
+            stage_of[item_id] = st
+            ordered.append(item_id)
     for r in rows:
         item_id = r["id"]
         if item_id in stage_of or not r.get("audio_path") or r["lane"] == "C_dialogue":
             continue
+        low = item_id.lower()
         if item_id.startswith(("vowel-", "kana-", "fund-")):
             st = "Fundamentos"
-        elif "n5" in item_id:
+        elif "n5" in low:
             st = "N5"
-        elif "n4" in item_id:
+        elif "n4" in low:
             st = "N4"
-        elif "n3" in item_id:
+        elif "n3" in low:
             st = "N3"
-        elif "n2" in item_id:
+        elif "n2" in low:
             st = "N2"
-        elif "n1" in item_id:
+        elif "n1" in low:
             st = "N1"
         else:
             st = "Otros"
