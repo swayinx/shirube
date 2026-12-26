@@ -47,7 +47,8 @@ function readMouseTipDismissed(): boolean {
   try {
     return typeof window !== 'undefined' &&
       window.localStorage?.getItem(MOUSE_WRITING_TIP_DISMISSED_KEY) === '1';
-  } catch {
+  } catch (_err) {
+    // localStorage no disponible en entornos restringidos.
     return false;
   }
 }
@@ -55,7 +56,8 @@ function readMouseTipDismissed(): boolean {
 function isFinePointerDevice(): boolean {
   try {
     return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: fine)').matches);
-  } catch {
+  } catch (_err) {
+    // matchMedia no disponible fuera del navegador.
     return false;
   }
 }
@@ -164,7 +166,7 @@ export default function ManualWritingCanvas({
   function handlePointerDown(e: ReactPointerEvent<HTMLCanvasElement>) {
     try {
       e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {
+    } catch (_err) {
       // Algunos navegadores táctiles lanzan NotFoundError si el pointerId ya expiró.
     }
     isDrawingRef.current = true;
@@ -308,7 +310,7 @@ export default function ManualWritingCanvas({
               setMouseTipDismissed(true);
               try {
                 window.localStorage?.setItem(MOUSE_WRITING_TIP_DISMISSED_KEY, '1');
-              } catch {
+              } catch (_err) {
                 // Ignorar errores de almacenamiento
               }
             }}

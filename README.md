@@ -40,8 +40,8 @@ Built with **React 19, TypeScript, Vite 8, Tailwind CSS v4, `ts-fsrs`, `wanakana
 ### Features
 
 - **Written Active Recall & Spaced Repetition (`ts-fsrs`)** — Prioritizes typed kana/kanji production (`wanakana`) backed by the FSRS scheduling engine targeting 90% retention.
-- **Corpus-Verified Curriculum** — 569 curriculum steps and 3,847 verified items measured against **JMdict** (`nf01` / `nf02`) and **KANJIDIC2** (`freq 1–2501`), with live confidence and coverage breakdowns.
-- **Low-Cognitive-Load, Single-Focus UI** — One cognitive focus per screen with semantic typography and 3 validated color themes (`washi-claro`, `sumi-oscuro`, `alto-contraste`) enforced by automated theme and `<Jp lang="ja">` guards.
+- **Corpus-Verified Curriculum** — 977 curriculum steps and 6,222 verified items measured against **JMdict** (`nf01` / `nf02`) and **KANJIDIC2** (`freq 1–2501`), with live confidence and coverage breakdowns.
+- **Low-Cognitive-Load, Single-Focus UI** — One cognitive focus per screen with semantic typography and 2 validated color themes (`washi-claro`, `sumi-oscuro`) enforced by automated theme and `<Jp lang="ja">` guards.
 - **Deterministic Audio Pipeline** — SHA-256-manifested local audio assets with zero external runtime calls during study sessions.
 - **Offline-First Event Log & Optional Sync** — Stores every study attempt (`StudyAttemptEvent`) and exposure (`StudyExposureEvent`) in an append-only **IndexedDB** log (`shirube_event_log_v1`) with JSON export/import and an optional **Cloudflare Workers + D1** sync backend.
 
@@ -53,7 +53,7 @@ Built with **React 19, TypeScript, Vite 8, Tailwind CSS v4, `ts-fsrs`, `wanakana
   <tr>
     <td align="center" width="50%">
       <strong>Curriculum Map &amp; Area Confidence</strong><br />
-      <img src="docs/screenshots/map.png" alt="Curriculum map showing 569 steps, 3847 items, type filters, and confidence metrics" />
+      <img src="docs/screenshots/map.png" alt="Curriculum map showing 977 steps, 6222 items, type filters, and confidence metrics" />
     </td>
     <td align="center" width="50%">
       <strong>FSRS Engine, Themes &amp; IndexedDB Controls</strong><br />
@@ -75,7 +75,7 @@ shirube/
 │   ├── jlpt/           # Isolated JLPT mock exam state and persistence
 │   ├── learning/       # Exercise engine, stroke matching, and append-only IndexedDB log
 │   ├── screens/        # Home, Study, Map, Coverage, and Settings views
-│   ├── themes/         # Semantic design tokens (washi-claro, sumi-oscuro, alto-contraste)
+│   ├── themes/         # Semantic design tokens (washi-claro, sumi-oscuro)
 │   └── ui/             # Focus shell, navigation bar, and <Jp lang="ja"> wrapper
 ├── worker/             # Optional Cloudflare Workers + D1 sync API (auth, events, mocks)
 ├── scripts/            # Content generators, corpus audits, theme/JP/content guards
@@ -115,7 +115,7 @@ Open `http://localhost:3000`.
 
 | Command | Purpose |
 | :--- | :--- |
-| `npm run check:themes` | Validates the 3 semantic themes and UI layout rules. |
+| `npm run check:themes` | Validates the 2 semantic themes and UI layout rules. |
 | `npm run check:jp` | Ensures Japanese text in JSX is wrapped in `<Jp lang="ja">`. |
 | `npm run check:content` | Verifies lesson integrity (audio, reading, gloss, hint uniqueness). |
 | `npm test` | Runs unit and flow tests (`tsx --test`). |

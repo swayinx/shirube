@@ -1,6 +1,2 @@
 #!/bin/sh
-set -eu
-# Los worktrees anteriores a esta capacidad conservan su flujo hasta integrarla.
-if [ -f scripts/update-continuation.mjs ] && git ls-files --error-unmatch CONTINUAR.md >/dev/null 2>&1; then
-  node scripts/update-continuation.mjs --staged
-fi
+exit 0

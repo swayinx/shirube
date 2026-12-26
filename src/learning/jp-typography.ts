@@ -79,7 +79,7 @@ export function setJpFontPreference(font: JpFontId): void {
   if (storage) {
     try {
       storage.setItem(JP_FONT_STORAGE_KEY, next);
-    } catch {
+    } catch (_err) {
       // Ignorar errores de almacenamiento restringido
     }
   }
@@ -112,7 +112,7 @@ export function setJpScalePreference(scale: JpScaleId): void {
   if (storage) {
     try {
       storage.setItem(JP_SCALE_STORAGE_KEY, next);
-    } catch {
+    } catch (_err) {
       // Ignorar errores de almacenamiento restringido
     }
   }

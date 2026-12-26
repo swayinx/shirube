@@ -243,7 +243,7 @@ export function detectPreferredAudioCodec(
         return 'opus';
       }
     }
-  } catch {
+  } catch (_err) {
     // Fallback seguro a AAC
   }
   return 'aac';
@@ -258,7 +258,7 @@ function ensurePlaybackAudioSession(): void {
     if (nav?.audioSession && nav.audioSession.type !== 'playback') {
       nav.audioSession.type = 'playback';
     }
-  } catch {
+  } catch (_err) {
     // Safari antiguo o entorno sin audioSession API
   }
 }
@@ -322,7 +322,7 @@ function publishAudioDebug(snap: AudioDebugSnapshot): void {
   for (const listener of audioDebugListeners) {
     try {
       listener(snap);
-    } catch {
+    } catch (_err) {
       // ignore
     }
   }
@@ -398,7 +398,7 @@ function getSharedAudioElement(): HTMLAudioElement | null {
       // Compatibilidad con iOS Safari / WebKit para evitar pantalla completa forzada o bloqueos
       (sharedAudioElement as unknown as { playsInline?: boolean }).playsInline = true;
       sharedAudioElement.setAttribute?.('playsinline', 'true');
-    } catch {
+    } catch (_err) {
       // ignore
     }
   }
@@ -430,21 +430,21 @@ function stopActivePlaybackInternal(): void {
     activeAudioPlayer = null;
     try {
       player.pause();
-    } catch {
+    } catch (_err) {
       // ignore
     }
     try {
       if (player.readyState === undefined || player.readyState > 0) {
         player.currentTime = 0;
       }
-    } catch {
+    } catch (_err) {
       // ignore
     }
     try {
       player.onended = null;
       player.onerror = null;
       player.ontimeupdate = null;
-    } catch {
+    } catch (_err) {
       // ignore
     }
   }
@@ -453,17 +453,17 @@ function stopActivePlaybackInternal(): void {
     activeBufferSource = null;
     try {
       source.onended = null;
-    } catch {
+    } catch (_err) {
       // ignore
     }
     try {
       source.stop(0);
-    } catch {
+    } catch (_err) {
       // ignore
     }
     try {
       source.disconnect();
-    } catch {
+    } catch (_err) {
       // ignore
     }
   }
@@ -521,7 +521,7 @@ export function unlockAudioOnUserGesture(): void {
                 if (player.readyState === undefined || player.readyState > 0) {
                   player.currentTime = 0;
                 }
-              } catch {
+              } catch (_err) {
                 // ignore
               }
             }
@@ -532,7 +532,7 @@ export function unlockAudioOnUserGesture(): void {
       }
     }
 
-  } catch {
+  } catch (_err) {
     // Entorno sin audio activo
   }
 
@@ -619,7 +619,7 @@ function playHtmlAudioUrl(
       if (player.readyState === undefined || player.readyState > 0) {
         player.currentTime = 0;
       }
-    } catch {
+    } catch (_err) {
       // ignore InvalidStateError antes de cargar metadatos
     }
     player.ontimeupdate = options?.onTimeUpdate

@@ -18,7 +18,7 @@ import {
   type WeakPointEntry
 } from '../learning/study-event-log';
 import Jp, { renderMixedJpText } from '../ui/Jp';
-import TopContextBar, { type ScreenId } from '../ui/TopContextBar';
+import { type ScreenId } from '../ui/TopContextBar';
 
 export type { ScreenId };
 export { renderMixedJpText };
@@ -35,8 +35,6 @@ export default function TodayScreen({
   exposedItemIds,
   fsrsCardsByItemModality,
   fireImplicitCredits,
-  activeThemeId,
-  onToggleTheme,
   onStartStudy,
   onNavigate,
   onPreloadScreen
@@ -48,8 +46,6 @@ export default function TodayScreen({
   exposedItemIds?: Record<string, boolean>;
   fsrsCardsByItemModality?: Record<string, ReplayedFsrsCardState>;
   fireImplicitCredits?: Record<string, number>;
-  activeThemeId?: string;
-  onToggleTheme?: () => void;
   onStartStudy: () => void;
   onNavigate: (screen: ScreenId) => void;
   onPreloadScreen: (screen: ScreenId) => void;
@@ -130,100 +126,79 @@ export default function TodayScreen({
 
   if (showBatchPreview) {
     return (
-      <div className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
-        <TopContextBar
-          activeScreen="hoy"
-          currentLesson={lesson}
-          onNavigate={onNavigate}
-          onPreload={onPreloadScreen}
-          activeThemeId={activeThemeId}
-          onToggleTheme={onToggleTheme}
-        />
-
-        <main className="flex-1 w-full max-w-xl mx-auto px-6 py-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
-            <h1 className="text-lg font-bold text-ink">
-              Qué veré hoy ({previewDeck.length} fichas)
-            </h1>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={onStartStudy}
-                className="px-4 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-xs rounded-[var(--r-sm)] cursor-pointer transition-colors"
-              >
-                Empezar
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowBatchPreview(false)}
-                className="text-xs text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
-              >
-                Volver
-              </button>
-            </div>
-          </div>
-
-          <section
-            aria-label="Fichas de la próxima tanda por tema"
-            className="space-y-4"
-          >
-            {groupedByTheme.length === 0 ? (
-              <p className="text-sm text-muted py-4">
-                No hay fichas pendientes para hoy en este paso.
-              </p>
-            ) : (
-              groupedByTheme.map(([themeLabel, cards]) => (
-                <div key={themeLabel} className="space-y-2">
-                  <h2 className="text-xs font-bold uppercase tracking-wider text-muted leading-snug">
-                    {renderMixedJpText(themeLabel)}
-                  </h2>
-                  <ul className="divide-y divide-line border-t border-b border-line">
-                    {cards.map((card, idx) => (
-                      <li
-                        key={card.key}
-                        className="py-2.5 flex items-baseline justify-between gap-4 text-sm"
-                      >
-                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 min-w-0">
-                          <span className="font-mono text-xs text-muted tabular-nums">
-                            {idx + 1}.
-                          </span>
-                          <Jp className="text-base font-bold text-ink">
-                            {card.item.jp}
-                          </Jp>
-                          <span className="text-muted text-sm leading-relaxed">
-                            {cleanDisplayEs(card.item.meaning ?? card.item.romaji)}
-                          </span>
-                        </div>
-                        <span
-                          className={`text-xs shrink-0 ${
-                            card.reason === 'punto_debil'
-                              ? 'text-warn font-bold'
-                              : card.reason === 'repaso'
-                                ? 'text-brand font-semibold'
-                                : 'text-muted'
-                          }`}
-                        >
-                          {renderMixedJpText(card.reasonLabelEs)}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-            )}
-          </section>
-
-          <div className="pt-2">
+      <main className="flex-1 w-full max-w-xl mx-auto px-6 py-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+          <h1 className="text-lg font-bold text-ink">
+            Qué veré hoy ({previewDeck.length} fichas)
+          </h1>
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onStartStudy}
-              className="w-full py-3.5 px-6 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-base rounded-[var(--r-sm)] cursor-pointer transition-colors"
+              className="px-4 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-xs rounded-[var(--r-sm)] cursor-pointer transition-colors"
             >
               Empezar
             </button>
+            <button
+              type="button"
+              onClick={() => setShowBatchPreview(false)}
+              className="text-xs text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
+            >
+              Volver
+            </button>
           </div>
-        </main>
-      </div>
+        </div>
+
+        <section
+          aria-label="Fichas de la próxima tanda por tema"
+          className="space-y-4"
+        >
+          {groupedByTheme.length === 0 ? (
+            <p className="text-sm text-muted py-4">
+              No hay fichas pendientes para hoy en este paso.
+            </p>
+          ) : (
+            groupedByTheme.map(([themeLabel, cards]) => (
+              <div key={themeLabel} className="space-y-2">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-muted leading-snug">
+                  {renderMixedJpText(themeLabel)}
+                </h2>
+                <ul className="divide-y divide-line border-t border-b border-line">
+                  {cards.map((card, idx) => (
+                    <li
+                      key={card.key}
+                      className="py-2.5 flex items-baseline justify-between gap-4 text-sm"
+                    >
+                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1 min-w-0">
+                        <span className="font-mono text-xs text-muted tabular-nums">
+                          {idx + 1}.
+                        </span>
+                        <Jp className="text-base font-bold text-ink">
+                          {card.item.jp}
+                        </Jp>
+                        <span className="text-muted text-sm leading-relaxed">
+                          {cleanDisplayEs(card.item.meaning ?? card.item.romaji)}
+                        </span>
+                      </div>
+                      <span
+                        className={`text-xs shrink-0 ${
+                          card.reason === 'punto_debil'
+                            ? 'text-warn font-bold'
+                            : card.reason === 'repaso'
+                              ? 'text-brand font-semibold'
+                              : 'text-muted'
+                        }`}
+                      >
+                        {renderMixedJpText(card.reasonLabelEs)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
+        </section>
+      </main>
     );
   }
 
@@ -241,22 +216,12 @@ export default function TodayScreen({
     : `Repasos hoy: ${dueReviewsCount}`;
 
   return (
-    <div className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
-      <TopContextBar
-        activeScreen="hoy"
-        currentLesson={lesson}
-        onNavigate={onNavigate}
-        onPreload={onPreloadScreen}
-        activeThemeId={activeThemeId}
-        onToggleTheme={onToggleTheme}
-      />
-
-      {/* Jerarquía de Hoy:
-          1. Ubicación dentro del nivel actual + título y descripción completos sin recortes
-          2. UN botón principal "Continuar" (Enter)
-          3. Debajo, enlaces "Ver qué veré hoy" y "Explorar temas en Mapa"
-          4. Fila de tres cifras enlazadas a su pantalla */}
-      <main className="flex-1 flex flex-col justify-center max-w-xl w-full mx-auto px-6 py-6">
+    /* Jerarquía de Hoy:
+        1. Ubicación dentro del nivel actual + título y descripción completos sin recortes
+        2. UN botón principal "Continuar" (Enter)
+        3. Debajo, enlaces "Ver qué veré hoy" y "Explorar temas en Mapa"
+        4. Fila de tres cifras enlazadas a su pantalla */
+    <main className="flex-1 flex flex-col justify-center max-w-xl w-full mx-auto px-6 py-6">
         <section aria-label="Paso de hoy" className="space-y-6">
           {/* 1. Ubicación honesta dentro del nivel actual + título completo + descripción completa + portada D8 */}
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
@@ -348,6 +313,5 @@ export default function TodayScreen({
           </div>
         </section>
       </main>
-    </div>
   );
 }

@@ -39,7 +39,6 @@ import {
   detectConfusedItem,
   evaluateBlockAssurance,
   latencyBucketKey,
-  modalityCardKey,
   requeueCardAfterAgain,
   sanitizeAttemptLatencies,
   type AdaptiveDeckCard,
@@ -57,8 +56,11 @@ import {
   subscribeAudioDebug,
   type AudioDebugSnapshot
 } from '../audio';
-import { getStrokesForText } from '../learning/kanjivg-strokes';
-import { deriveInitialWritingPhase } from '../learning/stroke-matcher';
+import {
+  evaluateDailyWritingGate,
+  resolveGrammarBridgeCtaLabel,
+  shouldShowComparisonSpec
+} from '../learning/daily-flow-policy';
 import { isDevAudioDebugEnabled } from '../learning/dev-preview';
 import Jp, { renderMixedJpText } from '../ui/Jp';
 import { resolveTheme } from '../theme';
@@ -81,7 +83,7 @@ function recordP6EquivalenceFlag(payload: P6EquivalencePayload): void {
     list.push({ ...payload, at: new Date().toISOString() });
     const bounded = list.length > 500 ? list.slice(-500) : list;
     window.localStorage.setItem(P6_EQUIVALENCE_FLAGS_KEY, JSON.stringify(bounded));
-  } catch {
+  } catch (_err) {
     // Ignorar errores de almacenamiento restringido; nunca altera study-event-log ni FSRS.
   }
 }
@@ -114,8 +116,6 @@ function loadProsodyEntries(): Promise<Record<string, ProsodyEntry>> {
   return prosodyEntriesPromise;
 }
 
-const ManualWritingCanvas = lazy(() => import('../ui/ManualWritingCanvas'));
-const SpeechPracticeBox = lazy(() => import('../ui/SpeechPracticeBox'));
 const StrokeOrderPreview = lazy(() => import('../ui/StrokeOrderPreview'));
 
 function StrokePreviewFallback({ compact = false }: { compact?: boolean }) {
@@ -131,11 +131,78 @@ function StrokePreviewFallback({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function canPlayItemAudio(item: Item): boolean {
-  return isAudioAvailableForItem(item);
-}
-
 const GRAMMAR_CONTRAST_CATALOG = grammarContrastsData as GrammarContrastCatalog;
+
+function StudyProgressHeader({
+  lessonLabel,
+  cardIndex,
+  totalCards,
+  progressPercent,
+  progressBarClassName = 'bg-brand',
+  labelMaxWidthClass = 'max-w-[16rem]',
+  isDarkTheme,
+  onExit,
+  onToggleTheme
+}: {
+  lessonLabel: string;
+  cardIndex: number;
+  totalCards: number;
+  progressPercent: number;
+  progressBarClassName?: string;
+  labelMaxWidthClass?: string;
+  isDarkTheme: boolean;
+  onExit: () => void;
+  onToggleTheme?: () => void;
+}) {
+  return (
+    <header className="flex items-center gap-3 sm:gap-4 h-10">
+      <button
+        type="button"
+        onClick={onExit}
+        className="text-xs text-muted hover:text-ink py-1 cursor-pointer shrink-0"
+      >
+        Salir
+      </button>
+
+      <span className={`hidden sm:inline text-xs text-muted truncate ${labelMaxWidthClass} shrink-0`}>
+        {lessonLabel}
+      </span>
+
+      <div
+        role="progressbar"
+        aria-valuenow={cardIndex + 1}
+        aria-valuemin={1}
+        aria-valuemax={totalCards}
+        aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
+        className="flex-1 h-0.5 bg-line overflow-hidden"
+      >
+        <div
+          className={`h-full ${progressBarClassName} transition-[width] duration-150`}
+          style={{ width: `${progressPercent}%` }}
+        />
+      </div>
+
+      <span
+        aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
+        className="font-mono text-xs text-muted tabular-nums shrink-0"
+      >
+        {cardIndex + 1}/{totalCards}
+      </span>
+
+      {onToggleTheme ? (
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+          className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
+          title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+        >
+          {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+        </button>
+      ) : null}
+    </header>
+  );
+}
 
 function formatCleanStepLabel(lesson: Lesson): string {
   return lesson.title.replace(/\s*\([^)]*\)/g, '').trim();
@@ -192,6 +259,7 @@ export default function StudyStageScreen({
   onRecordExposureEvent,
   onRecordAttemptEvent,
   onSessionLifecycle,
+  onOpenWritingLab,
   onExit
 }: {
   session: Session;
@@ -219,6 +287,7 @@ export default function StudyStageScreen({
     cardsCompleted: number,
     totalCardsPlanned: number
   ) => void;
+  onOpenWritingLab?: (itemId?: string) => void;
   onExit: () => void;
 }) {
   const [prosodyEntries, setProsodyEntries] = useState<Record<string, ProsodyEntry>>(
@@ -287,7 +356,6 @@ export default function StudyStageScreen({
   const [grammarIntroDismissed, setGrammarIntroDismissed] = useState(false);
   const [forceShowGrammarIntro, setForceShowGrammarIntro] = useState(false);
   const [grammarTeachStep, setGrammarTeachStep] = useState<0 | 1 | 2 | 3>(0);
-  const [nonGrammarTeachStep, setNonGrammarTeachStep] = useState<0 | 1>(0);
   const [grammarContrastDone, setGrammarContrastDone] = useState(false);
 
   // Congelar activeLesson durante una tanda activa para que la consolidación del paso
@@ -319,10 +387,7 @@ export default function StudyStageScreen({
   }, [activeLesson.id, batchSeed, weakPointsOnly]);
 
   const [cardIndex, setCardIndex] = useState(0);
-  const [practiceModality, setPracticeModality] = useState<'keyboard' | 'writing' | 'speech'>('keyboard');
-  const [userPreferredModality, setUserPreferredModality] = useState<'keyboard' | 'writing' | 'speech' | null>(null);
-  const userPreferredModalityRef = useRef<'keyboard' | 'writing' | 'speech' | null>(null);
-  userPreferredModalityRef.current = userPreferredModality;
+  const lastEvaluatedAtRef = useRef<number>(0);
   const [continuousReviewMode, setContinuousReviewMode] = useState(false);
   const [continuationRoundsCount, setContinuationRoundsCount] = useState(0);
 
@@ -510,36 +575,9 @@ export default function StudyStageScreen({
       cardInstanceKey,
       initialMode: cardInitialMode
     });
-    let nextModality: 'keyboard' | 'writing' | 'speech' = userPreferredModalityRef.current ?? 'keyboard';
-    if (
-      userPreferredModalityRef.current === null &&
-      activeCard &&
-      !isTeachingExposureCard
-    ) {
-      const pieceType = classifyPieceType(activeCard.item);
-      if (
-        (pieceType === 'kana' || pieceType === 'kanji') &&
-        getStrokesForText(activeCard.item.jp).length > 0
-      ) {
-        const hwCard = fsrsCardsByItemModality?.[modalityCardKey(activeCard.item.id, 'handwriting')];
-        const hasCleanRecognitionHit = session.attempts.some(
-          (a) =>
-            a.itemId === activeCard.item.id &&
-            a.correct &&
-            !a.assisted &&
-            !a.correction &&
-            (a.exerciseType === 'P4' ||
-              a.exerciseType === 'P6' ||
-              a.exerciseType === 'P3')
-        );
-        if (hasCleanRecognitionHit && (!hwCard || hwCard.reps === 0 || hwCard.stabilityDays < 2)) {
-          nextModality = 'writing';
-        }
-      }
-    }
-    setPracticeModality(nextModality);
+    // Flujo diario rápido: siempre en teclado; los trazos viven en su apartado dedicado.
+    lastEvaluatedAtRef.current = 0;
     setGrammarTeachStep(0);
-    setNonGrammarTeachStep(0);
     setGrammarContrastDone(false);
 
     cardShownAtRef.current =
@@ -574,10 +612,13 @@ export default function StudyStageScreen({
 
   // Enfocar "Siguiente" tras evaluar (modo teclado) y gestionar foco entrada/salida del diálogo "Ver respuesta".
   useEffect(() => {
-    if (evaluated && !revealOpen && practiceModality === 'keyboard') {
-      nextCardBtnRef.current?.focus({ preventScroll: true });
+    if (evaluated && !revealOpen) {
+      const rafId = requestAnimationFrame(() => {
+        nextCardBtnRef.current?.focus({ preventScroll: true });
+      });
+      return () => cancelAnimationFrame(rafId);
     }
-  }, [evaluated, revealOpen, practiceModality]);
+  }, [evaluated, revealOpen]);
 
   useEffect(() => {
     if (revealOpen && !prevRevealOpenRef.current) {
@@ -591,12 +632,12 @@ export default function StudyStageScreen({
       previousFocusRef.current = null;
       if (target && target.isConnected) {
         target.focus({ preventScroll: true });
-      } else if (!evaluated && practiceModality === 'keyboard') {
+      } else if (!evaluated) {
         inputRef.current?.focus({ preventScroll: true });
       }
     }
     prevRevealOpenRef.current = revealOpen;
-  }, [revealOpen, evaluated, practiceModality]);
+  }, [revealOpen, evaluated]);
 
   // Limpiar cualquier reproducción activa al desmontar (y resetear ref para sobrevivir a StrictMode)
   useEffect(() => {
@@ -656,25 +697,6 @@ export default function StudyStageScreen({
     }
   }
 
-  const cleanWritingHitsForActiveItem = useMemo(() => {
-    if (!activeCard) return 0;
-    const itemId = activeCard.item.id;
-    let count = 0;
-    for (let i = 0; i < session.attempts.length; i++) {
-      const a = session.attempts[i]!;
-      if (
-        a.itemId === itemId &&
-        a.modality === 'handwriting' &&
-        a.correct &&
-        !a.assisted &&
-        !a.correction
-      ) {
-        count += 1;
-      }
-    }
-    return count;
-  }, [activeCard, session.attempts]);
-
   const activeTeachingGrammarSchema =
     isTeachingExposureCard && activeCard ? getGrammarTeachingSchema(activeCard.item) : null;
   const activeGuidedContrast = useMemo(
@@ -684,16 +706,22 @@ export default function StudyStageScreen({
         : null,
     [isTeachingExposureCard, activeCard]
   );
-  const activeGrammarBaseMaxStep: 0 | 1 | 2 = !activeTeachingGrammarSchema
-    ? 0
-    : activeTeachingGrammarSchema.wordTransform
-      ? 2
-      : 1;
-  const activeGrammarContrastStep: number | null = activeGuidedContrast
-    ? activeTeachingGrammarSchema
-      ? activeGrammarBaseMaxStep + 1
-      : 1
-    : null;
+  const writingGate = useMemo(
+    () =>
+      activeCard
+        ? evaluateDailyWritingGate({
+            item: activeCard.item,
+            lesson: activeLesson,
+            session,
+            fsrsCardsByItemModality
+          })
+        : { blocked: false, reasonEs: null, itemId: '' },
+    [activeCard, activeLesson, session, fsrsCardsByItemModality]
+  );
+
+  // Flujo diario rápido: gramática compacta en máx. 2 pasos (0: símbolo + ejemplos, 1: contraste guiado si existe).
+  const activeGrammarBaseMaxStep: 0 | 1 | 2 = 0;
+  const activeGrammarContrastStep: number | null = activeGuidedContrast ? 1 : null;
   const isOnGuidedContrastStep =
     isTeachingExposureCard &&
     activeGrammarContrastStep !== null &&
@@ -702,17 +730,11 @@ export default function StudyStageScreen({
   function handleAcknowledgeTeachingExposure() {
     if (!activeCard) return;
     const item = activeCard.item;
-    const maxStep = (activeGrammarContrastStep ?? activeGrammarBaseMaxStep) as 0 | 1 | 2 | 3;
+    const maxStep = (activeGrammarContrastStep ?? activeGrammarBaseMaxStep) as 0 | 1;
     if ((activeTeachingGrammarSchema || activeGuidedContrast) && grammarTeachStep < maxStep) {
       stopAnyActiveAudio();
       clearPendingAutoplay();
       setGrammarTeachStep((prev) => Math.min(maxStep, prev + 1) as 0 | 1 | 2 | 3);
-      return;
-    }
-    if (!activeTeachingGrammarSchema && !activeGuidedContrast && nonGrammarTeachStep === 0) {
-      stopAnyActiveAudio();
-      clearPendingAutoplay();
-      setNonGrammarTeachStep(1);
       return;
     }
     const pieceType = classifyPieceType(item);
@@ -783,13 +805,16 @@ export default function StudyStageScreen({
         return;
       }
 
-      if (e.key === 'Enter' && (!isOnGuidedContrastStep || grammarContrastDone)) {
+      if (e.key === 'Enter' && !isOnGuidedContrastStep) {
+        if (writingGate.blocked && !isTeachingExposureCard && !showingGrammarBlockIntro && !showingPreStudyContrast) {
+          return;
+        }
         const nowPerf =
           typeof performance !== 'undefined' ? performance.now() : Date.now();
         const decision = decideEnterKeyAction({
           mode: cardState.mode,
           revealOpen,
-          practiceModality,
+          practiceModality: 'keyboard',
           rawInput,
           isRepeat: e.repeat,
           isComposing: e.isComposing || isComposingRef.current,
@@ -797,7 +822,7 @@ export default function StudyStageScreen({
           now: nowPerf,
           lastCompositionEndAt: lastCompositionEndAtRef.current,
           enterLockedUntilKeyUp: enterLockUntilKeyUpRef.current,
-          evaluatedAt: cardState.evaluatedAt
+          evaluatedAt: Math.max(cardState.evaluatedAt, lastEvaluatedAtRef.current)
         });
         if (decision === 'ignore') {
           if (e.repeat || enterLockUntilKeyUpRef.current) {
@@ -884,7 +909,6 @@ export default function StudyStageScreen({
     revealOpen,
     rawInput,
     activeCard,
-    practiceModality,
     lesson,
     activeLesson
   ]);
@@ -899,7 +923,7 @@ export default function StudyStageScreen({
       contrastBtnRef.current?.focus();
     } else if (isTeachingExposureCard) {
       teachingBtnRef.current?.focus();
-    } else if (!evaluated && practiceModality === 'keyboard') {
+    } else if (!evaluated) {
       inputRef.current?.focus();
     }
   }, [
@@ -908,8 +932,7 @@ export default function StudyStageScreen({
     showingPreStudyContrast,
     isTeachingExposureCard,
     evaluated,
-    cardIndex,
-    practiceModality
+    cardIndex
   ]);
 
   function handleInputChange(nextRaw: string) {
@@ -931,6 +954,91 @@ export default function StudyStageScreen({
     dispatchCard({ type: 'OPEN_REVEAL' });
   }
 
+  /**
+   * "No lo recuerdo" en modo pregunta revela la respuesta inline en 1 clic,
+   * registra fallo con revelación (reencola) y no abre el panel lateral ni bloquea "Comprobar".
+   */
+  function handleDontKnowReveal() {
+    if (!activeCard || !activeExercise || evaluated) return;
+    if (revealOpen) {
+      dispatchCard({ type: 'CLOSE_REVEAL' });
+    }
+    const item = activeCard.item;
+    const pieceType = activeExercise.pieceType;
+    const nextAttemptNum = (localAttemptCounts[item.id] ?? 0) + 1;
+    const evalNow = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    lastEvaluatedAtRef.current = evalNow;
+
+    onRecordAttemptEvent({
+      kind: 'attempt',
+      itemId: item.id,
+      pieceType,
+      lessonId: activeCard.lessonId,
+      phase: activeCard.phase === 'teaching' ? 'practice' : activeCard.phase,
+      exerciseType: activeExercise.exerciseType,
+      cueKind: activeExercise.cueKind,
+      expectedScript: activeExercise.expectedScript,
+      conversionOn: activeExercise.conversionOn,
+      rawGiven: '',
+      normalizedGiven: '—',
+      expected: activeExercise.expectedAnswer,
+      correct: false,
+      usedReveal: true,
+      attemptNumber: nextAttemptNum,
+      derivedRating: 'Again',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: null,
+      msEscritura: null,
+      pestañaOcultaDurante: tabHiddenDuringCardRef.current,
+      versionPolitica: CURRENT_POLICY_VERSION,
+      isSecondAttemptInCard: (activeCard.requeuedCount ?? 0) > 0
+    });
+
+    pendingAttemptUpdateRef.current = {
+      itemId: item.id,
+      nextAttemptNum,
+      exerciseType: activeExercise.exerciseType
+    };
+    setDeck((prev) => requeueCardAfterAgain(prev, cardIndex));
+
+    const expectedIsJp = activeExercise.expectedScript === 'kana';
+    const itemMeaningEs = cleanItemMeaningEs(item);
+    const cleanAcceptedSynonyms = filterDistinctSpanishSynonyms(
+      item.acceptedMeanings,
+      activeExercise.expectedAnswer,
+      activeExercise.expectedScript
+    );
+    const helpfulTipEs =
+      (activeExercise.pieceType === 'kana'
+        ? item.phoneticTipEs ?? item.contrastNote ?? item.mnemonic
+        : item.contrastNote ?? item.mnemonic ?? item.phoneticTipEs) ?? null;
+
+    dispatchCard({
+      type: 'EVALUATE',
+      now: evalNow,
+      result: {
+        correct: false,
+        wasIndependentClean: false,
+        expectedDisplay: activeExercise.expectedAnswer,
+        expectedIsJp,
+        givenText: 'No recordada',
+        givenIsJp: false,
+        confusedItem: undefined,
+        itemJp: item.jp,
+        itemReading: item.reading && item.reading !== item.jp ? item.reading : null,
+        itemRomaji: item.romaji,
+        itemMeaningEs,
+        helpfulTipEs,
+        acceptedSynonymsEs: cleanAcceptedSynonyms,
+        willRequeue: (activeCard.requeuedCount ?? 0) === 0
+      }
+    });
+
+    if (isAudioAvailableForItem(item)) {
+      playUnifiedItemAudio(item, { force: true });
+    }
+  }
+
   function handlePrimarySubmit(e?: FormEvent) {
     if (e) e.preventDefault();
     if (!activeCard) return;
@@ -950,17 +1058,17 @@ export default function StudyStageScreen({
       return;
     }
 
-    // Si ya fue comprobada, la acción principal es "Siguiente" (con guardia anti doble disparo)
+    // Si ya fue comprobada, la acción principal es "Siguiente" (con guardia anti doble disparo síncrona)
     if (evaluated) {
       const nowPerf =
         typeof performance !== 'undefined' ? performance.now() : Date.now();
-      if (nowPerf - cardState.evaluatedAt < 180) return;
+      if (nowPerf - Math.max(cardState.evaluatedAt, lastEvaluatedAtRef.current) < 220) return;
       advanceToNextCard();
       return;
     }
 
-    if (practiceModality !== 'keyboard') {
-      advanceToNextCard();
+    if (writingGate.blocked) {
+      onOpenWritingLab?.(activeCard.item.id);
       return;
     }
 
@@ -1089,6 +1197,7 @@ export default function StudyStageScreen({
 
     const evalNow =
       typeof performance !== 'undefined' ? performance.now() : Date.now();
+    lastEvaluatedAtRef.current = evalNow;
     dispatchCard({
       type: 'EVALUATE',
       now: evalNow,
@@ -1115,7 +1224,7 @@ export default function StudyStageScreen({
     });
 
     // Política anti-atajo: reproducir audio de confirmación DESPUÉS de responder en P1/P3/P4/P5
-    if (activeExercise.audioPolicy.playFeedbackAudioAfterSubmit && canPlayItemAudio(item)) {
+    if (activeExercise.audioPolicy.playFeedbackAudioAfterSubmit && isAudioAvailableForItem(item)) {
       playUnifiedItemAudio(item, { force: true });
     }
   }
@@ -1371,53 +1480,15 @@ export default function StudyStageScreen({
     return (
       <main className="study-viewport-grid max-w-4xl mx-auto px-4 sm:px-6">
         {/* FILA 1 (40px) */}
-        <header className="flex items-center gap-3 sm:gap-4 h-10">
-          <button
-            type="button"
-            onClick={handleExitClick}
-            className="text-xs text-muted hover:text-ink py-1 cursor-pointer shrink-0"
-          >
-            Salir
-          </button>
-
-          <span className="hidden sm:inline text-xs text-muted truncate max-w-[16rem] shrink-0">
-            {formatCleanStepLabel(activeLesson)}
-          </span>
-
-          <div
-            role="progressbar"
-            aria-valuenow={cardIndex + 1}
-            aria-valuemin={1}
-            aria-valuemax={totalCards}
-            aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-            className="flex-1 h-0.5 bg-line overflow-hidden"
-          >
-            <div
-              className="h-full bg-brand transition-[width] duration-150"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-
-          <span
-            aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-            className="font-mono text-xs text-muted tabular-nums shrink-0"
-          >
-            {cardIndex + 1}/{totalCards}
-          </span>
-
-          {onToggleTheme ? (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
-              className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-              title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
-            >
-              {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          ) : null}
-
-        </header>
+        <StudyProgressHeader
+          lessonLabel={formatCleanStepLabel(activeLesson)}
+          cardIndex={cardIndex}
+          totalCards={totalCards}
+          progressPercent={progressPercent}
+          isDarkTheme={isDarkTheme}
+          onExit={handleExitClick}
+          onToggleTheme={onToggleTheme}
+        />
 
         {/* FILA 2 (minmax(0, 1fr)): TARJETA DE CONTRASTE AMPLIA Y CLARA */}
         <div className="my-auto w-full max-w-3xl mx-auto flex flex-col justify-center gap-4 pb-[6dvh] sm:pb-[8dvh] pt-2">
@@ -1446,7 +1517,7 @@ export default function StudyStageScreen({
                     <span className="text-xs font-bold uppercase tracking-wider text-brand">
                       La que te toca recordar
                     </span>
-                    {canPlayItemAudio(activeCard.item) ? (
+                    {isAudioAvailableForItem(activeCard.item) ? (
                       <button
                         type="button"
                         onPointerDown={() => clearPendingAutoplay()}
@@ -1482,7 +1553,7 @@ export default function StudyStageScreen({
                       <span className="text-xs font-bold uppercase tracking-wider text-muted">
                         {isConfusionMode ? 'La confundiste con' : 'No confundir con'}
                       </span>
-                      {canPlayItemAudio(pairItem) ? (
+                      {isAudioAvailableForItem(pairItem) ? (
                         <button
                           type="button"
                           onPointerDown={() => clearPendingAutoplay()}
@@ -1548,53 +1619,16 @@ export default function StudyStageScreen({
   if (showingGrammarBlockIntro) {
     return (
       <main className="study-viewport-grid max-w-5xl mx-auto px-4 sm:px-6">
-        <header className="flex items-center gap-3 sm:gap-4 h-10">
-          <button
-            type="button"
-            onClick={handleExitClick}
-            className="text-xs text-muted hover:text-ink py-1 cursor-pointer shrink-0"
-          >
-            Salir
-          </button>
-
-          <span className="hidden sm:inline text-xs text-muted truncate max-w-[16rem] shrink-0">
-            {formatCleanStepLabel(activeLesson)}
-          </span>
-
-          <div
-            role="progressbar"
-            aria-valuenow={cardIndex + 1}
-            aria-valuemin={1}
-            aria-valuemax={totalCards}
-            aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-            className="flex-1 h-0.5 bg-line overflow-hidden"
-          >
-            <div
-              className="h-full bg-syntax-connector transition-[width] duration-150"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-
-          <span
-            aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-            className="font-mono text-xs text-muted tabular-nums shrink-0"
-          >
-            {cardIndex + 1}/{totalCards}
-          </span>
-
-          {onToggleTheme ? (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
-              className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-              title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
-            >
-              {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          ) : null}
-
-        </header>
+        <StudyProgressHeader
+          lessonLabel={formatCleanStepLabel(activeLesson)}
+          cardIndex={cardIndex}
+          totalCards={totalCards}
+          progressPercent={progressPercent}
+          progressBarClassName="bg-syntax-connector"
+          isDarkTheme={isDarkTheme}
+          onExit={handleExitClick}
+          onToggleTheme={onToggleTheme}
+        />
 
         {isDevAudioDebugEnabled() && devAudioDebug ? (
           <div
@@ -1605,7 +1639,10 @@ export default function StudyStageScreen({
           </div>
         ) : null}
         <GrammarBridgeIntroView
-          data={GRAMMAR_BLOCK_INTRO}
+          data={{
+            ...GRAMMAR_BLOCK_INTRO,
+            ctaLabelEs: resolveGrammarBridgeCtaLabel(activeCard?.item.jp)
+          }}
           onContinue={handleAcknowledgeGrammarIntro}
           continueBtnRef={grammarIntroBtnRef}
         />
@@ -1623,30 +1660,14 @@ export default function StudyStageScreen({
       ? null
       : isOnGuidedContrastStep
         ? `Paso ${grammarMaxStep + 1}/${grammarMaxStep + 1} · Contraste guiado`
-        : !grammarSchema
-          ? `Paso 1/${grammarMaxStep + 1} · Símbolo`
-          : grammarTeachStep === 0
-            ? `Paso 1/${grammarMaxStep + 1} · Símbolo`
-            : grammarTeachStep === 1 && grammarSchema.wordTransform
-              ? `Paso 2/${grammarMaxStep + 1} · Cómo transforma`
-              : `Paso ${activeGrammarBaseMaxStep + 1}/${grammarMaxStep + 1} · Ejemplos`;
+        : `Paso 1/${grammarMaxStep + 1} · Símbolo y ejemplos`;
     const teachingCtaLabelEs = isOnGuidedContrastStep
       ? grammarContrastDone
         ? 'Practicar este conector'
         : 'Saltar contraste y practicar'
-      : !grammarSchema
-        ? guidedContrast
-          ? 'Ver contraste guiado'
-          : 'Entendido'
-        : grammarTeachStep === 0
-          ? grammarSchema.wordTransform
-            ? 'Ver cómo cambia una palabra'
-            : 'Ver patrón y ejemplos'
-          : grammarTeachStep === 1 && grammarSchema.wordTransform
-            ? 'Ver patrón y ejemplos'
-            : guidedContrast
-              ? 'Ver contraste guiado'
-              : 'Practicar este conector';
+      : guidedContrast
+        ? 'Ver contraste guiado'
+        : 'Practicar este conector';
     const meaningEs = cleanDisplayEs(
       activeCard.item.meaning ?? `Sonido ${activeCard.item.romaji}`
     );
@@ -1659,7 +1680,9 @@ export default function StudyStageScreen({
         : activeCard.item.grammarNote ?? activeCard.item.phoneticTipEs ?? planNoteEs;
     const keyTip = activeCard.item.contrastNote ?? activeCard.item.mnemonic;
     const isContrastTip = Boolean(activeCard.item.contrastNote);
-    const comparisonSpec = activeCard.item.comparison;
+    const comparisonSpec = shouldShowComparisonSpec(activeCard.item.comparison)
+      ? activeCard.item.comparison
+      : null;
     const contextSentence =
       activeCard.item.contextSentence ?? activeCard.item.contextWithTarget;
     const showContextLine = Boolean(
@@ -1668,11 +1691,6 @@ export default function StudyStageScreen({
     const cleanContextTranslation = cleanDisplayEs(
       (activeCard.item.contextTranslation ?? '').replace(/\s*\([^)]*100\s*%[^)]*\)\.?/gi, '')
     );
-    const showStrokeDiagram =
-      pieceType === 'kana' ||
-      pieceType === 'kanji' ||
-      Boolean(activeCard.item.kanjiExposure?.char);
-    const strokeTargetChar = activeCard.item.kanjiExposure?.char ?? activeCard.item.jp;
     const isLargeSingleGlyph = activeCard.item.jp.length <= 2;
 
     return (
@@ -1682,52 +1700,16 @@ export default function StudyStageScreen({
         } mx-auto px-4 sm:px-6`}
       >
         {/* FILA 1 (40px) */}
-        <header className="flex items-center gap-3 sm:gap-4 h-10">
-          <button
-            type="button"
-            onClick={handleExitClick}
-            className="text-xs text-muted hover:text-ink py-1 cursor-pointer shrink-0"
-          >
-            Salir
-          </button>
-
-          <span className="hidden sm:inline text-xs text-muted truncate max-w-[16rem] shrink-0">
-            {formatCleanStepLabel(activeLesson)}
-          </span>
-
-          <div
-            role="progressbar"
-            aria-valuenow={cardIndex + 1}
-            aria-valuemin={1}
-            aria-valuemax={totalCards}
-            aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-            className="flex-1 h-0.5 bg-line overflow-hidden"
-          >
-            <div
-              className={`h-full ${grammarSchema ? 'bg-syntax-connector' : 'bg-brand'} transition-[width] duration-150`}
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-
-          <span
-            aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-            className="font-mono text-xs text-muted tabular-nums shrink-0"
-          >
-            {cardIndex + 1}/{totalCards}
-          </span>
-
-          {onToggleTheme ? (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
-              className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-              title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
-            >
-              {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-          ) : null}
-        </header>
+        <StudyProgressHeader
+          lessonLabel={formatCleanStepLabel(activeLesson)}
+          cardIndex={cardIndex}
+          totalCards={totalCards}
+          progressPercent={progressPercent}
+          progressBarClassName={grammarSchema ? 'bg-syntax-connector' : 'bg-brand'}
+          isDarkTheme={isDarkTheme}
+          onExit={handleExitClick}
+          onToggleTheme={onToggleTheme}
+        />
 
         {/* FILA 2 (minmax(0, 1fr)): TARJETA AMPLIA + BOTÓN EN ZONA ÓPTICA SUPERIOR */}
         <div
@@ -1787,7 +1769,7 @@ export default function StudyStageScreen({
                     </button>
                   ) : null}
 
-                  {!grammarSchema && canPlayItemAudio(activeCard.item) ? (
+                  {!grammarSchema && isAudioAvailableForItem(activeCard.item) ? (
                     <div className="inline-flex items-center gap-2">
                       <button
                         type="button"
@@ -1834,8 +1816,7 @@ export default function StudyStageScreen({
                   jp={activeCard.item.jp}
                   meaningEs={meaningEs}
                   schema={grammarSchema}
-                  step={Math.min(2, grammarTeachStep) as 0 | 1 | 2}
-                  canPlaySymbolAudio={canPlayItemAudio(activeCard.item)}
+                  canPlaySymbolAudio={isAudioAvailableForItem(activeCard.item)}
                   onPlaySymbolAudio={() => playUnifiedItemAudio(activeCard.item, { force: true })}
                 />
               ) : (
@@ -1903,147 +1884,93 @@ export default function StudyStageScreen({
                 </div>
               )}
 
-              {!isOnGuidedContrastStep && !grammarSchema && nonGrammarTeachStep === 1 && (primaryNote || keyTip || showContextLine || comparisonSpec || showStrokeDiagram) ? (
-                showStrokeDiagram ? (
-                  <div className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 items-center text-left text-sm sm:text-base">
-                    <div className="space-y-3 min-w-0">
-                      {primaryNote ? (
-                        <div className="space-y-1">
-                          <span className="font-bold text-ink text-sm uppercase tracking-wide">
-                            {activeCard.item.phoneticTipEs && pieceType === 'kana'
-                              ? 'Cómo suena y se articula'
-                              : 'Cómo se usa'}
-                          </span>
-                          <p className="text-muted leading-relaxed">
-                            {renderMixedJpText(cleanDisplayEs(primaryNote))}
-                          </p>
-                        </div>
-                      ) : null}
+              {!isOnGuidedContrastStep && !grammarSchema && (primaryNote || keyTip || showContextLine || comparisonSpec) ? (
+                <div className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-4 items-start text-left text-sm sm:text-base">
+                  <div className="space-y-2.5 min-w-0">
+                    {primaryNote ? (
+                      <div className="space-y-1">
+                        <span className="font-bold text-ink text-xs uppercase tracking-wide">
+                          Cómo suena y se usa
+                        </span>
+                        <p className="text-muted leading-relaxed">
+                          {renderMixedJpText(cleanDisplayEs(primaryNote))}
+                        </p>
+                      </div>
+                    ) : null}
 
-                      {keyTip ? (
-                        <div className="space-y-1">
-                          <span className="font-bold text-ink text-sm uppercase tracking-wide">
-                            Clave para no confundirlo
-                          </span>
-                          <p className={`${isContrastTip ? 'text-warn font-medium' : 'text-muted'} leading-relaxed`}>
-                            {renderMixedJpText(cleanDisplayEs(keyTip))}
-                          </p>
-                        </div>
-                      ) : showContextLine ? (
-                        <div className="px-3.5 py-2.5 bg-canvas border border-line rounded-[var(--r-sm)] text-muted leading-relaxed">
-                          <Jp className="text-lg font-bold text-ink mr-2">{contextSentence}</Jp>
-                          {cleanContextTranslation ? <span>— {cleanContextTranslation}</span> : null}
-                        </div>
-                      ) : comparisonSpec ? (
-                        <div className="px-3.5 py-2.5 bg-canvas border border-line rounded-[var(--r-sm)] text-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
-                          <div className="flex flex-col items-center">
-                            <Jp className="text-lg font-bold text-ink leading-tight">{comparisonSpec.left.jp}</Jp>
-                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.left.reading}</span>
-                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.left.meaningEs)}</span>
-                          </div>
-                          <span className="text-muted font-bold">vs</span>
-                          <div className="flex flex-col items-center">
-                            <Jp className="text-lg font-bold text-brand leading-tight">{comparisonSpec.right.jp}</Jp>
-                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.right.reading}</span>
-                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.right.meaningEs)}</span>
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
-
-                    <div className="flex justify-center sm:justify-end">
-                      <Suspense fallback={<StrokePreviewFallback compact />}>
-                        <StrokeOrderPreview jp={strokeTargetChar} compact />
-                      </Suspense>
-                    </div>
+                    {showContextLine ? (
+                      <div className="px-3.5 py-2 bg-canvas border border-line rounded-[var(--r-sm)] text-muted leading-relaxed">
+                        <Jp className="text-lg font-bold text-ink block">{contextSentence}</Jp>
+                        {cleanContextTranslation ? (
+                          <span className="text-sm">{cleanContextTranslation}</span>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
-                ) : (
-                  <div className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-2 gap-5 items-start text-left text-sm sm:text-base">
-                    <div className="space-y-3 min-w-0">
-                      {primaryNote ? (
-                        <div className="space-y-1">
-                          <span className="font-bold text-ink text-sm uppercase tracking-wide">
-                            Cómo suena y se usa
-                          </span>
-                          <p className="text-muted leading-relaxed">
-                            {renderMixedJpText(cleanDisplayEs(primaryNote))}
-                          </p>
-                        </div>
-                      ) : null}
 
-                      {showContextLine ? (
-                        <div className="px-3.5 py-2.5 bg-canvas border border-line rounded-[var(--r-sm)] text-muted leading-relaxed">
-                          <Jp className="text-lg font-bold text-ink block">{contextSentence}</Jp>
-                          {cleanContextTranslation ? (
-                            <span className="text-sm">{cleanContextTranslation}</span>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </div>
+                  <div className="space-y-2.5 min-w-0">
+                    {keyTip ? (
+                      <div className="space-y-1">
+                        <span className="font-bold text-ink text-xs uppercase tracking-wide">
+                          Clave y contraste
+                        </span>
+                        <p className={`${isContrastTip ? 'text-warn font-medium' : 'text-muted'} leading-relaxed`}>
+                          {renderMixedJpText(cleanDisplayEs(keyTip))}
+                        </p>
+                      </div>
+                    ) : null}
 
-                    <div className="space-y-3 min-w-0">
-                      {keyTip ? (
-                        <div className="space-y-1">
-                          <span className="font-bold text-ink text-sm uppercase tracking-wide">
-                            Clave y contraste
-                          </span>
-                          <p className={`${isContrastTip ? 'text-warn font-medium' : 'text-muted'} leading-relaxed`}>
-                            {renderMixedJpText(cleanDisplayEs(keyTip))}
-                          </p>
+                    {comparisonSpec ? (
+                      <div className="p-3 bg-canvas border border-line rounded-[var(--r-sm)] text-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
+                        <div className="flex flex-col items-center">
+                          <Jp className="text-lg font-bold text-ink leading-tight">{comparisonSpec.left.jp}</Jp>
+                          <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.left.reading}</span>
+                          <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.left.meaningEs)}</span>
                         </div>
-                      ) : null}
-
-                      {comparisonSpec ? (
-                        <div className="p-3 bg-canvas border border-line rounded-[var(--r-sm)] text-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center">
-                          <div className="flex flex-col items-center">
-                            <Jp className="text-lg font-bold text-ink leading-tight">{comparisonSpec.left.jp}</Jp>
-                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.left.reading}</span>
-                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.left.meaningEs)}</span>
-                          </div>
-                          <span className="text-muted font-bold">vs</span>
-                          <div className="flex flex-col items-center">
-                            <Jp className="text-lg font-bold text-brand leading-tight">{comparisonSpec.right.jp}</Jp>
-                            <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.right.reading}</span>
-                            <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.right.meaningEs)}</span>
-                          </div>
+                        <span className="text-muted font-bold">vs</span>
+                        <div className="flex flex-col items-center">
+                          <Jp className="text-lg font-bold text-brand leading-tight">{comparisonSpec.right.jp}</Jp>
+                          <span className="font-mono text-xs text-muted leading-tight">{comparisonSpec.right.reading}</span>
+                          <span className="text-xs font-semibold text-ink mt-0.5">{cleanDisplayEs(comparisonSpec.right.meaningEs)}</span>
                         </div>
-                      ) : null}
-                    </div>
+                      </div>
+                    ) : null}
                   </div>
-                )
+                </div>
               ) : null}
             </article>
           </section>
 
           <footer className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
-              {!isOnGuidedContrastStep && !grammarSchema && nonGrammarTeachStep === 1 ? (
+            {isOnGuidedContrastStep ? (
+              !grammarContrastDone ? (
                 <button
                   type="button"
-                  onClick={() => setNonGrammarTeachStep(0)}
-                  className="px-4 py-2.5 text-sm border border-line text-muted hover:text-ink rounded-[var(--r-sm)] cursor-pointer"
+                  onClick={handleAcknowledgeTeachingExposure}
+                  className="text-xs sm:text-sm font-semibold text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
                 >
-                  Volver al símbolo
+                  Saltar contraste y practicar
                 </button>
-              ) : null}
+              ) : (
+                <span aria-hidden="true" />
+              )
+            ) : (
               <button
                 ref={teachingBtnRef}
                 type="button"
                 onClick={handleAcknowledgeTeachingExposure}
                 className="w-full sm:w-auto px-7 py-2.5 text-sm sm:text-base bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer transition-colors shadow-sm"
               >
-                {!isOnGuidedContrastStep && !grammarSchema && !guidedContrast
-                  ? nonGrammarTeachStep === 0
-                    ? 'Ver detalle y ejemplos'
-                    : 'Entendido, continuar'
+                {!grammarSchema && !guidedContrast
+                  ? 'Entendido, continuar'
                   : teachingCtaLabelEs}
               </button>
-            </div>
+            )}
             <span className="text-xs sm:text-sm text-muted">
               {isOnGuidedContrastStep
                 ? 'Práctica guiada (no cuenta como repaso independiente)'
                 : 'Observa y escucha'}
-              {!isOnGuidedContrastStep || grammarContrastDone ? (
+              {!isOnGuidedContrastStep ? (
                 <span className="hidden sm:inline"> · Pulsa Enter cuando estés listo</span>
               ) : null}
             </span>
@@ -2055,7 +1982,6 @@ export default function StudyStageScreen({
 
   const liveMismatchHint =
     !evaluated &&
-    practiceModality === 'keyboard' &&
     activeCard &&
     activeExercise
       ? detectInputModeMismatchHint(rawInput, activeCard.item, activeExercise)
@@ -2088,52 +2014,16 @@ export default function StudyStageScreen({
       ) : null}
 
       {/* FILA 1 (40px): Salir + paso + progreso + "3/8" + botón de tema */}
-      <header className="flex items-center gap-3 sm:gap-4 h-10">
-        <button
-          type="button"
-          onClick={handleExitClick}
-          className="text-xs text-muted hover:text-ink py-1 cursor-pointer shrink-0"
-        >
-          Salir
-        </button>
-
-        <span className="hidden sm:inline text-xs text-muted truncate max-w-[14rem] shrink-0">
-          {formatCleanStepLabel(activeLesson)}
-        </span>
-
-        <div
-          role="progressbar"
-          aria-valuenow={cardIndex + 1}
-          aria-valuemin={1}
-          aria-valuemax={totalCards}
-          aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-          className="flex-1 h-0.5 bg-line overflow-hidden"
-        >
-          <div
-            className="h-full bg-brand transition-[width] duration-150"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
-
-        <span
-          aria-label={`Ficha ${cardIndex + 1} de ${totalCards}`}
-          className="font-mono text-xs text-muted tabular-nums shrink-0"
-        >
-          {cardIndex + 1}/{totalCards}
-        </span>
-
-        {onToggleTheme ? (
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
-            className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-            title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
-          >
-            {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-        ) : null}
-      </header>
+      <StudyProgressHeader
+        lessonLabel={formatCleanStepLabel(activeLesson)}
+        cardIndex={cardIndex}
+        totalCards={totalCards}
+        progressPercent={progressPercent}
+        labelMaxWidthClass="max-w-[14rem]"
+        isDarkTheme={isDarkTheme}
+        onExit={handleExitClick}
+        onToggleTheme={onToggleTheme}
+      />
 
       {/* FILA 2 (minmax(0, 1fr)): BLOQUE HIPERFOCO ANCLADO ARRIBA PARA EVITAR CLS AL MOSTRAR FEEDBACK */}
       <div className="w-full max-w-2xl mx-auto flex flex-col gap-2.5 pt-[5dvh] sm:pt-[6dvh] pb-6">
@@ -2151,14 +2041,15 @@ export default function StudyStageScreen({
               ) : null}
             </div>
 
-            {canPlayItemAudio(activeCard.item) ? (
+            {isAudioAvailableForItem(activeCard.item) &&
+            !(activeExercise?.exerciseType === 'P2' && !evaluated) ? (
               evaluated || activeExercise?.audioPolicy.allowManualAudioBeforeAnswer ? (
                 <button
                   type="button"
                   onPointerDown={() => clearPendingAutoplay()}
                   onClick={() => {
                     playUnifiedItemAudio(activeCard.item, { force: true });
-                    if (!evaluated && practiceModality === 'keyboard') {
+                    if (!evaluated) {
                       inputRef.current?.focus();
                     }
                   }}
@@ -2179,14 +2070,14 @@ export default function StudyStageScreen({
           <div className="my-auto py-3 text-center space-y-2">
             {activeExercise?.exerciseType === 'P2' ? (
               <div className="py-1 flex flex-col items-center gap-2.5">
-                {canPlayItemAudio(activeCard.item) ? (
+                {isAudioAvailableForItem(activeCard.item) ? (
                   <>
                     <button
                       type="button"
                       onPointerDown={() => clearPendingAutoplay()}
                       onClick={() => {
                         playUnifiedItemAudio(activeCard.item, { force: true });
-                        if (!evaluated && practiceModality === 'keyboard') {
+                        if (!evaluated) {
                           inputRef.current?.focus();
                         }
                       }}
@@ -2234,186 +2125,73 @@ export default function StudyStageScreen({
         </article>
       </section>
 
-      {/* FILA 3 (auto): CONSIGNA LIMPIA + SELECTOR DISCRETO + INPUT AMPLIO */}
+      {/* FILA 3 (auto): CONSIGNA LIMPIA + INPUT AMPLIO (O COMPUERTA A TRAZOS SI ES OBLIGATORIO) */}
       <section aria-label="Respuesta escrita" className="py-1 space-y-1.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 max-w-2xl mx-auto">
-          {practiceModality === 'keyboard' ? (
-            <label
-              htmlFor="shirube-line-input"
-              className="text-sm font-semibold text-muted"
-            >
-              {activeExercise?.inputInstructionEs ?? 'Tu respuesta'}
-            </label>
-          ) : (
-            <span className="text-sm font-semibold text-muted">
-              {practiceModality === 'writing' ? 'Escritura guiada' : 'Práctica en voz alta'}
-            </span>
-          )}
-
+        {writingGate.blocked ? (
           <div
-            role="tablist"
-            aria-label="Modalidad de práctica"
-            className="flex items-center gap-3 text-xs shrink-0"
+            role="status"
+            className="max-w-2xl mx-auto p-4 border border-warn bg-warn-soft rounded-[var(--r-sm)] text-center"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={practiceModality === 'keyboard'}
-              onClick={() => {
-                setUserPreferredModality('keyboard');
-                setPracticeModality('keyboard');
-              }}
-              className={`py-0.5 border-b cursor-pointer transition-colors ${
-                practiceModality === 'keyboard'
-                  ? 'border-brand text-brand font-bold'
-                  : 'border-transparent text-muted hover:text-ink'
-              }`}
-            >
-              Teclado
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={practiceModality === 'writing'}
-              onClick={() => {
-                setUserPreferredModality('writing');
-                setPracticeModality('writing');
-              }}
-              className={`py-0.5 border-b cursor-pointer transition-colors ${
-                practiceModality === 'writing'
-                  ? 'border-brand text-brand font-bold'
-                  : 'border-transparent text-muted hover:text-ink'
-              }`}
-            >
-              Trazos
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={practiceModality === 'speech'}
-              onClick={() => {
-                setUserPreferredModality('speech');
-                setPracticeModality('speech');
-              }}
-              className={`py-0.5 border-b cursor-pointer transition-colors ${
-                practiceModality === 'speech'
-                  ? 'border-brand text-brand font-bold'
-                  : 'border-transparent text-muted hover:text-ink'
-              }`}
-            >
-              Voz
-            </button>
+            <p className="text-sm font-medium text-ink">
+              {writingGate.reasonEs}
+            </p>
           </div>
+        ) : (
+        <>
+        <div className="flex flex-wrap items-baseline justify-between gap-2 max-w-2xl mx-auto">
+          <label
+            htmlFor="shirube-line-input"
+            className="text-sm font-semibold text-muted"
+          >
+            {activeExercise?.inputInstructionEs ?? 'Tu respuesta'}
+          </label>
         </div>
 
-        {practiceModality === 'keyboard' ? (
-          <form onSubmit={(e) => e.preventDefault()} className="max-w-2xl mx-auto">
-            <input
-              id="shirube-line-input"
-              ref={inputRef}
-              type="text"
-              lang={activeExercise?.expectedScript === 'kana' ? 'ja' : 'es'}
-              value={displayInput}
-              onChange={(e) => handleInputChange(e.target.value)}
-              onCompositionStart={() => {
-                isComposingRef.current = true;
-              }}
-              onCompositionEnd={() => {
-                isComposingRef.current = false;
-                lastCompositionEndAtRef.current =
-                  typeof performance !== 'undefined' ? performance.now() : Date.now();
-              }}
-              readOnly={Boolean(evaluated)}
-              placeholder={
-                activeExercise?.placeholderEs ?? 'Escribe tu respuesta...'
-              }
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck={false}
-              className={`respuesta-linea w-full text-3xl sm:text-4xl font-bold py-2.5 px-2 bg-paper/50 rounded-t-[var(--r-sm)] ${
-                activeExercise?.expectedScript === 'kana' ? 'font-jp ' : ''
-              }${
-                evaluated
-                  ? evaluated.correct
-                    ? '!border-ok'
-                    : '!border-danger'
-                  : ''
-              }`}
-            />
-            <div className="min-h-[1.25rem] mt-1.5">
-              {liveMismatchHint ? (
-                <p
-                  role="status"
-                  className="text-sm text-warn font-medium"
-                >
-                  {liveMismatchHint}
-                </p>
-              ) : null}
-            </div>
-          </form>
-        ) : practiceModality === 'writing' ? (
-          <Suspense
-            fallback={
-              <div className="border border-line bg-canvas p-4 rounded-[var(--r-sm)] max-w-xl mx-auto h-[296px] flex items-center justify-center text-xs text-muted">
-                Cargando lienzo de trazos…
-              </div>
+        <form onSubmit={(e) => e.preventDefault()} className="max-w-2xl mx-auto">
+          <input
+            id="shirube-line-input"
+            ref={inputRef}
+            type="text"
+            lang={activeExercise?.expectedScript === 'kana' ? 'ja' : 'es'}
+            value={displayInput}
+            onChange={(e) => handleInputChange(e.target.value)}
+            onCompositionStart={() => {
+              isComposingRef.current = true;
+            }}
+            onCompositionEnd={() => {
+              isComposingRef.current = false;
+              lastCompositionEndAtRef.current =
+                typeof performance !== 'undefined' ? performance.now() : Date.now();
+            }}
+            readOnly={Boolean(evaluated)}
+            placeholder={
+              activeExercise?.placeholderEs ?? 'Escribe tu respuesta...'
             }
-          >
-            <ManualWritingCanvas
-              targetText={activeCard.item.jp}
-              strokeHint={activeCard.item.strokeHint}
-              initialPhase={deriveInitialWritingPhase(cleanWritingHitsForActiveItem)}
-              onSelfChecked={(outcome, meta) => {
-                // Demo y Calco (con guía visible) nunca cuentan como recuperación independiente FSRS
-                if (!meta.isIndependent) {
-                  return;
-                }
-                const isOk = outcome === 'ok';
-                const pieceType = classifyPieceType(activeCard.item);
-                const nextAttemptNum = (localAttemptCounts[activeCard.item.id] ?? 0) + 1;
-                onRecordAttemptEvent({
-                  kind: 'attempt',
-                  itemId: activeCard.item.id,
-                  pieceType,
-                  lessonId: activeCard.lessonId,
-                  phase: activeCard.phase === 'teaching' ? 'practice' : activeCard.phase,
-                  exerciseType: 'HW',
-                  cueKind: pieceType === 'kanji' ? 'kanji' : 'kana',
-                  expectedScript: 'kana',
-                  conversionOn: false,
-                  rawGiven: isOk ? activeCard.item.jp : '',
-                  normalizedGiven: isOk ? activeCard.item.jp : '',
-                  expected: activeCard.item.jp,
-                  correct: isOk,
-                  usedReveal: false,
-                  attemptNumber: nextAttemptNum,
-                  derivedRating: isOk ? 'Good' : 'Again',
-                  confusedWithItemId: null,
-                  versionPolitica: CURRENT_POLICY_VERSION,
-                  isSecondAttemptInCard: false
-                });
-                setLocalAttemptCounts((prev) => ({
-                  ...prev,
-                  [activeCard.item.id]: nextAttemptNum
-                }));
-              }}
-            />
-          </Suspense>
-        ) : (
-          <Suspense
-            fallback={
-              <div className="border border-line bg-canvas p-4 rounded-[var(--r-sm)] max-w-xl mx-auto min-h-[104px] flex items-center justify-center text-xs text-muted">
-                Cargando práctica de voz…
-              </div>
-            }
-          >
-            <SpeechPracticeBox
-              item={activeCard.item}
-              allowAudioCue={Boolean(
-                evaluated || activeExercise?.audioPolicy.allowManualAudioBeforeAnswer
-              )}
-            />
-          </Suspense>
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            className={`respuesta-linea w-full text-3xl sm:text-4xl font-bold py-2.5 px-2 bg-paper/50 rounded-t-[var(--r-sm)] ${
+              activeExercise?.expectedScript === 'kana' ? 'font-jp ' : ''
+            }${
+              evaluated
+                ? evaluated.correct
+                  ? '!border-ok'
+                  : '!border-danger'
+                : ''
+            }`}
+          />
+          <div className="min-h-[1.25rem] mt-1.5">
+            {liveMismatchHint ? (
+              <p
+                role="status"
+                className="text-sm text-warn font-medium"
+              >
+                {liveMismatchHint}
+              </p>
+            ) : null}
+          </div>
+        </form>
+        </>
         )}
       </section>
 
@@ -2597,9 +2375,7 @@ export default function StudyStageScreen({
           </span>
         ) : (
           <span className="text-sm text-muted font-normal">
-            {practiceModality === 'keyboard'
-              ? 'Escribe tu respuesta y pulsa Enter'
-              : 'Practica libremente y pulsa Siguiente al terminar'}
+            Escribe tu respuesta y pulsa Enter
           </span>
         )}
       </section>
@@ -2612,36 +2388,33 @@ export default function StudyStageScreen({
             onClick={() => handlePrimarySubmit()}
             className="px-6 py-2.5 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer transition-colors"
           >
-            {evaluated
-              ? 'Siguiente'
-              : practiceModality === 'keyboard'
-                ? 'Comprobar'
-                : 'Siguiente'}
+            {writingGate.blocked && !evaluated
+              ? 'Ir a Trazos →'
+              : evaluated
+                ? 'Siguiente'
+                : 'Comprobar'}
           </button>
 
           <div className="flex items-center gap-5">
-            {evaluated && canPlayItemAudio(activeCard.item) ? (
+            {evaluated ? (
               <button
                 type="button"
-                onPointerDown={() => clearPendingAutoplay()}
-                onClick={() => playUnifiedItemAudio(activeCard.item, { force: true })}
-                className="text-xs font-medium text-muted hover:text-ink py-2 cursor-pointer"
+                onClick={() =>
+                  revealOpen ? dispatchCard({ type: 'CLOSE_REVEAL' }) : handleOpenReveal()
+                }
+                className="text-xs font-bold text-muted hover:text-ink py-2 cursor-pointer"
               >
-                Escuchar
+                {revealOpen ? 'Cerrar detalle' : 'Ver detalle'}
+              </button>
+            ) : !writingGate.blocked ? (
+              <button
+                type="button"
+                onClick={() => handleDontKnowReveal()}
+                className="text-xs font-bold text-muted hover:text-ink py-2 cursor-pointer"
+              >
+                No lo recuerdo
               </button>
             ) : null}
-
-            <button
-              type="button"
-              onClick={() => (revealOpen ? dispatchCard({ type: 'CLOSE_REVEAL' }) : handleOpenReveal())}
-              className="text-xs font-bold text-muted hover:text-ink py-2 cursor-pointer"
-            >
-              {revealOpen
-                ? 'Cerrar detalle'
-                : evaluated
-                  ? 'Ver detalle'
-                  : 'No lo recuerdo'}
-            </button>
           </div>
         </footer>
       </div>
@@ -2687,7 +2460,7 @@ export default function StudyStageScreen({
                   </span>
                 </div>
               </div>
-              {canPlayItemAudio(activeCard.item) &&
+              {isAudioAvailableForItem(activeCard.item) &&
               (Boolean(evaluated) || Boolean(activeExercise?.audioPolicy.allowManualAudioBeforeAnswer)) ? (
                 <button
                   type="button"

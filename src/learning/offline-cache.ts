@@ -276,7 +276,7 @@ export async function downloadAudioPacksOffline(
     if (wakeLock) {
       try {
         await wakeLock.release();
-      } catch {
+      } catch (_err) {
         // ignore release errors
       }
     }

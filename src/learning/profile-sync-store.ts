@@ -74,7 +74,7 @@ export async function bindProfile(profileId: string, identity: SyncIdentity, opt
       states.put(next);
       await done;
       return decodeState(next, profileId);
-    } catch (error) { try { tx.abort(); } catch { /* already aborted */ } throw error; }
+    } catch (error) { try { tx.abort(); } catch (_err) { /* already aborted */ } throw error; }
   } finally { db.close(); }
 }
 
@@ -105,7 +105,7 @@ export async function acknowledgeEvents(profileId: string, ownerId: string, ackn
         outbox.delete(entry.key);
       }
       await done;
-    } catch (error) { try { tx.abort(); } catch { /* already aborted */ } throw error; }
+    } catch (error) { try { tx.abort(); } catch (_err) { /* already aborted */ } throw error; }
   } finally { db.close(); }
 }
 
@@ -137,6 +137,6 @@ export async function applyRemotePage(profileId: string, ownerId: string, after:
       states.put(next); bindings.put({ ...binding, cursor: nextCursor, lastSyncAt: now });
       await done;
       return decodeState(next, profileId);
-    } catch (error) { try { tx.abort(); } catch { /* already aborted */ } throw error; }
+    } catch (error) { try { tx.abort(); } catch (_err) { /* already aborted */ } throw error; }
   } finally { db.close(); }
 }

@@ -509,14 +509,6 @@ export default function GuidedOutputPanel({
           placeholder="Escribe aquí tu respuesta en japonés usando tu teclado IME..."
           className="w-full p-3 text-base font-jp border border-line bg-paper text-ink rounded-[var(--r-sm)] focus:outline-none focus:border-brand leading-relaxed resize-y"
         />
-        {writtenResponse.trim().length > 0 ? (
-          <div className="p-3 border border-line bg-canvas rounded-[var(--r-sm)] space-y-1">
-            <div className="text-xs text-muted">Vista de lectura</div>
-            <Jp as="p" className="text-base text-ink whitespace-pre-wrap break-words leading-relaxed">
-              {writtenResponse}
-            </Jp>
-          </div>
-        ) : null}
       </div>
 
       <div className="space-y-2">

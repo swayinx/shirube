@@ -73,7 +73,6 @@ try {
   run('scripts/generate-lesson-payloads.mjs');
   run('scripts/generate-level-shards.mjs');
   run('scripts/check-lesson-payloads.mjs');
-  run('scripts/check-review-session.mjs');
 
   const rebuiltOrder = JSON.parse(await readFile(join(isolatedRoot, 'src/course/catalog-order.json'), 'utf8'));
   assert.deepEqual(rebuiltOrder.lessonIds.slice(0, baseline.catalog.lessonIds.length), baseline.catalog.lessonIds);

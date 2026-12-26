@@ -63,7 +63,7 @@ export function captureRawRecovery(sourceKey: string, rawPayload: string, reason
       rawPayload
     });
     storage.setItem(profileContract.rawRecoveryStorageKey, JSON.stringify(list.slice(0, 10)));
-  } catch {
+  } catch (_err) {
     // Ignore storage quota issues during recovery snapshot
   }
 }
@@ -194,7 +194,7 @@ export function saveProfileRegistry(registry: ProfileRegistry): void {
   if (!storage) return;
   try {
     storage.setItem(profileContract.registryStorageKey, JSON.stringify(registry));
-  } catch {
+  } catch (_err) {
     // Ignore storage write error
   }
 }
@@ -307,7 +307,7 @@ export function saveProfileSession(
   if (storage) {
     try {
       storage.setItem(profileSessionStorageKey(profileId), JSON.stringify(nextEnvelope));
-    } catch {
+    } catch (_err) {
       // Ignore quota errors
     }
   }

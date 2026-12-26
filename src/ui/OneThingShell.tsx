@@ -78,6 +78,7 @@ const loadGrammarLabScreen = () => import('../screens/GrammarLabScreen');
 const loadPitchDiscriminationExercise = () => import('./PitchDiscriminationExercise');
 const loadJlptMockScreen = () => import('../screens/JlptMockScreen');
 const loadGuidedOutputPanel = () => import('./GuidedOutputPanel');
+const loadWritingLabScreen = () => import('../screens/WritingLabScreen');
 
 const LazyStudyStageScreen = lazy(loadStudyStageScreen);
 const LazyRouteTimelineScreen = lazy(loadRouteTimelineScreen);
@@ -88,8 +89,16 @@ const LazyGrammarLabScreen = lazy(loadGrammarLabScreen);
 const LazyPitchDiscriminationExercise = lazy(loadPitchDiscriminationExercise);
 const LazyJlptMockScreen = lazy(loadJlptMockScreen);
 const LazyGuidedOutputPanel = lazy(loadGuidedOutputPanel);
+const LazyWritingLabScreen = lazy(loadWritingLabScreen);
 
-export type PracticeSubView = 'none' | 'textos' | 'contrastes' | 'pitch' | 'jlpt' | 'output';
+export type PracticeSubView =
+  | 'none'
+  | 'textos'
+  | 'contrastes'
+  | 'pitch'
+  | 'jlpt'
+  | 'output'
+  | 'trazos';
 
 const TEXT_ATTEMPTS_STORAGE_KEY = 'shirube.text-attempts.v1';
 
@@ -102,7 +111,7 @@ function recordTextPracticeAttempt(attempt: TextPracticeAttemptInput): void {
     list.push({ ...attempt, at: new Date().toISOString() });
     const bounded = list.length > 1000 ? list.slice(-1000) : list;
     window.localStorage.setItem(TEXT_ATTEMPTS_STORAGE_KEY, JSON.stringify(bounded));
-  } catch {
+  } catch (_err) {
     // Registro separado de textos; nunca contamina study-event-log ni FSRS.
   }
 }
@@ -389,12 +398,25 @@ const StudySkeleton: FC = () => (
   </div>
 );
 
-const ScreenSkeleton: FC<{ screen: ScreenId; topBar?: ReactNode }> = ({
+const ScreenSkeleton: FC<{ screen: ScreenId; bodyOnly?: boolean }> = ({
   screen,
-  topBar
+  bodyOnly = false
 }) => {
   if (screen === 'estudio') {
     return <StudySkeleton />;
+  }
+
+  const body = (
+    <>
+      {screen === 'mapa' && <MapaSkeletonBody />}
+      {screen === 'cobertura' && <CoberturaSkeletonBody />}
+      {screen === 'ajustes' && <AjustesSkeletonBody />}
+      {screen === 'hoy' && <TodaySkeletonBody />}
+    </>
+  );
+
+  if (bodyOnly) {
+    return body;
   }
 
   return (
@@ -403,14 +425,9 @@ const ScreenSkeleton: FC<{ screen: ScreenId; topBar?: ReactNode }> = ({
       aria-label={`Cargando ${screen}`}
       className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0"
     >
-      {topBar ?? <SkeletonTopBarPlaceholder />}
-
-      {screen === 'mapa' && <MapaSkeletonBody />}
-      {screen === 'cobertura' && <CoberturaSkeletonBody />}
-      {screen === 'ajustes' && <AjustesSkeletonBody />}
-      {screen === 'hoy' && <TodaySkeletonBody />}
-
-      {!topBar && <SkeletonMobileBottomNav />}
+      <SkeletonTopBarPlaceholder />
+      {body}
+      <SkeletonMobileBottomNav />
     </div>
   );
 };
@@ -475,6 +492,7 @@ export const OneThingShell: FC = () => {
   const [activeTheme, setActiveTheme] = useState<ThemeDefinition>(resolveInitialTheme);
   const [screen, setScreen] = useState<ScreenId>(resolveInitialScreenFromUrl);
   const [activeSubView, setActiveSubView] = useState<PracticeSubView>('none');
+  const [writingLabInitialItemId, setWritingLabInitialItemId] = useState<string | null>(null);
   const [weakPointsOnlyMode, setWeakPointsOnlyMode] = useState(false);
   const [profileRegistry, setProfileRegistry] = useState<ProfileRegistry>(loadProfileRegistry);
   const activeProfileId = profileRegistry.activeProfileId;
@@ -994,7 +1012,7 @@ export const OneThingShell: FC = () => {
             .filter((key) => key.startsWith('shirube'))
             .map((key) => window.caches.delete(key))
         );
-      } catch {
+      } catch (_err) {
         // Continuar al cierre de sesión oficial aunque Cache API no esté disponible.
       }
     }
@@ -1060,27 +1078,61 @@ export const OneThingShell: FC = () => {
               <LazyGuidedOutputPanel onBack={() => setActiveSubView('none')} />
             </div>
           )}
+
+          {activeSubView === 'trazos' && (
+            <LazyWritingLabScreen
+              session={replayed.session}
+              currentLesson={currentLesson}
+              exposedItemIds={replayed.exposedItemIds}
+              fsrsCardsByItemModality={replayed.fsrsCardsByItemModality}
+              initialItemId={writingLabInitialItemId}
+              returnLabelEs={screen === 'estudio' ? 'Volver a Estudio' : 'Volver'}
+              onRecordAttemptEvent={handleRecordAttemptEvent}
+              onBack={() => {
+                setWritingLabInitialItemId(null);
+                setActiveSubView('none');
+              }}
+            />
+          )}
+        </Suspense>
+      ) : screen === 'estudio' ? (
+        <Suspense fallback={<ScreenSkeleton screen="estudio" />}>
+          <LazyStudyStageScreen
+            session={replayed.session}
+            lesson={currentLesson}
+            weakPoints={replayed.weakPoints}
+            exposedItemIds={replayed.exposedItemIds}
+            fsrsCardsByItemModality={replayed.fsrsCardsByItemModality}
+            fireImplicitCredits={replayed.fireImplicitCredits}
+            lastExerciseByItem={replayed.lastExerciseByItem}
+            validLatenciesByExercise={replayed.validLatenciesByExercise}
+            validLatenciesByType={replayed.validLatenciesByType}
+            weakPointsOnly={weakPointsOnlyMode}
+            attemptCountsByItem={replayed.attemptCountsByItem}
+            lastConfusedByItem={replayed.lastConfusedByItem}
+            activeThemeId={activeTheme.id}
+            onToggleTheme={handleToggleTheme}
+            onRecordExposureEvent={handleRecordExposureEvent}
+            onRecordAttemptEvent={handleRecordAttemptEvent}
+            onSessionLifecycle={handleSessionLifecycle}
+            onOpenWritingLab={(itemId) => {
+              setWritingLabInitialItemId(itemId ?? null);
+              setActiveSubView('trazos');
+            }}
+            onExit={() => handleNavigate('hoy')}
+          />
         </Suspense>
       ) : (
-        <Suspense
-          fallback={
-            <ScreenSkeleton
-              screen={screen}
-              topBar={
-                screen !== 'estudio' ? (
-                  <TopContextBar
-                    activeScreen={screen}
-                    currentLesson={currentLesson}
-                    onNavigate={handleNavigate}
-                    onPreload={preloadScreen}
-                    activeThemeId={activeTheme.id}
-                    onToggleTheme={handleToggleTheme}
-                  />
-                ) : undefined
-              }
-            />
-          }
-        >
+        <div className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
+          <TopContextBar
+            activeScreen={screen}
+            currentLesson={currentLesson}
+            onNavigate={handleNavigate}
+            onPreload={preloadScreen}
+            activeThemeId={activeTheme.id}
+            onToggleTheme={handleToggleTheme}
+          />
+
           {lessonLoadError && (
             <div
               role="alert"
@@ -1097,112 +1149,78 @@ export const OneThingShell: FC = () => {
             </div>
           )}
 
-          {screen === 'hoy' && (
-            <TodayScreen
-              session={replayed.session}
-              lesson={currentLesson}
-              dueReviewsCount={dueReviewsCount}
-              weakPoints={replayed.weakPoints}
-              exposedItemIds={replayed.exposedItemIds}
-              fsrsCardsByItemModality={replayed.fsrsCardsByItemModality}
-              fireImplicitCredits={replayed.fireImplicitCredits}
-              activeThemeId={activeTheme.id}
-              onToggleTheme={handleToggleTheme}
-              onStartStudy={() => {
-                setWeakPointsOnlyMode(false);
-                setScreen('estudio');
-              }}
-              onNavigate={handleNavigate}
-              onPreloadScreen={preloadScreen}
-            />
-          )}
+          <Suspense fallback={<ScreenSkeleton screen={screen} bodyOnly />}>
+            {screen === 'hoy' && (
+              <TodayScreen
+                session={replayed.session}
+                lesson={currentLesson}
+                dueReviewsCount={dueReviewsCount}
+                weakPoints={replayed.weakPoints}
+                exposedItemIds={replayed.exposedItemIds}
+                fsrsCardsByItemModality={replayed.fsrsCardsByItemModality}
+                fireImplicitCredits={replayed.fireImplicitCredits}
+                onStartStudy={() => {
+                  setWeakPointsOnlyMode(false);
+                  setScreen('estudio');
+                }}
+                onNavigate={handleNavigate}
+                onPreloadScreen={preloadScreen}
+              />
+            )}
 
-          {screen === 'estudio' && (
-            <LazyStudyStageScreen
-              session={replayed.session}
-              lesson={currentLesson}
-              weakPoints={replayed.weakPoints}
-              exposedItemIds={replayed.exposedItemIds}
-              fsrsCardsByItemModality={replayed.fsrsCardsByItemModality}
-              fireImplicitCredits={replayed.fireImplicitCredits}
-              lastExerciseByItem={replayed.lastExerciseByItem}
-              validLatenciesByExercise={replayed.validLatenciesByExercise}
-              validLatenciesByType={replayed.validLatenciesByType}
-              weakPointsOnly={weakPointsOnlyMode}
-              attemptCountsByItem={replayed.attemptCountsByItem}
-              lastConfusedByItem={replayed.lastConfusedByItem}
-              activeThemeId={activeTheme.id}
-              onToggleTheme={handleToggleTheme}
-              onRecordExposureEvent={handleRecordExposureEvent}
-              onRecordAttemptEvent={handleRecordAttemptEvent}
-              onSessionLifecycle={handleSessionLifecycle}
-              onExit={() => handleNavigate('hoy')}
-            />
-          )}
+            {screen === 'mapa' && (
+              <LazyRouteTimelineScreen
+                session={replayed.session}
+                currentLesson={currentLesson}
+                fsrsCards={replayed.fsrsCards}
+                weakPoints={replayed.weakPoints}
+                onSelectLesson={handleSelectLessonFromMap}
+                onStartWeakPointsBatch={handleStartWeakPointsBatch}
+                onOpenPracticeLab={setActiveSubView}
+              />
+            )}
 
-          {screen === 'mapa' && (
-            <LazyRouteTimelineScreen
-              session={replayed.session}
-              currentLesson={currentLesson}
-              fsrsCards={replayed.fsrsCards}
-              weakPoints={replayed.weakPoints}
-              activeThemeId={activeTheme.id}
-              onToggleTheme={handleToggleTheme}
-              onSelectLesson={handleSelectLessonFromMap}
-              onStartWeakPointsBatch={handleStartWeakPointsBatch}
-              onOpenPracticeLab={setActiveSubView}
-              onNavigate={handleNavigate}
-              onPreloadScreen={preloadScreen}
-            />
-          )}
+            {screen === 'cobertura' && (
+              <LazyCoverageBarsScreen
+                session={replayed.session}
+                onNavigate={handleNavigate}
+                onPreloadScreen={preloadScreen}
+              />
+            )}
 
-          {screen === 'cobertura' && (
-            <LazyCoverageBarsScreen
-              session={replayed.session}
-              currentLesson={currentLesson}
-              activeThemeId={activeTheme.id}
-              onToggleTheme={handleToggleTheme}
-              onNavigate={handleNavigate}
-              onPreloadScreen={preloadScreen}
-            />
-          )}
-
-          {screen === 'ajustes' && (
-            <LazyPreferencesLogScreen
-              themes={themes}
-              activeThemeId={activeTheme.id}
-              onToggleTheme={handleToggleTheme}
-              onSelectTheme={handleSelectTheme}
-              events={events}
-              replayedState={replayed}
-              reviewQueue={reviewQueue}
-              onEventsImported={(nextEvents) => {
-                const importEpoch = profileEpochRef.current;
-                const importProfileId = activeProfileId;
-                void ensureStagesForEvents(nextEvents, 'Fundamentos').then(() => {
-                  if (importEpoch !== profileEpochRef.current) return;
-                  setEvents(nextEvents);
-                  setReplayed(
-                    nextEvents.length === 0
-                      ? createEmptyReplayedState()
-                      : replayStudyEventsToState(nextEvents)
-                  );
-                  broadcastLocalTabSync(importProfileId);
-                });
-              }}
-              currentLesson={currentLesson}
-              profileRegistry={profileRegistry}
-              lastSyncResult={lastSyncResult}
-              authenticatedEmail={authenticatedEmail}
-              onSwitchProfile={handleSwitchProfile}
-              onCreateProfile={handleCreateProfile}
-              onSyncNow={handleSyncNow}
-              onSignOut={handleSignOut}
-              onNavigate={handleNavigate}
-              onPreloadScreen={preloadScreen}
-            />
-          )}
-        </Suspense>
+            {screen === 'ajustes' && (
+              <LazyPreferencesLogScreen
+                themes={themes}
+                activeThemeId={activeTheme.id}
+                onSelectTheme={handleSelectTheme}
+                events={events}
+                replayedState={replayed}
+                reviewQueue={reviewQueue}
+                onEventsImported={(nextEvents) => {
+                  const importEpoch = profileEpochRef.current;
+                  const importProfileId = activeProfileId;
+                  void ensureStagesForEvents(nextEvents, 'Fundamentos').then(() => {
+                    if (importEpoch !== profileEpochRef.current) return;
+                    setEvents(nextEvents);
+                    setReplayed(
+                      nextEvents.length === 0
+                        ? createEmptyReplayedState()
+                        : replayStudyEventsToState(nextEvents)
+                    );
+                    broadcastLocalTabSync(importProfileId);
+                  });
+                }}
+                profileRegistry={profileRegistry}
+                lastSyncResult={lastSyncResult}
+                authenticatedEmail={authenticatedEmail}
+                onSwitchProfile={handleSwitchProfile}
+                onCreateProfile={handleCreateProfile}
+                onSyncNow={handleSyncNow}
+                onSignOut={handleSignOut}
+              />
+            )}
+          </Suspense>
+        </div>
       )}
     </ScreenErrorBoundary>
   );

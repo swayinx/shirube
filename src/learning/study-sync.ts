@@ -84,7 +84,7 @@ function notifySyncStatusListeners(): void {
   for (const listener of syncStatusListeners) {
     try {
       listener();
-    } catch {
+    } catch (_err) {
       // Ignorar errores de suscriptores externos
     }
   }
@@ -119,7 +119,7 @@ function writePendingSyncMap(next: Record<string, number>): void {
     } else {
       storage.setItem(PENDING_SYNC_STORAGE_KEY, JSON.stringify(next));
     }
-  } catch {
+  } catch (_err) {
     // Ignorar errores de cuota
   }
 }
@@ -306,7 +306,7 @@ function writeStoredWorkerSyncState(
     // Si falla la cuota, evitar dejar un cursor sin su conjunto completo de IDs
     try {
       storage.removeItem(buildSyncCursorStorageKey(endpoint, profileId));
-    } catch {
+    } catch (_err) {
       // Ignorar errores de almacenamiento restringido
     }
   }
@@ -317,7 +317,7 @@ function clearStoredWorkerSyncState(endpoint: string, profileId: string): void {
   if (!storage) return;
   try {
     storage.removeItem(buildSyncCursorStorageKey(endpoint, profileId));
-  } catch {
+  } catch (_err) {
     // Ignorar errores de almacenamiento restringido
   }
 }
@@ -408,7 +408,7 @@ export function broadcastLocalTabSync(profileId: string = resolveDefaultProfileI
       const ch = new BroadcastChannel(BROADCAST_CHANNEL_NAME);
       ch.postMessage(payload);
       ch.close();
-    } catch {
+    } catch (_err) {
       // Ignorar si el entorno restringe BroadcastChannel
     }
   }
@@ -417,7 +417,7 @@ export function broadcastLocalTabSync(profileId: string = resolveDefaultProfileI
   if (storage) {
     try {
       storage.setItem(STORAGE_SIGNAL_KEY, JSON.stringify(payload));
-    } catch {
+    } catch (_err) {
       // Ignorar errores de cuota
     }
   }
@@ -458,7 +458,7 @@ export function subscribeToLocalTabSync(
             at: parsed.at ?? new Date().toISOString()
           });
         }
-      } catch {
+      } catch (_err) {
         // Ignorar JSON inválido
       }
     }
@@ -472,7 +472,7 @@ export function subscribeToLocalTabSync(
     if (channel) {
       try {
         channel.close();
-      } catch {
+      } catch (_err) {
         // Ignorar
       }
     }

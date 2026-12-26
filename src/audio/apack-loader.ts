@@ -303,7 +303,7 @@ export function resetApackDbForTests(): void {
     void prevPromise.then((db) => {
       try {
         db?.close();
-      } catch {
+      } catch (_err) {
         // ignore
       }
     });
@@ -341,7 +341,7 @@ export function openApackDatabase(): Promise<IDBDatabase | null> {
       db.onversionchange = () => {
         try {
           db.close();
-        } catch {
+        } catch (_err) {
           // ignore
         }
         if (cachedDbPromise === openPromise) {
@@ -532,7 +532,7 @@ export class AudioApackCache {
       for (const blobUrl of node.blobUrls.values()) {
         try {
           this.urlObjectApi.revokeObjectURL(blobUrl);
-        } catch {
+        } catch (_err) {
           // ignore
         }
       }
@@ -636,7 +636,7 @@ export class AudioApackCache {
               await deleteStoredApackPack(packId);
             }
           }
-        } catch {
+        } catch (_err) {
           // Proceed to network fetch if IndexedDB is unavailable or fails
         }
       }
@@ -666,7 +666,7 @@ export class AudioApackCache {
             sha256: finalSha,
             buffer
           });
-        } catch {
+        } catch (_err) {
           // Ignore quota/storage errors during runtime playback
         }
       }

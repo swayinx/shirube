@@ -45,8 +45,7 @@ import type {
 } from '../learning/study-event-log';
 import BlindSpotsPracticePanel from '../ui/BlindSpotsPracticePanel';
 import Jp from '../ui/Jp';
-import TopContextBar from '../ui/TopContextBar';
-import { renderMixedJpText, type ScreenId } from './TodayScreen';
+import { renderMixedJpText } from './TodayScreen';
 
 type StepStateLabel = 'hecho' | 'actual' | 'siguiente' | 'disponible' | 'bloqueado';
 type LessonCategoryFilter = 'todos' | 'gramatica' | 'kana' | 'vocabulario' | 'kanji';
@@ -94,25 +93,17 @@ export default function RouteTimelineScreen({
   currentLesson,
   fsrsCards,
   weakPoints,
-  activeThemeId,
-  onToggleTheme,
   onSelectLesson,
   onStartWeakPointsBatch,
-  onOpenPracticeLab,
-  onNavigate,
-  onPreloadScreen
+  onOpenPracticeLab
 }: {
   session: Session;
   currentLesson: Lesson;
   fsrsCards?: Record<string, ReplayedFsrsCardState>;
   weakPoints: WeakPointEntry[];
-  activeThemeId?: string;
-  onToggleTheme?: () => void;
   onSelectLesson: (lessonId: string) => void;
   onStartWeakPointsBatch: () => void;
-  onOpenPracticeLab?: (lab: 'textos' | 'contrastes' | 'pitch' | 'jlpt' | 'output') => void;
-  onNavigate: (screen: ScreenId) => void;
-  onPreloadScreen?: (screen: ScreenId) => void;
+  onOpenPracticeLab?: (lab: 'textos' | 'contrastes' | 'pitch' | 'jlpt' | 'output' | 'trazos') => void;
 }) {
   const localhostOrigin = isLocalhostOrigin();
   const [devPreviewEnabled, setDevPreviewEnabled] = useState<boolean>(() =>
@@ -320,17 +311,7 @@ export default function RouteTimelineScreen({
   }
 
   return (
-    <div className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
-      <TopContextBar
-        activeScreen="mapa"
-        currentLesson={currentLesson}
-        onNavigate={onNavigate}
-        onPreload={onPreloadScreen}
-        activeThemeId={activeThemeId}
-        onToggleTheme={onToggleTheme}
-      />
-
-      <main className="flex-1 max-w-3xl w-full mx-auto px-6 py-6 space-y-5">
+    <main className="flex-1 max-w-3xl w-full mx-auto px-6 py-6 space-y-5">
         {/* Foco único superior: selector de nivel */}
         <section
           aria-label="Selector de nivel"
@@ -439,19 +420,6 @@ export default function RouteTimelineScreen({
                   aria-label="Buscar en el mapa de aprendizaje"
                   className="flex-1 min-w-0 px-3 py-2 text-xs bg-canvas border border-line rounded-[var(--r-sm)] text-ink placeholder:text-muted focus:outline-none focus:border-brand"
                 />
-                {hasActiveFilters ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCategoryFilter('todos');
-                      setSearchQuery('');
-                      setSelectedUnitId(null);
-                    }}
-                    className="text-xs text-brand font-bold hover:underline cursor-pointer shrink-0"
-                  >
-                    Restablecer
-                  </button>
-                ) : null}
               </div>
             </div>
           ) : null}
@@ -466,39 +434,16 @@ export default function RouteTimelineScreen({
             <span className="text-xs font-bold text-ink">
               Vista previa local (sin alterar progreso)
             </span>
-            <div className="flex flex-wrap items-center gap-2">
-              {ORDERED_STAGES.map((stageId) => {
-                const isSelected = activeStageView.stageId === stageId;
-                return (
-                  <button
-                    key={`dev-${stageId}`}
-                    type="button"
-                    onClick={() => {
-                      setCategoryFilter('todos');
-                      setSearchQuery('');
-                      selectStage(stageId);
-                    }}
-                    className={`px-2 py-0.5 text-xs border rounded-[var(--r-sm)] cursor-pointer transition-colors ${
-                      isSelected
-                        ? 'border-brand bg-brand-soft text-brand font-bold'
-                        : 'border-line bg-canvas text-ink hover:border-brand'
-                    }`}
-                  >
-                    {stageId}
-                  </button>
-                );
-              })}
-              <button
-                type="button"
-                onClick={() => {
-                  setLocalDevPreview(false);
-                  setDevPreviewEnabled(false);
-                }}
-                className="text-xs text-muted hover:text-ink underline underline-offset-4 cursor-pointer ml-1"
-              >
-                Desactivar
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setLocalDevPreview(false);
+                setDevPreviewEnabled(false);
+              }}
+              className="text-xs text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
+            >
+              Desactivar
+            </button>
           </section>
         ) : null}
 
@@ -717,7 +662,7 @@ export default function RouteTimelineScreen({
                               >
                                 {status}
                               </span>
-                              {devPreviewEnabled ? (
+                              {devPreviewEnabled && !isExpanded ? (
                                 <button
                                   type="button"
                                   onClick={() => onSelectLesson(lesson.id)}
@@ -1012,24 +957,14 @@ export default function RouteTimelineScreen({
               {stageDialogues.length > 0 || stageCases.length > 0 ? (
                 <div className="pt-2 border-t border-line space-y-2.5 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setOpenDialoguesByStage((prev) => ({
-                          ...prev,
-                          [stageId]: !prev[stageId]
-                        }))
-                      }
-                      aria-expanded={isDialoguesOpen}
-                      className="text-left text-muted hover:text-ink cursor-pointer"
-                    >
+                    <div className="text-left text-muted">
                       <span className="font-bold text-ink">
                         Diálogos y casos prácticos
                       </span>
                       <span className="text-muted ml-2">
                         {stageDialogues.length} diálogos · {stageCases.length} casos
                       </span>
-                    </button>
+                    </div>
                     <div className="flex items-center gap-3">
                       {primaryDialogueLessonId ? (
                         <button
@@ -1048,6 +983,7 @@ export default function RouteTimelineScreen({
                             [stageId]: !prev[stageId]
                           }))
                         }
+                        aria-expanded={isDialoguesOpen}
                         className="text-muted hover:text-ink underline underline-offset-4 cursor-pointer"
                       >
                         {isDialoguesOpen ? 'Ocultar' : 'Abrir'}
@@ -1216,7 +1152,7 @@ export default function RouteTimelineScreen({
                                     {result ? (
                                       <div
                                         className={`text-xs font-bold ${
-                                          result.ok ? 'text-ok' : 'text-err'
+                                          result.ok ? 'text-ok' : 'text-danger'
                                         }`}
                                       >
                                         {result.ok ? (
@@ -1286,6 +1222,13 @@ export default function RouteTimelineScreen({
                   className="text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
                 >
                   Producción con rúbrica
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenPracticeLab('trazos')}
+                  className="text-brand font-semibold hover:underline underline-offset-4 cursor-pointer"
+                >
+                  Trazos
                 </button>
               </div>
             </div>
@@ -1456,7 +1399,6 @@ export default function RouteTimelineScreen({
             </button>
           </footer>
         ) : null}
-      </main>
-    </div>
+    </main>
   );
 }

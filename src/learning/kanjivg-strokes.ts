@@ -404,7 +404,7 @@ export async function loadGlyphStrokes(char: string): Promise<KanjivgGlyph | nul
           if (resp.ok) {
             return (await resp.json()) as Record<string, KanjivgGlyph>;
           }
-        } catch {
+        } catch (_err) {
           // Fall back to empty shard on network/parse error
         }
         return {};

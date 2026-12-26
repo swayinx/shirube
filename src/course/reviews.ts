@@ -100,7 +100,7 @@ export function setReviewLoadPreference(load: ReviewLoadPreset): void {
     } else if (typeof localStorage !== 'undefined') {
       localStorage.setItem(REVIEW_LOAD_STORAGE_KEY, load);
     }
-  } catch {
+  } catch (_err) {
     // Ignorar errores de almacenamiento restringido
   }
 }

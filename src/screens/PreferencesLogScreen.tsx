@@ -1,5 +1,4 @@
 import React, { useMemo, useRef, useState } from 'react';
-import type { Lesson } from '../course/catalog';
 import {
   buildReviewQueue,
   getReviewLoadPreference,
@@ -26,7 +25,6 @@ import {
   resolveConfiguredSyncEndpoint,
   type StudySyncResult
 } from '../learning/study-sync';
-import TopContextBar from '../ui/TopContextBar';
 import Jp from '../ui/Jp';
 import {
   getJpFontPreference,
@@ -36,7 +34,6 @@ import {
   type JpFontId,
   type JpScaleId
 } from '../learning/jp-typography';
-import type { ScreenId } from './TodayScreen';
 
 const JP_FONT_OPTIONS: Array<{ id: JpFontId; label: string }> = [
   { id: 'klee', label: 'Escolar · Klee One' },
@@ -60,10 +57,8 @@ export interface PreferencesLogScreenProps {
   themes: ThemeDefinition[];
   activeThemeId: string;
   onSelectTheme: (themeId: string) => void;
-  onToggleTheme?: () => void;
   events: StudyLogEvent[];
   onEventsImported: (nextEvents: StudyLogEvent[]) => void;
-  currentLesson: Lesson;
   profileRegistry?: ProfileRegistry;
   replayedState?: ReplayedStudyState;
   reviewQueue?: ReviewQueueSummary;
@@ -73,18 +68,14 @@ export interface PreferencesLogScreenProps {
   onCreateProfile?: (name: string) => void;
   onSyncNow?: (endpointOverride?: string) => Promise<StudySyncResult>;
   onSignOut?: () => void | Promise<void>;
-  onNavigate: (screen: ScreenId) => void;
-  onPreloadScreen?: (screen: ScreenId) => void;
 }
 
 export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   themes,
   activeThemeId,
   onSelectTheme,
-  onToggleTheme,
   events,
   onEventsImported,
-  currentLesson,
   profileRegistry,
   replayedState,
   reviewQueue,
@@ -93,9 +84,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   onSwitchProfile,
   onCreateProfile,
   onSyncNow,
-  onSignOut,
-  onNavigate,
-  onPreloadScreen
+  onSignOut
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -258,17 +247,7 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
-      <TopContextBar
-        activeScreen="ajustes"
-        currentLesson={currentLesson}
-        onNavigate={onNavigate}
-        onPreload={onPreloadScreen}
-        activeThemeId={activeThemeId}
-        onToggleTheme={onToggleTheme}
-      />
-
-      <main className="flex-1 px-6 py-8">
+    <main className="flex-1 px-6 py-8">
         <div className="max-w-[640px] mx-auto">
           <header className="border-b border-line pb-4 mb-8">
             <h1 className="text-xl font-bold text-ink">Ajustes</h1>
@@ -661,9 +640,9 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                 </p>
                 <ul className="space-y-1.5 list-disc pl-4">
                   <li>
-                    <strong className="text-ink">Voces (ACML 1.0):</strong> audio pre-generado en
-                    build-time con AivisSpeech (sin motor LGPL-3.0 ni pesos en el cliente).
-                    Créditos: <Jp>阿井田 茂</Jp>, morioki, <Jp>みちのくあいり</Jp> y Dopoiro [<Jp>声は</Jp>(x.com/dopoiro)<Jp>の</Jp>AI].
+                    <strong className="text-ink">Voz del curso:</strong> audio pre-generado
+                    localmente con <strong>VOICEVOX</strong> (<Jp>九州そら</Jp> · Normal, 48 kHz,
+                    Estudio Cálida), sin síntesis externa en tiempo de estudio.
                   </li>
                   <li>
                     <strong className="text-ink">Prosodia libre:</strong> UniDic 3.1.0 (NINJAL, New
@@ -679,16 +658,15 @@ export const PreferencesLogScreen: React.FC<PreferencesLogScreenProps> = ({
                     kanji-confusion (CC BY 3.0) y siikamiika/similar-kanji (MIT).
                   </li>
                   <li>
-                    <strong className="text-ink">Interfaz y memoria:</strong> ts-fsrs (MIT),
-                    Tabler Core (MIT), Lucide (ISC) y Open Doodles (CC0).
+                    <strong className="text-ink">Interfaz y memoria:</strong> React 19, Tailwind CSS
+                    v4, ts-fsrs (MIT), wanakana (MIT) y Lucide (ISC).
                   </li>
                 </ul>
               </div>
             </details>
           </section>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 };
 

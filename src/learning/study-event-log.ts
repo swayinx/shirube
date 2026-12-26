@@ -29,6 +29,7 @@ import {
   type StageId
 } from '../course/catalog';
 import reviewPolicy from '../course/review-policy.json';
+import practicePolicy from '../course/practice-policy.json';
 import {
   getEffectivePrerequisiteLessonIds,
   MIN_MASTERY_DISTINCT_DAYS,
@@ -383,7 +384,7 @@ export function setFsrsRecoveryMode(enabled: boolean): void {
   if (!storage) return;
   try {
     storage.setItem(FSRS_RECOVERY_MODE_STORAGE_KEY, enabled ? 'true' : 'false');
-  } catch {
+  } catch (_err) {
     // Ignorar errores de almacenamiento restringido
   }
 }
@@ -1604,7 +1605,8 @@ export function buildAdaptiveBatchDeck(
     return shuffledExtra;
   }
 
-  // Cuando todos los ítems ya fueron expuestos, mantener modo repaso mixto de 3 rondas intercaladas
+  // Cuando todos los ítems ya fueron expuestos, mantener modo repaso mixto acotado al tope de ronda
+  // (practice-policy.json: 12 para F/N5/N4, 16 para N3-N1) para sesiones diarias rápidas.
   if (!hasTeaching) {
     const buildRound = (slot: number) =>
       lesson.itemIds
@@ -1639,7 +1641,11 @@ export function buildAdaptiveBatchDeck(
       combinedPractice.push(shuffledExtra[extraIdx]!);
       extraIdx++;
     }
-    return combinedPractice;
+    const bandKey = lesson.stage === 'Fundamentos' ? 'F' : (lesson.stage ?? 'F');
+    const maxTasks =
+      (practicePolicy.maxTasksPerRoundByBand as Record<string, number>)[bandKey] ??
+      practicePolicy.defaultMaxTasksPerRound;
+    return combinedPractice.slice(0, maxTasks);
   }
 
   // Modo aprendizaje progresivo por micro-oleadas (enseñar 2–3 ítems → practicarlos; ítems grammar respetan teachingWaveSizeGrammar)
@@ -2679,7 +2685,7 @@ function openEventsDb(
         clearCachedEventsDb(key, assignedPromise);
         try {
           db.close();
-        } catch {
+        } catch (_err) {
           // Ignorar si la conexión ya se estaba cerrando
         }
       };

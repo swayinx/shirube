@@ -231,7 +231,7 @@ export async function saveMockAttempt(
       await idbPutAttempt(synced);
       return synced;
     }
-  } catch {
+  } catch (_err) {
     // Offline o error transitorio: el intento ya quedó guardado en IndexedDB.
   }
   return normalized;
@@ -287,7 +287,7 @@ export async function listMockAttempts(
             }
           }
         }
-      } catch {
+      } catch (_err) {
         // Offline o sin sesión: devolver los intentos locales.
       }
     }
@@ -345,7 +345,7 @@ export async function updateMockErrorTag(
       body: JSON.stringify({ errorTags: nextTags }),
       cache: 'no-store'
     });
-  } catch {
+  } catch (_err) {
     // Offline: la etiqueta ya quedó persistida localmente.
   }
   return updated;

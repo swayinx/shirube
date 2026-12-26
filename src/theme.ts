@@ -25,7 +25,7 @@ function readStoredThemeId(): string | null {
     if (typeof window !== 'undefined' && window.localStorage) {
       return window.localStorage.getItem(THEME_STORAGE_KEY);
     }
-  } catch {
+  } catch (_err) {
     // Ignore storage errors
   }
   return null;
@@ -45,7 +45,7 @@ export function resolveTheme(id?: string | null): ThemeDefinition {
         const darkTheme = themes.find(t => t.scheme === 'dark');
         if (darkTheme) return darkTheme;
       }
-    } catch {
+    } catch (_err) {
       // Ignore matchMedia errors
     }
   }
@@ -82,7 +82,7 @@ export function applyTheme(
       if (typeof window !== 'undefined' && window.localStorage) {
         window.localStorage.setItem(THEME_STORAGE_KEY, theme.id);
       }
-    } catch {
+    } catch (_err) {
       // Ignore storage errors
     }
   }

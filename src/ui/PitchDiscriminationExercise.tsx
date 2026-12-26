@@ -300,8 +300,7 @@ export function PitchDiscriminationExercise({
       aria-label="Discriminación auditiva de acento tonal"
       className="border border-line bg-canvas p-5 rounded-[var(--r-sm)] max-w-xl mx-auto space-y-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-        <h2 className="text-sm font-bold text-ink">Acento tonal</h2>
+      <div className="flex flex-wrap items-center justify-end gap-2 border-b border-line pb-3">
         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Pares mínimos">
           {pairs.map((pair, idx) => {
             const active = idx === pairIndex;

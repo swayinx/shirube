@@ -40,7 +40,7 @@ export function setLocalDevPreview(enabled: boolean): void {
     } else {
       window.sessionStorage.removeItem(DEV_PREVIEW_STORAGE_KEY);
     }
-  } catch {
+  } catch (_err) {
     // sessionStorage puede no estar disponible en entornos restringidos
   }
 }
@@ -61,7 +61,7 @@ export function isLocalDevPreviewEnabled(search?: string): boolean {
     ) {
       return true;
     }
-  } catch {
+  } catch (_err) {
     // sessionStorage no disponible
   }
 

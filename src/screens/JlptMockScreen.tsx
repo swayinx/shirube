@@ -96,6 +96,17 @@ function importJlptExamByLevel(level: JlptLevel): Promise<{ default?: unknown }>
   }
 }
 
+function isJlptExam(value: unknown): value is JlptExam {
+  if (typeof value !== 'object' || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    candidate.schemaVersion === '1.0' &&
+    typeof candidate.id === 'string' &&
+    typeof candidate.level === 'string' &&
+    Array.isArray(candidate.sections)
+  );
+}
+
 function ensureJlptExamLoaded(level: JlptLevel): Promise<JlptExam> {
   const cached = examCache.get(level);
   if (cached) {
@@ -107,9 +118,12 @@ function ensureJlptExamLoaded(level: JlptLevel): Promise<JlptExam> {
   }
   const promise = importJlptExamByLevel(level)
     .then((mod) => {
-      const parsed = (mod.default ?? mod) as unknown as JlptExam;
-      examCache.set(level, parsed);
-      return parsed;
+      const candidate = mod.default ?? mod;
+      if (!isJlptExam(candidate)) {
+        throw new Error(`Formato de simulacro JLPT inválido para ${level}.`);
+      }
+      examCache.set(level, candidate);
+      return candidate;
     })
     .catch((err) => {
       examLoadPromises.delete(level);
@@ -120,13 +134,19 @@ function ensureJlptExamLoaded(level: JlptLevel): Promise<JlptExam> {
 }
 
 function createEmptyJlptExam(level: JlptLevel): JlptExam {
+  const spec = JLPT_OFFICIAL_SPECS[level];
   return {
+    schemaVersion: '1.0',
     id: `empty-${level.toLowerCase()}`,
     level,
     titleEs: `Simulacro JLPT ${level}`,
-    isReducedSample: true,
+    subtitleEs: '',
+    isSample: true,
+    officialItemCount: spec.officialItemCount,
+    strictExamMode: false,
+    sourceNoteEs: '',
     sections: []
-  } as unknown as JlptExam;
+  };
 }
 
 const PACING_LABELS_ES: Readonly<Record<JlptPacingStatus, string>> = {
@@ -610,7 +630,7 @@ export default function JlptMockScreen({
                 stopAnyActiveAudio();
                 onBack();
               }}
-              className="inline-flex items-center gap-2 rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt"
+              className="inline-flex items-center gap-2 rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Volver
@@ -635,7 +655,7 @@ export default function JlptMockScreen({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setLevel(lvl)}
-                  className={`rounded border px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`rounded border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                     active
                       ? 'border-brand bg-brand text-brand-ink'
                       : 'border-line bg-paper text-ink hover:bg-surface-alt'
@@ -665,7 +685,7 @@ export default function JlptMockScreen({
                   role="radio"
                   aria-checked={runMode === 'guided_practice'}
                   onClick={() => setRunMode('guided_practice')}
-                  className={`rounded border px-3.5 py-2.5 text-left text-sm transition-colors ${
+                  className={`rounded border px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                     runMode === 'guided_practice'
                       ? 'border-brand bg-brand-soft text-ink'
                       : 'border-line bg-surface-alt text-ink hover:bg-paper'
@@ -680,7 +700,7 @@ export default function JlptMockScreen({
                   aria-checked={runMode === 'strict_exam'}
                   disabled={!exam.strictExamMode}
                   onClick={() => setRunMode('strict_exam')}
-                  className={`rounded border px-3.5 py-2.5 text-left text-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                  className={`rounded border px-3.5 py-2.5 text-left text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
                     runMode === 'strict_exam'
                       ? 'border-brand bg-brand-soft text-ink'
                       : 'border-line bg-surface-alt text-ink hover:bg-paper'
@@ -726,9 +746,7 @@ export default function JlptMockScreen({
               <div className="flex items-start gap-2.5 rounded border border-warn bg-warn-soft px-3.5 py-2.5 text-sm text-ink">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
                 <p>
-                  {missingAudioCount} preguntas de escucha aún no tienen audio multi-voz en{' '}
-                  <code className="text-meta">src/audio/manifest.json</code>. Requieren ejecutar{' '}
-                  <code className="text-meta">scripts/build-multivoice-audio.py</code> con VOICEVOX activo. Durante el examen la transcripción permanece oculta y solo se abre en la revisión final.
+                  {missingAudioCount} preguntas de escucha aún no tienen audio disponible. Durante el examen la transcripción permanece oculta y solo se abre en la revisión final.
                 </p>
               </div>
             )}
@@ -743,7 +761,7 @@ export default function JlptMockScreen({
               <button
                 type="button"
                 onClick={startExam}
-                className="inline-flex items-center gap-2 rounded bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink hover:opacity-90 cursor-pointer"
               >
                 <Play className="h-4 w-4" aria-hidden="true" />
                 Iniciar {isStrictMode ? 'simulacro estricto' : 'práctica guiada'} {level}
@@ -778,7 +796,7 @@ export default function JlptMockScreen({
                       <button
                         type="button"
                         onClick={() => openHistoryAttempt(item)}
-                        className="rounded border border-line bg-surface-alt px-3 py-1 text-meta text-ink hover:bg-paper"
+                        className="rounded border border-line bg-surface-alt px-3 py-1 text-meta text-ink hover:bg-paper cursor-pointer"
                       >
                         Abrir revisión
                       </button>
@@ -815,7 +833,7 @@ export default function JlptMockScreen({
               <button
                 type="button"
                 onClick={() => setConfirmAbandon((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded border border-line px-2.5 py-1 text-meta text-ink hover:bg-surface-alt"
+                className="inline-flex items-center gap-1.5 rounded border border-line px-2.5 py-1 text-meta text-ink hover:bg-surface-alt cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 Abandonar
@@ -855,7 +873,7 @@ export default function JlptMockScreen({
                     stopAnyActiveAudio();
                     setIsPaused((prev) => !prev);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-meta text-ink hover:bg-surface-alt"
+                  className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-meta text-ink hover:bg-surface-alt cursor-pointer"
                 >
                   {isPaused ? (
                     <>
@@ -881,14 +899,14 @@ export default function JlptMockScreen({
                   <button
                     type="button"
                     onClick={() => setConfirmAbandon(false)}
-                    className="rounded border border-line bg-paper px-3 py-1 text-meta text-ink hover:bg-surface-alt"
+                    className="rounded border border-line bg-paper px-3 py-1 text-meta text-ink hover:bg-surface-alt cursor-pointer"
                   >
                     Seguir
                   </button>
                   <button
                     type="button"
                     onClick={abandonToIntro}
-                    className="rounded bg-danger px-3 py-1 text-meta font-semibold text-brand-ink hover:opacity-90"
+                    className="rounded bg-danger px-3 py-1 text-meta font-semibold text-brand-ink hover:opacity-90 cursor-pointer"
                   >
                     Confirmar abandono
                   </button>
@@ -909,7 +927,7 @@ export default function JlptMockScreen({
                 <button
                   type="button"
                   onClick={() => setIsPaused(false)}
-                  className="inline-flex items-center gap-2 rounded bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90 cursor-pointer"
                 >
                   <Play className="h-4 w-4" aria-hidden="true" />
                   Reanudar sección
@@ -973,7 +991,7 @@ export default function JlptMockScreen({
                           className={`inline-flex items-center gap-2 rounded px-4 py-2 text-sm font-semibold ${
                             listeningLocked
                               ? 'border border-line bg-paper text-muted cursor-not-allowed'
-                              : 'bg-brand text-brand-ink hover:opacity-90'
+                              : 'bg-brand text-brand-ink hover:opacity-90 cursor-pointer'
                           }`}
                         >
                           <Volume2 className="h-4 w-4" aria-hidden="true" />
@@ -1024,7 +1042,7 @@ export default function JlptMockScreen({
                         aria-checked={isSelected}
                         aria-label={`Opción ${idx + 1}`}
                         onClick={() => selectOption(idx)}
-                        className={`flex h-16 items-center justify-center rounded border font-mono text-lg font-semibold transition-colors ${
+                        className={`flex h-16 items-center justify-center rounded border font-mono text-lg font-semibold transition-colors cursor-pointer ${
                           isSelected
                             ? 'border-brand bg-brand text-brand-ink'
                             : 'border-line bg-paper text-ink hover:bg-surface-alt'
@@ -1046,7 +1064,7 @@ export default function JlptMockScreen({
                         role="radio"
                         aria-checked={isSelected}
                         onClick={() => selectOption(idx)}
-                        className={`flex w-full items-center gap-3 rounded border px-4 py-3 text-left text-sm transition-colors ${
+                        className={`flex w-full items-center gap-3 rounded border px-4 py-3 text-left text-sm transition-colors cursor-pointer ${
                           isSelected
                             ? 'border-brand bg-brand-soft text-ink'
                             : 'border-line bg-paper text-ink hover:bg-surface-alt'
@@ -1078,7 +1096,7 @@ export default function JlptMockScreen({
                     stopAnyActiveAudio();
                     setQuestionIndex((i) => Math.max(0, i - 1));
                   }}
-                  className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-3 py-2 text-sm text-ink hover:bg-surface-alt disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-3 py-2 text-sm text-ink hover:bg-surface-alt cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   Anterior
@@ -1091,7 +1109,7 @@ export default function JlptMockScreen({
                       stopAnyActiveAudio();
                       setQuestionIndex((i) => Math.min(currentSection.questions.length - 1, i + 1));
                     }}
-                    className="inline-flex items-center gap-1.5 rounded bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90"
+                    className="inline-flex items-center gap-1.5 rounded bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90 cursor-pointer"
                   >
                     Siguiente
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1100,7 +1118,7 @@ export default function JlptMockScreen({
                   <button
                     type="button"
                     onClick={advanceSectionOrFinish}
-                    className="inline-flex items-center gap-1.5 rounded bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90"
+                    className="inline-flex items-center gap-1.5 rounded bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:opacity-90 cursor-pointer"
                   >
                     {isLastSection ? 'Entregar simulacro' : 'Finalizar sección'}
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1145,7 +1163,7 @@ export default function JlptMockScreen({
                 stopAnyActiveAudio();
                 onBack();
               }}
-              className="inline-flex items-center gap-2 rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt"
+              className="inline-flex items-center gap-2 rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Volver
@@ -1154,7 +1172,7 @@ export default function JlptMockScreen({
               <button
                 type="button"
                 onClick={startExam}
-                className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt"
+                className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Repetir {level}
@@ -1165,7 +1183,7 @@ export default function JlptMockScreen({
                   stopAnyActiveAudio();
                   setPhase('intro');
                 }}
-                className="rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt"
+                className="rounded border border-line bg-paper px-3 py-1.5 text-sm text-ink hover:bg-surface-alt cursor-pointer"
               >
                 Cambiar nivel
               </button>
@@ -1366,7 +1384,7 @@ export default function JlptMockScreen({
                 <button
                   type="button"
                   onClick={() => setReviewFilter('all')}
-                  className={`rounded border px-3 py-1 text-meta ${
+                  className={`rounded border px-3 py-1 text-meta cursor-pointer ${
                     reviewFilter === 'all'
                       ? 'border-brand bg-brand text-brand-ink'
                       : 'border-line bg-paper text-ink hover:bg-surface-alt'
@@ -1377,7 +1395,7 @@ export default function JlptMockScreen({
                 <button
                   type="button"
                   onClick={() => setReviewFilter('missed')}
-                  className={`rounded border px-3 py-1 text-meta ${
+                  className={`rounded border px-3 py-1 text-meta cursor-pointer ${
                     reviewFilter === 'missed'
                       ? 'border-brand bg-brand text-brand-ink'
                       : 'border-line bg-paper text-ink hover:bg-surface-alt'
@@ -1450,7 +1468,7 @@ export default function JlptMockScreen({
                             <button
                               type="button"
                               onClick={() => playAudioAssetById(q.audioAssetId)}
-                              className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-meta text-ink hover:bg-surface-alt"
+                              className="inline-flex items-center gap-1.5 rounded border border-line bg-paper px-2.5 py-1 text-meta text-ink hover:bg-surface-alt cursor-pointer"
                             >
                               <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                               Escuchar
@@ -1505,7 +1523,7 @@ export default function JlptMockScreen({
                                 type="button"
                                 aria-pressed={selected}
                                 onClick={() => void handleTagError(rev.questionId, opt.tag)}
-                                className={`rounded border px-2.5 py-1 text-meta transition-colors ${
+                                className={`rounded border px-2.5 py-1 text-meta transition-colors cursor-pointer ${
                                   selected
                                     ? 'border-brand bg-brand text-brand-ink font-semibold'
                                     : 'border-line bg-surface-alt text-ink hover:bg-paper'

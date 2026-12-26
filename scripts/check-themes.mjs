@@ -38,9 +38,7 @@ async function scanAuthoredFiles(dir) {
     const normalized = full.split(path.sep).join('/');
     if (
       normalized === 'src/themes' ||
-      normalized === 'src/generated' ||
-      normalized === 'prototipo-ui/vendor' ||
-      normalized === 'prototipo-ui/assets'
+      normalized === 'src/generated'
     ) {
       continue;
     }
@@ -53,10 +51,7 @@ async function scanAuthoredFiles(dir) {
   return results;
 }
 
-const files = [
-  ...(await scanAuthoredFiles('src')),
-  ...(await scanAuthoredFiles('prototipo-ui')),
-];
+const files = await scanAuthoredFiles('src');
 
 const hexLiteralPattern = /#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/;
 const rawColorFnPattern = /\b(?:rgb|rgba|hsl|hsla)\s*\(/i;

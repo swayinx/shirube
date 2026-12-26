@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import type { Lesson } from '../course/catalog';
 import {
   buildCoverageReport,
   ensureFrequencyCorpusLoaded,
@@ -10,23 +9,16 @@ import {
 } from '../course/frequency-coverage';
 import type { Session } from '../course/session';
 import Jp from '../ui/Jp';
-import TopContextBar from '../ui/TopContextBar';
 import { renderMixedJpText, type ScreenId } from './TodayScreen';
 
 export interface CoverageBarsScreenProps {
   session: Session;
-  currentLesson: Lesson;
-  activeThemeId?: string;
-  onToggleTheme?: () => void;
   onNavigate: (screen: ScreenId) => void;
   onPreloadScreen?: (screen: ScreenId) => void;
 }
 
 export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
   session,
-  currentLesson,
-  activeThemeId,
-  onToggleTheme,
   onNavigate,
   onPreloadScreen
 }) => {
@@ -66,17 +58,7 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
   );
 
   return (
-    <div className="min-h-dvh flex flex-col bg-canvas text-ink pb-16 sm:pb-0">
-      <TopContextBar
-        activeScreen="cobertura"
-        currentLesson={currentLesson}
-        onNavigate={onNavigate}
-        onPreload={onPreloadScreen}
-        activeThemeId={activeThemeId}
-        onToggleTheme={onToggleTheme}
-      />
-
-      <main className="flex-1 px-6 py-6">
+    <main className="flex-1 px-6 py-6">
         <div className="max-w-[640px] mx-auto">
           <header className="border-b border-line pb-3 mb-6 flex flex-wrap items-baseline justify-between gap-2">
             <div>
@@ -425,9 +407,8 @@ export const CoverageBarsScreen: React.FC<CoverageBarsScreenProps> = ({
               </div>
             )}
           </footer>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 };
 
