@@ -332,6 +332,9 @@ export default function StudyStageScreen({
   const contrastBtnRef = useRef<HTMLButtonElement | null>(null);
   const teachingBtnRef = useRef<HTMLButtonElement | null>(null);
   const nextCardBtnRef = useRef<HTMLButtonElement | null>(null);
+  const revealCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const prevRevealOpenRef = useRef(false);
   const cardsCompletedRef = useRef(0);
   const batchFinishedRef = useRef(false);
   const lifecycleKeyRef = useRef<string | null>(null);
@@ -568,6 +571,32 @@ export default function StudyStageScreen({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardInstanceKey, batchFinished]);
+
+  // Enfocar "Siguiente" tras evaluar (modo teclado) y gestionar foco entrada/salida del diálogo "Ver respuesta".
+  useEffect(() => {
+    if (evaluated && !revealOpen && practiceModality === 'keyboard') {
+      nextCardBtnRef.current?.focus({ preventScroll: true });
+    }
+  }, [evaluated, revealOpen, practiceModality]);
+
+  useEffect(() => {
+    if (revealOpen && !prevRevealOpenRef.current) {
+      previousFocusRef.current =
+        typeof document !== 'undefined' && document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      revealCloseBtnRef.current?.focus({ preventScroll: true });
+    } else if (!revealOpen && prevRevealOpenRef.current) {
+      const target = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (target && target.isConnected) {
+        target.focus({ preventScroll: true });
+      } else if (!evaluated && practiceModality === 'keyboard') {
+        inputRef.current?.focus({ preventScroll: true });
+      }
+    }
+    prevRevealOpenRef.current = revealOpen;
+  }, [revealOpen, evaluated, practiceModality]);
 
   // Limpiar cualquier reproducción activa al desmontar (y resetear ref para sobrevivir a StrictMode)
   useEffect(() => {
@@ -1191,20 +1220,20 @@ export default function StudyStageScreen({
             </button>
           ) : null}
 
-      {isLocalDevPreviewEnabled() && devAudioDebug ? (
-        <div
-          data-testid="dev-audio-debug"
-          className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
-        >
-          {JSON.stringify(devAudioDebug)}
-        </div>
-      ) : null}
         </header>
 
         <section
           aria-label="Fin de la tanda"
           className="flex flex-col items-center justify-center text-center space-y-6"
         >
+          {isLocalDevPreviewEnabled() && devAudioDebug ? (
+            <div
+              data-testid="dev-audio-debug"
+              className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
+            >
+              {JSON.stringify(devAudioDebug)}
+            </div>
+          ) : null}
           <div className="ficha-papel w-full max-w-md p-6 space-y-3 text-left">
             <div className="text-center space-y-1">
               <p className="text-xs font-bold uppercase tracking-wider text-ok">
@@ -1375,18 +1404,18 @@ export default function StudyStageScreen({
             </button>
           ) : null}
 
-      {isLocalDevPreviewEnabled() && devAudioDebug ? (
-        <div
-          data-testid="dev-audio-debug"
-          className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
-        >
-          {JSON.stringify(devAudioDebug)}
-        </div>
-      ) : null}
         </header>
 
         {/* FILA 2 (minmax(0, 1fr)): TARJETA DE CONTRASTE AMPLIA Y CLARA */}
         <div className="my-auto w-full max-w-3xl mx-auto flex flex-col justify-center gap-4 pb-[6dvh] sm:pb-[8dvh] pt-2">
+          {isLocalDevPreviewEnabled() && devAudioDebug ? (
+            <div
+              data-testid="dev-audio-debug"
+              className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
+            >
+              {JSON.stringify(devAudioDebug)}
+            </div>
+          ) : null}
           <section aria-label="Antes de seguir">
             <article className="ficha-papel w-full px-6 py-6 sm:px-8 sm:py-7 flex flex-col justify-between space-y-5 shadow-sm">
               <div className="space-y-1">
@@ -1552,16 +1581,16 @@ export default function StudyStageScreen({
             </button>
           ) : null}
 
-      {isLocalDevPreviewEnabled() && devAudioDebug ? (
-        <div
-          data-testid="dev-audio-debug"
-          className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
-        >
-          {JSON.stringify(devAudioDebug)}
-        </div>
-      ) : null}
         </header>
 
+        {isLocalDevPreviewEnabled() && devAudioDebug ? (
+          <div
+            data-testid="dev-audio-debug"
+            className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate self-start"
+          >
+            {JSON.stringify(devAudioDebug)}
+          </div>
+        ) : null}
         <GrammarBridgeIntroView
           data={GRAMMAR_BLOCK_INTRO}
           onContinue={handleAcknowledgeGrammarIntro}
@@ -2093,8 +2122,8 @@ export default function StudyStageScreen({
         ) : null}
       </header>
 
-      {/* FILA 2 (minmax(0, 1fr)): BLOQUE HIPERFOCO EN ZONA ÓPTICA SUPERIOR */}
-      <div className="my-auto w-full max-w-2xl mx-auto flex flex-col justify-center gap-2.5 pb-[7dvh] sm:pb-[9dvh] pt-2">
+      {/* FILA 2 (minmax(0, 1fr)): BLOQUE HIPERFOCO ANCLADO ARRIBA PARA EVITAR CLS AL MOSTRAR FEEDBACK */}
+      <div className="w-full max-w-2xl mx-auto flex flex-col gap-2.5 pt-[5dvh] sm:pt-[6dvh] pb-6">
         <section aria-label="Ficha de estudio">
           <article className={`ficha-papel w-full px-6 py-5 sm:px-8 sm:py-6 flex flex-col justify-between min-h-[190px] sm:min-h-[210px] shadow-sm transition-colors ${cardFeedbackBorderClass}`}>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
@@ -2298,14 +2327,16 @@ export default function StudyStageScreen({
                   : ''
               }`}
             />
-            {liveMismatchHint ? (
-              <p
-                role="status"
-                className="mt-1.5 text-sm text-warn font-medium"
-              >
-                {liveMismatchHint}
-              </p>
-            ) : null}
+            <div className="min-h-[1.25rem] mt-1.5">
+              {liveMismatchHint ? (
+                <p
+                  role="status"
+                  className="text-sm text-warn font-medium"
+                >
+                  {liveMismatchHint}
+                </p>
+              ) : null}
+            </div>
           </form>
         ) : practiceModality === 'writing' ? (
           <Suspense
@@ -2616,6 +2647,7 @@ export default function StudyStageScreen({
           <div className="flex items-center justify-between border-b border-line pb-2">
             <span className="text-xs font-bold text-muted">Detalle de la ficha</span>
             <button
+              ref={revealCloseBtnRef}
               type="button"
               onClick={() => dispatchCard({ type: 'CLOSE_REVEAL' })}
               className="p-1 text-muted hover:text-ink cursor-pointer"
