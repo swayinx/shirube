@@ -51,6 +51,31 @@ for (const file of uiFiles) {
   });
 }
 
+// Guardia B-01: verificar que el <link> principal de fuentes UI en index.html no incluya Klee+One
+try {
+  const indexHtml = await readFile('index.html', 'utf8');
+  const mainUiLinks = [...indexHtml.matchAll(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/gi)].map(
+    (m) => m[0]
+  );
+  // Excluir el <noscript> de respaldo
+  const withoutNoscript = indexHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+  const activeUiLinks = [...withoutNoscript.matchAll(/<link\b[^>]*fonts\.googleapis\.com[^>]*>/gi)].map(
+    (m) => m[0]
+  );
+  for (const link of activeUiLinks) {
+    if (/Klee\+One/i.test(link)) {
+      violations.push(
+        `index.html: El <link> estático de fuentes UI no debe incluir Klee+One (evita doble descarga CJK): ${link}`
+      );
+    }
+  }
+  if (mainUiLinks.length === 0) {
+    violations.push('index.html: No se encontró ningún <link> de fuentes Google Fonts.');
+  }
+} catch {
+  // index.html ausente solo en entornos parciales
+}
+
 if (violations.length > 0) {
   console.error('check:jp FALLÓ — Se encontraron caracteres japoneses fuera de <Jp>:');
   for (const v of violations) {

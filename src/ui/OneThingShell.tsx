@@ -30,6 +30,8 @@ import {
   schedulePrefetchNextStage
 } from '../course/stage-loader';
 import { buildReviewQueueFromCards, type ReviewQueueSummary } from '../course/reviews';
+import { evaluateLessonEligibility } from '../course/eligibility';
+import { isLocalDevPreviewEnabled } from '../learning/dev-preview';
 import type { TextPracticeAttemptInput } from '../course/texts-loader';
 import {
   createLearnerProfile,
@@ -762,27 +764,46 @@ export const OneThingShell: FC = () => {
 
   const handleSelectLessonFromMap = useCallback(
     (lessonId: string) => {
+      const targetLessonPre = lessonFor(lessonId);
+      const isLockedLesson = targetLessonPre
+        ? evaluateLessonEligibility(replayed.session, targetLessonPre).status === 'locked'
+        : false;
+      const devPreview = isLocalDevPreviewEnabled();
+      if (isLockedLesson && !devPreview) {
+        setLessonLoadError('Completa primero las bases requeridas antes de abrir esta lección.');
+        return;
+      }
+
       const navEpoch = ++lessonNavEpochRef.current;
       const profileEpoch = profileEpochRef.current;
       setLessonLoadError(null);
       const openLesson = () => {
         if (navEpoch !== lessonNavEpochRef.current || profileEpoch !== profileEpochRef.current) return;
         const targetLesson = lessonFor(lessonId);
-        const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
-        const ev: StudySessionLifecycleEvent = {
-          id: `evt-sel-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          kind: 'session_lifecycle',
-          schemaVersion: STUDY_LOG_SCHEMA_VERSION,
-          profileId: activeProfileId,
-          lessonId,
-          action: 'start',
-          cardsCompleted: 0,
-          totalCardsPlanned: estCards,
-          at: new Date().toISOString()
-        };
-        setEvents((prev) => [...prev, ev]);
-        setReplayed((prev) => applyStudyEventToState(prev, ev));
-        void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
+        const lockedNow = targetLesson
+          ? evaluateLessonEligibility(replayed.session, targetLesson).status === 'locked'
+          : false;
+        if (lockedNow && !devPreview) {
+          setLessonLoadError('Completa primero las bases requeridas antes de abrir esta lección.');
+          return;
+        }
+        if (!lockedNow) {
+          const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
+          const ev: StudySessionLifecycleEvent = {
+            id: `evt-sel-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            kind: 'session_lifecycle',
+            schemaVersion: STUDY_LOG_SCHEMA_VERSION,
+            profileId: activeProfileId,
+            lessonId,
+            action: 'start',
+            cardsCompleted: 0,
+            totalCardsPlanned: estCards,
+            at: new Date().toISOString()
+          };
+          setEvents((prev) => [...prev, ev]);
+          setReplayed((prev) => applyStudyEventToState(prev, ev));
+          void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
+        }
         setWeakPointsOnlyMode(false);
         setActiveSubView('none');
         setScreen('estudio');
@@ -800,7 +821,7 @@ export const OneThingShell: FC = () => {
         openLesson();
       }
     },
-    [activeProfileId]
+    [activeProfileId, replayed.session]
   );
 
   const handleStartWeakPointsBatch = useCallback(() => {

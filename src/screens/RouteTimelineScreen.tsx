@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Volume2 } from 'lucide-react';
 import { isImeCompositionEvent } from '../learning/card-state-machine';
 import {
@@ -185,6 +185,7 @@ export default function RouteTimelineScreen({
   const [showStageDetails, setShowStageDetails] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<LessonCategoryFilter>('todos');
   const [searchQuery, setSearchQuery] = useState('');
+  const deferredSearchQuery = useDeferredValue(searchQuery);
   const [stageLimits, setStageLimits] = useState<Record<string, number>>({});
   const [openDialoguesByStage, setOpenDialoguesByStage] = useState<Record<string, boolean>>({});
   const [courseDialogues, setCourseDialogues] = useState<CourseDialogueEntry[]>([]);
@@ -255,7 +256,7 @@ export default function RouteTimelineScreen({
     lessons.findIndex((l) => l.id === session.currentLessonId)
   );
 
-  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const normalizedQuery = deferredSearchQuery.trim().toLowerCase();
   const hasActiveFilters = Boolean(
     normalizedQuery || categoryFilter !== 'todos' || selectedUnitId
   );

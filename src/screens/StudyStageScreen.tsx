@@ -1134,13 +1134,26 @@ export default function StudyStageScreen({
   function handleStartAnotherBatch() {
     batchFinishedRef.current = false;
     const nextBatchSeed = batchSeed + 1;
+    const nextDeck = buildAdaptiveBatchDeck(session, lesson, weakPoints, {
+      weakPointsOnly,
+      exposedItemIds: localExposedIds,
+      fsrsCardsByItemModality,
+      fireImplicitCredits,
+      shuffleSeed: nextBatchSeed
+    });
+    const firstCard = nextDeck[0];
+    const nextInitialMode =
+      firstCard &&
+      (firstCard.phase === 'teaching' || firstCard.requiresPreStudyContrast)
+        ? 'intro'
+        : 'question';
     setCardIndex(0);
     setActiveLesson(lesson);
     setBatchSeed(nextBatchSeed);
     dispatchCard({
       type: 'SYNC_CARD',
       cardInstanceKey: `${nextBatchSeed}:0:reset`,
-      initialMode: 'question'
+      initialMode: nextInitialMode
     });
   }
 

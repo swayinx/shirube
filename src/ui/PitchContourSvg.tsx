@@ -101,8 +101,18 @@ export default function PitchContourSvg({
                 className={isDevoiced ? 'text-muted' : 'text-ink'}
               >
                 {p.mora}
-                {isDrop ? '＼' : ''}
               </text>
+              {isDrop ? (
+                <path
+                  d={`M ${p.x + 7} 33 L ${p.x + 11} 42`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  className="text-brand"
+                  aria-hidden="true"
+                />
+              ) : null}
             </g>
           );
         })}

@@ -34,7 +34,7 @@ function loadKeiseiMap(): Promise<Record<string, KeiseiEntry>> {
       return entries;
     })
     .catch(() => {
-      keiseiCache = {};
+      keiseiPromise = null;
       return {};
     });
   return keiseiPromise;
