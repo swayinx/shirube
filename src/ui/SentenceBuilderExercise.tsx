@@ -3,6 +3,7 @@ import { Check, RotateCcw, Star, X } from 'lucide-react';
 import { renderMixedJpText } from '../screens/TodayScreen';
 import type { GrammarContrastBuildBlocks } from './GrammarContrastCard';
 import Jp from './Jp';
+import { isImeCompositionEvent } from '../learning/card-state-machine';
 
 export interface BlockOrderEvaluation {
   isComplete: boolean;
@@ -167,7 +168,7 @@ export default function SentenceBuilderExercise({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isImeCompositionEvent(event) || event.metaKey || event.ctrlKey || event.altKey) return;
       if (isEditableTarget(event.target)) return;
 
       if (event.key === 'Backspace' && !submitted && chosenOrder.length > 0) {

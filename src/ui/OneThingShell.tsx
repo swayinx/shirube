@@ -477,6 +477,15 @@ export const OneThingShell: FC = () => {
   const [replayed, setReplayed] = useState<ReplayedStudyState>(() => createEmptyReplayedState());
   const eventsRef = useRef(events);
   eventsRef.current = events;
+  const profileEpochRef = useRef(0);
+  const lessonNavEpochRef = useRef(0);
+  const activeProfileIdRef = useRef(activeProfileId);
+  if (activeProfileIdRef.current !== activeProfileId) {
+    activeProfileIdRef.current = activeProfileId;
+    profileEpochRef.current += 1;
+    lessonNavEpochRef.current += 1;
+  }
+  const [lessonLoadError, setLessonLoadError] = useState<string | null>(null);
   const [hydratedProfileId, setHydratedProfileId] = useState<string | null>(null);
   const [lastSyncResult, setLastSyncResult] = useState<StudySyncResult | null>(null);
   const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
@@ -729,11 +738,14 @@ export const OneThingShell: FC = () => {
           markProfileSyncPending(activeProfileId, 1);
         }
         if ((action === 'complete' || action === 'exit_midway') && resolveConfiguredSyncEndpoint()) {
+          const syncEpoch = profileEpochRef.current;
           void synchronizeProfileEvents({ profileId: activeProfileId }).then(async (res) => {
+            if (syncEpoch !== profileEpochRef.current) return;
             setLastSyncResult(res);
             const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
             if (changed) {
               await ensureStagesForEvents(res.events, 'Fundamentos');
+              if (syncEpoch !== profileEpochRef.current) return;
               setEvents(res.events);
               setReplayed(
                 res.events.length === 0
@@ -750,7 +762,11 @@ export const OneThingShell: FC = () => {
 
   const handleSelectLessonFromMap = useCallback(
     (lessonId: string) => {
+      const navEpoch = ++lessonNavEpochRef.current;
+      const profileEpoch = profileEpochRef.current;
+      setLessonLoadError(null);
       const openLesson = () => {
+        if (navEpoch !== lessonNavEpochRef.current || profileEpoch !== profileEpochRef.current) return;
         const targetLesson = lessonFor(lessonId);
         const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
         const ev: StudySessionLifecycleEvent = {
@@ -774,7 +790,12 @@ export const OneThingShell: FC = () => {
 
       const targetStage = getStageForLessonId(lessonId) ?? 'Fundamentos';
       if (!isCatalogStageLoaded(targetStage)) {
-        void ensureStageReady(targetStage).finally(openLesson);
+        void ensureStageReady(targetStage)
+          .then(openLesson)
+          .catch(() => {
+            if (navEpoch !== lessonNavEpochRef.current || profileEpoch !== profileEpochRef.current) return;
+            setLessonLoadError('No se pudo cargar el contenido de esa lección. Verifica tu conexión e inténtalo de nuevo.');
+          });
       } else {
         openLesson();
       }
@@ -837,14 +858,17 @@ export const OneThingShell: FC = () => {
   );
 
   const handleSyncNow = useCallback(async (endpointOverride?: string) => {
+    const syncEpoch = profileEpochRef.current;
     const res = await synchronizeProfileEvents({
       profileId: activeProfileId,
       endpointOverride
     });
+    if (syncEpoch !== profileEpochRef.current) return res;
     setLastSyncResult(res);
     const changed = !(res.pulledCount === 0 && sameEventLog(eventsRef.current, res.events));
     if (changed) {
       await ensureStagesForEvents(res.events, 'Fundamentos');
+      if (syncEpoch !== profileEpochRef.current) return res;
       setEvents(res.events);
       setReplayed(
         res.events.length === 0
@@ -952,6 +976,22 @@ export const OneThingShell: FC = () => {
             />
           }
         >
+          {lessonLoadError && (
+            <div
+              role="alert"
+              className="mx-auto my-2 max-w-2xl px-4 py-2 border border-danger bg-danger-soft text-danger text-xs rounded-[var(--r-sm)] flex items-center justify-between gap-3"
+            >
+              <span>{lessonLoadError}</span>
+              <button
+                type="button"
+                onClick={() => setLessonLoadError(null)}
+                className="underline font-semibold cursor-pointer shrink-0"
+              >
+                Cerrar
+              </button>
+            </div>
+          )}
+
           {screen === 'hoy' && (
             <TodayScreen
               session={replayed.session}
@@ -1032,14 +1072,17 @@ export const OneThingShell: FC = () => {
               replayedState={replayed}
               reviewQueue={reviewQueue}
               onEventsImported={(nextEvents) => {
-                void ensureStagesForEvents(nextEvents, 'Fundamentos').finally(() => {
+                const importEpoch = profileEpochRef.current;
+                const importProfileId = activeProfileId;
+                void ensureStagesForEvents(nextEvents, 'Fundamentos').then(() => {
+                  if (importEpoch !== profileEpochRef.current) return;
                   setEvents(nextEvents);
                   setReplayed(
                     nextEvents.length === 0
                       ? createEmptyReplayedState()
                       : replayStudyEventsToState(nextEvents)
                   );
-                  broadcastLocalTabSync(activeProfileId);
+                  broadcastLocalTabSync(importProfileId);
                 });
               }}
               currentLesson={currentLesson}

@@ -68,6 +68,7 @@ export default function ManualWritingCanvas({
 
   const [phase, setPhase] = useState<WritingPhase>(initialPhase);
   const [strokes, setStrokes] = useState<StrokePoint[][]>([]);
+  const strokesRef = useRef<StrokePoint[][]>([]);
   const [showComparison, setShowComparison] = useState(false);
   const [selfStatus, setSelfStatus] = useState<'ok' | 'retry' | null>(null);
   const [strokeFeedback, setStrokeFeedback] = useState<string | null>(null);
@@ -84,10 +85,7 @@ export default function ManualWritingCanvas({
         if (!cancelled && g) setPrimaryGlyph(g);
       });
     }
-    const strokeViewBox = getStrokeViewBox(primaryGlyph);
-  const strokeMid = strokeViewBox / 2;
-
-  return () => {
+    return () => {
       cancelled = true;
     };
   }, [currentChar, syncGlyph]);
@@ -95,6 +93,7 @@ export default function ManualWritingCanvas({
   useEffect(() => {
     setPhase(initialPhase);
     setCharIndex(0);
+    strokesRef.current = [];
     setStrokes([]);
     setShowComparison(false);
     setSelfStatus(null);
@@ -142,32 +141,40 @@ export default function ManualWritingCanvas({
   }
 
   function handlePointerDown(e: ReactPointerEvent<HTMLCanvasElement>) {
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Algunos navegadores táctiles lanzan NotFoundError si el pointerId ya expiró.
+    }
     isDrawingRef.current = true;
     lastPointerTypeRef.current = e.pointerType || 'mouse';
     setStrokeFeedback(null);
     setRejectionCause(null);
     const pt = extractPoint(e);
-    setStrokes((prev) => [...prev, [pt]]);
+    const next = [...strokesRef.current, [pt]];
+    strokesRef.current = next;
+    setStrokes(next);
   }
 
   function handlePointerMove(e: ReactPointerEvent<HTMLCanvasElement>) {
     if (!isDrawingRef.current) return;
     const pt = extractPoint(e);
-    setStrokes((prev) => {
-      if (prev.length === 0) return [[pt]];
-      const next = prev.slice(0, -1);
-      next.push([...prev[prev.length - 1], pt]);
-      return next;
-    });
+    const prev = strokesRef.current;
+    const next =
+      prev.length === 0
+        ? [[pt]]
+        : [...prev.slice(0, -1), [...prev[prev.length - 1], pt]];
+    strokesRef.current = next;
+    setStrokes(next);
   }
 
   function handlePointerUp() {
     if (!isDrawingRef.current) return;
     isDrawingRef.current = false;
 
-    if (phase === 'guided' && primaryGlyph && strokes.length > 0) {
-      const idx = strokes.length - 1;
+    const currentStrokes = strokesRef.current;
+    if (phase === 'guided' && primaryGlyph && currentStrokes.length > 0) {
+      const idx = currentStrokes.length - 1;
       const targetStroke = primaryGlyph.strokes[idx];
       if (targetStroke?.median && targetStroke.median.length >= 2) {
         const modelPts = targetStroke.median.map(([x, y]) => ({ x, y }));
@@ -175,9 +182,9 @@ export default function ManualWritingCanvas({
           .slice(0, idx)
           .map((s) => (s.median ?? []).map(([x, y]) => ({ x, y })))
           .filter((m) => m.length >= 2);
-        const prevUsers = strokes.slice(0, idx).map((s) => toKvgCoords(s, strokeViewBox));
+        const prevUsers = currentStrokes.slice(0, idx).map((s) => toKvgCoords(s, strokeViewBox));
 
-        const result = matchStroke(toKvgCoords(strokes[idx], strokeViewBox), modelPts, {
+        const result = matchStroke(toKvgCoords(currentStrokes[idx], strokeViewBox), modelPts, {
           pointerType: lastPointerTypeRef.current,
           previousModelStrokes: prevModels,
           previousUserStrokes: prevUsers,
@@ -185,17 +192,20 @@ export default function ManualWritingCanvas({
         });
 
         if (!result.matched) {
-          setStrokes((prev) => prev.slice(0, -1));
+          const trimmed = currentStrokes.slice(0, -1);
+          strokesRef.current = trimmed;
+          setStrokes(trimmed);
           const cause =
             result.rejectionCause ??
             (result.reason !== 'ok' ? classifyStrokeRejectionCause(result.reason) : 'shape_mismatch');
           setRejectionCause(cause);
           setStrokeFeedback(formatGuidedStrokeFeedbackEs(cause));
-        } else if (strokes.length >= primaryGlyph.strokes.length) {
+        } else if (currentStrokes.length >= primaryGlyph.strokes.length) {
           setRejectionCause(null);
           const progress = resolveNextCharProgress(chars, charIndex);
           if (!progress.completedSequence) {
             setCharIndex(progress.nextIndex);
+            strokesRef.current = [];
             setStrokes([]);
             setStrokeFeedback('Carácter completado; continúa con el siguiente.');
           } else {
@@ -236,8 +246,6 @@ export default function ManualWritingCanvas({
                   : p === 'ghost'
                     ? '3. Fantasma'
                     : '4. Libre';
-            const strokeViewBox = getStrokeViewBox(primaryGlyph);
-  const strokeMid = strokeViewBox / 2;
 
   return (
               <button
@@ -245,6 +253,7 @@ export default function ManualWritingCanvas({
                 type="button"
                 onClick={() => {
                   setPhase(p);
+                  strokesRef.current = [];
                   setStrokes([]);
                   setStrokeFeedback(null);
                   setShowComparison(false);
@@ -273,6 +282,7 @@ export default function ManualWritingCanvas({
               type="button"
               onClick={() => {
                 setPhase('guided');
+                strokesRef.current = [];
                 setStrokes([]);
                 setStrokeFeedback(null);
                 setShowComparison(false);
@@ -323,8 +333,6 @@ export default function ManualWritingCanvas({
                             ? 0.55
                             : 0.16
                           : 0.14;
-                    const strokeViewBox = getStrokeViewBox(primaryGlyph);
-  const strokeMid = strokeViewBox / 2;
 
   return (
                       <g key={st.index}>
@@ -390,7 +398,9 @@ export default function ManualWritingCanvas({
                 <button
                   type="button"
                   onClick={() => {
-                    setStrokes((prev) => prev.slice(0, -1));
+                    const next = strokesRef.current.slice(0, -1);
+                    strokesRef.current = next;
+                    setStrokes(next);
                     setStrokeFeedback(null);
                   }}
                   disabled={strokes.length === 0}
@@ -402,6 +412,7 @@ export default function ManualWritingCanvas({
                 <button
                   type="button"
                   onClick={() => {
+                    strokesRef.current = [];
                     setStrokes([]);
                     setSelfStatus(null);
                     setStrokeFeedback(null);
@@ -443,6 +454,7 @@ export default function ManualWritingCanvas({
                       onClick={() => {
                         setPhase('ghost');
                         setCharIndex(0);
+                        strokesRef.current = [];
                         setStrokes([]);
                         setShowComparison(false);
                         setSelfStatus(null);
@@ -459,6 +471,7 @@ export default function ManualWritingCanvas({
                         const progress = resolveNextCharProgress(chars, charIndex);
                         if (!progress.completedSequence) {
                           setCharIndex(progress.nextIndex);
+                          strokesRef.current = [];
                           setStrokes([]);
                           setShowComparison(false);
                           setSelfStatus(null);
@@ -486,6 +499,7 @@ export default function ManualWritingCanvas({
                     type="button"
                     onClick={() => {
                       setSelfStatus('retry');
+                      strokesRef.current = [];
                       setStrokes([]);
                       onSelfChecked?.('retry', {
                         phase,
@@ -516,6 +530,7 @@ export default function ManualWritingCanvas({
                     type="button"
                     onClick={() => {
                       setPhase('ghost');
+                      strokesRef.current = [];
                       setStrokes([]);
                       setStrokeFeedback(null);
                       setShowComparison(false);

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Volume2 } from 'lucide-react';
+import { isImeCompositionEvent } from '../learning/card-state-machine';
 import {
   hasAudioAsset,
   playAudioAssetById,
@@ -1175,6 +1176,7 @@ export default function RouteTimelineScreen({
                                           }))
                                         }
                                         onKeyDown={(e) => {
+                                          if (isImeCompositionEvent(e)) return;
                                           if (e.key === 'Enter') {
                                             e.preventDefault();
                                             checkReadingCaseAnswer(

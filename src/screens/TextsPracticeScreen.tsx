@@ -7,6 +7,7 @@ import {
   stopAnyActiveAudio
 } from '../audio';
 import { ensureStageReady } from '../course/stage-loader';
+import { isImeCompositionEvent } from '../learning/card-state-machine';
 import {
   TEXT_BANDS,
   computeLexicalCoverage,
@@ -523,7 +524,7 @@ export default function TextsPracticeScreen({
                     disabled={isSubmitted}
                     onChange={(e) => setAnswerDraft(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.nativeEvent.isComposing || isSubmitted) return;
+                      if (isImeCompositionEvent(e) || isSubmitted) return;
                       if (e.key === 'Enter' && answerDraft.trim()) {
                         e.preventDefault();
                         handleSubmitClosed();

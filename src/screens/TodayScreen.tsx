@@ -10,6 +10,7 @@ import {
 } from '../course/frequency-coverage';
 import type { Session } from '../course/session';
 import { cleanDisplayEs } from '../learning/exercise-engine';
+import { isImeCompositionEvent } from '../learning/card-state-machine';
 import {
   buildAdaptiveBatchDeck,
   type AdaptiveDeckCard,
@@ -123,7 +124,7 @@ export default function TodayScreen({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.isComposing) return;
+      if (e.defaultPrevented || isImeCompositionEvent(e)) return;
       if (e.key === 'Escape' && showBatchPreview) {
         e.preventDefault();
         setShowBatchPreview(false);

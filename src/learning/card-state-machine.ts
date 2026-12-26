@@ -167,6 +167,36 @@ export type EnterKeyDecision =
   | 'advance_evaluated'
   | 'start_another_batch';
 
+export interface ImeKeyEventLike {
+  isComposing?: boolean;
+  keyCode?: number;
+  nativeEvent?: {
+    isComposing?: boolean;
+    keyCode?: number;
+  };
+}
+
+/**
+ * Detecta si un evento de teclado ocurre durante composición IME japonesa
+ * (incluyendo `keyCode === 229` cuando WebKit/Android/Linux reportan `isComposing: false`)
+ * o dentro de la ventana de gracia posterior a `compositionend`.
+ */
+export function isImeCompositionEvent(
+  event: ImeKeyEventLike,
+  lastCompositionEndAt?: number,
+  now: number = Date.now()
+): boolean {
+  const isComposing = Boolean(event.nativeEvent?.isComposing ?? event.isComposing);
+  const keyCode = event.nativeEvent?.keyCode ?? event.keyCode;
+  if (isComposing || keyCode === 229) {
+    return true;
+  }
+  if (lastCompositionEndAt !== undefined && now - lastCompositionEndAt < 80) {
+    return true;
+  }
+  return false;
+}
+
 /**
  * Decisión determinista ante tecla Enter: garantiza que cada pregunta pase siempre
  * por 'question' -> 'evaluated' (visible tras 1er Enter) -> 'advance' (2do Enter tras soltar tecla).
@@ -175,9 +205,11 @@ export function decideEnterKeyAction(input: EnterKeyDecisionInput): EnterKeyDeci
   if (
     input.isRepeat ||
     input.enterLockedUntilKeyUp ||
-    input.isComposing ||
-    input.keyCode === 229 ||
-    input.now - input.lastCompositionEndAt < 80
+    isImeCompositionEvent(
+      { isComposing: input.isComposing, keyCode: input.keyCode },
+      input.lastCompositionEndAt,
+      input.now
+    )
   ) {
     return 'ignore';
   }

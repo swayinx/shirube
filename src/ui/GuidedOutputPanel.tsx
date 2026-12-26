@@ -110,6 +110,7 @@ export default function GuidedOutputPanel({
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const audioUrlRef = useRef<string | null>(null);
+  const mountedRef = useRef(true);
 
   const canRecordLocally = useMemo(() => supportsLocalRecording(), []);
 
@@ -122,7 +123,9 @@ export default function GuidedOutputPanel({
   }, [recordedAudio]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       if (
         mediaRecorderRef.current &&
         mediaRecorderRef.current.state !== 'inactive'
@@ -168,6 +171,10 @@ export default function GuidedOutputPanel({
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!mountedRef.current) {
+        stopMediaStream(stream);
+        return;
+      }
       mediaStreamRef.current = stream;
 
       const recorder = new MediaRecorder(stream);

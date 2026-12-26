@@ -13,6 +13,7 @@ import {
   Volume2,
   X
 } from 'lucide-react';
+import { isImeCompositionEvent } from '../learning/card-state-machine';
 import {
   ensureAudioStageLoaded,
   isAudioStageLoaded,
@@ -404,7 +405,7 @@ export default function JlptMockScreen({
       return;
     }
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.isComposing) return;
+      if (isImeCompositionEvent(event)) return;
       const target = event.target as HTMLElement | null;
       if (
         target &&

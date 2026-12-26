@@ -15,6 +15,7 @@ import type { Session } from '../course/session';
 import {
   createInitialCardMachineState,
   decideEnterKeyAction,
+  isImeCompositionEvent,
   studyCardReducer
 } from '../learning/card-state-machine';
 import {
@@ -331,6 +332,8 @@ export default function StudyStageScreen({
   const nextCardBtnRef = useRef<HTMLButtonElement | null>(null);
   const cardsCompletedRef = useRef(0);
   const batchFinishedRef = useRef(false);
+  const lifecycleKeyRef = useRef<string | null>(null);
+  const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const enterLockUntilKeyUpRef = useRef<boolean>(false);
   const isComposingRef = useRef<boolean>(false);
   const lastCompositionEndAtRef = useRef<number>(0);
@@ -412,13 +415,26 @@ export default function StudyStageScreen({
   }, [activeCard, isTeachingExposureCard, localAttemptCounts, localLastExerciseByItem, acceptedMeaningsReady]);
 
   useEffect(() => {
-    cardsCompletedRef.current = 0;
-    batchFinishedRef.current = false;
-    onSessionLifecycle('start', 0, totalCards);
+    if (exitTimerRef.current !== null) {
+      clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+    const key = `${activeLesson.id}:${batchSeed}`;
+    if (lifecycleKeyRef.current !== key) {
+      cardsCompletedRef.current = 0;
+      batchFinishedRef.current = false;
+      lifecycleKeyRef.current = key;
+      onSessionLifecycle('start', 0, totalCards);
+    }
     return () => {
-      if (!batchFinishedRef.current) {
-        onSessionLifecycle('exit_midway', cardsCompletedRef.current, totalCards);
-      }
+      // Difiere el exit_midway un macrotask para ignorar el desmontaje/remontaje sintético de React.StrictMode.
+      exitTimerRef.current = setTimeout(() => {
+        exitTimerRef.current = null;
+        if (!batchFinishedRef.current && lifecycleKeyRef.current === key) {
+          lifecycleKeyRef.current = null;
+          onSessionLifecycle('exit_midway', cardsCompletedRef.current, totalCards);
+        }
+      }, 0);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [batchSeed, activeLesson.id]);
@@ -779,7 +795,15 @@ export default function StudyStageScreen({
         (target.tagName === 'INPUT' ||
           target.tagName === 'TEXTAREA' ||
           target.tagName === 'SELECT');
-      if (!inInput && !batchFinished && !showingGrammarBlockIntro && !e.repeat && e.key === ' ' && activeCard) {
+      if (
+        !inInput &&
+        !batchFinished &&
+        !showingGrammarBlockIntro &&
+        !e.repeat &&
+        !isImeCompositionEvent(e, lastCompositionEndAtRef.current) &&
+        e.key === ' ' &&
+        activeCard
+      ) {
         const allowSpaceAudio = Boolean(
           showingPreStudyContrast ||
             isTeachingExposureCard ||

@@ -90,6 +90,7 @@ export default function SpeechPracticeBox({
       rec.interimResults = false;
       rec.maxAlternatives = 3;
       rec.onresult = (e) => {
+        if (recognitionRef.current !== rec) return;
         const alternatives: string[] = [];
         const firstResult = e.results?.[0];
         if (firstResult) {
@@ -109,6 +110,7 @@ export default function SpeechPracticeBox({
         setMatched(ok);
       };
       rec.onerror = (err) => {
+        if (recognitionRef.current !== rec) return;
         setListening(false);
         const msg =
           err?.error === 'not-allowed'
@@ -119,6 +121,7 @@ export default function SpeechPracticeBox({
         setErrorMsg(msg);
       };
       rec.onend = () => {
+        if (recognitionRef.current !== rec) return;
         setListening(false);
       };
       recognitionRef.current = rec;

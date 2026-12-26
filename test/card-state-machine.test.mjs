@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   createInitialCardMachineState,
   decideEnterKeyAction,
+  isImeCompositionEvent,
   studyCardReducer
 } from '../src/learning/card-state-machine.ts';
 
@@ -206,5 +207,32 @@ test('Guardias IME y panel Ver respuesta impiden envío accidental', () => {
       evaluatedAt: 0
     }),
     'close_reveal'
+  );
+});
+
+test('isImeCompositionEvent protege keyCode 229 incluso con isComposing=false y ventana de 80ms', () => {
+  assert.equal(
+    isImeCompositionEvent({ isComposing: false, keyCode: 229 }),
+    true
+  );
+  assert.equal(
+    isImeCompositionEvent({ nativeEvent: { isComposing: false, keyCode: 229 } }),
+    true
+  );
+  assert.equal(
+    isImeCompositionEvent({ nativeEvent: { isComposing: true, keyCode: 13 } }),
+    true
+  );
+  assert.equal(
+    isImeCompositionEvent({ isComposing: false, keyCode: 13 }, 1000, 1050),
+    true
+  );
+  assert.equal(
+    isImeCompositionEvent({ isComposing: false, keyCode: 13 }, 1000, 1080),
+    false
+  );
+  assert.equal(
+    isImeCompositionEvent({ nativeEvent: { isComposing: false, keyCode: 13 } }),
+    false
   );
 });

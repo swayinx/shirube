@@ -13,6 +13,7 @@ import {
   type GrammarContrastSet
 } from '../learning/grammar-contrast-diagnosis';
 import { renderMixedJpText } from '../screens/TodayScreen';
+import { isImeCompositionEvent } from '../learning/card-state-machine';
 import Jp from './Jp';
 
 export {
@@ -123,7 +124,7 @@ export default function GrammarContrastCard({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isImeCompositionEvent(event) || event.metaKey || event.ctrlKey || event.altKey) return;
       if (isEditableTarget(event.target)) return;
 
       if (!hasAnswered) {
