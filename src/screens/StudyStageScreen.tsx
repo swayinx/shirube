@@ -2206,6 +2206,7 @@ export default function StudyStageScreen({
               id="shirube-line-input"
               ref={inputRef}
               type="text"
+              lang={activeExercise?.expectedScript === 'kana' ? 'ja' : 'es'}
               value={displayInput}
               onChange={(e) => handleInputChange(e.target.value)}
               onCompositionStart={() => {
@@ -2224,6 +2225,8 @@ export default function StudyStageScreen({
               autoCorrect="off"
               spellCheck={false}
               className={`respuesta-linea w-full text-3xl sm:text-4xl font-bold py-2.5 px-2 bg-paper/50 rounded-t-[var(--r-sm)] ${
+                activeExercise?.expectedScript === 'kana' ? 'font-jp ' : ''
+              }${
                 evaluated
                   ? evaluated.correct
                     ? '!border-ok'

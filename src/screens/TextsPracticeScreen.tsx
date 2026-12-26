@@ -520,6 +520,11 @@ export default function TextsPracticeScreen({
                   <input
                     id="texts-short-answer"
                     type="text"
+                    lang={
+                      JP_TEST_RE.test(currentTask.acceptedAnswers.join(''))
+                        ? 'ja'
+                        : 'es'
+                    }
                     value={answerDraft}
                     disabled={isSubmitted}
                     onChange={(e) => setAnswerDraft(e.target.value)}
@@ -531,7 +536,11 @@ export default function TextsPracticeScreen({
                       }
                     }}
                     placeholder="Escribe tu respuesta"
-                    className="w-full px-3.5 py-2.5 bg-canvas border border-line rounded-[var(--r-sm)] text-ink text-base focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-70"
+                    className={`w-full px-3.5 py-2.5 bg-canvas border border-line rounded-[var(--r-sm)] text-ink text-base focus:outline-none focus:ring-2 focus:ring-brand disabled:opacity-70${
+                      JP_TEST_RE.test(currentTask.acceptedAnswers.join(''))
+                        ? ' font-jp'
+                        : ''
+                    }`}
                   />
                 </div>
 
@@ -587,6 +596,7 @@ export default function TextsPracticeScreen({
                   </label>
                   <textarea
                     id="texts-open-answer"
+                    lang="ja"
                     rows={3}
                     value={answerDraft}
                     disabled={isSubmitted}

@@ -43,26 +43,31 @@ export function getJpFontPreference(): JpFontId {
   }
 }
 
-const JP_FONT_STYLESHEETS: Partial<Record<JpFontId, string>> = {
+const JP_FONT_LINK_ID = 'shirube-jp-font';
+
+const JP_FONT_STYLESHEETS: Record<JpFontId, string> = {
+  klee: 'https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap',
   ud: 'https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap',
   mincho: 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap'
 };
 
 /**
- * Carga bajo demanda la hoja de estilos de Google Fonts para `ud` o `mincho`
- * sin penalizar el arranque por defecto (que carga únicamente `Klee One`).
+ * Mantiene un único `<link id="shirube-jp-font">` en `<head>` y actualiza solo
+ * su `href` para evitar descargar o mantener múltiples fuentes CJK activas.
  */
 export function ensureJpFontStylesheetLoaded(font: JpFontId): void {
   if (typeof document === 'undefined' || !document.head) return;
-  const href = JP_FONT_STYLESHEETS[font];
-  if (!href) return;
-  const id = `shirube-jp-font-${font}`;
-  if (document.getElementById(id)) return;
-  const link = document.createElement('link');
-  link.id = id;
-  link.rel = 'stylesheet';
-  link.href = href;
-  document.head.appendChild(link);
+  const href = JP_FONT_STYLESHEETS[font] ?? JP_FONT_STYLESHEETS[DEFAULT_JP_FONT];
+  let link = document.getElementById(JP_FONT_LINK_ID) as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.id = JP_FONT_LINK_ID;
+    link.rel = 'stylesheet';
+    document.head.appendChild(link);
+  }
+  if (link.href !== href) {
+    link.href = href;
+  }
 }
 
 /**

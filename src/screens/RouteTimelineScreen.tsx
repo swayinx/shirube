@@ -52,6 +52,8 @@ type StepStateLabel = 'hecho' | 'actual' | 'siguiente' | 'disponible' | 'bloquea
 type LessonCategoryFilter = 'todos' | 'gramatica' | 'kana' | 'vocabulario' | 'kanji';
 
 const ORDERED_STAGES: StageId[] = ['Fundamentos', 'N5', 'N4', 'N3', 'N2', 'N1'];
+const CASE_JP_TEST_RE =
+  /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u30fc\u3005]/;
 
 function classifyLessonCategory(lesson: Lesson): LessonCategoryFilter {
   if (
@@ -1168,6 +1170,11 @@ export default function RouteTimelineScreen({
                                       <input
                                         id={`case-input-${cs.id}`}
                                         type="text"
+                                        lang={
+                                          CASE_JP_TEST_RE.test(cs.acceptedAnswers.join(''))
+                                            ? 'ja'
+                                            : 'es'
+                                        }
                                         value={caseInputs[cs.id] ?? ''}
                                         onChange={(e) =>
                                           setCaseInputs((prev) => ({
@@ -1186,7 +1193,11 @@ export default function RouteTimelineScreen({
                                           }
                                         }}
                                         placeholder="Escribe tu respuesta..."
-                                        className="flex-1 min-w-0 px-2 py-1 text-xs bg-paper border border-line rounded-[var(--r-sm)] text-ink placeholder:text-muted focus:outline-none focus:border-brand"
+                                        className={`flex-1 min-w-0 px-2 py-1 text-xs bg-paper border border-line rounded-[var(--r-sm)] text-ink placeholder:text-muted focus:outline-none focus:border-brand${
+                                          CASE_JP_TEST_RE.test(cs.acceptedAnswers.join(''))
+                                            ? ' font-jp'
+                                            : ''
+                                        }`}
                                       />
                                       <button
                                         type="button"
