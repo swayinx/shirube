@@ -31,7 +31,8 @@ import {
 import reviewPolicy from '../course/review-policy.json';
 import {
   MIN_MASTERY_DISTINCT_DAYS,
-  MIN_MASTERY_INDEPENDENT_HITS
+  MIN_MASTERY_INDEPENDENT_HITS,
+  MIN_MASTERY_STABILITY_DAYS
 } from '../course/eligibility';
 import {
   buildReviewQueueFromCards,
@@ -2047,14 +2048,33 @@ function isLessonMasteredFromIndex(
     const hitCount = internals.independentHitCountByItem.get(itemId) ?? 0;
     if (hitCount < MIN_MASTERY_INDEPENDENT_HITS) continue;
     const days = internals.independentDistinctDaysByItem.get(itemId);
-    if (days && days.size >= MIN_MASTERY_DISTINCT_DAYS) {
-      masteredCount++;
-      if (masteredCount >= requiredIndep) {
-        return true;
+    if (!days || days.size < MIN_MASTERY_DISTINCT_DAYS) continue;
+    const modKeys = internals.cardModKeysByItemId.get(itemId);
+    if (!modKeys || modKeys.length === 0) continue;
+    let minStability = Number.POSITIVE_INFINITY;
+    for (let j = 0; j < modKeys.length; j++) {
+      const entry = internals.rawCardsByModality.get(modKeys[j]!);
+      if (entry && entry.card.stability < minStability) {
+        minStability = entry.card.stability;
       }
+    }
+    if (!Number.isFinite(minStability) || minStability < MIN_MASTERY_STABILITY_DAYS) {
+      continue;
+    }
+    masteredCount++;
+    if (masteredCount >= requiredIndep) {
+      return true;
     }
   }
   return false;
+}
+
+function areLessonPrereqsSatisfied(
+  candidate: Lesson,
+  completedLessonsSet: Set<string>
+): boolean {
+  const prereqs = candidate.prerequisiteLessonIds ?? [];
+  return prereqs.every((id) => completedLessonsSet.has(id));
 }
 
 function applyNormalizedStudyEventInPlace(
@@ -2079,8 +2099,28 @@ function applyNormalizedStudyEventInPlace(
           session.completedLessonIds = Array.from(internals.completedLessonsSet);
         }
         const currentIdx = LESSON_INDEX_BY_ID.get(ev.lessonId);
+        let nextLessonId: string | null = null;
         if (currentIdx !== undefined && currentIdx + 1 < lessons.length) {
-          session.currentLessonId = lessons[currentIdx + 1]!.id;
+          const candidate = lessons[currentIdx + 1]!;
+          if (
+            !internals.completedLessonsSet.has(candidate.id) &&
+            areLessonPrereqsSatisfied(candidate, internals.completedLessonsSet)
+          ) {
+            nextLessonId = candidate.id;
+          }
+        }
+        if (!nextLessonId) {
+          for (let i = 0; i < lessons.length; i++) {
+            const candidate = lessons[i]!;
+            if (internals.completedLessonsSet.has(candidate.id)) continue;
+            if (areLessonPrereqsSatisfied(candidate, internals.completedLessonsSet)) {
+              nextLessonId = candidate.id;
+              break;
+            }
+          }
+        }
+        if (nextLessonId) {
+          session.currentLessonId = nextLessonId;
         }
       }
     }

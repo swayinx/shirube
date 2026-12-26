@@ -410,9 +410,11 @@ export default function StudyStageScreen({
     const lastEx = localLastExerciseByItem[item.id] ?? null;
 
     return buildExerciseForItem(item, slotNum, {
-      lastExerciseType: lastEx
+      lastExerciseType: lastEx,
+      fsrsCardsByItemModality,
+      stage: item.stage
     });
-  }, [activeCard, isTeachingExposureCard, localAttemptCounts, localLastExerciseByItem, acceptedMeaningsReady]);
+  }, [activeCard, isTeachingExposureCard, localAttemptCounts, localLastExerciseByItem, fsrsCardsByItemModality, acceptedMeaningsReady]);
 
   useEffect(() => {
     if (exitTimerRef.current !== null) {

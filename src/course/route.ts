@@ -2,6 +2,7 @@ import {
   didacticUnits,
   itemFor,
   lessonFor,
+  objectiveFor,
   type DidacticPart,
   type DidacticUnit,
   type Item,
@@ -78,6 +79,10 @@ export function buildCourseRoute(session: Session): RouteUnitSummary[] {
       new Set(unit.parts.flatMap((part) => part.objectiveIds))
     );
     const masteredObjectivesCount = allObjectiveIds.filter((objId) => {
+      const realObj = objectiveFor(objId);
+      if (realObj) {
+        return evaluateObjectiveEligibility(session, realObj).status === 'mastered';
+      }
       const lesson = partSummaries.find((p) => p.part.objectiveIds.includes(objId))?.lesson;
       if (!lesson) return false;
       const obj = {

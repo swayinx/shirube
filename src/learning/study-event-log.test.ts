@@ -9,6 +9,7 @@ import {
 } from '../course/frequency-coverage';
 import { AUDIO_MANIFEST, ensureAllAudioStagesLoaded } from '../audio';
 import { ensureAllCatalogStagesLoaded, items, lessons } from '../course/catalog';
+import { advanceTeaching, beginLessonPractice, freshSession } from '../course/session';
 import {
   GRAMMAR_BLOCK_INTRO,
   GRAMMAR_SCHEMAS,
@@ -2098,7 +2099,16 @@ test('FASE 1 DISPERSION + DESBLOQUEO + PARIDAD: lote mixto con hermanos, lapsos 
     }),
     true
   );
-  // No bloquea Fundamentos ni ítems sin tarjeta previa de reconocimiento ni tarjetas ya iniciadas
+  // Umbrales declarativos en Fundamentos, fail-closed sin tarjeta previa de reconocimiento y no bloquea tarjetas ya iniciadas
+  assert.equal(
+    isDerivedModalityUnlockedForItem({
+      itemId: 'a',
+      targetModality: 'handwriting',
+      fsrsCardsByItemModality: { 'a::kana-reading': { stabilityDays: 0.4 } },
+      stage: 'Fundamentos'
+    }),
+    false
+  );
   assert.equal(
     isDerivedModalityUnlockedForItem({
       itemId: 'a',
@@ -2115,7 +2125,16 @@ test('FASE 1 DISPERSION + DESBLOQUEO + PARIDAD: lote mixto con hermanos, lapsos 
       fsrsCardsByItemModality: {},
       stage: 'N5'
     }),
-    true
+    false
+  );
+  assert.equal(
+    isDerivedModalityUnlockedForItem({
+      itemId: 'solo-prod',
+      targetModality: 'production',
+      fsrsCardsByItemModality: {},
+      stage: 'Fundamentos'
+    }),
+    false
   );
   assert.equal(
     isDerivedModalityUnlockedForItem({
@@ -2129,5 +2148,107 @@ test('FASE 1 DISPERSION + DESBLOQUEO + PARIDAD: lote mixto con hermanos, lapsos 
     }),
     true
   );
+});
+
+test('WAVE 1 A-03: freshSession no pre-presenta pasos y beginLessonPractice exige recorrer teaching', () => {
+  const s0 = freshSession('2026-12-25T12:00:00.000Z');
+  assert.equal(s0.presentations.length, 0);
+
+  const guarded = beginLessonPractice(s0, '2026-12-25T12:00:05.000Z');
+  assert.equal(guarded.phase, 'teaching');
+  assert.equal(guarded.teachingStepIndex, 0);
+
+  const s1 = advanceTeaching(s0, '2026-12-25T12:00:10.000Z');
+  assert.equal(s1.presentations.length, 1);
+  assert.equal(s1.teachingStepIndex, 1);
+});
+
+test('WAVE 1 A-04: isLessonMasteredFromIndex exige stabilityDays >= 7 además de 3 aciertos en 2 días', () => {
+  const lesson = lessons.find((l) => l.id === 'lesson-f01-vocales') ?? lessons[0]!;
+  const events: StudyLogEvent[] = [];
+  for (const itemId of lesson.itemIds) {
+    // 1 fallo inicial + 3 aciertos limpios (Hard) en 2 días distintos -> hitCount=3, distinctDays=2, stability < 7
+    events.push({
+      id: `att-w1-${itemId}-0`,
+      kind: 'attempt',
+      schemaVersion: 1,
+      profileId: 'test',
+      at: '2026-12-20T09:00:00.000Z',
+      lessonId: lesson.id,
+      itemId,
+      phase: 'practice',
+      pieceType: 'kana',
+      exerciseType: 'P4',
+      cueKind: 'kana',
+      expectedScript: 'romaji',
+      conversionOn: false,
+      rawGiven: 'wrong',
+      normalizedGiven: 'wrong',
+      expected: itemId,
+      correct: false,
+      usedReveal: false,
+      attemptNumber: 1,
+      derivedRating: 'Again',
+      confusedWithItemId: null,
+      msHastaPrimeraTecla: 800,
+      msEscritura: 300,
+      pestañaOcultaDurante: false,
+      versionPolitica: CURRENT_POLICY_VERSION,
+      isSecondAttemptInCard: false
+    } as StudyLogEvent);
+    for (const [idx, day] of [
+      [2, '2026-12-20T10:00:00.000Z'],
+      [3, '2026-12-20T11:00:00.000Z'],
+      [4, '2026-12-21T10:00:00.000Z']
+    ] as const) {
+      events.push({
+        id: `att-w1-${itemId}-${idx}`,
+        kind: 'attempt',
+        schemaVersion: 1,
+        profileId: 'test',
+        at: day,
+        lessonId: lesson.id,
+        itemId,
+        phase: 'practice',
+        pieceType: 'kana',
+        exerciseType: 'P4',
+        cueKind: 'kana',
+        expectedScript: 'romaji',
+        conversionOn: false,
+        rawGiven: itemId,
+        normalizedGiven: itemId,
+        expected: itemId,
+        correct: true,
+        usedReveal: false,
+        attemptNumber: idx,
+        derivedRating: 'Hard',
+        confusedWithItemId: null,
+        msHastaPrimeraTecla: 600,
+        msEscritura: 300,
+        pestañaOcultaDurante: false,
+        versionPolitica: CURRENT_POLICY_VERSION,
+        isSecondAttemptInCard: false
+      } as StudyLogEvent);
+    }
+  }
+  events.push({
+    id: 'life-w1-complete',
+    kind: 'session_lifecycle',
+    schemaVersion: 1,
+    profileId: 'test',
+    action: 'complete',
+    lessonId: lesson.id,
+    cardsCompleted: lesson.itemIds.length * 3,
+    totalCardsPlanned: lesson.itemIds.length * 3,
+    at: '2026-12-21T12:00:00.000Z'
+  });
+
+  const replayed = replayStudyEventsToState(events);
+  const maxStab = Math.max(
+    ...lesson.itemIds.map((id) => replayed.fsrsCards[id]?.stabilityDays ?? 0)
+  );
+  assert.ok(maxStab < 7, `Se esperaba estabilidad < 7 con Hard y 1 día de separación, recibido ${maxStab}`);
+  assert.equal(replayed.session.completedLessonIds.includes(lesson.id), false);
+  assert.equal(replayed.session.currentLessonId, lesson.id);
 });
 

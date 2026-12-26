@@ -19,8 +19,10 @@ const RECOGNITION_MODALITIES: readonly FsrsModalityKey[] = [
 ];
 
 /**
- * Desbloqueo escalonado por modalidad derivada (escucha 3d, gramática 5d, producción 7d, trazo 14d).
- * No bloquea Fundamentos, no bloquea ítems sin tarjeta previa de reconocimiento ni tarjetas ya iniciadas.
+ * Desbloqueo escalonado fail-closed por modalidad derivada.
+ * Usa umbrales declarativos por banda en `memory-policy.json` (`modalityUnlockMinStabilityDaysByBand`)
+ * con respaldo global (`modalityUnlockMinStabilityDays`).
+ * Si el ítem no tiene aún ninguna tarjeta de reconocimiento, bloquea modalidades derivadas.
  */
 export function isDerivedModalityUnlockedForItem(params: {
   itemId: string;
@@ -29,9 +31,12 @@ export function isDerivedModalityUnlockedForItem(params: {
   stage?: string;
 }): boolean {
   const { itemId, targetModality, fsrsCardsByItemModality, stage } = params;
-  if (stage === 'Fundamentos') return true;
   if (fsrsCardsByItemModality[`${itemId}::${targetModality}`]) return true;
-  const minStability = MEMORY_POLICY.modalityUnlockMinStabilityDays?.[targetModality] ?? 0;
+  const bandThreshold = stage
+    ? MEMORY_POLICY.modalityUnlockMinStabilityDaysByBand?.[stage]?.[targetModality]
+    : undefined;
+  const minStability =
+    bandThreshold ?? MEMORY_POLICY.modalityUnlockMinStabilityDays?.[targetModality] ?? 0;
   if (minStability <= 0) return true;
 
   let maxRecognitionStability = -1;
@@ -41,7 +46,7 @@ export function isDerivedModalityUnlockedForItem(params: {
       maxRecognitionStability = recCard.stabilityDays;
     }
   }
-  if (maxRecognitionStability < 0) return true;
+  if (maxRecognitionStability < 0) return false;
   return maxRecognitionStability >= minStability;
 }
 

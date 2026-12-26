@@ -104,7 +104,6 @@ function buildInitialPresentationsForLesson(lesson: Lesson, now: string): Presen
 
 export function freshSession(now: string = new Date().toISOString()): Session {
   const firstLesson = lessons[0];
-  const initialPresentations = firstLesson ? buildInitialPresentationsForLesson(firstLesson, now) : [];
 
   return {
     version: 2,
@@ -115,7 +114,7 @@ export function freshSession(now: string = new Date().toISOString()): Session {
     pendingTaskIds: defaultPendingForLesson(firstLesson.id),
     requeuedTaskIds: [],
     completedLessonIds: [],
-    presentations: initialPresentations,
+    presentations: [],
     attempts: [],
     checkpoints: {},
     updatedAt: now
@@ -269,11 +268,6 @@ export function openLesson(
   const existingCheckpoint = options?.restart ? undefined : session.checkpoints[target.id];
 
   const presentations = [...session.presentations];
-  for (const rec of buildInitialPresentationsForLesson(target, now)) {
-    if (!presentations.some((p) => p.lessonId === rec.lessonId && p.itemId === rec.itemId)) {
-      presentations.push(rec);
-    }
-  }
 
   const phase: LessonPhase =
     options?.preferredPhase ?? existingCheckpoint?.phase ?? 'teaching';
@@ -318,10 +312,15 @@ export function advanceTeaching(
   const nextStepIdx = session.teachingStepIndex + 1;
 
   const presentations = [...session.presentations];
-  for (const rec of buildInitialPresentationsForLesson(lesson, now)) {
-    if (!presentations.some((p) => p.lessonId === rec.lessonId && p.itemId === rec.itemId)) {
-      presentations.push(rec);
-    }
+  const lessonSteps = buildInitialPresentationsForLesson(lesson, now);
+  const currentStepRec = lessonSteps[Math.min(session.teachingStepIndex, Math.max(0, lessonSteps.length - 1))];
+  if (
+    currentStepRec &&
+    !presentations.some(
+      (p) => p.lessonId === currentStepRec.lessonId && p.itemId === currentStepRec.itemId
+    )
+  ) {
+    presentations.push(currentStepRec);
   }
 
   const pendingTaskIds =
@@ -383,18 +382,40 @@ export function beginLessonPractice(
 ): Session {
   const lesson = activeLesson(session);
   const plan = teachingForLesson(lesson.id);
+  const lessonSteps = buildInitialPresentationsForLesson(lesson, now);
   const presentations = [...session.presentations];
-
-  for (const rec of buildInitialPresentationsForLesson(lesson, now)) {
-    if (!presentations.some((p) => p.lessonId === rec.lessonId && p.itemId === rec.itemId)) {
-      presentations.push(rec);
-    }
-  }
+  const firstMissingIdx = lessonSteps.findIndex(
+    (rec) => !presentations.some((p) => p.lessonId === rec.lessonId && p.itemId === rec.itemId)
+  );
 
   const pendingTaskIds =
     Array.isArray(session.pendingTaskIds) && session.pendingTaskIds.length > 0
       ? session.pendingTaskIds
       : lesson.tasks.map((t) => t.id);
+
+  if (firstMissingIdx !== -1) {
+    return {
+      ...session,
+      phase: 'teaching',
+      teachingStepIndex: firstMissingIdx,
+      pendingTaskIds,
+      presentations,
+      checkpoints: {
+        ...session.checkpoints,
+        [lesson.id]: {
+          lessonId: lesson.id,
+          phase: 'teaching',
+          teachingStepIndex: firstMissingIdx,
+          taskIndex: session.taskIndex,
+          pendingTaskIds,
+          requeuedTaskIds: session.requeuedTaskIds,
+          draftAnswer: '',
+          updatedAt: now
+        }
+      },
+      updatedAt: now
+    };
+  }
 
   return {
     ...session,

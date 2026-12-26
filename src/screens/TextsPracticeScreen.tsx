@@ -13,6 +13,7 @@ import {
   computeLexicalCoverage,
   createClosedTextAttemptInput,
   createOpenResponseTextAttemptInput,
+  evaluatePassageReadiness,
   getTextBandSummaries,
   isClosedTextTask,
   loadTextPassages,
@@ -95,6 +96,8 @@ export default function TextsPracticeScreen({
     useState<ClosedTextPracticeAttemptInput | null>(null);
   const [sessionAttempts, setSessionAttempts] = useState<TextPracticeAttemptInput[]>([]);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [pendingOutOfSequencePassage, setPendingOutOfSequencePassage] =
+    useState<LoadedTextPassage | null>(null);
 
   useEffect(() => {
     return () => {
@@ -138,6 +141,17 @@ export default function TextsPracticeScreen({
     }
     return map;
   }, [passages, exposedItemIds]);
+
+  const sortedPassages = useMemo(() => {
+    return passages
+      .map((passage, idx) => ({
+        passage,
+        idx,
+        coveragePercent: passageCoverages.get(passage.id)?.coveragePercent ?? 0
+      }))
+      .sort((a, b) => b.coveragePercent - a.coveragePercent || a.idx - b.idx)
+      .map((entry) => entry.passage);
+  }, [passages, passageCoverages]);
 
   const activeCoverage = useMemo(() => {
     if (!activePassage) return null;
@@ -787,15 +801,29 @@ export default function TextsPracticeScreen({
           </div>
         ) : (
           <ul className="space-y-3">
-            {passages.map((passage) => {
+            {sortedPassages.map((passage) => {
               const coverage = passageCoverages.get(passage.id);
+              const readiness = coverage
+                ? evaluatePassageReadiness(coverage)
+                : { status: 'locked' as const, coveragePercent: 0, targetItemExposed: false, uncoveredSurfaces: [] };
+              const isLocked = readiness.status === 'locked';
+              const isConfirming = pendingOutOfSequencePassage?.id === passage.id;
               const noAudio = passage.kind === 'listening' && !passage.hasAudio;
               return (
-                <li key={passage.id}>
+                <li key={passage.id} className="space-y-2">
                   <button
                     type="button"
-                    onClick={() => openPassage(passage)}
-                    className="w-full text-left bg-paper border border-line hover:border-brand rounded-[var(--r-sm)] p-4 transition-colors cursor-pointer space-y-1.5"
+                    onClick={() => {
+                      if (isLocked) {
+                        setPendingOutOfSequencePassage(isConfirming ? null : passage);
+                        return;
+                      }
+                      setPendingOutOfSequencePassage(null);
+                      openPassage(passage);
+                    }}
+                    className={`w-full text-left bg-paper border rounded-[var(--r-sm)] p-4 transition-colors cursor-pointer space-y-1.5 ${
+                      isLocked ? 'border-line opacity-90 hover:border-warn' : 'border-line hover:border-brand'
+                    }`}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-base font-semibold text-ink capitalize">
@@ -808,7 +836,7 @@ export default function TextsPracticeScreen({
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                       <span
                         className={
-                          coverage && coverage.coveragePercent >= 85
+                          !isLocked
                             ? 'text-ok'
                             : 'text-muted'
                         }
@@ -818,9 +846,43 @@ export default function TextsPracticeScreen({
                           coverage?.hasAnalyzableText ?? false
                         )}
                       </span>
+                      {isLocked && (
+                        <span className="text-warn">Fuera de secuencia (i+1)</span>
+                      )}
                       {noAudio && <span className="text-warn">Sin audio disponible</span>}
                     </div>
                   </button>
+                  {isConfirming && (
+                    <div
+                      role="alert"
+                      className="bg-warn-soft border border-warn rounded-[var(--r-sm)] p-3 text-xs text-ink space-y-2"
+                    >
+                      <p>
+                        Este pasaje está fuera de secuencia ({coverage?.coveragePercent ?? 0}% de cobertura
+                        {!coverage?.targetItemExposed ? ', ítem objetivo aún sin exponer' : ''}).
+                        ¿Quieres abrirlo de todos modos?
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPendingOutOfSequencePassage(null);
+                            openPassage(passage);
+                          }}
+                          className="px-3 py-1.5 bg-brand hover:bg-brand-hover text-brand-ink font-semibold rounded-[var(--r-sm)] cursor-pointer"
+                        >
+                          Abrir fuera de secuencia
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setPendingOutOfSequencePassage(null)}
+                          className="px-3 py-1.5 border border-line bg-paper text-ink hover:text-muted rounded-[var(--r-sm)] cursor-pointer"
+                        >
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </li>
               );
             })}

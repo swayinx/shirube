@@ -36,6 +36,10 @@ export interface ShirubeMemoryPolicy {
   retentionByModality: Record<FsrsModalityKey, number>;
   leechPolicy: LeechPolicyConfig;
   modalityUnlockMinStabilityDays: Record<FsrsModalityKey, number>;
+  modalityUnlockMinStabilityDaysByBand?: Record<
+    string,
+    Partial<Record<FsrsModalityKey, number>>
+  >;
   siblingDispersion: SiblingDispersionConfig;
   fire: {
     decayDepth1: number;

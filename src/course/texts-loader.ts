@@ -501,23 +501,64 @@ function extractItemSurfaces(item: CoverageCatalogItem): string[] {
     if (!value) return;
     const cleaned = normalizeJapaneseContent(value);
     if (!cleaned || !JAPANESE_CHAR_RE.test(cleaned)) return;
+    // Evita que caracteres aislados (1 kanji o 1 kana dentro de palabras distintas) inflen la cobertura i+1.
     if (!allowSingleChar && cleaned.length < 2) return;
     candidates.add(cleaned);
   };
 
-  addCandidate(item.jp, true);
-  addCandidate(item.form, true);
-  // Evita sobrecontar una lectura monomoraica de kanji (ej. 木 -> き) dentro de palabras distintas
-  addCandidate(item.reading, item.form === item.reading);
+  addCandidate(item.jp, false);
+  addCandidate(item.form, false);
+  // Evita sobrecontar una lectura monomoraica de kanji (ej. 木 -> き) o kana suelto dentro de palabras distintas
+  addCandidate(item.reading, false);
 
   if (Array.isArray(item.writingForms)) {
     for (const wf of item.writingForms) {
-      addCandidate(wf.formJp, true);
-      if (wf.kanjiForm) addCandidate(wf.kanjiForm, true);
+      addCandidate(wf.formJp, false);
+      if (wf.kanjiForm) addCandidate(wf.kanjiForm, false);
     }
   }
 
   return Array.from(candidates);
+}
+
+export interface PassageReadinessEvaluation {
+  status: 'locked' | 'stretch' | 'comfortable';
+  coveragePercent: number;
+  targetItemExposed: boolean;
+  uncoveredSurfaces: string[];
+}
+
+/**
+ * Evalúa si un pasaje está listo para abrirse en secuencia i+1.
+ * Devuelve `locked` si no alcanza el umbral mínimo o si el ítem objetivo aún no fue expuesto.
+ */
+export function evaluatePassageReadiness(
+  coverage: LexicalCoverageResult,
+  minComfortablePercent: number = COMFORTABLE_COVERAGE_THRESHOLD
+): PassageReadinessEvaluation {
+  const uncoveredSurfaces: string[] = [];
+  if (!coverage.hasAnalyzableText) {
+    return {
+      status: 'locked',
+      coveragePercent: 0,
+      targetItemExposed: coverage.targetItemExposed,
+      uncoveredSurfaces
+    };
+  }
+  if (coverage.coveragePercent < minComfortablePercent || !coverage.targetItemExposed) {
+    return {
+      status: 'locked',
+      coveragePercent: coverage.coveragePercent,
+      targetItemExposed: coverage.targetItemExposed,
+      uncoveredSurfaces
+    };
+  }
+  return {
+    status: 'comfortable',
+    coveragePercent: coverage.coveragePercent,
+    targetItemExposed: coverage.targetItemExposed,
+    uncoveredSurfaces
+  };
 }
 
 /**

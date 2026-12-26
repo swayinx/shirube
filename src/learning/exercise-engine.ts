@@ -1,5 +1,7 @@
 import { getAudioManifestEntry, hasAudioAsset } from '../audio/index';
 import { type Item, type StageId } from '../course/catalog';
+import { isDerivedModalityUnlockedForItem } from '../course/eligibility';
+import type { FsrsModalityKey } from '../course/fsrs-scheduler';
 import { GRAMMAR_SCHEMAS } from '../course/grammar-schemas';
 import reviewPolicy from '../course/review-policy.json';
 import {
@@ -622,6 +624,8 @@ export function chooseExerciseType(
   options?: {
     lastExerciseType?: ExerciseType | null;
     audioAvailable?: boolean;
+    fsrsCardsByItemModality?: Record<string, { stabilityDays: number }>;
+    stage?: string;
   }
 ): ExerciseType {
   const pieceType = classifyPieceType(item);
@@ -662,6 +666,34 @@ export function chooseExerciseType(
     }
   }
 
+  if (options?.fsrsCardsByItemModality) {
+    const cardsMap = options.fsrsCardsByItemModality;
+    const targetStage = options.stage ?? item.stage;
+    const modalityForExercise = (ex: ExerciseType): FsrsModalityKey => {
+      if (ex === 'P1') return 'production';
+      if (ex === 'P2') return 'listening';
+      if (ex === 'P5') return 'grammar-cloze';
+      if (ex === 'P3') return 'kanji-reading';
+      if (ex === 'P4') return 'kana-reading';
+      return 'reading-meaning';
+    };
+    const unlockedSeq = seq.filter((ex) =>
+      isDerivedModalityUnlockedForItem({
+        itemId: item.id,
+        targetModality: modalityForExercise(ex),
+        fsrsCardsByItemModality: cardsMap,
+        stage: targetStage
+      })
+    );
+    if (unlockedSeq.length > 0) {
+      seq = unlockedSeq;
+    } else {
+      const fallback: ExerciseType =
+        pieceType === 'kana' ? 'P4' : pieceType === 'kanji' ? 'P3' : 'P6';
+      seq = [fallback];
+    }
+  }
+
   const candidateIndex = (safeAttempt - 1) % seq.length;
   let chosen = seq[candidateIndex]!;
 
@@ -688,6 +720,8 @@ export interface BuildExerciseOptions {
   forceExerciseType?: ExerciseType;
   preferredType?: ExerciseType;
   exerciseSlotNumber?: number;
+  fsrsCardsByItemModality?: Record<string, { stabilityDays: number }>;
+  stage?: string;
 }
 
 /**
