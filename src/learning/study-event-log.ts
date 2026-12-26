@@ -30,6 +30,7 @@ import {
 } from '../course/catalog';
 import reviewPolicy from '../course/review-policy.json';
 import {
+  getEffectivePrerequisiteLessonIds,
   MIN_MASTERY_DISTINCT_DAYS,
   MIN_MASTERY_INDEPENDENT_HITS,
   MIN_MASTERY_STABILITY_DAYS
@@ -2079,7 +2080,7 @@ function areLessonPrereqsSatisfied(
   candidate: Lesson,
   completedLessonsSet: Set<string>
 ): boolean {
-  const prereqs = candidate.prerequisiteLessonIds ?? [];
+  const prereqs = getEffectivePrerequisiteLessonIds(candidate);
   return prereqs.every((id) => completedLessonsSet.has(id));
 }
 

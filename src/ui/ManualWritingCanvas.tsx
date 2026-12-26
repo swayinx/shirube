@@ -41,6 +41,24 @@ export interface ManualWritingCanvasProps {
 }
 
 const CANVAS_SIZE = 220;
+const MOUSE_WRITING_TIP_DISMISSED_KEY = 'shirube.writing-mouse-tip-dismissed.v1';
+
+function readMouseTipDismissed(): boolean {
+  try {
+    return typeof window !== 'undefined' &&
+      window.localStorage?.getItem(MOUSE_WRITING_TIP_DISMISSED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function isFinePointerDevice(): boolean {
+  try {
+    return typeof window !== 'undefined' && Boolean(window.matchMedia?.('(pointer: fine)').matches);
+  } catch {
+    return false;
+  }
+}
 
 function toKvgCoords(pts: StrokePoint[], viewBox: number): StrokePoint[] {
   const scale = viewBox / CANVAS_SIZE;
@@ -57,6 +75,9 @@ export default function ManualWritingCanvas({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const isDrawingRef = useRef(false);
   const lastPointerTypeRef = useRef<string>('mouse');
+  const [lastPointerType, setLastPointerType] = useState<string>('mouse');
+  const [mouseTipDismissed, setMouseTipDismissed] = useState<boolean>(readMouseTipDismissed);
+  const [hasFinePointer] = useState<boolean>(isFinePointerDevice);
 
   const chars = useMemo(() => {
     const extracted = extractStrokeChars(targetText);
@@ -147,7 +168,9 @@ export default function ManualWritingCanvas({
       // Algunos navegadores táctiles lanzan NotFoundError si el pointerId ya expiró.
     }
     isDrawingRef.current = true;
-    lastPointerTypeRef.current = e.pointerType || 'mouse';
+    const pointerType = e.pointerType || 'mouse';
+    lastPointerTypeRef.current = pointerType;
+    setLastPointerType(pointerType);
     setStrokeFeedback(null);
     setRejectionCause(null);
     const pt = extractPoint(e);
@@ -270,6 +293,31 @@ export default function ManualWritingCanvas({
           })}
         </div>
       </div>
+
+      {phase !== 'demo' && !mouseTipDismissed && hasFinePointer && lastPointerType === 'mouse' ? (
+        <div
+          role="note"
+          className="flex items-center justify-between gap-2 px-2.5 py-1.5 border border-line bg-paper rounded-[var(--r-sm)] text-[11px] text-muted"
+        >
+          <span>
+            Consejo: practicar trazos resulta más natural en celular o tableta táctil (tu progreso se sincroniza automáticamente).
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setMouseTipDismissed(true);
+              try {
+                window.localStorage?.setItem(MOUSE_WRITING_TIP_DISMISSED_KEY, '1');
+              } catch {
+                // Ignorar errores de almacenamiento
+              }
+            }}
+            className="shrink-0 underline text-ink hover:text-brand cursor-pointer font-semibold"
+          >
+            Entendido
+          </button>
+        </div>
+      ) : null}
 
       {phase === 'demo' ? (
         <div className="space-y-2">

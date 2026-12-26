@@ -59,7 +59,7 @@ import {
 } from '../audio';
 import { getStrokesForText } from '../learning/kanjivg-strokes';
 import { deriveInitialWritingPhase } from '../learning/stroke-matcher';
-import { isLocalDevPreviewEnabled } from '../learning/dev-preview';
+import { isDevAudioDebugEnabled } from '../learning/dev-preview';
 import Jp, { renderMixedJpText } from '../ui/Jp';
 import { resolveTheme } from '../theme';
 import P6EquivalenceNotice, { type P6EquivalencePayload } from '../ui/P6EquivalenceNotice';
@@ -226,7 +226,7 @@ export default function StudyStageScreen({
   );
   const [acceptedMeaningsReady, setAcceptedMeaningsReady] = useState(false);
   const [devAudioDebug, setDevAudioDebug] = useState<AudioDebugSnapshot | null>(() =>
-    isLocalDevPreviewEnabled() ? getLastAudioDebug() : null
+    isDevAudioDebugEnabled() ? getLastAudioDebug() : null
   );
 
   useEffect(() => {
@@ -246,7 +246,7 @@ export default function StudyStageScreen({
   }, [lesson.stage]);
 
   useEffect(() => {
-    if (!isLocalDevPreviewEnabled()) return;
+    if (!isDevAudioDebugEnabled()) return;
     return subscribeAudioDebug((snap) => setDevAudioDebug(snap));
   }, []);
   useEffect(() => {
@@ -1239,7 +1239,7 @@ export default function StudyStageScreen({
           aria-label="Fin de la tanda"
           className="flex flex-col items-center justify-center text-center space-y-6"
         >
-          {isLocalDevPreviewEnabled() && devAudioDebug ? (
+          {isDevAudioDebugEnabled() && devAudioDebug ? (
             <div
               data-testid="dev-audio-debug"
               className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
@@ -1421,7 +1421,7 @@ export default function StudyStageScreen({
 
         {/* FILA 2 (minmax(0, 1fr)): TARJETA DE CONTRASTE AMPLIA Y CLARA */}
         <div className="my-auto w-full max-w-3xl mx-auto flex flex-col justify-center gap-4 pb-[6dvh] sm:pb-[8dvh] pt-2">
-          {isLocalDevPreviewEnabled() && devAudioDebug ? (
+          {isDevAudioDebugEnabled() && devAudioDebug ? (
             <div
               data-testid="dev-audio-debug"
               className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate"
@@ -1596,7 +1596,7 @@ export default function StudyStageScreen({
 
         </header>
 
-        {isLocalDevPreviewEnabled() && devAudioDebug ? (
+        {isDevAudioDebugEnabled() && devAudioDebug ? (
           <div
             data-testid="dev-audio-debug"
             className="text-[11px] font-mono text-muted border border-line bg-canvas px-2 py-0.5 rounded-[var(--r-sm)] max-w-full truncate self-start"
@@ -1737,7 +1737,7 @@ export default function StudyStageScreen({
               : 'max-w-3xl mx-auto flex flex-col justify-center gap-4 pb-[5dvh] sm:pb-[7dvh] pt-2'
           }`}
         >
-          {isLocalDevPreviewEnabled() && devAudioDebug ? (
+          {isDevAudioDebugEnabled() && devAudioDebug ? (
             <div
               data-testid="dev-audio-debug"
               className="text-[10px] font-mono text-muted border border-line bg-paper px-2 py-0.5 rounded-[var(--r-sm)] break-all"

@@ -162,6 +162,21 @@ export function evaluateObjectiveEligibility(
   };
 }
 
+export function getEffectivePrerequisiteLessonIds(lesson: Lesson): string[] {
+  if (lesson.prerequisiteLessonIds.length > 0) {
+    return lesson.prerequisiteLessonIds;
+  }
+  const firstLessonId = lessons[0]?.id ?? 'lesson-f01-vocales';
+  if (lesson.id === firstLessonId) {
+    return [];
+  }
+  const idx = lessons.findIndex((l) => l.id === lesson.id);
+  if (idx > 0) {
+    return [lessons[idx - 1]!.id];
+  }
+  return [firstLessonId];
+}
+
 export function evaluateLessonEligibility(
   session: Session,
   lesson: Lesson
@@ -175,10 +190,11 @@ export function evaluateLessonEligibility(
   ).length;
   const presentedStepsCount = session.presentations.filter((p) => p.lessonId === lesson.id).length;
 
-  const missingPrerequisiteLessonIds = lesson.prerequisiteLessonIds.filter((prereqId) => {
+  const effectivePrerequisiteIds = getEffectivePrerequisiteLessonIds(lesson);
+  const missingPrerequisiteLessonIds = effectivePrerequisiteIds.filter((prereqId) => {
     if (session.completedLessonIds.includes(prereqId)) return false;
     const prereq = lessonFor(prereqId);
-    if (!prereq) return false;
+    if (!prereq) return true;
     const prereqInd = new Set(
       session.attempts
         .filter((a) => prereq.itemIds.includes(a.itemId) && independent(a))

@@ -121,3 +121,23 @@ export function readDevPreviewParams(search?: string): DevPreviewParams {
     lesson: rawLesson && rawLesson.length > 0 ? rawLesson : undefined
   };
 }
+
+/**
+ * Habilita la caja de depuración de audio (`dev-audio-debug`) únicamente en
+ * modo preview local cuando la URL incluye explícitamente `?debugAudio=1`.
+ */
+export function isDevAudioDebugEnabled(search?: string): boolean {
+  if (!isLocalDevPreviewEnabled(search)) {
+    return false;
+  }
+  const rawSearch =
+    search !== undefined
+      ? search
+      : typeof window !== 'undefined'
+        ? window.location.search
+        : '';
+  if (!rawSearch) {
+    return false;
+  }
+  return new URLSearchParams(rawSearch).get('debugAudio') === '1';
+}

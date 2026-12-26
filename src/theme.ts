@@ -91,6 +91,10 @@ export function applyTheme(
     root.dataset.theme = theme.id;
     root.dataset.bsTheme = theme.scheme;
     root.style.colorScheme = theme.scheme;
+    const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+    if (colorSchemeMeta) {
+      colorSchemeMeta.setAttribute('content', theme.scheme);
+    }
     for (const [key, val] of Object.entries(theme.colors)) {
       root.style.setProperty(`--${key}`, val);
       root.style.setProperty(`--${key}-rgb`, hexToRgbTriplet(val));

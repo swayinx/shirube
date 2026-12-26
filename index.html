@@ -35,6 +35,10 @@
         root.dataset.theme = themeId;
         root.dataset.bsTheme = isDark ? 'dark' : 'light';
         root.style.colorScheme = isDark ? 'dark' : 'light';
+        var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+        if (schemeMeta) {
+          schemeMeta.setAttribute('content', isDark ? 'dark' : 'light');
+        }
         var jpFont = 'klee';
         var jpScale = 'normal';
         try {
@@ -85,6 +89,16 @@
           --accent: #E05A4F;
         }
       }
+      :root[data-theme="washi-claro"] {
+        --bg: #F6F3EC;
+        --surface: #FCFBF7;
+        --surfaceSecondary: #EDE8DD;
+        --text: #181614;
+        --subtle: #524D46;
+        --border: #CFC8B8;
+        --accent: #B8332A;
+        --accentText: #FCFBF7;
+      }
       :root[data-theme="sumi-oscuro"] {
         --bg: #141413;
         --surface: #1E1D1B;
@@ -93,6 +107,7 @@
         --subtle: #B5AEA2;
         --border: #3D3934;
         --accent: #E05A4F;
+        --accentText: #141413;
       }
       html,
       body {

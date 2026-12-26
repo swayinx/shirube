@@ -31,7 +31,10 @@ import {
 } from '../course/stage-loader';
 import { buildReviewQueueFromCards, type ReviewQueueSummary } from '../course/reviews';
 import { evaluateLessonEligibility } from '../course/eligibility';
-import { isLocalDevPreviewEnabled } from '../learning/dev-preview';
+import {
+  isLocalDevPreviewEnabled,
+  readDevPreviewParams
+} from '../learning/dev-preview';
 import type { TextPracticeAttemptInput } from '../course/texts-loader';
 import {
   createLearnerProfile,
@@ -488,11 +491,17 @@ export const OneThingShell: FC = () => {
     lessonNavEpochRef.current += 1;
   }
   const [lessonLoadError, setLessonLoadError] = useState<string | null>(null);
+  const [devPreviewLessonId, setDevPreviewLessonId] = useState<string | null>(null);
+  const [isLoadingDevPreview, setIsLoadingDevPreview] = useState<boolean>(() => {
+    if (!isLocalDevPreviewEnabled()) return false;
+    const params = readDevPreviewParams();
+    return Boolean(params.lesson || params.stage);
+  });
   const [hydratedProfileId, setHydratedProfileId] = useState<string | null>(null);
   const [lastSyncResult, setLastSyncResult] = useState<StudySyncResult | null>(null);
   const [authenticatedEmail, setAuthenticatedEmail] = useState<string | null>(null);
   const [catalogRevision, setCatalogRevision] = useState(0);
-  const isHydrating = hydratedProfileId !== activeProfileId;
+  const isHydrating = hydratedProfileId !== activeProfileId || isLoadingDevPreview;
 
   useEffect(() => {
     return onCatalogHydrated(() => {
@@ -530,6 +539,64 @@ export const OneThingShell: FC = () => {
   useEffect(() => {
     applyTheme(activeTheme.id, { persist: false });
   }, [activeTheme]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key === 'shirube.theme.v1' && ev.newValue) {
+        const next = themes.find((t) => t.id === ev.newValue);
+        if (next) {
+          applyTheme(next.id, { persist: false });
+          setActiveTheme(next);
+        }
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [themes]);
+
+  useEffect(() => {
+    if (!isLocalDevPreviewEnabled()) {
+      setIsLoadingDevPreview(false);
+      return;
+    }
+    const { stage, lesson } = readDevPreviewParams();
+    if (!stage && !lesson) {
+      setIsLoadingDevPreview(false);
+      return;
+    }
+    let cancelled = false;
+    const targetStage = (lesson ? getStageForLessonId(lesson) : undefined) ?? stage ?? 'Fundamentos';
+
+    const resolveTarget = () => {
+      if (cancelled) return;
+      if (lesson && lessonFor(lesson)) {
+        setDevPreviewLessonId(lesson);
+      } else if (stage) {
+        const firstInStage = lessons.find((l) => l.stage === stage);
+        if (firstInStage) {
+          setDevPreviewLessonId(firstInStage.id);
+        }
+      }
+      setIsLoadingDevPreview(false);
+    };
+
+    if (!isCatalogStageLoaded(targetStage)) {
+      void ensureStageReady(targetStage)
+        .then(resolveTarget)
+        .catch(() => {
+          if (!cancelled) {
+            setIsLoadingDevPreview(false);
+          }
+        });
+    } else {
+      resolveTarget();
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!resolveConfiguredSyncEndpoint()) return;
@@ -645,10 +712,20 @@ export const OneThingShell: FC = () => {
     };
   }, [activeProfileId]);
 
+  const effectiveLessonId =
+    isLocalDevPreviewEnabled() && devPreviewLessonId
+      ? devPreviewLessonId
+      : replayed.session.currentLessonId;
+
   const currentLesson = useMemo(() => {
     void catalogRevision;
-    return lessonFor(replayed.session.currentLessonId) ?? lessons[0]!;
-  }, [catalogRevision, replayed.session.currentLessonId]);
+    return lessonFor(effectiveLessonId) ?? lessons[0]!;
+  }, [catalogRevision, effectiveLessonId]);
+
+  const isEphemeralDevPreview =
+    isLocalDevPreviewEnabled() &&
+    devPreviewLessonId !== null &&
+    currentLesson.id === devPreviewLessonId;
 
   useEffect(() => {
     if (isHydrating) return;
@@ -675,6 +752,7 @@ export const OneThingShell: FC = () => {
 
   const handleRecordExposureEvent = useCallback(
     (partial: Omit<StudyExposureEvent, 'id' | 'schemaVersion' | 'profileId' | 'at'>) => {
+      if (isEphemeralDevPreview) return;
       const ev: StudyExposureEvent = {
         ...partial,
         id: `evt-exp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -691,11 +769,12 @@ export const OneThingShell: FC = () => {
         broadcastLocalTabSync(activeProfileId);
       });
     },
-    [activeProfileId]
+    [activeProfileId, isEphemeralDevPreview]
   );
 
   const handleRecordAttemptEvent = useCallback(
     (partial: Omit<StudyAttemptEvent, 'id' | 'schemaVersion' | 'profileId' | 'at'>) => {
+      if (isEphemeralDevPreview) return;
       const ev: StudyAttemptEvent = {
         ...partial,
         id: `evt-att-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -712,7 +791,7 @@ export const OneThingShell: FC = () => {
         broadcastLocalTabSync(activeProfileId);
       });
     },
-    [activeProfileId]
+    [activeProfileId, isEphemeralDevPreview]
   );
 
   const handleSessionLifecycle = useCallback(
@@ -721,6 +800,7 @@ export const OneThingShell: FC = () => {
       cardsCompleted: number,
       totalCardsPlanned: number
     ) => {
+      if (isEphemeralDevPreview) return;
       const ev: StudySessionLifecycleEvent = {
         id: `evt-ses-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         kind: 'session_lifecycle',
@@ -759,7 +839,7 @@ export const OneThingShell: FC = () => {
         }
       });
     },
-    [activeProfileId, currentLesson.id]
+    [activeProfileId, currentLesson.id, isEphemeralDevPreview]
   );
 
   const handleSelectLessonFromMap = useCallback(
@@ -788,6 +868,7 @@ export const OneThingShell: FC = () => {
           return;
         }
         if (!lockedNow) {
+          setDevPreviewLessonId(null);
           const estCards = (targetLesson?.itemIds.length ?? 5) * 3;
           const ev: StudySessionLifecycleEvent = {
             id: `evt-sel-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -803,6 +884,8 @@ export const OneThingShell: FC = () => {
           setEvents((prev) => [...prev, ev]);
           setReplayed((prev) => applyStudyEventToState(prev, ev));
           void appendStudyEvent(ev).then(() => broadcastLocalTabSync(activeProfileId));
+        } else if (devPreview) {
+          setDevPreviewLessonId(lessonId);
         }
         setWeakPointsOnlyMode(false);
         setActiveSubView('none');
@@ -853,6 +936,7 @@ export const OneThingShell: FC = () => {
     (nextProfileId: string) => {
       const { registry } = switchActiveProfile(nextProfileId);
       if (registry.activeProfileId !== activeProfileId) {
+        setDevPreviewLessonId(null);
         setHydratedProfileId(null);
         setEvents([]);
         setReplayed(createEmptyReplayedState());
@@ -867,6 +951,7 @@ export const OneThingShell: FC = () => {
     (name: string) => {
       const { registry } = createLearnerProfile(name);
       if (registry.activeProfileId !== activeProfileId) {
+        setDevPreviewLessonId(null);
         setHydratedProfileId(null);
         setEvents([]);
         setReplayed(createEmptyReplayedState());
