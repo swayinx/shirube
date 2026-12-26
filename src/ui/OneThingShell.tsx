@@ -821,13 +821,12 @@ export const OneThingShell: FC = () => {
   );
 
   const handleToggleTheme = useCallback(() => {
-    const nextThemeId = activeTheme.id === 'washi-claro' ? 'sumi-oscuro' : 'washi-claro';
-    const next = themes.find((t) => t.id === nextThemeId);
+    const next = themes.find((t) => t.scheme !== activeTheme.scheme);
     if (next) {
       applyTheme(next.id, { persist: true });
       setActiveTheme(next);
     }
-  }, [activeTheme.id, themes]);
+  }, [activeTheme.scheme, themes]);
 
   const handleSwitchProfile = useCallback(
     (nextProfileId: string) => {

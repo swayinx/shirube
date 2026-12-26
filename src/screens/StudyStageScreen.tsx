@@ -60,7 +60,8 @@ import {
 import { getStrokesForText } from '../learning/kanjivg-strokes';
 import { deriveInitialWritingPhase } from '../learning/stroke-matcher';
 import { isLocalDevPreviewEnabled } from '../learning/dev-preview';
-import Jp from '../ui/Jp';
+import Jp, { renderMixedJpText } from '../ui/Jp';
+import { resolveTheme } from '../theme';
 import P6EquivalenceNotice, { type P6EquivalencePayload } from '../ui/P6EquivalenceNotice';
 import {
   GrammarBridgeIntroView,
@@ -84,7 +85,6 @@ function recordP6EquivalenceFlag(payload: P6EquivalencePayload): void {
     // Ignorar errores de almacenamiento restringido; nunca altera study-event-log ni FSRS.
   }
 }
-import { renderMixedJpText } from './TodayScreen';
 import PitchContourSvg, { type PitchSource } from '../ui/PitchContourSvg';
 
 type ProsodyEntry = {
@@ -260,6 +260,7 @@ export default function StudyStageScreen({
     };
   }, []);
   const [batchSeed, setBatchSeed] = useState(0);
+  const isDarkTheme = resolveTheme(activeThemeId).scheme === 'dark';
   const [activeLesson, setActiveLesson] = useState<Lesson>(() => lesson);
   const [localExposedIds, setLocalExposedIds] = useState<Record<string, boolean>>(
     () => ({ ...exposedItemIds })
@@ -1182,11 +1183,11 @@ export default function StudyStageScreen({
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+              aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
               className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-              title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+              title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
             >
-              {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           ) : null}
 
@@ -1299,10 +1300,6 @@ export default function StudyStageScreen({
             </button>
           </div>
         </section>
-
-        <div />
-        <div />
-        <div />
       </main>
     );
   }
@@ -1370,11 +1367,11 @@ export default function StudyStageScreen({
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+              aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
               className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-              title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+              title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
             >
-              {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           ) : null}
 
@@ -1547,11 +1544,11 @@ export default function StudyStageScreen({
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+              aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
               className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-              title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+              title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
             >
-              {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           ) : null}
 
@@ -1681,11 +1678,11 @@ export default function StudyStageScreen({
             <button
               type="button"
               onClick={onToggleTheme}
-              aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+              aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
               className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-              title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+              title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
             >
-              {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
           ) : null}
         </header>
@@ -2036,7 +2033,7 @@ export default function StudyStageScreen({
       ? 'border-ok'
       : evaluated.correct
         ? 'border-warn'
-        : 'border-brand';
+        : 'border-danger';
 
   return (
     <main className="study-viewport-grid max-w-3xl mx-auto px-4 sm:px-6">
@@ -2087,11 +2084,11 @@ export default function StudyStageScreen({
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={activeThemeId === 'sumi-oscuro' ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
+            aria-label={isDarkTheme ? 'Cambiar a modo claro (Washi)' : 'Cambiar a modo oscuro (Sumi)'}
             className="p-1.5 text-muted hover:text-ink cursor-pointer rounded-[var(--r-sm)] transition-colors shrink-0"
-            title={activeThemeId === 'sumi-oscuro' ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
+            title={isDarkTheme ? 'Modo claro (Washi)' : 'Modo oscuro (Sumi)'}
           >
-            {activeThemeId === 'sumi-oscuro' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {isDarkTheme ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
         ) : null}
       </header>
@@ -2297,7 +2294,7 @@ export default function StudyStageScreen({
                 evaluated
                   ? evaluated.correct
                     ? '!border-ok'
-                    : '!border-brand'
+                    : '!border-danger'
                   : ''
               }`}
             />
@@ -2387,7 +2384,7 @@ export default function StudyStageScreen({
               ? 'bg-ok-soft border-ok text-ok'
               : evaluated.correct
                 ? 'bg-warn-soft border-warn text-warn'
-                : 'bg-brand-soft border-brand text-ink'
+                : 'bg-danger-soft border-danger text-ink'
         }`}
       >
         {evaluated ? (
@@ -2460,7 +2457,7 @@ export default function StudyStageScreen({
             <>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 leading-snug">
                 <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                  <span className="text-sm sm:text-base font-bold text-brand">Era</span>
+                  <span className="text-sm sm:text-base font-bold text-danger">Era</span>
                   {evaluated.expectedIsJp ? (
                     <>
                       <Jp className="text-xl sm:text-2xl font-bold text-ink">
@@ -2527,7 +2524,7 @@ export default function StudyStageScreen({
                     ({evaluated.itemMeaningEs ?? evaluated.expectedDisplay})
                   </span>
                   {'  ≠  '}
-                  <Jp className="font-bold text-brand">{evaluated.confusedItem.jp}</Jp>{' '}
+                  <Jp className="font-bold text-danger">{evaluated.confusedItem.jp}</Jp>{' '}
                   <span className="text-muted">
                     ({evaluated.confusedMeaningsEs?.[0] ?? evaluated.confusedItem.romaji})
                   </span>

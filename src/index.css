@@ -118,8 +118,15 @@
   }
 
   [lang="ja"].font-bold,
-  [lang="ja"] .font-bold {
+  [lang="ja"] .font-bold,
+  [lang="ja"].font-semibold,
+  [lang="ja"] .font-semibold {
     font-weight: var(--jp-font-weight-bold);
+  }
+
+  [lang="ja"].font-medium,
+  [lang="ja"] .font-medium {
+    font-weight: var(--jp-font-weight);
   }
 
   code,

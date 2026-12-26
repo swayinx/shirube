@@ -17,24 +17,11 @@ import {
   type ReplayedFsrsCardState,
   type WeakPointEntry
 } from '../learning/study-event-log';
-import Jp from '../ui/Jp';
+import Jp, { renderMixedJpText } from '../ui/Jp';
 import TopContextBar, { type ScreenId } from '../ui/TopContextBar';
 
 export type { ScreenId };
-
-/**
- * Extrae las partes en español y en japonés de un texto para envolver siempre
- * cualquier carácter japonés en <Jp>.
- */
-export function renderMixedJpText(text: string) {
-  const parts = text.split(/([\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u30fb]+)/g);
-  return parts.map((part, idx) => {
-    if (/[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf]/.test(part)) {
-      return <Jp key={idx}>{part}</Jp>;
-    }
-    return <span key={idx}>{part}</span>;
-  });
-}
+export { renderMixedJpText };
 
 function fullStepTitle(lesson: Lesson): string {
   return lesson.title.trim();

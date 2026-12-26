@@ -49,7 +49,7 @@ import {
   type MockErrorTag,
   type StoredMockAttempt
 } from '../jlpt/mock-store';
-import Jp from '../ui/Jp';
+import Jp, { JP_CHAR_TEST_RE, renderMixedJpText as renderMixedJp } from '../ui/Jp';
 
 export interface JlptMockScreenProps {
   onBack: () => void;
@@ -136,19 +136,7 @@ const PACING_LABELS_ES: Readonly<Record<JlptPacingStatus, string>> = {
   untracked: 'Sin registro'
 };
 
-const JP_SEGMENT_RE =
-  /([\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u3000-\u303f\u30fc\u3005\u301c\uff01-\uff60]+)/g;
-const JP_TEST_RE =
-  /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u30fc\u3005]/;
-
-function renderMixedJp(text: string): ReactNode[] {
-  return text.split(JP_SEGMENT_RE).map((part, idx) => {
-    if (JP_TEST_RE.test(part)) {
-      return <Jp key={idx}>{part}</Jp>;
-    }
-    return <span key={idx}>{part}</span>;
-  });
-}
+const JP_TEST_RE = JP_CHAR_TEST_RE;
 
 function renderOptionText(text: string, textLang?: 'ja' | 'es'): ReactNode {
   if ((textLang ?? 'ja') === 'ja' && JP_TEST_RE.test(text)) {

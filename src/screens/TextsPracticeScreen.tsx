@@ -25,7 +25,7 @@ import {
   type TextPracticeAttemptInput,
   type TextSelfAssessment
 } from '../course/texts-loader';
-import Jp from '../ui/Jp';
+import Jp, { JP_CHAR_TEST_RE, renderMixedJpText as renderMixedJp } from '../ui/Jp';
 
 export interface TextsPracticeScreenProps {
   onBack: () => void;
@@ -36,19 +36,7 @@ export interface TextsPracticeScreenProps {
 
 type KindFilter = 'all' | TextPassageKind;
 
-const JP_SEGMENT_RE =
-  /([\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u3000-\u303f\u30fc\u3005\uff01-\uff60]+)/g;
-const JP_TEST_RE =
-  /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf\u30fc\u3005]/;
-
-function renderMixedJp(text: string): ReactNode[] {
-  return text.split(JP_SEGMENT_RE).map((part, index) => {
-    if (JP_TEST_RE.test(part)) {
-      return <Jp key={index}>{part}</Jp>;
-    }
-    return <span key={index}>{part}</span>;
-  });
-}
+const JP_TEST_RE = JP_CHAR_TEST_RE;
 
 function formatKindLabel(kind: TextPassageKind): string {
   return kind === 'reading' ? 'Lectura' : 'Escucha';

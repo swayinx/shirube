@@ -9,6 +9,7 @@ import {
   type SyncStatusSnapshot
 } from '../learning/study-sync';
 import Jp from './Jp';
+import { resolveTheme } from '../theme';
 
 export type ScreenId = 'hoy' | 'estudio' | 'mapa' | 'cobertura' | 'ajustes';
 
@@ -47,7 +48,7 @@ export const TopContextBar: React.FC<TopContextBarProps> = ({
 }) => {
   const locationLabel =
     activeScreen === 'hoy' ? null : formatLocationWithinLevel(currentLesson);
-  const isDark = activeThemeId === 'sumi-oscuro';
+  const isDark = resolveTheme(activeThemeId).scheme === 'dark';
 
   const [syncStatus, setSyncStatus] = useState<SyncStatusSnapshot>(() =>
     getSyncStatusSnapshot(loadProfileRegistry().activeProfileId)

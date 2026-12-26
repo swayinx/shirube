@@ -54,31 +54,6 @@ function roleStyle(role: SyntaxRole): {
   }
 }
 
-export function RoleLegendStrip({ compact = false }: { compact?: boolean }) {
-  const items: Array<{ label: string; dotClass: string; textClass: string }> = [
-    { label: 'Sustantivo / Lugar', dotClass: 'bg-syntax-noun', textClass: 'text-syntax-noun' },
-    { label: 'Conector', dotClass: 'bg-syntax-connector', textClass: 'text-syntax-connector font-bold' },
-    { label: 'Verbo', dotClass: 'bg-syntax-verb', textClass: 'text-syntax-verb' },
-    { label: 'Adjetivo', dotClass: 'bg-syntax-modifier', textClass: 'text-syntax-modifier' }
-  ];
-
-  return (
-    <div
-      aria-label="Código de colores gramaticales"
-      className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-1 ${
-        compact ? 'text-[11px]' : 'text-xs'
-      } text-muted`}
-    >
-      {items.map((item) => (
-        <span key={item.label} className={`inline-flex items-center gap-1.5 ${item.textClass}`}>
-          <span className={`w-2 h-2 rounded-full shrink-0 ${item.dotClass}`} aria-hidden="true" />
-          <span>{item.label}</span>
-        </span>
-      ))}
-    </div>
-  );
-}
-
 export function SyntaxFormulaStrip({ segments }: { segments: FormulaSegment[] }) {
   if (segments.length === 0) return null;
   return (
