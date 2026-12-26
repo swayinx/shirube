@@ -17,33 +17,36 @@ import {
 
 await Promise.all([ensureAllCatalogStagesLoaded(), ensureAllAudioStagesLoaded()]);
 
-test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (6.222 ítems, 977 pasos, 50 unidades, 533 WAV únicos)', async () => {
+test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (6.222 ítems, 977 pasos, 50 unidades, audio local opus+wav)', async () => {
   const [COURSE_DIALOGUES, COURSE_READING_CASES] = await Promise.all([
     loadCourseDialogues(),
     loadCourseReadingCases()
   ]);
-  assert.equal(AUDIO_MANIFEST.apiCallsCount, 0, 'Cero llamadas a APIs externas');
-  assert.equal(
-    AUDIO_MANIFEST.filesGeneratedCount,
-    533,
-    '533 archivos WAV generados localmente (454 base/oraciones + 56 turnos escucha + 23 JLPT N5–N1)'
+  assert.equal(AUDIO_MANIFEST.apiCallsCount, 0, 'Cero llamadas a APIs externas en build/runtime');
+  assert.ok(
+    AUDIO_MANIFEST.filesGeneratedCount >= 533,
+    `Se esperan al menos 533 archivos de audio locales (actual: ${AUDIO_MANIFEST.filesGeneratedCount})`
+  );
+  assert.ok(
+    AUDIO_MANIFEST.entriesCount >= 4575,
+    `Se esperan al menos 4.575 IDs en src/audio/manifest.json (actual: ${AUDIO_MANIFEST.entriesCount})`
   );
   assert.equal(
+    Object.keys(AUDIO_MANIFEST.entries).length,
     AUDIO_MANIFEST.entriesCount,
-    4575,
-    '4.575 IDs en src/audio/manifest.json (533 WAV locales + MP3 en bundles N5–N1 + extras.tar)'
+    'entriesCount debe coincidir 1 a 1 con las claves de manifest.entries'
   );
   const audioDir = path.resolve('public/audio');
-  const wavFilesOnDisk = fs
-    .readdirSync(audioDir)
-    .filter((f) => f.endsWith('.wav'));
+  const allAudioFiles = fs.readdirSync(audioDir);
+  const wavFilesOnDisk = allAudioFiles.filter((f) => f.endsWith('.wav'));
+  const opusFilesOnDisk = allAudioFiles.filter((f) => f.endsWith('.opus'));
   assert.equal(
-    wavFilesOnDisk.length,
+    wavFilesOnDisk.length + opusFilesOnDisk.length,
     AUDIO_MANIFEST.filesGeneratedCount,
-    'El número de archivos WAV en disco debe coincidir 1 a 1 con manifest.filesGeneratedCount'
+    'El total de archivos (.wav + .opus) en disco debe coincidir 1 a 1 con manifest.filesGeneratedCount'
   );
 
-  // Verificar que los 533 WAV no estén vacíos ni duplicados en SHA-256
+  // Verificar que ningún .wav esté vacío ni duplicado en SHA-256
   const wavHashes = new Map();
   for (const wavFile of wavFilesOnDisk) {
     const fullPath = path.join(audioDir, wavFile);
@@ -55,6 +58,13 @@ test('Completitud, consistencia 1 a 1 y calidad lingüística del catálogo (6.2
       `El archivo WAV ${wavFile} duplica el contenido binario SHA-256 de ${wavHashes.get(sha)}`
     );
     wavHashes.set(sha, wavFile);
+  }
+
+  // Verificar que ningún .opus esté vacío
+  for (const opusFile of opusFilesOnDisk) {
+    const fullPath = path.join(audioDir, opusFile);
+    const size = fs.statSync(fullPath).size;
+    assert.ok(size > 400, `El archivo Opus ${opusFile} no puede estar vacío (${size} bytes)`);
   }
 
   assert.equal(

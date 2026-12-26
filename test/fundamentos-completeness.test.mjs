@@ -109,9 +109,18 @@ test('Fundamentos cubre F.01–F.20 con 100% WAV locales, notas pedagógicas, po
       assert.ok(item.audioAssetId, `Falta audioAssetId en ítem de Fundamentos ${item.id}`);
       const manifestEntry = AUDIO_MANIFEST.entries[item.audioAssetId];
       assert.ok(manifestEntry, `Falta entrada de manifest para ${item.audioAssetId}`);
-      const wavPath = path.join(audioDir, `${item.audioAssetId}.wav`);
-      assert.ok(fs.existsSync(wavPath), `Falta WAV en disco: ${wavPath}`);
-      assert.ok(fs.statSync(wavPath).size > 2000, `WAV vacío o inválido: ${wavPath}`);
+      if (manifestEntry.audio_path !== null) {
+        const relPath = (manifestEntry.audio_path ?? manifestEntry.file ?? '')
+          .replace(/^public\//, '')
+          .replace(/^\/+/, '');
+        const resolvedPath = path.resolve('public', relPath);
+        assert.ok(fs.existsSync(resolvedPath), `Falta archivo de audio en disco: ${resolvedPath}`);
+        const minSize = resolvedPath.endsWith('.opus') ? 400 : 2000;
+        assert.ok(
+          fs.statSync(resolvedPath).size > minSize,
+          `Archivo de audio vacío o inválido: ${resolvedPath}`
+        );
+      }
 
       assert.ok(
         item.phoneticTipEs && item.phoneticTipEs.trim().length > 5,

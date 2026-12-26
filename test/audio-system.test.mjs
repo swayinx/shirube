@@ -855,12 +855,19 @@ test('Prioridad .apack (opus/aac por capacidad), audioSession=playback y fallbac
     apackPackId: 'test-priority'
   };
 
+  const waitUntil = async (predicate, timeoutMs = 500) => {
+    const deadline = Date.now() + timeoutMs;
+    while (!predicate() && Date.now() < deadline) {
+      await new Promise((r) => setTimeout(r, 5));
+    }
+  };
+
   try {
     // 1. Con soporte opus -> usa apackOpusUrl y fija audioSession.type = 'playback'
     resetAudioStateForTests();
     canPlayOpus = 'probably';
     playUnifiedItemAudio({ id, jp: 'あ', reading: 'あ', audioAssetId: id }, { force: true });
-    await new Promise((r) => setTimeout(r, 25));
+    await waitUntil(() => startedSources >= 1 && decodeCalls >= 1);
     assert.equal(requestedUrls[0], '/audio/packs/fundamentos.opus.apack');
     assert.equal(fakeAudioSession.type, 'playback');
     assert.equal(decodeCalls, 1);
@@ -872,7 +879,7 @@ test('Prioridad .apack (opus/aac por capacidad), audioSession=playback y fallbac
     requestedUrls = [];
     canPlayOpus = '';
     playUnifiedItemAudio({ id, jp: 'あ', reading: 'あ', audioAssetId: id }, { force: true });
-    await new Promise((r) => setTimeout(r, 25));
+    await waitUntil(() => startedSources >= 2);
     assert.equal(requestedUrls[0], '/audio/packs/fundamentos.aac.apack');
     assert.equal(startedSources, 2);
 
@@ -880,7 +887,7 @@ test('Prioridad .apack (opus/aac por capacidad), audioSession=playback y fallbac
     resetAudioStateForTests();
     failApackFetch = true;
     playUnifiedItemAudio({ id, jp: 'あ', reading: 'あ', audioAssetId: id }, { force: true });
-    await new Promise((r) => setTimeout(r, 25));
+    await waitUntil(() => htmlPlayedUrls.length >= 1);
     assert.equal(htmlPlayedUrls.length, 1);
     assert.ok(htmlPlayedUrls[0].includes('/audio/vowel-a.wav'));
   } finally {
