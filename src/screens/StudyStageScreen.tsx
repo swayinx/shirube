@@ -286,6 +286,7 @@ export default function StudyStageScreen({
   const [grammarIntroDismissed, setGrammarIntroDismissed] = useState(false);
   const [forceShowGrammarIntro, setForceShowGrammarIntro] = useState(false);
   const [grammarTeachStep, setGrammarTeachStep] = useState<0 | 1 | 2 | 3>(0);
+  const [nonGrammarTeachStep, setNonGrammarTeachStep] = useState<0 | 1>(0);
   const [grammarContrastDone, setGrammarContrastDone] = useState(false);
 
   // Congelar activeLesson durante una tanda activa para que la consolidación del paso
@@ -517,13 +518,24 @@ export default function StudyStageScreen({
         getStrokesForText(activeCard.item.jp).length > 0
       ) {
         const hwCard = fsrsCardsByItemModality?.[modalityCardKey(activeCard.item.id, 'handwriting')];
-        if (!hwCard || hwCard.reps === 0 || hwCard.stabilityDays < 2) {
+        const hasCleanRecognitionHit = session.attempts.some(
+          (a) =>
+            a.itemId === activeCard.item.id &&
+            a.correct &&
+            !a.assisted &&
+            !a.correction &&
+            (a.exerciseType === 'P4' ||
+              a.exerciseType === 'P6' ||
+              a.exerciseType === 'P3')
+        );
+        if (hasCleanRecognitionHit && (!hwCard || hwCard.reps === 0 || hwCard.stabilityDays < 2)) {
           nextModality = 'writing';
         }
       }
     }
     setPracticeModality(nextModality);
     setGrammarTeachStep(0);
+    setNonGrammarTeachStep(0);
     setGrammarContrastDone(false);
 
     cardShownAtRef.current =
@@ -585,11 +597,9 @@ export default function StudyStageScreen({
     const nextIdx = cardIndex + 1;
     cardsCompletedRef.current = nextIdx;
     if (nextIdx >= deck.length) {
-      // Evaluar si el bloque completo está 100% asegurado
-      const assurance = evaluateBlockAssurance(session.attempts, activeLesson.itemIds);
-
-      // Si aún faltan piezas por asegurar O el usuario activó modo de repaso continuo infinito:
-      if (!assurance.isBlockAssured || continuousReviewMode) {
+      // Solo encadena automáticamente si el usuario activó explícitamente repaso continuo infinito
+      if (continuousReviewMode) {
+        const assurance = evaluateBlockAssurance(session.attempts, activeLesson.itemIds);
         const nextSlot = 3 + continuationRoundsCount;
         setContinuationRoundsCount((c) => c + 1);
         const lastPlayedItem = deck[deck.length - 1]?.item.id ?? null;
@@ -667,6 +677,12 @@ export default function StudyStageScreen({
       stopAnyActiveAudio();
       clearPendingAutoplay();
       setGrammarTeachStep((prev) => Math.min(maxStep, prev + 1) as 0 | 1 | 2 | 3);
+      return;
+    }
+    if (!activeTeachingGrammarSchema && !activeGuidedContrast && nonGrammarTeachStep === 0) {
+      stopAnyActiveAudio();
+      clearPendingAutoplay();
+      setNonGrammarTeachStep(1);
       return;
     }
     const pieceType = classifyPieceType(item);
@@ -1098,6 +1114,29 @@ export default function StudyStageScreen({
     });
   }
 
+  function handleReinforcePending(pendingItemIds: string[]) {
+    if (pendingItemIds.length === 0) return;
+    batchFinishedRef.current = false;
+    const nextSlot = 3 + continuationRoundsCount;
+    setContinuationRoundsCount((c) => c + 1);
+    const lastPlayedItem = deck[deck.length - 1]?.item.id ?? null;
+    const nextCards = buildContinuationRoundCards(
+      activeLesson,
+      pendingItemIds,
+      lastPlayedItem,
+      Math.random,
+      nextSlot
+    );
+    const nextIndex = deck.length;
+    setDeck((prev) => [...prev, ...nextCards]);
+    setCardIndex(nextIndex);
+    dispatchCard({
+      type: 'SYNC_CARD',
+      cardInstanceKey: `${batchSeed}:${nextIndex}:reinforce`,
+      initialMode: 'question'
+    });
+  }
+
   function handleStartContinuousMode() {
     setContinuousReviewMode(true);
     batchFinishedRef.current = false;
@@ -1225,14 +1264,25 @@ export default function StudyStageScreen({
           </div>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-sm">
-            <button
-              ref={finishActionBtnRef}
-              type="button"
-              onClick={handleStartAnotherBatch}
-              className="w-full sm:flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
-            >
-              {lesson.id !== activeLesson.id ? 'Siguiente paso' : 'Otra tanda'}
-            </button>
+            {!assurance.isBlockAssured ? (
+              <button
+                ref={finishActionBtnRef}
+                type="button"
+                onClick={() => handleReinforcePending(assurance.pendingItemIds)}
+                className="w-full sm:flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
+              >
+                Reforzar pendientes
+              </button>
+            ) : (
+              <button
+                ref={finishActionBtnRef}
+                type="button"
+                onClick={handleStartAnotherBatch}
+                className="w-full sm:flex-1 py-3 px-4 bg-brand hover:bg-brand-hover text-brand-ink font-bold text-sm rounded-[var(--r-sm)] cursor-pointer"
+              >
+                {lesson.id !== activeLesson.id ? 'Siguiente paso' : 'Otra tanda'}
+              </button>
+            )}
             <button
               type="button"
               onClick={handleStartContinuousMode}
@@ -1814,7 +1864,7 @@ export default function StudyStageScreen({
                 </div>
               )}
 
-              {!isOnGuidedContrastStep && !grammarSchema && (primaryNote || keyTip || showContextLine || comparisonSpec || showStrokeDiagram) ? (
+              {!isOnGuidedContrastStep && !grammarSchema && nonGrammarTeachStep === 1 && (primaryNote || keyTip || showContextLine || comparisonSpec || showStrokeDiagram) ? (
                 showStrokeDiagram ? (
                   <div className="pt-4 border-t border-line grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-5 items-center text-left text-sm sm:text-base">
                     <div className="space-y-3 min-w-0">
@@ -1927,14 +1977,29 @@ export default function StudyStageScreen({
           </section>
 
           <footer className="flex flex-wrap items-center justify-between gap-3">
-            <button
-              ref={teachingBtnRef}
-              type="button"
-              onClick={handleAcknowledgeTeachingExposure}
-              className="w-full sm:w-auto px-7 py-2.5 text-sm sm:text-base bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer transition-colors shadow-sm"
-            >
-              {teachingCtaLabelEs}
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              {!isOnGuidedContrastStep && !grammarSchema && nonGrammarTeachStep === 1 ? (
+                <button
+                  type="button"
+                  onClick={() => setNonGrammarTeachStep(0)}
+                  className="px-4 py-2.5 text-sm border border-line text-muted hover:text-ink rounded-[var(--r-sm)] cursor-pointer"
+                >
+                  Volver al símbolo
+                </button>
+              ) : null}
+              <button
+                ref={teachingBtnRef}
+                type="button"
+                onClick={handleAcknowledgeTeachingExposure}
+                className="w-full sm:w-auto px-7 py-2.5 text-sm sm:text-base bg-brand hover:bg-brand-hover text-brand-ink font-bold rounded-[var(--r-sm)] cursor-pointer transition-colors shadow-sm"
+              >
+                {!isOnGuidedContrastStep && !grammarSchema && !guidedContrast
+                  ? nonGrammarTeachStep === 0
+                    ? 'Ver detalle y ejemplos'
+                    : 'Entendido, continuar'
+                  : teachingCtaLabelEs}
+              </button>
+            </div>
             <span className="text-xs sm:text-sm text-muted">
               {isOnGuidedContrastStep
                 ? 'Práctica guiada (no cuenta como repaso independiente)'

@@ -4,7 +4,7 @@ import policy from './practice-policy.json' with { type: 'json' };
 export function practiceRound(taskIndex: number, taskCount: number, reference: string) {
   if (!Number.isSafeInteger(taskIndex) || !Number.isSafeInteger(taskCount) || taskCount < 1 || taskIndex < 0 || taskIndex >= taskCount)
     throw new RangeError('Pregunta fuera del banco de práctica.');
-  const limit = Object.entries(policy.roundTasksByLevel).find(([level]) => reference === level || reference.startsWith(`${level}.`))?.[1] ?? policy.defaultRoundTasks;
+  const limit = Object.entries(policy.maxTasksPerRoundByBand).find(([level]) => reference === level || reference.startsWith(`${level}.`))?.[1] ?? policy.defaultMaxTasksPerRound;
   const startIndex = Math.floor(taskIndex / limit) * limit;
   const endIndex = Math.min(startIndex + limit, taskCount);
   return {

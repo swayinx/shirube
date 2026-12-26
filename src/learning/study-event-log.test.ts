@@ -10,6 +10,7 @@ import {
 import { AUDIO_MANIFEST, ensureAllAudioStagesLoaded } from '../audio';
 import { ensureAllCatalogStagesLoaded, items, lessons } from '../course/catalog';
 import { advanceTeaching, beginLessonPractice, freshSession } from '../course/session';
+import { practiceRound } from '../course/practice-round';
 import {
   GRAMMAR_BLOCK_INTRO,
   GRAMMAR_SCHEMAS,
@@ -2250,5 +2251,35 @@ test('WAVE 1 A-04: isLessonMasteredFromIndex exige stabilityDays >= 7 además de
   assert.ok(maxStab < 7, `Se esperaba estabilidad < 7 con Hard y 1 día de separación, recibido ${maxStab}`);
   assert.equal(replayed.session.completedLessonIds.includes(lesson.id), false);
   assert.equal(replayed.session.currentLessonId, lesson.id);
+});
+
+test('WAVE 2 A-05: buildAdaptiveBatchDeck respeta maxTeachingChunkSize (5) y no filtra ítems no enseñados a consolidación', () => {
+  const bigLesson = lessons.find((l) => l.itemIds.length >= 7);
+  assert.ok(bigLesson, 'Debe existir al menos una lección con >= 7 ítems');
+  const s = freshSession('2026-12-25T12:00:00.000Z');
+  const deck = buildAdaptiveBatchDeck(s, bigLesson, [], {
+    exposedItemIds: {},
+    shuffleSeed: 42
+  });
+  const teachingIds = new Set(deck.filter((c) => c.phase === 'teaching').map((c) => c.item.id));
+  assert.ok(
+    teachingIds.size <= 5,
+    `Se esperaban como máximo 5 ítems nuevos por tanda, encontrados ${teachingIds.size}`
+  );
+  const practiceIds = new Set(deck.filter((c) => c.phase === 'practice').map((c) => c.item.id));
+  for (const id of practiceIds) {
+    assert.ok(
+      teachingIds.has(id),
+      `Fuga i+1 en consolidación: ${id} entró a práctica sin haber sido enseñado en la tanda`
+    );
+  }
+});
+
+test('WAVE 2 A-07: practiceRound lee maxTasksPerRoundByBand y defaultMaxTasksPerRound sin TypeError', () => {
+  const r = practiceRound(0, 15, 'F.01');
+  assert.equal(r.size, 12);
+  assert.equal(r.count, 2);
+  const rn3 = practiceRound(0, 20, 'N3.01');
+  assert.equal(rn3.size, 16);
 });
 

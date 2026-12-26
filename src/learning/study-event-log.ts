@@ -1642,7 +1642,10 @@ export function buildAdaptiveBatchDeck(
   }
 
   // Modo aprendizaje progresivo por micro-oleadas (enseñar 2–3 ítems → practicarlos; ítems grammar respetan teachingWaveSizeGrammar)
-  const unexposedItems = unexposedIds
+  const maxTeachingChunk = Math.max(1, reviewPolicy.maxTeachingChunkSize ?? 5);
+  const practicePasses = Math.max(1, reviewPolicy.practicePassesPerBatch ?? 2);
+  const activeUnexposedIds = unexposedIds.slice(0, maxTeachingChunk);
+  const unexposedItems = activeUnexposedIds
     .map((id) => itemFor(id))
     .filter((it): it is Item => Boolean(it));
   const allUnexposedAreKana =
@@ -1783,13 +1786,16 @@ export function buildAdaptiveBatchDeck(
     deferredPracticeCards.push(makePracticeCard(it, 2));
   }
 
-  // 3b. Consolidación mixta final (vuelta 3 de toda la lección + pendientes diferidos + puentes/repasos restantes)
+  // 3b. Consolidación mixta final: solo ítems ya enseñados en esta tanda o antes (nunca los recortados por maxTeachingChunkSize)
+  const activeLessonItemIds = Array.from(new Set([...alreadyExposedIds, ...activeUnexposedIds]));
   const consolidationCards: AdaptiveDeckCard[] = [
     ...deferredPracticeCards,
-    ...lesson.itemIds
-      .map((id) => itemFor(id))
-      .filter((it): it is Item => Boolean(it))
-      .map((it) => makePracticeCard(it, 3, waves.length > 1 ? 'Consolidación' : undefined))
+    ...(practicePasses >= 3
+      ? activeLessonItemIds
+          .map((id) => itemFor(id))
+          .filter((it): it is Item => Boolean(it))
+          .map((it) => makePracticeCard(it, 3, waves.length > 1 ? 'Consolidación' : undefined))
+      : [])
   ];
   const shuffledConsolidation = shufflePracticeCardsAntiSerial(
     consolidationCards,

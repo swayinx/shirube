@@ -18,8 +18,8 @@ test('Flujo de estudio: tanda adaptativa por micro-oleadas, FSRS y reencolado Ag
   assert.ok(firstLesson, 'Debe existir la primera lección');
 
   const deck = buildAdaptiveBatchDeck(session, firstLesson, [], { shuffleSeed: 42 });
-  // Para una lección nueva de 5 vocales: 5 teaching + 15 practice (3 rondas de 5) = 20 fichas
-  assert.equal(deck.length, 20, 'La tanda adaptativa completa contiene las 3 rondas espaciadas del paso');
+  // Para una lección nueva de 5 vocales: 5 teaching + 10 practice (practicePassesPerBatch=2 rondas de 5) = 15 fichas
+  assert.equal(deck.length, 15, 'La tanda adaptativa respeta practicePassesPerBatch=2');
 
   const teachingCards = deck.filter((c) => c.phase === 'teaching');
   assert.equal(teachingCards.length, 5, 'Deben existir 5 tarjetas de primera exposición');
@@ -36,7 +36,7 @@ test('Flujo de estudio: tanda adaptativa por micro-oleadas, FSRS y reencolado Ag
   assert.notEqual(wave1Practice[0]?.item.id, 'u', 'La primera práctica de la ola no repite el último ítem enseñado');
 
   const practiceCards = deck.filter((c) => c.phase === 'practice');
-  assert.equal(practiceCards.length, 15, 'Deben existir 15 tarjetas de práctica (3 rondas completas de 5)');
+  assert.equal(practiceCards.length, 10, 'Deben existir 10 tarjetas de práctica (2 rondas completas de 5)');
 
   // En lección de palabras (lessons[1]), nunca hay > 2 tarjetas teaching consecutivas antes de practicar
   const secondLesson = lessons[1];
@@ -60,14 +60,14 @@ test('Flujo de estudio: tanda adaptativa por micro-oleadas, FSRS y reencolado Ag
   // Reencolar tras fallo Again entre +3 y +5 posiciones, máximo 1 vez
   const firstPracIdx = deck.findIndex((c) => c.phase === 'practice');
   const requeued = requeueCardAfterAgain(deck, firstPracIdx, 3, 5);
-  assert.equal(requeued.length, 21);
+  assert.equal(requeued.length, 16);
   const retryIdx = requeued.findIndex((c) => (c.requeuedCount ?? 0) >= 1);
   assert.ok(
     retryIdx >= firstPracIdx + 3 && retryIdx <= firstPracIdx + 6,
     'La ficha reencolada se inserta entre +3 y +5 posiciones'
   );
   const requeuedAgain = requeueCardAfterAgain(requeued, retryIdx, 3, 5);
-  assert.equal(requeuedAgain.length, 21, 'Una misma ficha no se reencola más de 1 vez');
+  assert.equal(requeuedAgain.length, 16, 'Una misma ficha no se reencola más de 1 vez');
 });
 
 test('Cola FSRS incluye ítems de lecciones base y generadas sin duplicar vocales', () => {
